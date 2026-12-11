@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lens_vocab/data/photo_store.dart';
+import 'package:lens_vocab/data/repository.dart';
 import 'package:lens_vocab/data/sqlite_repository.dart';
 import 'package:lens_vocab/state/app_state.dart';
 import 'package:material_ui/material_ui.dart';
@@ -136,6 +137,32 @@ void main() {
     expect(s.darkMode, isFalse);
     expect(s.saved, isEmpty);
     expect(s.scans, isEmpty);
+  });
+
+  test('lưu lại nhãn đã có: giữ ảnh cũ, tăng số lần gặp; "Dùng ảnh này" thì thay và xóa ảnh cũ', () async {
+    var s = await launch();
+    final a = await fakeCameraPhoto();
+    final b = await fakeCameraPhoto();
+    s.save(wordById('cup'), imagePath: a);
+    expect(s.save(wordById('cup'), imagePath: b), isFalse);
+    expect(s.savedOf(wordById('cup'))!.imagePath, a);
+    expect(s.savedOf(wordById('cup'))!.seen, 2);
+
+    s.replacePhoto(wordById('cup'), b);
+    await s.flush();
+    expect(File(a).existsSync(), isFalse, reason: 'ảnh cũ không còn ai dùng');
+    s = await launch();
+    expect(s.savedOf(wordById('cup'))!.imagePath, b);
+  });
+
+  test('CN 4: chọn lại tên cho lần quét được lưu xuống máy', () async {
+    var s = await launch();
+    final rec = s.recordScan('cup', 0.9, candidates: const [Candidate('cup', 0.9), Candidate('book', 0.4)]);
+    s.relabelScan(rec, 'book');
+    await s.flush();
+    s = await launch();
+    expect(s.scans.single.label, 'book');
+    expect(s.scans.single.candidates.map((c) => c.label), ['cup', 'book']);
   });
 
   test('chuỗi ngày học tính từ dữ liệu thật', () {

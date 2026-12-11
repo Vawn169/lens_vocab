@@ -6,6 +6,7 @@ import 'app.dart';
 import 'data/dictionary.dart';
 import 'data/photo_store.dart';
 import 'data/sqlite_repository.dart';
+import 'services/device_services.dart';
 import 'state/app_state.dart';
 
 Future<void> main() async {
@@ -14,5 +15,5 @@ Future<void> main() async {
   final repo = await SqliteRepository.open(databaseFactory, p.join(await getDatabasesPath(), SqliteRepository.dbName));
   final photos = await PhotoStore.open();
   final state = await AppState.load(repo: repo, dict: dict, photos: photos);
-  runApp(LensVocabApp(state: state));
+  runApp(LensVocabApp(state: state, services: deviceServices()));
 }

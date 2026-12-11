@@ -2,16 +2,7 @@ import 'dart:convert';
 
 /// Một từ đã lưu, đúng như trong bảng `words`.
 class WordRecord {
-  WordRecord({
-    required this.label,
-    required this.createdAt,
-    this.imagePath,
-    this.topic,
-    this.learned = false,
-    this.seen = 1,
-    this.box = 1,
-    this.dueAt,
-  });
+  WordRecord({required this.label, required this.createdAt, this.imagePath, this.topic, this.learned = false, this.seen = 1, this.box = 1, this.dueAt});
 
   final String label;
   final DateTime createdAt;
@@ -24,16 +15,7 @@ class WordRecord {
   int box;
   DateTime? dueAt;
 
-  WordRecord copy() => WordRecord(
-        label: label,
-        createdAt: createdAt,
-        imagePath: imagePath,
-        topic: topic,
-        learned: learned,
-        seen: seen,
-        box: box,
-        dueAt: dueAt,
-      );
+  WordRecord copy() => WordRecord(label: label, createdAt: createdAt, imagePath: imagePath, topic: topic, learned: learned, seen: seen, box: box, dueAt: dueAt);
 }
 
 /// Một nhãn máy đoán kèm độ tin cậy (0..1).
@@ -46,25 +28,20 @@ class Candidate {
   Map<String, Object> toJson() => {'label': label, 'conf': confidence};
 
   static List<Candidate> listFromJson(String s) => [
-        for (final e in jsonDecode(s) as List) Candidate((e as Map)['label'] as String, ((e)['conf'] as num).toDouble()),
-      ];
+    for (final e in jsonDecode(s) as List) Candidate((e as Map)['label'] as String, ((e)['conf'] as num).toDouble()),
+  ];
 
   static String listToJson(List<Candidate> list) => jsonEncode([for (final c in list) c.toJson()]);
 }
 
 /// Một lần quét (kể cả khi không lưu từ).
 class ScanRecord {
-  ScanRecord({
-    this.id,
-    required this.label,
-    required this.confidence,
-    required this.createdAt,
-    this.candidates = const [],
-    this.imagePath,
-  });
+  ScanRecord({this.id, required this.label, required this.confidence, required this.createdAt, this.candidates = const [], this.imagePath});
 
   int? id;
-  final String label;
+
+  /// Nhãn đang chọn (người dùng có thể chọn lại khi máy đoán sai).
+  String label;
   final double confidence;
   final DateTime createdAt;
   final List<Candidate> candidates;
@@ -88,6 +65,9 @@ abstract interface class Repository {
   /// Trả về id vừa tạo.
   Future<int> addScan(ScanRecord s);
   Future<void> deleteScan(int id);
+
+  /// Người dùng chọn lại tên cho lần quét.
+  Future<void> updateScanLabel(int id, String label);
   Future<void> clearScans();
 
   /// Xóa sạch mọi bảng.

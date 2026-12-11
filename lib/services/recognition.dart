@@ -1,0 +1,83 @@
+import 'dart:io';
+
+import '../data/dictionary.dart';
+import '../data/photo_store.dart';
+import '../data/repository.dart';
+import 'vision.dart';
+
+/// Số kết quả tối đa hiện cho người dùng chọn lại.
+const maxCandidates = 5;
+
+/// Gộp nhãn trùng (giữ độ tin cậy cao nhất), sắp giảm dần, lấy tối đa [max].
+List<Candidate> topCandidates(List<Candidate> raw, {int max = maxCandidates}) {
+  final best = <String, Candidate>{};
+  for (final c in raw) {
+    final k = c.label.toLowerCase();
+    if (best[k] == null || best[k]!.confidence < c.confidence) best[k] = c;
+  }
+  final list = best.values.toList()..sort((a, b) => b.confidence.compareTo(a.confidence));
+  return list.take(max).toList();
+}
+
+/// Chọn kết quả chính: nhãn có độ tin cậy cao nhất. Nhưng nếu nhãn đó chưa có trong từ điển
+/// mà có nhãn trong từ điển đạt ít nhất [ratio] lần độ tin cậy cao nhất, ưu tiên nhãn trong từ điển
+/// (ví dụ ML Kit trả "Room" 0.80 và "Couch" 0.72 thì chọn "Couch").
+Candidate? pickBest(List<Candidate> sorted, Dictionary dict, {double ratio = 0.8}) {
+  if (sorted.isEmpty) return null;
+  final top = sorted.first;
+  if (dict.find(top.label) != null) return top;
+  for (final c in sorted) {
+    if (c.confidence < top.confidence * ratio) break;
+    if (dict.find(c.label) != null) return c;
+  }
+  return top;
+}
+
+/// Kết quả một lần nhận diện.
+class Recognition {
+  const Recognition({required this.best, required this.candidates, required this.imagePath});
+
+  final Candidate best;
+
+  /// Tối đa 5 nhãn, giảm dần theo độ tin cậy, [best] đứng đầu.
+  final List<Candidate> candidates;
+
+  /// Ảnh đã chép vào thư mục của app.
+  final String imagePath;
+}
+
+/// Ảnh → (chép vào thư mục app) → ML Kit → chọn kết quả.
+class Recognizer {
+  Recognizer({required this.labeler, required this.dict, this.photos});
+
+  final ImageLabelerService labeler;
+  final Dictionary dict;
+  final PhotoStore? photos;
+
+  /// [sourceIsTemp] = ảnh tạm của camera: chép xong thì xóa bản tạm.
+  /// Trả về null nếu không nhận ra gì (khi đó ảnh cũng bị xóa).
+  Future<Recognition?> recognize(String sourcePath, {bool sourceIsTemp = false}) async {
+    final store = photos;
+    final path = store == null ? sourcePath : await store.keep(sourcePath);
+    if (sourceIsTemp && path != sourcePath) {
+      try {
+        await File(sourcePath).delete();
+      } on FileSystemException {
+        // Bỏ qua: file tạm có thể đã bị hệ thống dọn.
+      }
+    }
+    final List<Candidate> sorted;
+    try {
+      sorted = topCandidates(await labeler.label(path));
+    } catch (_) {
+      if (path != sourcePath) await store?.delete(path);
+      rethrow;
+    }
+    final best = pickBest(sorted, dict);
+    if (best == null) {
+      if (path != sourcePath) await store?.delete(path);
+      return null;
+    }
+    return Recognition(best: best, candidates: [best, ...sorted.where((c) => c != best)], imagePath: path);
+  }
+}

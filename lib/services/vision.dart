@@ -1,0 +1,94 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/repository.dart';
+
+/// Lý do camera không mở được.
+enum CameraFailureKind {
+  /// Người dùng từ chối quyền CAMERA (kể cả "không hỏi lại").
+  denied,
+
+  /// Máy không có camera.
+  unavailable,
+
+  /// Lỗi khác.
+  error,
+}
+
+class CameraFailure implements Exception {
+  const CameraFailure(this.kind, [this.message]);
+
+  final CameraFailureKind kind;
+  final String? message;
+
+  @override
+  String toString() => 'CameraFailure($kind, $message)';
+}
+
+/// Camera của máy. Bản thật: [DeviceCamera]; test dùng bản giả.
+abstract interface class CameraService {
+  /// Mở camera (xin quyền nếu cần). Ném [CameraFailure] khi không mở được.
+  Future<void> start();
+
+  /// Đóng camera, giải phóng tài nguyên. Gọi nhiều lần không sao.
+  Future<void> stop();
+
+  bool get isReady;
+
+  /// Máy có hơn một camera (trước/sau).
+  bool get canSwitch;
+
+  /// Camera đang dùng có đèn flash.
+  bool get hasFlash;
+
+  bool get isFront;
+
+  /// Đổi giữa camera trước và sau.
+  Future<void> switchCamera();
+
+  /// Bật/tắt đèn (dạng đèn pin, sáng liên tục khi ngắm).
+  Future<void> setTorch(bool on);
+
+  /// Chụp ảnh, trả về đường dẫn file tạm.
+  Future<String> takePicture();
+
+  /// Khung xem trước, phủ kín chỗ được cấp.
+  Widget buildPreview();
+}
+
+/// Nhận diện đồ vật trong ảnh, chạy trên máy. Trả về nhãn tiếng Anh kèm độ tin cậy.
+abstract interface class ImageLabelerService {
+  Future<List<Candidate>> label(String imagePath);
+
+  Future<void> close();
+}
+
+/// Chọn ảnh có sẵn trong thư viện. null nếu người dùng hủy.
+abstract interface class GalleryService {
+  Future<String?> pickImage();
+}
+
+/// Mở trang cài đặt của app (để cấp lại quyền đã từ chối).
+abstract interface class SystemSettingsService {
+  Future<void> openAppSettings();
+}
+
+/// Gom các dịch vụ phần cứng để thay bằng bản giả khi test.
+class Services {
+  const Services({required this.camera, required this.labeler, required this.gallery, required this.settings});
+
+  final CameraService camera;
+  final ImageLabelerService labeler;
+  final GalleryService gallery;
+  final SystemSettingsService settings;
+}
+
+class ServicesScope extends InheritedWidget {
+  const ServicesScope({super.key, required this.services, required super.child});
+
+  final Services services;
+
+  static Services of(BuildContext context) => context.getInheritedWidgetOfExactType<ServicesScope>()!.services;
+
+  @override
+  bool updateShouldNotify(ServicesScope old) => old.services != services;
+}

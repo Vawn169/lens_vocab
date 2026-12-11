@@ -19,7 +19,19 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(index: _tab, children: const [ScanScreen(), NotebookScreen(), QuizScreen(), ProfileScreen()]),
+      // Camera chỉ chạy khi đang ở tab Quét.
+      body: IndexedStack(
+        index: _tab,
+        children: [
+          TickerMode(
+            enabled: _tab == 0,
+            child: ScanScreen(active: _tab == 0),
+          ),
+          const NotebookScreen(),
+          const QuizScreen(),
+          const ProfileScreen(),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),

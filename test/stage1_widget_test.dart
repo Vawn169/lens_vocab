@@ -102,6 +102,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('open-history')));
     await t.pumpAndSettle();
+    expect(find.textContaining('70%'), findsOneWidget);
     await t.tap(find.text('Volcano'));
     await t.pumpAndSettle();
     expect(find.text('Nhãn tiếng Anh · chưa có bản dịch'), findsOneWidget);

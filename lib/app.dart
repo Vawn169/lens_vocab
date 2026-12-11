@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_shell.dart';
 import 'screens/onboarding_screen.dart';
+import 'services/vision.dart';
 import 'state/app_state.dart';
 
 /// Màu thương hiệu, khớp với icon.
@@ -62,10 +63,13 @@ ThemeData buildTheme(Brightness b) {
 }
 
 class LensVocabApp extends StatefulWidget {
-  const LensVocabApp({super.key, required this.state});
+  const LensVocabApp({super.key, required this.state, required this.services});
 
   /// Trạng thái đã nạp từ máy (xem `main.dart`); test truyền bản riêng.
   final AppState state;
+
+  /// Camera, ML Kit, thư viện ảnh: bản thật trên máy, bản giả khi test.
+  final Services services;
 
   @override
   State<LensVocabApp> createState() => _LensVocabAppState();
@@ -76,17 +80,20 @@ class _LensVocabAppState extends State<LensVocabApp> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScope(
-      state: _state,
-      child: ListenableBuilder(
-        listenable: _state,
-        builder: (context, _) => MaterialApp(
-          title: 'LensVocab',
-          debugShowCheckedModeBanner: false,
-          theme: buildTheme(Brightness.light),
-          darkTheme: buildTheme(Brightness.dark),
-          themeMode: _state.darkMode ? ThemeMode.dark : ThemeMode.light,
-          home: _state.onboarded ? const HomeShell() : const OnboardingScreen(),
+    return ServicesScope(
+      services: widget.services,
+      child: AppScope(
+        state: _state,
+        child: ListenableBuilder(
+          listenable: _state,
+          builder: (context, _) => MaterialApp(
+            title: 'LensVocab',
+            debugShowCheckedModeBanner: false,
+            theme: buildTheme(Brightness.light),
+            darkTheme: buildTheme(Brightness.dark),
+            themeMode: _state.darkMode ? ThemeMode.dark : ThemeMode.light,
+            home: _state.onboarded ? const HomeShell() : const OnboardingScreen(),
+          ),
         ),
       ),
     );

@@ -36,6 +36,13 @@ class MemoryRepository implements Repository {
   Future<void> deleteScan(int id) async => scans.removeWhere((s) => s.id == id);
 
   @override
+  Future<void> updateScanLabel(int id, String label) async {
+    for (final s in scans) {
+      if (s.id == id) s.label = label;
+    }
+  }
+
+  @override
   Future<void> clearScans() async => scans.clear();
 
   @override

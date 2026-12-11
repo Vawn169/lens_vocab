@@ -1,9 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lens_vocab/app.dart';
 import 'package:lens_vocab/data/repository.dart';
+import 'package:lens_vocab/services/vision.dart';
 import 'package:lens_vocab/state/app_state.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_services.dart';
 import 'memory_repository.dart';
 import 'mock_data.dart';
 
@@ -26,10 +28,10 @@ Future<AppState> makeState({bool onboarded = false, bool seed = false, MemoryRep
   return AppState.load(repo: r, dict: mockDictionary(), clock: now == null ? null : () => now);
 }
 
-Future<void> pumpApp(WidgetTester t, AppState s) async {
+Future<void> pumpApp(WidgetTester t, AppState s, {Services? services}) async {
   t.view.physicalSize = const Size(1080, 2400);
   t.view.devicePixelRatio = 2.75;
   addTearDown(t.view.reset);
-  await t.pumpWidget(LensVocabApp(state: s));
+  await t.pumpWidget(LensVocabApp(state: s, services: services ?? fakeServices()));
   await t.pumpAndSettle();
 }

@@ -42,11 +42,14 @@ class HistoryScreen extends StatelessWidget {
       ),
       body: scans.isEmpty
           ? const Center(
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Icon(Icons.history_rounded, size: 56, color: Colors.black26),
-                SizedBox(height: 8),
-                Text('Chưa có lần quét nào', style: TextStyle(color: Colors.black54)),
-              ]),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.history_rounded, size: 56, color: Colors.black26),
+                  SizedBox(height: 8),
+                  Text('Chưa có lần quét nào', style: TextStyle(color: Colors.black54)),
+                ],
+              ),
             )
           : ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
@@ -84,18 +87,25 @@ class _ScanTile extends StatelessWidget {
           contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           leading: ObjectThumb(w, imagePath: scan.imagePath, size: 48, radius: 12),
-          title: Text(w.vi, style: const TextStyle(fontWeight: FontWeight.w700, color: Brand.ink)),
-          subtitle: Text(
-            [if (w.translated) w.nameIn(second) else 'chưa có bản dịch', '${(scan.confidence * 100).round()}%', _when(scan.createdAt)].join(' · '),
+          title: Text(
+            w.vi,
+            style: const TextStyle(fontWeight: FontWeight.w700, color: Brand.ink),
           ),
+          subtitle: Text([if (w.translated) w.nameIn(second) else 'chưa có bản dịch', _confText(scan), _when(scan.createdAt)].join(' · ')),
           trailing: Icon(saved ? Icons.bookmark_added_rounded : Icons.bookmark_border_rounded, color: saved ? Brand.teal : Colors.black26),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => ResultScreen(word: w, confidence: scan.confidence, imagePath: scan.imagePath)),
-          ),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ResultScreen.fromScan(scan, state.dict))),
         ),
       ),
     );
   }
+}
+
+/// Độ tin cậy của tên đang chọn (người dùng có thể đã chọn lại tên khác).
+String _confText(ScanRecord scan) {
+  for (final c in scan.candidates) {
+    if (c.label.toLowerCase() == scan.label.toLowerCase()) return '${(c.confidence * 100).round()}%';
+  }
+  return scan.candidates.isEmpty ? '${(scan.confidence * 100).round()}%' : 'bạn đã chọn';
 }
 
 String _when(DateTime d) {

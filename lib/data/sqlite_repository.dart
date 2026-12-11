@@ -102,20 +102,16 @@ class SqliteRepository implements Repository {
   }
 
   @override
-  Future<void> upsertWord(WordRecord r) => db.insert(
-        'words',
-        {
-          'label': r.label,
-          'image_path': r.imagePath,
-          'topic': r.topic,
-          'learned': r.learned ? 1 : 0,
-          'seen': r.seen,
-          'created_at': _ms(r.createdAt),
-          'box': r.box,
-          'due_at': r.dueAt == null ? null : _ms(r.dueAt!),
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+  Future<void> upsertWord(WordRecord r) => db.insert('words', {
+    'label': r.label,
+    'image_path': r.imagePath,
+    'topic': r.topic,
+    'learned': r.learned ? 1 : 0,
+    'seen': r.seen,
+    'created_at': _ms(r.createdAt),
+    'box': r.box,
+    'due_at': r.dueAt == null ? null : _ms(r.dueAt!),
+  }, conflictAlgorithm: ConflictAlgorithm.replace);
 
   @override
   Future<void> deleteWord(String label) => db.delete('words', where: 'label = ?', whereArgs: [label]);
@@ -138,15 +134,18 @@ class SqliteRepository implements Repository {
 
   @override
   Future<int> addScan(ScanRecord s) => db.insert('scans', {
-        'label': s.label,
-        'confidence': s.confidence,
-        'candidates': Candidate.listToJson(s.candidates),
-        'image_path': s.imagePath,
-        'created_at': _ms(s.createdAt),
-      });
+    'label': s.label,
+    'confidence': s.confidence,
+    'candidates': Candidate.listToJson(s.candidates),
+    'image_path': s.imagePath,
+    'created_at': _ms(s.createdAt),
+  });
 
   @override
   Future<void> deleteScan(int id) => db.delete('scans', where: 'id = ?', whereArgs: [id]);
+
+  @override
+  Future<void> updateScanLabel(int id, String label) => db.update('scans', {'label': label}, where: 'id = ?', whereArgs: [id]);
 
   @override
   Future<void> clearScans() => db.delete('scans');

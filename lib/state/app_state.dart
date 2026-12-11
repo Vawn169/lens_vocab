@@ -35,12 +35,7 @@ class AppState extends ChangeNotifier {
   AppState._(this.repo, this.dict, this.photos, this._clock);
 
   /// Nạp trạng thái đã lưu. [photos] = null khi test không cần ảnh.
-  static Future<AppState> load({
-    required Repository repo,
-    required Dictionary dict,
-    PhotoStore? photos,
-    DateTime Function()? clock,
-  }) async {
+  static Future<AppState> load({required Repository repo, required Dictionary dict, PhotoStore? photos, DateTime Function()? clock}) async {
     final s = AppState._(repo, dict, photos, clock ?? DateTime.now);
     await s._load();
     return s;
@@ -127,8 +122,8 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
-  /// Lưu từ (kèm ảnh nếu có). Trả về false nếu đã có trong sổ: khi đó chỉ tăng số lần gặp
-  /// và gắn ảnh nếu trước đó chưa có ảnh.
+  /// Lưu từ (kèm ảnh nếu có). Trả về false nếu đã có trong sổ: khi đó giữ ảnh cũ, chỉ tăng
+  /// số lần gặp; nếu từ chưa có ảnh thì gắn [imagePath]. Muốn đổi ảnh thì dùng [replacePhoto].
   bool save(Word w, {String? imagePath}) {
     final s = savedOf(w);
     final WordRecord r;
@@ -145,6 +140,20 @@ class AppState extends ChangeNotifier {
     final copy = r.copy();
     _persist(() => repo.upsertWord(copy));
     return added;
+  }
+
+  /// Thay ảnh của từ trong sổ bằng [imagePath]. Ảnh cũ bị xóa nếu lịch sử không còn dùng.
+  void replacePhoto(Word w, String imagePath) {
+    final s = savedOf(w);
+    if (s == null || s.imagePath == imagePath) return;
+    final old = s.imagePath;
+    s.record.imagePath = imagePath;
+    notifyListeners();
+    final copy = s.record.copy();
+    _persist(() async {
+      await repo.upsertWord(copy);
+      await _deleteIfUnused(old);
+    });
   }
 
   void remove(Word w) {
@@ -177,6 +186,16 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     _persist(() async => rec.id = await repo.addScan(rec));
     return rec;
+  }
+
+  /// Người dùng chọn lại tên khác cho lần quét [rec].
+  void relabelScan(ScanRecord rec, String label) {
+    if (rec.label == label) return;
+    rec.label = label;
+    notifyListeners();
+    _persist(() async {
+      if (rec.id != null) await repo.updateScanLabel(rec.id!, label);
+    });
   }
 
   void deleteScan(ScanRecord rec) {

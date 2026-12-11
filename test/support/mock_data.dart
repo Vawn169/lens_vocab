@@ -20,6 +20,7 @@ const mockWords = <Word>[
       'es': Term('la taza'),
     },
     example: 'I drink coffee from a cup every morning.',
+    exampleVi: 'Mỗi sáng tôi uống cà phê bằng cốc.',
     alternatives: ['plant', 'book'],
   ),
   Word(
@@ -140,6 +141,6 @@ Word wordById(String id) => mockWords.firstWhere((w) => w.id == id);
 
 /// Từ điển nhỏ dựng từ [mockWords].
 Dictionary mockDictionary() => Dictionary(
-      {for (final w in mockWords) w.id: w},
-      topics: const {'kitchen': 'Nhà bếp', 'food': 'Đồ ăn', 'electronics': 'Đồ điện tử', 'furniture': 'Nội thất', 'study': 'Phòng học', 'other': 'Khác'},
-    );
+  {for (final w in mockWords) w.id: w},
+  topics: const {'kitchen': 'Nhà bếp', 'food': 'Đồ ăn', 'electronics': 'Đồ điện tử', 'furniture': 'Nội thất', 'study': 'Phòng học', 'other': 'Khác'},
+);
