@@ -1,9 +1,12 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/dictionary.dart';
 import '../data/language.dart';
 import '../data/photo_store.dart';
 import '../data/repository.dart';
+import '../data/review.dart';
 import '../data/word.dart';
 
 /// Một từ đã lưu vào sổ: [word] lấy từ từ điển, [record] là dòng trong database.
@@ -58,6 +61,8 @@ class AppState extends ChangeNotifier {
   TimeOfDay? _reminder;
   List<SavedWord> _saved = [];
   List<ScanRecord> _scans = [];
+  List<ReviewRecord> _reviews = [];
+  List<HuntRecord> _hunts = [];
 
   bool get onboarded => _onboarded;
   List<String> get langs => List.unmodifiable(_langs);
@@ -70,6 +75,15 @@ class AppState extends ChangeNotifier {
 
   /// Lịch sử quét, mới nhất trước.
   List<ScanRecord> get scans => List.unmodifiable(_scans);
+
+  /// Các lần ôn tập, cũ nhất trước.
+  List<ReviewRecord> get reviews => List.unmodifiable(_reviews);
+
+  /// Lượt săn đồ vật gần nhất (có thể đã xong), null nếu chưa săn lần nào.
+  HuntRecord? get hunt => _hunts.isEmpty ? null : _hunts.first;
+
+  /// Điểm cao nhất trong các lượt săn.
+  int get bestHuntScore => _hunts.fold(0, (m, h) => max(m, h.score));
 
   Future<void> _load() async {
     final s = await repo.loadSettings();
@@ -87,6 +101,8 @@ class AppState extends ChangeNotifier {
         SavedWord(dict.lookup(r.label), r),
     ];
     _scans = await repo.loadScans();
+    _reviews = await repo.loadReviews();
+    _hunts = await repo.loadHunts();
   }
 
   // ---- ghi xuống máy theo thứ tự ----
@@ -298,7 +314,7 @@ class AppState extends ChangeNotifier {
     _persist(() => repo.setSetting(SettingKeys.darkMode, v ? '1' : '0'));
   }
 
-  /// Giờ nhắc học; null = tắt. (Thông báo thật làm ở giai đoạn Ôn tập.)
+  /// Giờ nhắc học; null = tắt. Việc hẹn thông báo do màn Cá nhân gọi [ReminderService].
   void setReminder(TimeOfDay? t) {
     _reminder = t;
     notifyListeners();
@@ -319,6 +335,8 @@ class AppState extends ChangeNotifier {
     _reminder = null;
     _saved = [];
     _scans = [];
+    _reviews = [];
+    _hunts = [];
     notifyListeners();
     _persist(() async {
       await repo.clearAll();
@@ -327,13 +345,141 @@ class AppState extends ChangeNotifier {
     await flush();
   }
 
-  // ---- Chuỗi ngày học ----
+  // ---- Ôn tập (CN 18, 19, 20) ----
 
-  /// Số ngày liên tiếp có hoạt động (quét hoặc lưu từ), tính tới hôm nay
+  /// Ghi một lần trả lời vào bảng `reviews`. Nếu từ có trong sổ và [schedule] = true thì
+  /// cập nhật hộp Leitner: đúng thì lên hộp, sai thì về hộp 1 và đến hạn ôn ngay.
+  /// Trong một lượt ôn, chỉ lần trả lời đầu tiên của mỗi từ mới đổi lịch ôn.
+  void recordReview(
+    Word w, {
+    required String lang,
+    required bool correct,
+    required ReviewMode mode,
+    bool schedule = true,
+  }) {
+    final now = _clock();
+    final r = ReviewRecord(
+      label: w.id,
+      lang: lang,
+      correct: correct,
+      mode: mode,
+      createdAt: now,
+    );
+    _reviews.add(r);
+    final s = savedOf(w);
+    WordRecord? copy;
+    if (s != null && schedule) {
+      final (box, due) = Leitner.next(s.record.box, correct, now);
+      s.record
+        ..box = box
+        ..dueAt = due;
+      copy = s.record.copy();
+    }
+    notifyListeners();
+    _persist(() async {
+      await repo.addReview(r);
+      if (copy != null) await repo.upsertWord(copy);
+    });
+  }
+
+  /// Từ trong sổ đã đến hạn ôn: hộp thấp trước, rồi tới hạn sớm hơn, rồi từ lưu trước.
+  List<SavedWord> dueWords() {
+    final now = _clock();
+    return _byPriority([
+      for (final s in _saved)
+        if (Leitner.isDue(s.record, now)) s,
+    ]);
+  }
+
+  /// Mọi từ trong sổ, xếp theo thứ tự nên ôn (như [dueWords]).
+  List<SavedWord> wordsByPriority() => _byPriority([..._saved]);
+
+  List<SavedWord> _byPriority(List<SavedWord> list) {
+    int dueMs(SavedWord s) => s.record.dueAt?.millisecondsSinceEpoch ?? 0;
+    return list..sort((a, b) {
+      final c = a.record.box.compareTo(b.record.box);
+      if (c != 0) return c;
+      final d = dueMs(a).compareTo(dueMs(b));
+      return d != 0 ? d : a.savedAt.compareTo(b.savedAt);
+    });
+  }
+
+  /// Số từ trong sổ ở mỗi hộp Leitner (chỉ số 0 = hộp 1).
+  List<int> boxCounts() {
+    final counts = List.filled(Leitner.maxBox, 0);
+    for (final s in _saved) {
+      counts[s.record.box.clamp(1, Leitner.maxBox) - 1]++;
+    }
+    return counts;
+  }
+
+  // ---- Săn đồ vật (CN 22) ----
+
+  /// Bắt đầu lượt săn mới với [targets]; lượt đang dở (nếu có) được kết thúc.
+  void startHunt(List<String> targets) {
+    final now = _clock();
+    final old = hunt;
+    if (old != null && old.active) {
+      old.finishedAt = now;
+      _persistHunt(old);
+    }
+    final h = HuntRecord(targets: [...targets], createdAt: now);
+    _hunts.insert(0, h);
+    notifyListeners();
+    _persistHunt(h);
+  }
+
+  /// Đối chiếu nhãn máy nhận ra với lượt săn đang chạy. Trả về các đồ vật vừa tìm được
+  /// (rỗng nếu không trúng). Mỗi đồ vật tìm được cộng [huntPointsEach] điểm và ghi 1 lần ôn
+  /// kiểu săn đồ vật (không đổi hộp Leitner). Tìm đủ thì lượt săn kết thúc.
+  List<String> huntCheck(Iterable<Candidate> candidates) {
+    final h = hunt;
+    if (h == null || !h.active) return const [];
+    final hits = huntMatches(h.targets, h.found, candidates);
+    if (hits.isEmpty) return const [];
+    final now = _clock();
+    final lang = _langs.first;
+    for (final label in hits) {
+      h.found.add(label);
+      h.score += huntPointsEach;
+      final r = ReviewRecord(
+        label: label,
+        lang: lang,
+        correct: true,
+        mode: ReviewMode.hunt,
+        createdAt: now,
+      );
+      _reviews.add(r);
+      _persist(() => repo.addReview(r));
+    }
+    if (h.found.length >= h.targets.length) h.finishedAt = now;
+    notifyListeners();
+    _persistHunt(h);
+    return hits;
+  }
+
+  /// Dừng lượt săn đang chạy (giữ điểm đã có).
+  void endHunt() {
+    final h = hunt;
+    if (h == null || !h.active) return;
+    h.finishedAt = _clock();
+    notifyListeners();
+    _persistHunt(h);
+  }
+
+  void _persistHunt(HuntRecord h) {
+    // Chép lúc lệnh chạy (sau các lệnh xếp trước) để lần ghi đầu đã gán id.
+    _persist(() async => h.id = await repo.saveHunt(h.copy()));
+  }
+
+  // ---- Chuỗi ngày học (CN 21) ----
+
+  /// Số ngày liên tiếp có hoạt động (quét, lưu từ hoặc ôn tập), tính tới hôm nay
   /// (hoặc tới hôm qua nếu hôm nay chưa học).
   int get streakDays => computeStreak([
     for (final s in _saved) s.savedAt,
     for (final s in _scans) s.createdAt,
+    for (final r in _reviews) r.createdAt,
   ], _clock());
 }
 

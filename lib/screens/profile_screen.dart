@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -17,136 +18,284 @@ class ProfileScreen extends StatelessWidget {
     final learned = state.saved.where((s) => s.learned).length;
     return Scaffold(
       appBar: AppBar(title: const Text('Cá nhân')),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(children: [
-              const AppLogo(size: 56),
-              const SizedBox(width: 14),
-              const Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Người học', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Brand.ink)),
-                  Text('Dữ liệu lưu trên điện thoại này', style: TextStyle(color: Colors.black54)),
-                ]),
-              ),
-            ]),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Row(children: [
-          _StatCard(icon: Icons.menu_book_rounded, color: Brand.teal, value: '${state.saved.length}', label: 'Từ đã lưu'),
-          const SizedBox(width: 10),
-          _StatCard(icon: Icons.local_fire_department_rounded, color: Brand.orange, value: '${state.streakDays}', label: 'Ngày liên tiếp'),
-          const SizedBox(width: 10),
-          _StatCard(icon: Icons.verified_rounded, color: Brand.blue, value: '$learned', label: 'Đã thuộc'),
-        ]),
-        const SizedBox(height: 16),
-        const _Section('Học tập'),
-        Card(
-          child: Column(children: [
-            ListTile(
-              leading: const Icon(Icons.translate_rounded),
-              title: const Text('Ngôn ngữ học'),
-              subtitle: Text(state.langs.map((c) => languageOf(c).name).join(', ')),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LanguageScreen())),
-            ),
-            const Divider(height: 1, indent: 56),
-            SwitchListTile(
-              secondary: const Icon(Icons.record_voice_over_rounded),
-              title: const Text('Tự động đọc phát âm'),
-              value: state.autoSpeak,
-              onChanged: state.setAutoSpeak,
-            ),
-            const Divider(height: 1, indent: 56),
-            ListTile(
-              key: const Key('reminder-tile'),
-              leading: const Icon(Icons.alarm_rounded),
-              title: const Text('Giờ nhắc học'),
-              subtitle: Text(state.reminder == null ? 'Đang tắt' : 'Mỗi ngày lúc ${formatTime(state.reminder!)}'),
-              trailing: state.reminder == null
-                  ? const Icon(Icons.chevron_right_rounded)
-                  : IconButton(tooltip: 'Tắt nhắc học', icon: const Icon(Icons.alarm_off_rounded), onPressed: () => state.setReminder(null)),
-              onTap: () async {
-                final t = await showTimePicker(
-                  context: context,
-                  initialTime: state.reminder ?? const TimeOfDay(hour: 20, minute: 0),
-                  helpText: 'Chọn giờ nhắc học',
-                  cancelText: 'Hủy',
-                  confirmText: 'Lưu',
-                );
-                if (t != null) state.setReminder(t);
-              },
-            ),
-          ]),
-        ),
-        const SizedBox(height: 16),
-        const _Section('Ứng dụng'),
-        Card(
-          child: Column(children: [
-            SwitchListTile(
-              secondary: const Icon(Icons.dark_mode_rounded),
-              title: const Text('Chế độ tối'),
-              value: state.darkMode,
-              onChanged: state.setDarkMode,
-            ),
-            const Divider(height: 1, indent: 56),
-            ListTile(
-              leading: const Icon(Icons.download_for_offline_rounded),
-              title: const Text('Dữ liệu ngoại tuyến'),
-              subtitle: const Text('Tải giọng đọc cho các ngôn ngữ (đọc được khi không có mạng)'),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => ServicesScope.of(context).settings.openTtsSettings(),
-            ),
-            const Divider(height: 1, indent: 56),
-            ListTile(
-              leading: const Icon(Icons.privacy_tip_outlined),
-              title: const Text('Quyền riêng tư'),
-              subtitle: const Text('Ảnh chụp chỉ xử lý trên máy'),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => comingSoon(context, 'Chính sách quyền riêng tư'),
-            ),
-            const Divider(height: 1, indent: 56),
-            ListTile(
-              leading: const Icon(Icons.info_outline_rounded),
-              title: const Text('Giới thiệu'),
-              subtitle: const Text('LensVocab 1.0.0 · đồ án môn Lập trình di động'),
-              onTap: () => showAboutDialog(
-                context: context,
-                applicationName: 'LensVocab',
-                applicationVersion: '1.0.0',
-                applicationIcon: const AppLogo(size: 48),
-                children: const [Text('Học từ vựng nhiều thứ tiếng qua nhận diện đồ vật bằng camera.')],
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  const AppLogo(size: 56),
+                  const SizedBox(width: 14),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Người học',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: Brand.ink,
+                          ),
+                        ),
+                        Text(
+                          'Dữ liệu lưu trên điện thoại này',
+                          style: TextStyle(color: Colors.black54),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-          ]),
-        ),
-        const SizedBox(height: 16),
-        const _Section('Dữ liệu'),
-        Card(
-          child: ListTile(
-            key: const Key('clear-all'),
-            leading: Icon(Icons.delete_forever_rounded, color: Colors.red.shade700),
-            title: Text('Xóa toàn bộ dữ liệu', style: TextStyle(color: Colors.red.shade700, fontWeight: FontWeight.w600)),
-            subtitle: const Text('Sổ từ, ảnh đã chụp, lịch sử quét và cài đặt'),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            onTap: () => _confirmClearAll(context, state),
           ),
-        ),
-      ]),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              _StatCard(
+                icon: Icons.menu_book_rounded,
+                color: Brand.teal,
+                value: '${state.saved.length}',
+                label: 'Từ đã lưu',
+              ),
+              const SizedBox(width: 10),
+              _StatCard(
+                icon: Icons.local_fire_department_rounded,
+                color: Brand.orange,
+                value: '${state.streakDays}',
+                label: 'Ngày liên tiếp',
+              ),
+              const SizedBox(width: 10),
+              _StatCard(
+                icon: Icons.verified_rounded,
+                color: Brand.blue,
+                value: '$learned',
+                label: 'Đã thuộc',
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          const _Section('Học tập'),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.translate_rounded),
+                  title: const Text('Ngôn ngữ học'),
+                  subtitle: Text(
+                    state.langs.map((c) => languageOf(c).name).join(', '),
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const LanguageScreen()),
+                  ),
+                ),
+                const Divider(height: 1, indent: 56),
+                SwitchListTile(
+                  secondary: const Icon(Icons.record_voice_over_rounded),
+                  title: const Text('Tự động đọc phát âm'),
+                  value: state.autoSpeak,
+                  onChanged: state.setAutoSpeak,
+                ),
+                const Divider(height: 1, indent: 56),
+                ListTile(
+                  key: const Key('reminder-tile'),
+                  leading: const Icon(Icons.alarm_rounded),
+                  title: const Text('Giờ nhắc học'),
+                  subtitle: Text(
+                    state.reminder == null
+                        ? 'Đang tắt'
+                        : 'Mỗi ngày lúc ${formatTime(state.reminder!)}',
+                  ),
+                  trailing: state.reminder == null
+                      ? const Icon(Icons.chevron_right_rounded)
+                      : IconButton(
+                          tooltip: 'Tắt nhắc học',
+                          icon: const Icon(Icons.alarm_off_rounded),
+                          onPressed: () => _disableReminder(context, state),
+                        ),
+                  onTap: () async {
+                    final t = await showTimePicker(
+                      context: context,
+                      initialTime:
+                          state.reminder ??
+                          const TimeOfDay(hour: 20, minute: 0),
+                      helpText: 'Chọn giờ nhắc học',
+                      cancelText: 'Hủy',
+                      confirmText: 'Lưu',
+                    );
+                    if (t != null && context.mounted) {
+                      await _enableReminder(context, state, t);
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const _Section('Ứng dụng'),
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  secondary: const Icon(Icons.dark_mode_rounded),
+                  title: const Text('Chế độ tối'),
+                  value: state.darkMode,
+                  onChanged: state.setDarkMode,
+                ),
+                const Divider(height: 1, indent: 56),
+                ListTile(
+                  leading: const Icon(Icons.download_for_offline_rounded),
+                  title: const Text('Dữ liệu ngoại tuyến'),
+                  subtitle: const Text(
+                    'Tải giọng đọc cho các ngôn ngữ (đọc được khi không có mạng)',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () =>
+                      ServicesScope.of(context).settings.openTtsSettings(),
+                ),
+                const Divider(height: 1, indent: 56),
+                ListTile(
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: const Text('Quyền riêng tư'),
+                  subtitle: const Text('Ảnh chụp chỉ xử lý trên máy'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => comingSoon(context, 'Chính sách quyền riêng tư'),
+                ),
+                const Divider(height: 1, indent: 56),
+                ListTile(
+                  leading: const Icon(Icons.info_outline_rounded),
+                  title: const Text('Giới thiệu'),
+                  subtitle: const Text(
+                    'LensVocab 1.0.0 · đồ án môn Lập trình di động',
+                  ),
+                  onTap: () => showAboutDialog(
+                    context: context,
+                    applicationName: 'LensVocab',
+                    applicationVersion: '1.0.0',
+                    applicationIcon: const AppLogo(size: 48),
+                    children: const [
+                      Text(
+                        'Học từ vựng nhiều thứ tiếng qua nhận diện đồ vật bằng camera.',
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const _Section('Dữ liệu'),
+          Card(
+            child: ListTile(
+              key: const Key('clear-all'),
+              leading: Icon(
+                Icons.delete_forever_rounded,
+                color: Colors.red.shade700,
+              ),
+              title: Text(
+                'Xóa toàn bộ dữ liệu',
+                style: TextStyle(
+                  color: Colors.red.shade700,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: const Text(
+                'Sổ từ, ảnh đã chụp, lịch sử quét và cài đặt',
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              onTap: () => _confirmClearAll(context, state),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
+
+/// CN 21: xin quyền thông báo (Android 13+) đúng lúc người dùng bật nhắc học, rồi hẹn giờ.
+/// Bị từ chối thì không bật nhắc học và hướng dẫn mở Cài đặt.
+Future<void> _enableReminder(
+  BuildContext context,
+  AppState state,
+  TimeOfDay t,
+) async {
+  final services = ServicesScope.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  void snack(String msg) => messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(msg)));
+  try {
+    if (!await services.reminders.requestPermission()) {
+      if (context.mounted) await _showNotificationDenied(context, services);
+      return;
+    }
+    await services.reminders.scheduleDaily(t);
+  } on PlatformException catch (e) {
+    debugPrint('Không hẹn được nhắc học: $e');
+    snack('Không đặt được lịch nhắc, thử lại nhé');
+    return;
+  }
+  state.setReminder(t);
+  snack('Sẽ nhắc học lúc ${formatTime(t)} mỗi ngày');
+}
+
+Future<void> _disableReminder(BuildContext context, AppState state) async {
+  state.setReminder(null);
+  try {
+    await ServicesScope.of(context).reminders.cancel();
+  } on PlatformException catch (e) {
+    debugPrint('Không hủy được nhắc học: $e');
+  }
+}
+
+Future<void> _showNotificationDenied(BuildContext context, Services services) =>
+    showDialog<void>(
+      context: context,
+      builder: (c) => AlertDialog(
+        key: const Key('notif-denied'),
+        icon: const Icon(Icons.notifications_off_rounded),
+        title: const Text('Chưa được phép gửi thông báo'),
+        content: const Text(
+          'Để nhận lời nhắc học mỗi ngày, hãy cho LensVocab gửi thông báo:\n'
+          '1. Bấm "Mở Cài đặt".\n'
+          '2. Bật "Cho phép thông báo".\n'
+          '3. Quay lại app và chọn giờ nhắc lần nữa.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c),
+            child: const Text('Để sau'),
+          ),
+          FilledButton(
+            key: const Key('open-notif-settings'),
+            onPressed: () {
+              Navigator.pop(c);
+              services.settings.openNotificationSettings();
+            },
+            child: const Text('Mở Cài đặt'),
+          ),
+        ],
+      ),
+    );
 
 Future<void> _confirmClearAll(BuildContext context, AppState state) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
       title: const Text('Xóa toàn bộ dữ liệu?'),
-      content: Text('Sẽ xóa ${state.saved.length} từ trong sổ, ${state.scans.length} lần quét, mọi ảnh đã chụp và cài đặt. Không thể hoàn tác.'),
+      content: Text(
+        'Sẽ xóa ${state.saved.length} từ trong sổ, ${state.scans.length} lần quét, mọi ảnh đã chụp và cài đặt. Không thể hoàn tác.',
+      ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Hủy')),
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: const Text('Hủy'),
+        ),
         FilledButton(
           key: const Key('confirm-clear-all'),
           style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
@@ -156,7 +305,14 @@ Future<void> _confirmClearAll(BuildContext context, AppState state) async {
       ],
     ),
   );
-  if (ok == true) await state.clearAll();
+  if (ok != true || !context.mounted) return;
+  final reminders = ServicesScope.of(context).reminders;
+  await state.clearAll();
+  try {
+    await reminders.cancel();
+  } on PlatformException catch (e) {
+    debugPrint('Không hủy được nhắc học: $e');
+  }
 }
 
 class _Section extends StatelessWidget {
@@ -168,13 +324,26 @@ class _Section extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 4, bottom: 8),
-      child: Text(text.toUpperCase(), style: const TextStyle(fontSize: 12, letterSpacing: 1, fontWeight: FontWeight.w700, color: Colors.black45)),
+      child: Text(
+        text.toUpperCase(),
+        style: const TextStyle(
+          fontSize: 12,
+          letterSpacing: 1,
+          fontWeight: FontWeight.w700,
+          color: Colors.black45,
+        ),
+      ),
     );
   }
 }
 
 class _StatCard extends StatelessWidget {
-  const _StatCard({required this.icon, required this.color, required this.value, required this.label});
+  const _StatCard({
+    required this.icon,
+    required this.color,
+    required this.value,
+    required this.label,
+  });
 
   final IconData icon;
   final Color color;
@@ -187,12 +356,25 @@ class _StatCard extends StatelessWidget {
       child: Card(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-          child: Column(children: [
-            Icon(icon, color: color),
-            const SizedBox(height: 6),
-            Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: Brand.ink)),
-            Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: Colors.black54)),
-          ]),
+          child: Column(
+            children: [
+              Icon(icon, color: color),
+              const SizedBox(height: 6),
+              Text(
+                value,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: Brand.ink,
+                ),
+              ),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, color: Colors.black54),
+              ),
+            ],
+          ),
         ),
       ),
     );

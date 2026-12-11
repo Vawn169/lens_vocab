@@ -2,13 +2,24 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../data/language.dart';
+import '../data/repository.dart';
 import '../data/word.dart';
 import '../services/pronunciation.dart';
 import '../services/speech.dart';
 import '../services/vision.dart';
+import '../state/app_state.dart';
 import '../widgets/common.dart';
 
-enum _Phase { idle, starting, listening, result, denied, unavailable, offlineMissing, failed }
+enum _Phase {
+  idle,
+  starting,
+  listening,
+  result,
+  denied,
+  unavailable,
+  offlineMissing,
+  failed,
+}
 
 /// Luyện nói (CN 11): nghe mẫu, đọc theo, app nhận giọng nói và báo đúng hay chưa đúng.
 /// Mặc định nhận diện trên máy; chỉ dùng nhận diện qua mạng khi người dùng tự bấm cho phép.
@@ -66,10 +77,19 @@ class _SpeakScreenState extends State<SpeakScreen> {
       _fail(r.failure!);
       return;
     }
+    final result = judgePronunciation(_term.text, widget.lang, r.heard);
     setState(() {
-      _result = judgePronunciation(_term.text, widget.lang, r.heard);
+      _result = result;
       _phase = _Phase.result;
     });
+    // Ghi vào nhật ký ôn tập (tính chuỗi ngày học); luyện nói không đổi hộp Leitner.
+    AppScope.read(context).recordReview(
+      widget.word,
+      lang: widget.lang,
+      correct: result.verdict == Verdict.correct,
+      mode: ReviewMode.speak,
+      schedule: false,
+    );
   }
 
   void _fail(SttFailure f) {
@@ -80,12 +100,16 @@ class _SpeakScreenState extends State<SpeakScreen> {
         SttFailure.unavailable => _Phase.unavailable,
         SttFailure.offlineUnavailable => _Phase.offlineMissing,
         SttFailure.noMatch => _Phase.failed,
-        SttFailure.network || SttFailure.busy || SttFailure.error => _Phase.failed,
+        SttFailure.network ||
+        SttFailure.busy ||
+        SttFailure.error => _Phase.failed,
       };
       _message = switch (f) {
-        SttFailure.noMatch => 'Chưa nghe rõ. Bấm micro rồi đọc to, rõ ràng nhé.',
+        SttFailure.noMatch =>
+          'Chưa nghe rõ. Bấm micro rồi đọc to, rõ ràng nhé.',
         SttFailure.network => 'Mất kết nối mạng. Thử lại khi có mạng.',
-        SttFailure.busy => 'Dịch vụ nhận giọng nói đang bận, thử lại sau giây lát.',
+        SttFailure.busy =>
+          'Dịch vụ nhận giọng nói đang bận, thử lại sau giây lát.',
         _ => 'Không nhận được giọng nói, thử lại nhé.',
       };
     });
@@ -111,7 +135,10 @@ class _SpeakScreenState extends State<SpeakScreen> {
                     children: [
                       LangChip(lang),
                       const SizedBox(width: 8),
-                      Text(widget.word.vi, style: const TextStyle(color: Colors.black54)),
+                      Text(
+                        widget.word.vi,
+                        style: const TextStyle(color: Colors.black54),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 14),
@@ -119,9 +146,20 @@ class _SpeakScreenState extends State<SpeakScreen> {
                     term.text,
                     key: const Key('speak-target'),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, color: Brand.ink),
+                    style: const TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                      color: Brand.ink,
+                    ),
                   ),
-                  if (term.reading != null) Text(term.reading!, style: const TextStyle(fontSize: 16, color: Colors.black54)),
+                  if (term.reading != null)
+                    Text(
+                      term.reading!,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: Colors.black54,
+                      ),
+                    ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     key: const Key('listen-sample'),
@@ -146,9 +184,19 @@ class _SpeakScreenState extends State<SpeakScreen> {
                   shape: BoxShape.circle,
                   gradient: listening ? null : Brand.gradient,
                   color: listening ? Brand.orange : null,
-                  boxShadow: [BoxShadow(color: Brand.blue.withValues(alpha: 0.25), blurRadius: 20, offset: const Offset(0, 8))],
+                  boxShadow: [
+                    BoxShadow(
+                      color: Brand.blue.withValues(alpha: 0.25),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
                 ),
-                child: Icon(listening ? Icons.graphic_eq_rounded : Icons.mic_rounded, color: Colors.white, size: 44),
+                child: Icon(
+                  listening ? Icons.graphic_eq_rounded : Icons.mic_rounded,
+                  color: Colors.white,
+                  size: 44,
+                ),
               ),
             ),
           ),
@@ -161,7 +209,10 @@ class _SpeakScreenState extends State<SpeakScreen> {
             },
             key: const Key('speak-status'),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontWeight: FontWeight.w600, color: Brand.ink),
+            style: const TextStyle(
+              fontWeight: FontWeight.w600,
+              color: Brand.ink,
+            ),
           ),
           if (!_allowOnline)
             const Padding(
@@ -184,9 +235,21 @@ class _SpeakScreenState extends State<SpeakScreen> {
       case _Phase.result:
         final r = _result!;
         final (color, icon, title) = switch (r.verdict) {
-          Verdict.correct => (Brand.teal, Icons.check_circle_rounded, 'Chính xác!'),
-          Verdict.close => (Brand.orange, Icons.trending_up_rounded, 'Gần đúng rồi, thử lại nhé'),
-          Verdict.wrong => (Colors.red.shade600, Icons.cancel_rounded, 'Chưa đúng'),
+          Verdict.correct => (
+            Brand.teal,
+            Icons.check_circle_rounded,
+            'Chính xác!',
+          ),
+          Verdict.close => (
+            Brand.orange,
+            Icons.trending_up_rounded,
+            'Gần đúng rồi, thử lại nhé',
+          ),
+          Verdict.wrong => (
+            Colors.red.shade600,
+            Icons.cancel_rounded,
+            'Chưa đúng',
+          ),
         };
         return [
           _Panel(
@@ -200,7 +263,15 @@ class _SpeakScreenState extends State<SpeakScreen> {
           ),
         ];
       case _Phase.failed:
-        return [_Panel(key: const Key('speak-failed'), color: Brand.orange, icon: Icons.hearing_disabled_rounded, title: 'Thử lại nhé', body: _message ?? '')];
+        return [
+          _Panel(
+            key: const Key('speak-failed'),
+            color: Brand.orange,
+            icon: Icons.hearing_disabled_rounded,
+            title: 'Thử lại nhé',
+            body: _message ?? '',
+          ),
+        ];
       case _Phase.denied:
         return [
           _Panel(
@@ -212,8 +283,16 @@ class _SpeakScreenState extends State<SpeakScreen> {
                 'LensVocab cần micro để nghe bạn đọc. Giọng nói được nhận diện trên máy.\n\n'
                 'Nếu bạn đã chọn "Không cho phép" hai lần, hãy mở Cài đặt → Quyền → Micrô → Cho phép.',
             actions: [
-              OutlinedButton(key: const Key('mic-retry'), onPressed: _listen, child: const Text('Thử lại')),
-              FilledButton(key: const Key('mic-open-settings'), onPressed: () => _services.settings.openAppSettings(), child: const Text('Mở Cài đặt')),
+              OutlinedButton(
+                key: const Key('mic-retry'),
+                onPressed: _listen,
+                child: const Text('Thử lại'),
+              ),
+              FilledButton(
+                key: const Key('mic-open-settings'),
+                onPressed: () => _services.settings.openAppSettings(),
+                child: const Text('Mở Cài đặt'),
+              ),
             ],
           ),
         ];
@@ -233,7 +312,8 @@ class _SpeakScreenState extends State<SpeakScreen> {
             key: const Key('stt-offline-missing'),
             color: Brand.blue,
             icon: Icons.cloud_off_rounded,
-            title: 'Chưa nhận diện ${languageOf(widget.lang).name} trên máy được',
+            title:
+                'Chưa nhận diện ${languageOf(widget.lang).name} trên máy được',
             body:
                 'Máy chưa có gói nhận giọng nói ngoại tuyến cho ngôn ngữ này. Bạn có thể tải trong '
                 'Cài đặt → Google → Giọng nói → Nhận dạng giọng nói ngoại tuyến (tên mục có thể khác tùy máy).\n\n'
@@ -259,7 +339,14 @@ class _SpeakScreenState extends State<SpeakScreen> {
 }
 
 class _Panel extends StatelessWidget {
-  const _Panel({super.key, required this.color, required this.icon, required this.title, required this.body, this.actions = const []});
+  const _Panel({
+    super.key,
+    required this.color,
+    required this.icon,
+    required this.title,
+    required this.body,
+    this.actions = const [],
+  });
 
   final Color color;
   final IconData icon;
@@ -286,14 +373,21 @@ class _Panel extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: color),
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: color,
+                  ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
           Text(body, style: const TextStyle(color: Brand.ink, height: 1.4)),
-          if (actions.isNotEmpty) ...[const SizedBox(height: 12), Wrap(spacing: 12, runSpacing: 8, children: actions)],
+          if (actions.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Wrap(spacing: 12, runSpacing: 8, children: actions),
+          ],
         ],
       ),
     );

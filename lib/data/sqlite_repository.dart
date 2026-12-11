@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:sqflite/sqflite.dart';
 
 import 'repository.dart';
@@ -9,10 +11,16 @@ class SqliteRepository implements Repository {
   final Database db;
 
   static const dbName = 'lens_vocab.db';
-  static const schemaVersion = 1;
+
+  /// 2: bảng `reviews` thành nhật ký ôn tập, không còn khóa ngoại tới `words`
+  /// (ôn được cả từ chưa lưu, xóa từ không làm mất chuỗi ngày học).
+  static const schemaVersion = 2;
 
   /// [factory]: `databaseFactory` của sqflite trên điện thoại, `databaseFactoryFfi` khi test.
-  static Future<SqliteRepository> open(DatabaseFactory factory, String path) async {
+  static Future<SqliteRepository> open(
+    DatabaseFactory factory,
+    String path,
+  ) async {
     final db = await factory.openDatabase(
       path,
       options: OpenDatabaseOptions(
@@ -24,6 +32,20 @@ class SqliteRepository implements Repository {
             b.execute(sql);
           }
           await b.commit(noResult: true);
+        },
+        onUpgrade: (db, from, _) async {
+          if (from < 2) {
+            await db.transaction((t) async {
+              await t.execute('ALTER TABLE reviews RENAME TO reviews_v1');
+              await t.execute(_reviewsTable);
+              await t.execute(
+                'INSERT INTO reviews (id, word_label, lang, correct, mode, created_at) '
+                'SELECT id, word_label, lang, correct, mode, created_at FROM reviews_v1',
+              );
+              await t.execute('DROP TABLE reviews_v1');
+              await t.execute(_reviewsIndex);
+            });
+          }
         },
       ),
     );
@@ -49,13 +71,8 @@ class SqliteRepository implements Repository {
       image_path TEXT,
       created_at INTEGER NOT NULL)''',
     'CREATE INDEX scans_created ON scans (created_at)',
-    '''CREATE TABLE reviews (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      word_label TEXT NOT NULL REFERENCES words (label) ON DELETE CASCADE,
-      lang TEXT NOT NULL,
-      correct INTEGER NOT NULL,
-      mode TEXT NOT NULL,
-      created_at INTEGER NOT NULL)''',
+    _reviewsTable,
+    _reviewsIndex,
     '''CREATE TABLE hunts (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       targets TEXT NOT NULL,
@@ -65,8 +82,19 @@ class SqliteRepository implements Repository {
       finished_at INTEGER)''',
   ];
 
+  static const _reviewsTable = '''CREATE TABLE reviews (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      word_label TEXT NOT NULL,
+      lang TEXT NOT NULL,
+      correct INTEGER NOT NULL,
+      mode TEXT NOT NULL,
+      created_at INTEGER NOT NULL)''';
+  static const _reviewsIndex =
+      'CREATE INDEX reviews_created ON reviews (created_at)';
+
   static int _ms(DateTime d) => d.millisecondsSinceEpoch;
-  static DateTime _dt(Object? v) => DateTime.fromMillisecondsSinceEpoch(v as int);
+  static DateTime _dt(Object? v) =>
+      DateTime.fromMillisecondsSinceEpoch(v as int);
 
   @override
   Future<Map<String, String>> loadSettings() async {
@@ -79,7 +107,10 @@ class SqliteRepository implements Repository {
     if (value == null) {
       await db.delete('settings', where: 'key = ?', whereArgs: [key]);
     } else {
-      await db.insert('settings', {'key': key, 'value': value}, conflictAlgorithm: ConflictAlgorithm.replace);
+      await db.insert('settings', {
+        'key': key,
+        'value': value,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
   }
 
@@ -114,7 +145,8 @@ class SqliteRepository implements Repository {
   }, conflictAlgorithm: ConflictAlgorithm.replace);
 
   @override
-  Future<void> deleteWord(String label) => db.delete('words', where: 'label = ?', whereArgs: [label]);
+  Future<void> deleteWord(String label) =>
+      db.delete('words', where: 'label = ?', whereArgs: [label]);
 
   @override
   Future<List<ScanRecord>> loadScans() async {
@@ -142,13 +174,76 @@ class SqliteRepository implements Repository {
   });
 
   @override
-  Future<void> deleteScan(int id) => db.delete('scans', where: 'id = ?', whereArgs: [id]);
+  Future<void> deleteScan(int id) =>
+      db.delete('scans', where: 'id = ?', whereArgs: [id]);
 
   @override
-  Future<void> updateScanLabel(int id, String label) => db.update('scans', {'label': label}, where: 'id = ?', whereArgs: [id]);
+  Future<void> updateScanLabel(int id, String label) =>
+      db.update('scans', {'label': label}, where: 'id = ?', whereArgs: [id]);
 
   @override
   Future<void> clearScans() => db.delete('scans');
+
+  @override
+  Future<List<ReviewRecord>> loadReviews() async {
+    final rows = await db.query('reviews', orderBy: 'created_at, id');
+    return [
+      for (final r in rows)
+        if (ReviewMode.values.asNameMap()[r['mode']] case final mode?)
+          ReviewRecord(
+            label: r['word_label'] as String,
+            lang: r['lang'] as String,
+            correct: r['correct'] == 1,
+            mode: mode,
+            createdAt: _dt(r['created_at']),
+          ),
+    ];
+  }
+
+  @override
+  Future<void> addReview(ReviewRecord r) => db.insert('reviews', {
+    'word_label': r.label,
+    'lang': r.lang,
+    'correct': r.correct ? 1 : 0,
+    'mode': r.mode.name,
+    'created_at': _ms(r.createdAt),
+  });
+
+  @override
+  Future<List<HuntRecord>> loadHunts() async {
+    final rows = await db.query('hunts', orderBy: 'created_at DESC, id DESC');
+    return [
+      for (final r in rows)
+        HuntRecord(
+          id: r['id'] as int,
+          targets: [
+            for (final e in jsonDecode(r['targets'] as String) as List)
+              e as String,
+          ],
+          found: [
+            for (final e in jsonDecode(r['found'] as String) as List)
+              e as String,
+          ],
+          score: r['score'] as int,
+          createdAt: _dt(r['created_at']),
+          finishedAt: r['finished_at'] == null ? null : _dt(r['finished_at']),
+        ),
+    ];
+  }
+
+  @override
+  Future<int> saveHunt(HuntRecord h) async {
+    final row = {
+      'targets': jsonEncode(h.targets),
+      'found': jsonEncode(h.found),
+      'score': h.score,
+      'created_at': _ms(h.createdAt),
+      'finished_at': h.finishedAt == null ? null : _ms(h.finishedAt!),
+    };
+    if (h.id == null) return db.insert('hunts', row);
+    await db.update('hunts', row, where: 'id = ?', whereArgs: [h.id]);
+    return h.id!;
+  }
 
   @override
   Future<void> clearAll() async {

@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../data/language.dart';
+import '../data/repository.dart';
+import '../data/review.dart';
 import '../services/recognition.dart';
 import '../services/vision.dart';
 import '../state/app_state.dart';
@@ -38,7 +40,9 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   Future<void> _ops = Future.value();
 
   void _enqueue(Future<void> Function() op) {
-    _ops = _ops.then((_) => op()).catchError((Object e) => debugPrint('Camera: $e'));
+    _ops = _ops
+        .then((_) => op())
+        .catchError((Object e) => debugPrint('Camera: $e'));
   }
 
   @override
@@ -58,7 +62,9 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState s) {
     // Ra nền thì đóng camera; quay lại (vd. sau khi cấp quyền trong Cài đặt) thì mở lại.
     _foreground = s == AppLifecycleState.resumed;
-    if (s == AppLifecycleState.resumed || s == AppLifecycleState.paused) _syncCamera();
+    if (s == AppLifecycleState.resumed || s == AppLifecycleState.paused) {
+      _syncCamera();
+    }
   }
 
   @override
@@ -166,7 +172,11 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
 
   Future<void> _recognize(String path, {required bool temp}) async {
     final state = AppScope.read(context);
-    final recognizer = Recognizer(labeler: _services.labeler, dict: state.dict, photos: state.photos);
+    final recognizer = Recognizer(
+      labeler: _services.labeler,
+      dict: state.dict,
+      photos: state.photos,
+    );
     final Recognition? r;
     try {
       r = await recognizer.recognize(path, sourceIsTemp: temp);
@@ -180,9 +190,36 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       _snack('Chưa nhận ra đồ vật nào. Thử đưa lại gần và đủ sáng hơn.');
       return;
     }
-    final scan = state.recordScan(r.best.label, r.best.confidence, candidates: r.candidates, imagePath: r.imagePath);
+    final scan = state.recordScan(
+      r.best.label,
+      r.best.confidence,
+      candidates: r.candidates,
+      imagePath: r.imagePath,
+    );
     final messenger = ScaffoldMessenger.of(context);
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => ResultScreen.fromScan(scan, state.dict)));
+    // CN 22: chỉ ảnh chụp bằng camera mới được tính khi săn đồ vật (ảnh thư viện thì không).
+    final hits = temp ? state.huntCheck(r.candidates) : const <String>[];
+    if (hits.isNotEmpty) {
+      final h = state.hunt!;
+      final names = hits.map((l) => state.dict.lookup(l).vi).join(', ');
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            key: const Key('hunt-hit'),
+            content: Text(
+              h.active
+                  ? 'Săn được: $names! +${hits.length * huntPointsEach} điểm (${h.found.length}/${h.targets.length})'
+                  : 'Săn được: $names! Hoàn thành lượt săn với ${h.score} điểm',
+            ),
+          ),
+        );
+    }
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ResultScreen.fromScan(scan, state.dict),
+      ),
+    );
     // Thông báo của màn kết quả (vd. "Đã lưu…") không được che nút chụp khi quay lại.
     messenger.hideCurrentSnackBar();
   }
@@ -203,13 +240,20 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       value: SystemUiOverlayStyle.light,
       child: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF263544), Color(0xFF111A23)]),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF263544), Color(0xFF111A23)],
+          ),
         ),
         child: Stack(
           children: [
             if (ready)
               Positioned.fill(
-                child: KeyedSubtree(key: const Key('camera-preview'), child: cam.buildPreview()),
+                child: KeyedSubtree(
+                  key: const Key('camera-preview'),
+                  child: cam.buildPreview(),
+                ),
               ),
             // Lớp tối nhẹ phía trên và dưới cho dễ đọc chữ trên nền camera.
             if (ready)
@@ -220,7 +264,12 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0x99000000), Color(0x00000000), Color(0x00000000), Color(0xB3000000)],
+                        colors: [
+                          Color(0x99000000),
+                          Color(0x00000000),
+                          Color(0x00000000),
+                          Color(0xB3000000),
+                        ],
                         stops: [0, 0.22, 0.7, 1],
                       ),
                     ),
@@ -239,16 +288,31 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                           child: InkWell(
                             key: const Key('scan-langs'),
                             borderRadius: BorderRadius.circular(20),
-                            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LanguageScreen())),
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const LanguageScreen(),
+                              ),
+                            ),
                             child: Wrap(
                               spacing: 6,
                               runSpacing: 6,
                               children: [
-                                for (final c in state.langs) LangChip(languageOf(c), dark: true),
+                                for (final c in state.langs)
+                                  LangChip(languageOf(c), dark: true),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                  decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(20)),
-                                  child: const Icon(Icons.add_rounded, size: 18, color: Colors.white),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black.withValues(alpha: 0.35),
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: const Icon(
+                                    Icons.add_rounded,
+                                    size: 18,
+                                    color: Colors.white,
+                                  ),
                                 ),
                               ],
                             ),
@@ -257,24 +321,52 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                         IconButton(
                           key: const Key('torch'),
                           tooltip: _torch ? 'Tắt đèn flash' : 'Bật đèn flash',
-                          onPressed: ready && cam.hasFlash ? _toggleTorch : null,
-                          icon: Icon(_torch ? Icons.flash_on_rounded : Icons.flash_off_rounded, color: ready && cam.hasFlash ? Colors.white : Colors.white38),
+                          onPressed: ready && cam.hasFlash
+                              ? _toggleTorch
+                              : null,
+                          icon: Icon(
+                            _torch
+                                ? Icons.flash_on_rounded
+                                : Icons.flash_off_rounded,
+                            color: ready && cam.hasFlash
+                                ? Colors.white
+                                : Colors.white38,
+                          ),
                         ),
                         IconButton(
                           key: const Key('switch-camera'),
                           tooltip: 'Đổi camera',
-                          onPressed: ready && cam.canSwitch ? _switchCamera : null,
-                          icon: Icon(Icons.cameraswitch_rounded, color: ready && cam.canSwitch ? Colors.white : Colors.white38),
+                          onPressed: ready && cam.canSwitch
+                              ? _switchCamera
+                              : null,
+                          icon: Icon(
+                            Icons.cameraswitch_rounded,
+                            color: ready && cam.canSwitch
+                                ? Colors.white
+                                : Colors.white38,
+                          ),
                         ),
                       ],
                     ),
                   ),
+                  if (state.hunt case final h? when h.active)
+                    _huntBanner(state, h),
                   Expanded(child: Center(child: _viewfinder())),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                    decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(20)),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.4),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
                     child: Text(
-                      _busy ? 'Đang nhận diện…' : (ready ? 'Đưa đồ vật vào khung rồi bấm chụp' : 'Hoặc chọn ảnh có sẵn trong thư viện'),
+                      _busy
+                          ? 'Đang nhận diện…'
+                          : (ready
+                                ? 'Đưa đồ vật vào khung rồi bấm chụp'
+                                : 'Hoặc chọn ảnh có sẵn trong thư viện'),
                       style: const TextStyle(color: Colors.white),
                     ),
                   ),
@@ -285,7 +377,12 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        _RoundButton(key: const Key('pick-gallery'), icon: Icons.photo_library_rounded, label: 'Thư viện', onTap: _pickFromGallery),
+                        _RoundButton(
+                          key: const Key('pick-gallery'),
+                          icon: Icons.photo_library_rounded,
+                          label: 'Thư viện',
+                          onTap: _pickFromGallery,
+                        ),
                         Opacity(
                           opacity: ready && !_busy ? 1 : 0.4,
                           child: GestureDetector(
@@ -295,14 +392,27 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                               width: 84,
                               height: 84,
                               padding: const EdgeInsets.all(5),
-                              decoration: const BoxDecoration(shape: BoxShape.circle, gradient: Brand.gradient),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: Brand.gradient,
+                              ),
                               child: Container(
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: Colors.white,
-                                  border: Border.all(color: const Color(0xFF111A23), width: 3),
+                                  border: Border.all(
+                                    color: const Color(0xFF111A23),
+                                    width: 3,
+                                  ),
                                 ),
-                                child: _busy ? const Padding(padding: EdgeInsets.all(20), child: CircularProgressIndicator(strokeWidth: 3)) : null,
+                                child: _busy
+                                    ? const Padding(
+                                        padding: EdgeInsets.all(20),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 3,
+                                        ),
+                                      )
+                                    : null,
                               ),
                             ),
                           ),
@@ -311,7 +421,11 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                           key: const Key('open-history'),
                           icon: Icons.history_rounded,
                           label: 'Lịch sử',
-                          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HistoryScreen())),
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const HistoryScreen(),
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -325,16 +439,64 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// Đang săn đồ vật: hiện tiến độ và các đồ vật còn phải tìm.
+  Widget _huntBanner(AppState state, HuntRecord h) {
+    final left = [
+      for (final l in h.targets)
+        if (!h.found.contains(l)) state.dict.lookup(l).vi,
+    ];
+    return Container(
+      key: const Key('hunt-banner'),
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: Brand.orange.withValues(alpha: 0.85),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.travel_explore_rounded,
+            color: Colors.white,
+            size: 20,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'Săn đồ vật ${h.found.length}/${h.targets.length} · Còn: ${left.join(', ')}',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// Khung ngắm khi camera chạy; thông báo + hướng dẫn khi không mở được.
   Widget _viewfinder() {
     switch (_cam) {
       case _Cam.ready:
-        return const SizedBox(width: 260, height: 260, child: CustomPaint(painter: ScanFramePainter(stroke: 5, arm: 42)));
+        return const SizedBox(
+          width: 260,
+          height: 260,
+          child: CustomPaint(painter: ScanFramePainter(stroke: 5, arm: 42)),
+        );
       case _Cam.idle:
         return const SizedBox(
           width: 260,
           height: 260,
-          child: CustomPaint(painter: ScanFramePainter(stroke: 5, arm: 42, color: Colors.white54)),
+          child: CustomPaint(
+            painter: ScanFramePainter(
+              stroke: 5,
+              arm: 42,
+              color: Colors.white54,
+            ),
+          ),
         );
       case _Cam.loading:
         return const SizedBox(
@@ -344,7 +506,13 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
             alignment: Alignment.center,
             children: [
               Positioned.fill(
-                child: CustomPaint(painter: ScanFramePainter(stroke: 5, arm: 42, color: Colors.white54)),
+                child: CustomPaint(
+                  painter: ScanFramePainter(
+                    stroke: 5,
+                    arm: 42,
+                    color: Colors.white54,
+                  ),
+                ),
               ),
               CircularProgressIndicator(color: Colors.white),
             ],
@@ -359,8 +527,17 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
               'LensVocab cần camera để chụp đồ vật. Ảnh chỉ xử lý trên máy, không gửi đi đâu.\n\n'
               'Nếu bạn đã chọn "Không cho phép" hai lần, hãy mở Cài đặt → Quyền → Camera → Cho phép.',
           actions: [
-            OutlinedButton(key: const Key('camera-retry'), onPressed: _syncCamera, style: _lightOutline, child: const Text('Thử lại')),
-            FilledButton(key: const Key('open-settings'), onPressed: () => _services.settings.openAppSettings(), child: const Text('Mở Cài đặt')),
+            OutlinedButton(
+              key: const Key('camera-retry'),
+              onPressed: _syncCamera,
+              style: _lightOutline,
+              child: const Text('Thử lại'),
+            ),
+            FilledButton(
+              key: const Key('open-settings'),
+              onPressed: () => _services.settings.openAppSettings(),
+              child: const Text('Mở Cài đặt'),
+            ),
           ],
         );
       case _Cam.unavailable:
@@ -376,7 +553,14 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           icon: Icons.error_outline_rounded,
           title: 'Không mở được camera',
           body: 'Có thể app khác đang dùng camera. Đóng app đó rồi thử lại.',
-          actions: [OutlinedButton(key: const Key('camera-retry'), onPressed: _syncCamera, style: _lightOutline, child: const Text('Thử lại'))],
+          actions: [
+            OutlinedButton(
+              key: const Key('camera-retry'),
+              onPressed: _syncCamera,
+              style: _lightOutline,
+              child: const Text('Thử lại'),
+            ),
+          ],
         );
     }
   }
@@ -388,7 +572,13 @@ final _lightOutline = OutlinedButton.styleFrom(
 );
 
 class _CameraMessage extends StatelessWidget {
-  const _CameraMessage({super.key, required this.icon, required this.title, required this.body, this.actions = const []});
+  const _CameraMessage({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.body,
+    this.actions = const [],
+  });
 
   final IconData icon;
   final String title;
@@ -407,7 +597,11 @@ class _CameraMessage extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
@@ -415,7 +609,15 @@ class _CameraMessage extends StatelessWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(color: Colors.white70, height: 1.4),
           ),
-          if (actions.isNotEmpty) ...[const SizedBox(height: 16), Wrap(spacing: 12, runSpacing: 8, alignment: WrapAlignment.center, children: actions)],
+          if (actions.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: actions,
+            ),
+          ],
         ],
       ),
     );
@@ -423,7 +625,12 @@ class _CameraMessage extends StatelessWidget {
 }
 
 class _RoundButton extends StatelessWidget {
-  const _RoundButton({super.key, required this.icon, required this.label, required this.onTap});
+  const _RoundButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String label;
@@ -447,7 +654,10 @@ class _RoundButton extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
-        Text(label, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+        Text(
+          label,
+          style: const TextStyle(color: Colors.white70, fontSize: 12),
+        ),
       ],
     );
   }

@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
 import 'package:image_picker/image_picker.dart';
@@ -12,8 +13,10 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_to_text.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../data/repository.dart';
+import 'reminders.dart';
 import 'speech.dart';
 import 'vision.dart';
 
@@ -192,6 +195,12 @@ class DeviceSettings implements SystemSettingsService {
     if (!Platform.isAndroid) return;
     await _channel.invokeMethod<void>('openTtsSettings');
   }
+
+  @override
+  Future<void> openNotificationSettings() async {
+    if (!Platform.isAndroid) return;
+    await _channel.invokeMethod<void>('openNotificationSettings');
+  }
 }
 
 /// Phát âm bằng engine TTS của máy (thường là Google Text-to-Speech), chạy offline nếu đã tải giọng.
@@ -358,7 +367,74 @@ Services deviceServices() => Services(
   stt: DeviceStt(),
   share: DeviceShare(),
   tempDir: getTemporaryDirectory,
+  reminders: DeviceReminders(),
 );
+
+/// Nhắc học bằng flutter_local_notifications. Hẹn kiểu inexact (không cần quyền
+/// SCHEDULE_EXACT_ALARM): Android có thể dời thông báo vài phút để tiết kiệm pin.
+class DeviceReminders implements ReminderService {
+  static const _id = 1;
+  static const _details = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'daily_reminder',
+      'Nhắc học hằng ngày',
+      channelDescription: 'Nhắc ôn từ vựng mỗi ngày theo giờ bạn chọn',
+    ),
+  );
+
+  final _plugin = FlutterLocalNotificationsPlugin();
+  Future<void>? _ready;
+
+  Future<void> _init() => _ready ??= _plugin
+      .initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        ),
+      )
+      .then((_) {});
+
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
+
+  @override
+  Future<bool> requestPermission() async {
+    if (!Platform.isAndroid) return false;
+    await _init();
+    final android = _android;
+    if (android == null) return false;
+    // Android 13+: hiện hộp thoại xin quyền (nếu chưa bị từ chối hẳn). Android cũ hơn: không cần xin.
+    if (await android.requestNotificationsPermission() == true) return true;
+    return await android.areNotificationsEnabled() ?? false;
+  }
+
+  @override
+  Future<void> scheduleDaily(TimeOfDay time) async {
+    if (!Platform.isAndroid) return;
+    await _init();
+    await _plugin.cancel(id: _id);
+    await _plugin.zonedSchedule(
+      id: _id,
+      title: reminderTitle,
+      body: reminderBody,
+      scheduledDate: tz.TZDateTime.from(
+        nextReminder(time, DateTime.now()),
+        tz.UTC,
+      ),
+      notificationDetails: _details,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      matchDateTimeComponents: DateTimeComponents.time,
+    );
+  }
+
+  @override
+  Future<void> cancel() async {
+    if (!Platform.isAndroid) return;
+    await _init();
+    await _plugin.cancel(id: _id);
+  }
+}
 
 /// Chia sẻ bằng share_plus. Trên Android, share_plus tự chép file vào thư mục chia sẻ riêng
 /// trước khi gửi, nên app có thể xóa file tạm của mình ngay sau đó.

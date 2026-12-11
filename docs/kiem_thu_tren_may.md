@@ -89,3 +89,43 @@ Tất cả các mục dưới đây **chưa được kiểm tra**. Trong `flutte
 4. [ ] Mở bảng chia sẻ rồi bấm ra ngoài để hủy. Kết quả đúng: hiện thông báo "Đã hủy chia sẻ" và app không lỗi.
 5. [ ] Khi Sổ từ trống, kết quả đúng: nút xuất CSV bị khóa.
 6. [ ] Lưu một từ có dấu phẩy hoặc dấu ngoặc kép trong câu ví dụ, xuất ra rồi mở bằng Excel. Kết quả đúng: các cột không bị lệch.
+
+## Giai đoạn 5: Ôn tập và nhắc học (CN 18–22)
+
+### Chỉ kiểm tra được trên máy thật
+
+- [ ] **Hộp thoại xin quyền thông báo (Android 13+):**
+  - Lúc mở app, hộp thoại **không** được hiện.
+  - Hộp thoại chỉ hiện khi bấm "Giờ nhắc học" rồi chọn giờ.
+- [ ] **Thông báo nhắc học có đến đúng giờ không:**
+  - App hẹn kiểu "không chính xác tuyệt đối" (inexact), nên Android có thể dời vài phút, nhất là khi máy đang tiết kiệm pin.
+  - Một số hãng (Xiaomi, Oppo, Vivo, Samsung…) có thể chặn thông báo nếu app bị "tối ưu pin". Ghi lại máy nào bị.
+- [ ] **Biểu tượng nhỏ của thông báo:** app đang dùng icon của app, nên trên thanh trạng thái có thể hiện thành một hình tròn hoặc vuông trắng. Ghi lại để quyết định có làm icon thông báo riêng không.
+- [ ] **Khởi động lại máy hoặc cập nhật app:** thông báo vẫn đến vào ngày hôm sau.
+- [ ] **Nút "Mở Cài đặt" trong hộp thoại bị từ chối:** mở đúng trang thông báo của LensVocab chưa. Tùy hãng, có thể mở trang khác.
+- [ ] **Nâng database từ bản cũ:** nếu máy còn bản app của Giai đoạn 2–4, cài đè bản mới. Từ đã lưu, lịch sử quét và cài đặt vẫn phải còn nguyên.
+- [ ] **Desugaring:** tài liệu của flutter_local_notifications cảnh báo có máy Android 12L trở lên bị crash khi bật desugaring. Mở app trên máy Android 12L+ xem có bị không.
+- [ ] **Săn đồ vật với ML Kit thật:** đồ vật app đưa ra có dễ được nhận đúng nhãn không. Ví dụ "Countertop", "Porcelain" có thể khó.
+
+### Việc cần tự thử
+
+1. [ ] Cá nhân → Giờ nhắc học → chọn giờ, ví dụ 2–3 phút sau giờ hiện tại → bấm "Không cho phép". Kết quả đúng:
+   - Hiện hướng dẫn kèm nút "Mở Cài đặt".
+   - Nhắc học vẫn "Đang tắt".
+   - App không crash.
+2. [ ] Bấm "Mở Cài đặt", bật thông báo cho app, quay lại và chọn giờ lần nữa. Kết quả đúng: hiện "Sẽ nhắc học lúc … mỗi ngày", và thông báo đến trong khoảng giờ đó. Bấm vào thông báo thì app mở ra.
+3. [ ] Bấm nút tắt nhắc học. Kết quả đúng: hôm sau không còn thông báo.
+4. [ ] Bật nhắc học rồi "Xóa toàn bộ dữ liệu". Kết quả đúng: không còn thông báo.
+5. [ ] Tab Ôn tập → Đố vui:
+   - Ảnh hiện trong câu hỏi là ảnh mình đã chụp.
+   - Cố tình trả lời sai một câu. Ở màn kết quả, bấm "Ôn lại từ sai". Kết quả đúng: chỉ hỏi lại đúng từ đó.
+6. [ ] Tab Ôn tập: số "từ cần ôn hôm nay" và số từ trong các hộp 1–5 thay đổi sau khi ôn. Hôm sau mở lại, các từ đã trả lời đúng hôm qua phải đến hạn ôn lại.
+7. [ ] Thẻ lật:
+   - Chạm thẻ thì thẻ lật ra tên các ngôn ngữ, có nút loa.
+   - Bấm "Chưa nhớ". Kết quả đúng: thẻ đó gặp lại ở cuối lượt.
+   - Ôn hết thì app báo đã ôn xong và có nút "Ôn thêm cả sổ từ".
+8. [ ] Săn đồ vật:
+   - Bấm "Bắt đầu săn" rồi "Đi săn". Kết quả đúng: sang tab Quét, có thanh cam "Săn đồ vật 0/5 · Còn: …".
+   - Chụp đúng một đồ vật trong danh sách. Kết quả đúng: hiện "Săn được: … +10 điểm".
+   - Chọn ảnh từ thư viện. Kết quả đúng: **không** được tính điểm.
+9. [ ] Chuỗi ngày học: một ngày chỉ ôn tập, không quét gì. Kết quả đúng: chuỗi ngày vẫn tăng.

@@ -1,0 +1,347 @@
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../app.dart';
+import '../data/language.dart';
+import '../data/review.dart';
+import '../state/app_state.dart';
+import '../widgets/common.dart';
+import 'flashcard_screen.dart';
+import 'quiz_screen.dart';
+
+/// Tab Ôn tập: số từ đến hạn (CN 20), đố vui (CN 18), thẻ lật (CN 19), săn đồ vật (CN 22).
+class ReviewScreen extends StatelessWidget {
+  const ReviewScreen({super.key, this.onHunt, this.seed});
+
+  /// Chuyển sang tab Quét để đi săn đồ vật.
+  final VoidCallback? onHunt;
+
+  /// Cho test cố định đồ vật cần săn.
+  final int? seed;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final due = state.dueWords().length;
+    final boxes = state.boxCounts();
+    void open(Widget page) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Ôn tập'),
+        actions: [
+          Container(
+            key: const Key('review-streak'),
+            margin: const EdgeInsets.only(right: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: Brand.orange.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.local_fire_department_rounded,
+                  color: Brand.orange,
+                  size: 18,
+                ),
+                Text(
+                  ' ${state.streakDays} ngày',
+                  style: const TextStyle(
+                    color: Brand.orange,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        '$due',
+                        key: const Key('due-count'),
+                        style: const TextStyle(
+                          fontSize: 36,
+                          fontWeight: FontWeight.w800,
+                          color: Brand.teal,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          state.saved.isEmpty
+                              ? 'Sổ từ đang trống. Lưu vài từ để bắt đầu ôn nhé.'
+                              : (due == 0
+                                    ? 'Hôm nay đã ôn xong, quay lại vào ngày mai nhé!'
+                                    : 'từ cần ôn hôm nay'),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: Brand.ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (state.saved.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        for (var b = 0; b < boxes.length; b++) ...[
+                          if (b > 0) const SizedBox(width: 6),
+                          Expanded(
+                            child: _BoxCell(box: b + 1, count: boxes[b]),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Trả lời đúng thì từ lên hộp sau và lâu hơn mới phải ôn lại (${Leitner.intervalDays.skip(1).join(', ')} ngày). Trả lời sai thì về hộp 1 và được hỏi lại ngay.',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.black54,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          _ModeTile(
+            key: const Key('open-quiz'),
+            icon: Icons.quiz_rounded,
+            color: Brand.blue,
+            title: 'Đố vui',
+            subtitle: 'Nhìn ảnh, chọn đúng tên',
+            onTap: () => open(const QuizScreen()),
+          ),
+          _ModeTile(
+            key: const Key('open-flashcards'),
+            icon: Icons.style_rounded,
+            color: Brand.teal,
+            title: 'Thẻ lật',
+            subtitle: 'Xem ảnh, nhớ tên rồi lật thẻ kiểm tra',
+            onTap: () => open(const FlashcardScreen()),
+          ),
+          const SizedBox(height: 8),
+          _HuntCard(onHunt: onHunt, seed: seed),
+        ],
+      ),
+    );
+  }
+}
+
+class _BoxCell extends StatelessWidget {
+  const _BoxCell({required this.box, required this.count});
+
+  final int box;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: Key('box-$box'),
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: Brand.blue.withValues(alpha: 0.06 + 0.04 * box),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          Text(
+            '$count',
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: Brand.ink,
+            ),
+          ),
+          Text(
+            'Hộp $box',
+            style: const TextStyle(fontSize: 11, color: Colors.black54),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ModeTile extends StatelessWidget {
+  const _ModeTile({
+    super.key,
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        leading: CircleAvatar(
+          backgroundColor: color.withValues(alpha: 0.15),
+          child: Icon(icon, color: color),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+/// CN 22: săn đồ vật. 5 đồ vật cần tìm; chụp đúng ở tab Quét thì được [huntPointsEach] điểm.
+class _HuntCard extends StatelessWidget {
+  const _HuntCard({this.onHunt, this.seed});
+
+  final VoidCallback? onHunt;
+  final int? seed;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final h = state.hunt;
+    final lang = state.langs.first;
+    void start() => state.startHunt(pickHuntTargets(state.dict, Random(seed)));
+
+    return Card(
+      key: const Key('hunt-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: Brand.orange.withValues(alpha: 0.15),
+                  child: const Icon(
+                    Icons.travel_explore_rounded,
+                    color: Brand.orange,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Text(
+                    'Săn đồ vật',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: Brand.ink,
+                    ),
+                  ),
+                ),
+                if (h != null)
+                  Text(
+                    '${h.score} điểm',
+                    key: const Key('hunt-score'),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: Brand.orange,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            if (h == null || !h.active) ...[
+              Text(
+                h == null
+                    ? 'App đưa ra $huntSize đồ vật, bạn tìm quanh nhà và chụp lại. Mỗi đồ vật chụp đúng được $huntPointsEach điểm.'
+                    : 'Lượt trước: tìm được ${h.found.length}/${h.targets.length} đồ vật. Kỷ lục: ${state.bestHuntScore} điểm.',
+                style: const TextStyle(color: Colors.black54),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                key: const Key('hunt-start'),
+                onPressed: start,
+                icon: const Icon(Icons.flag_rounded),
+                label: Text(h == null ? 'Bắt đầu săn' : 'Săn lượt mới'),
+              ),
+            ] else ...[
+              Text(
+                'Đã tìm ${h.found.length}/${h.targets.length}. Chụp ở tab Quét, đúng đồ vật là được tính điểm.',
+                style: const TextStyle(color: Colors.black54),
+              ),
+              const SizedBox(height: 8),
+              for (final label in h.targets)
+                Builder(
+                  builder: (context) {
+                    final w = state.dict.lookup(label);
+                    final done = h.found.contains(label);
+                    return ListTile(
+                      key: Key('hunt-target-$label'),
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: ObjectThumb(w, size: 40, radius: 10),
+                      title: Text(
+                        w.vi,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          decoration: done ? TextDecoration.lineThrough : null,
+                        ),
+                      ),
+                      subtitle: Text(
+                        '${languageOf(lang).name}: ${w.nameIn(lang)}',
+                      ),
+                      trailing: Icon(
+                        done
+                            ? Icons.check_circle_rounded
+                            : Icons.radio_button_unchecked_rounded,
+                        color: done ? Brand.teal : Colors.black26,
+                      ),
+                    );
+                  },
+                ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const Key('hunt-end'),
+                      onPressed: state.endHunt,
+                      child: const Text('Kết thúc'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton.icon(
+                      key: const Key('hunt-go'),
+                      onPressed: onHunt,
+                      icon: const Icon(Icons.photo_camera_rounded),
+                      label: const Text('Đi săn'),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

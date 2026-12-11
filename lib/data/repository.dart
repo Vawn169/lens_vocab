@@ -2,7 +2,16 @@ import 'dart:convert';
 
 /// Một từ đã lưu, đúng như trong bảng `words`.
 class WordRecord {
-  WordRecord({required this.label, required this.createdAt, this.imagePath, this.topic, this.learned = false, this.seen = 1, this.box = 1, this.dueAt});
+  WordRecord({
+    required this.label,
+    required this.createdAt,
+    this.imagePath,
+    this.topic,
+    this.learned = false,
+    this.seen = 1,
+    this.box = 1,
+    this.dueAt,
+  });
 
   final String label;
   final DateTime createdAt;
@@ -15,7 +24,16 @@ class WordRecord {
   int box;
   DateTime? dueAt;
 
-  WordRecord copy() => WordRecord(label: label, createdAt: createdAt, imagePath: imagePath, topic: topic, learned: learned, seen: seen, box: box, dueAt: dueAt);
+  WordRecord copy() => WordRecord(
+    label: label,
+    createdAt: createdAt,
+    imagePath: imagePath,
+    topic: topic,
+    learned: learned,
+    seen: seen,
+    box: box,
+    dueAt: dueAt,
+  );
 }
 
 /// Một nhãn máy đoán kèm độ tin cậy (0..1).
@@ -28,15 +46,24 @@ class Candidate {
   Map<String, Object> toJson() => {'label': label, 'conf': confidence};
 
   static List<Candidate> listFromJson(String s) => [
-    for (final e in jsonDecode(s) as List) Candidate((e as Map)['label'] as String, ((e)['conf'] as num).toDouble()),
+    for (final e in jsonDecode(s) as List)
+      Candidate((e as Map)['label'] as String, ((e)['conf'] as num).toDouble()),
   ];
 
-  static String listToJson(List<Candidate> list) => jsonEncode([for (final c in list) c.toJson()]);
+  static String listToJson(List<Candidate> list) =>
+      jsonEncode([for (final c in list) c.toJson()]);
 }
 
 /// Một lần quét (kể cả khi không lưu từ).
 class ScanRecord {
-  ScanRecord({this.id, required this.label, required this.confidence, required this.createdAt, this.candidates = const [], this.imagePath});
+  ScanRecord({
+    this.id,
+    required this.label,
+    required this.confidence,
+    required this.createdAt,
+    this.candidates = const [],
+    this.imagePath,
+  });
 
   int? id;
 
@@ -46,6 +73,56 @@ class ScanRecord {
   final DateTime createdAt;
   final List<Candidate> candidates;
   final String? imagePath;
+}
+
+/// Kiểu ôn tập, ghi trong cột `mode` của bảng `reviews`.
+enum ReviewMode { quiz, flashcard, speak, hunt }
+
+/// Một lần trả lời khi ôn tập (đố vui, thẻ lật, luyện nói, săn đồ vật).
+class ReviewRecord {
+  const ReviewRecord({
+    required this.label,
+    required this.lang,
+    required this.correct,
+    required this.mode,
+    required this.createdAt,
+  });
+
+  final String label;
+  final String lang;
+  final bool correct;
+  final ReviewMode mode;
+  final DateTime createdAt;
+}
+
+/// Một lượt "săn đồ vật": [targets] là nhãn cần tìm, [found] là nhãn đã chụp được.
+class HuntRecord {
+  HuntRecord({
+    this.id,
+    required this.targets,
+    List<String>? found,
+    this.score = 0,
+    required this.createdAt,
+    this.finishedAt,
+  }) : found = found ?? [];
+
+  int? id;
+  final List<String> targets;
+  final List<String> found;
+  int score;
+  final DateTime createdAt;
+  DateTime? finishedAt;
+
+  bool get active => finishedAt == null;
+
+  HuntRecord copy() => HuntRecord(
+    id: id,
+    targets: [...targets],
+    found: [...found],
+    score: score,
+    createdAt: createdAt,
+    finishedAt: finishedAt,
+  );
 }
 
 /// Lớp lưu trữ. App dùng [SqliteRepository]; test có thể dùng bản trong bộ nhớ.
@@ -69,6 +146,16 @@ abstract interface class Repository {
   /// Người dùng chọn lại tên cho lần quét.
   Future<void> updateScanLabel(int id, String label);
   Future<void> clearScans();
+
+  /// Cũ nhất trước.
+  Future<List<ReviewRecord>> loadReviews();
+  Future<void> addReview(ReviewRecord r);
+
+  /// Mới nhất trước.
+  Future<List<HuntRecord>> loadHunts();
+
+  /// Thêm mới khi [HuntRecord.id] = null, ngược lại cập nhật. Trả về id.
+  Future<int> saveHunt(HuntRecord h);
 
   /// Xóa sạch mọi bảng.
   Future<void> clearAll();

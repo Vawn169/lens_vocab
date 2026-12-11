@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:lens_vocab/data/repository.dart';
+import 'package:lens_vocab/services/reminders.dart';
 import 'package:lens_vocab/services/speech.dart';
 import 'package:lens_vocab/services/vision.dart';
 import 'package:material_ui/material_ui.dart';
@@ -105,6 +106,10 @@ class FakeGallery implements GalleryService {
 class FakeSettings implements SystemSettingsService {
   int opens = 0;
   int ttsOpens = 0;
+  int notifOpens = 0;
+
+  @override
+  Future<void> openNotificationSettings() async => notifOpens++;
 
   @override
   Future<void> openAppSettings() async => opens++;
@@ -184,6 +189,33 @@ class FakeShare implements ShareService {
   }
 }
 
+/// Nhắc học giả: [granted] = người dùng có cho phép thông báo không.
+class FakeReminders implements ReminderService {
+  FakeReminders({this.granted = true});
+
+  bool granted;
+  int requests = 0;
+  int cancels = 0;
+
+  /// Giờ đang hẹn (null = không hẹn).
+  TimeOfDay? scheduled;
+
+  @override
+  Future<bool> requestPermission() async {
+    requests++;
+    return granted;
+  }
+
+  @override
+  Future<void> scheduleDaily(TimeOfDay time) async => scheduled = time;
+
+  @override
+  Future<void> cancel() async {
+    cancels++;
+    scheduled = null;
+  }
+}
+
 Services fakeServices({
   FakeCamera? camera,
   FakeLabeler? labeler,
@@ -193,6 +225,7 @@ Services fakeServices({
   FakeStt? stt,
   FakeShare? share,
   Directory? tempDir,
+  FakeReminders? reminders,
 }) => Services(
   camera: camera ?? FakeCamera(),
   labeler: labeler ?? FakeLabeler(),
@@ -202,4 +235,5 @@ Services fakeServices({
   stt: stt ?? FakeStt(),
   share: share ?? FakeShare(),
   tempDir: () async => tempDir ?? Directory.systemTemp,
+  reminders: reminders ?? FakeReminders(),
 );

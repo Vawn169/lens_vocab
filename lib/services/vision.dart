@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repository.dart';
+import 'reminders.dart';
 import 'speech.dart';
 
 /// Lý do camera không mở được.
@@ -77,6 +78,9 @@ abstract interface class SystemSettingsService {
 
   /// Trang cài đặt giọng đọc (Text-to-Speech) để tải giọng ngôn ngữ còn thiếu.
   Future<void> openTtsSettings();
+
+  /// Trang cài đặt thông báo của app (để bật lại thông báo đã bị chặn).
+  Future<void> openNotificationSettings();
 }
 
 enum ShareOutcome {
@@ -109,6 +113,7 @@ class Services {
     required this.stt,
     required this.share,
     required this.tempDir,
+    required this.reminders,
   });
 
   final CameraService camera;
@@ -121,6 +126,8 @@ class Services {
 
   /// Thư mục tạm để ghi file xuất (cache của app).
   final Future<Directory> Function() tempDir;
+
+  final ReminderService reminders;
 }
 
 class ServicesScope extends InheritedWidget {
