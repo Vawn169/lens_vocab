@@ -31,14 +31,19 @@ void main() {
 
   /// Mô phỏng "mở app": mở database trên đĩa và nạp trạng thái.
   Future<AppState> launch() async {
-    final repo = await SqliteRepository.open(databaseFactoryFfi, p.join(tmp.path, 'lens_vocab.db'));
+    final repo = await SqliteRepository.open(
+      databaseFactoryFfi,
+      p.join(tmp.path, 'lens_vocab.db'),
+    );
     opened.add(repo);
     return AppState.load(repo: repo, dict: mockDictionary(), photos: photos);
   }
 
   /// Tạo một file ảnh giả như ảnh camera để thử lưu ảnh.
   Future<String> fakeCameraPhoto() async {
-    final f = File(p.join(tmp.path, 'cam_${DateTime.now().microsecondsSinceEpoch}.jpg'));
+    final f = File(
+      p.join(tmp.path, 'cam_${DateTime.now().microsecondsSinceEpoch}.jpg'),
+    );
     await f.writeAsBytes([0xFF, 0xD8, 0xFF, 0xD9]);
     return photos.keep(f.path);
   }
@@ -87,34 +92,45 @@ void main() {
 
     s.remove(wordById('cup'));
     await s.flush();
-    expect(File(img).existsSync(), isFalse, reason: 'xóa từ thì xóa luôn ảnh không còn dùng');
+    expect(
+      File(img).existsSync(),
+      isFalse,
+      reason: 'xóa từ thì xóa luôn ảnh không còn dùng',
+    );
     expect((await launch()).saved, isEmpty);
   });
 
-  test('CN 16: lịch sử quét lưu cả từ chưa lưu; xóa lịch sử giữ ảnh của từ đã lưu', () async {
-    var s = await launch();
-    final a = await fakeCameraPhoto();
-    final b = await fakeCameraPhoto();
-    s.recordScan('cup', 0.9, imagePath: a);
-    s.recordScan('Volcano', 0.6, imagePath: b); // nhãn ngoài từ điển
-    s.save(wordById('cup'), imagePath: a);
-    await s.flush();
+  test(
+    'CN 16: lịch sử quét lưu cả từ chưa lưu; xóa lịch sử giữ ảnh của từ đã lưu',
+    () async {
+      var s = await launch();
+      final a = await fakeCameraPhoto();
+      final b = await fakeCameraPhoto();
+      s.recordScan('cup', 0.9, imagePath: a);
+      s.recordScan('Volcano', 0.6, imagePath: b); // nhãn ngoài từ điển
+      s.save(wordById('cup'), imagePath: a);
+      await s.flush();
 
-    s = await launch();
-    expect(s.scans.map((e) => e.label), ['Volcano', 'cup']);
-    expect(s.dict.lookup(s.scans.first.label).translated, isFalse);
+      s = await launch();
+      expect(s.scans.map((e) => e.label), ['Volcano', 'cup']);
+      expect(s.dict.lookup(s.scans.first.label).translated, isFalse);
 
-    s.deleteScan(s.scans.first);
-    await s.flush();
-    expect(File(b).existsSync(), isFalse);
-    expect((await launch()).scans.map((e) => e.label), ['cup']);
+      s.deleteScan(s.scans.first);
+      await s.flush();
+      expect(File(b).existsSync(), isFalse);
+      expect((await launch()).scans.map((e) => e.label), ['cup']);
 
-    s.clearHistory();
-    await s.flush();
-    expect(s.scans, isEmpty);
-    expect(File(a).existsSync(), isTrue, reason: 'ảnh còn dùng cho từ trong sổ');
-    expect((await launch()).scans, isEmpty);
-  });
+      s.clearHistory();
+      await s.flush();
+      expect(s.scans, isEmpty);
+      expect(
+        File(a).existsSync(),
+        isTrue,
+        reason: 'ảnh còn dùng cho từ trong sổ',
+      );
+      expect((await launch()).scans, isEmpty);
+    },
+  );
 
   test('CN 24: xóa toàn bộ dữ liệu đưa app về trạng thái mới cài', () async {
     var s = await launch();
@@ -157,7 +173,11 @@ void main() {
 
   test('CN 4: chọn lại tên cho lần quét được lưu xuống máy', () async {
     var s = await launch();
-    final rec = s.recordScan('cup', 0.9, candidates: const [Candidate('cup', 0.9), Candidate('book', 0.4)]);
+    final rec = s.recordScan(
+      'cup',
+      0.9,
+      candidates: const [Candidate('cup', 0.9), Candidate('book', 0.4)],
+    );
     s.relabelScan(rec, 'book');
     await s.flush();
     s = await launch();
@@ -165,15 +185,44 @@ void main() {
     expect(s.scans.single.candidates.map((c) => c.label), ['cup', 'book']);
   });
 
+  test('CN 15: chủ đề mặc định theo từ điển, đổi được và vẫn còn sau khi mở lại app', () async {
+    var s = await launch();
+    s.save(wordById('cup'));
+    s.save(wordById('chair'));
+    s.save(wordById('laptop'));
+    expect(s.savedOf(wordById('cup'))!.topic, 'kitchen');
+    expect(s.topicCounts(), [
+      ('kitchen', 1),
+      ('electronics', 1),
+      ('furniture', 1),
+    ]);
+    s.setTopic(wordById('chair'), 'kitchen');
+    await s.flush();
+    s = await launch();
+    expect(s.savedOf(wordById('chair'))!.topic, 'kitchen');
+    expect(s.topicCounts(), [('kitchen', 2), ('electronics', 1)]);
+  });
+
   test('chuỗi ngày học tính từ dữ liệu thật', () {
     final now = DateTime(2026, 12, 10, 20);
     DateTime d(int day, [int h = 9]) => DateTime(2026, 12, day, h);
     expect(computeStreak([], now), 0);
     expect(computeStreak([d(10), d(9), d(8), d(6)], now), 3);
-    expect(computeStreak([d(9), d(8)], now), 2, reason: 'hôm nay chưa học vẫn giữ chuỗi tới hôm qua');
+    expect(
+      computeStreak([d(9), d(8)], now),
+      2,
+      reason: 'hôm nay chưa học vẫn giữ chuỗi tới hôm qua',
+    );
     expect(computeStreak([d(8)], now), 0);
     expect(computeStreak([d(10, 1), d(10, 23)], now), 1);
-    expect(computeStreak([DateTime(2026, 11, 30), DateTime(2026, 12, 1)], DateTime(2026, 12, 1, 8)), 2, reason: 'qua tháng');
+    expect(
+      computeStreak([
+        DateTime(2026, 11, 30),
+        DateTime(2026, 12, 1),
+      ], DateTime(2026, 12, 1, 8)),
+      2,
+      reason: 'qua tháng',
+    );
   });
 
   test('đọc/ghi giờ nhắc', () {

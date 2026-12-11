@@ -23,7 +23,14 @@ class WordDetailScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
-          Center(child: ObjectThumb(word, imagePath: saved?.imagePath, size: 180, radius: 36)),
+          Center(
+            child: ObjectThumb(
+              word,
+              imagePath: saved?.imagePath,
+              size: 180,
+              radius: 36,
+            ),
+          ),
           const SizedBox(height: 16),
           if (!word.translated)
             const Padding(
@@ -40,9 +47,57 @@ class WordDetailScreen extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                Chip(avatar: const Icon(Icons.category_rounded, size: 18), label: Text(state.dict.topicName(saved.topic))),
-                Chip(avatar: const Icon(Icons.visibility_rounded, size: 18), label: Text('Đã thấy ${saved.seen} lần')),
-                if (d != null) Chip(avatar: const Icon(Icons.event_rounded, size: 18), label: Text('Lưu ${d.day}/${d.month}')),
+                ActionChip(
+                  key: const Key('change-topic'),
+                  avatar: const Icon(Icons.category_rounded, size: 18),
+                  label: Text(state.dict.topicName(saved.topic)),
+                  tooltip: 'Đổi chủ đề',
+                  onPressed: () async {
+                    final code = await showModalBottomSheet<String>(
+                      context: context,
+                      showDragHandle: true,
+                      builder: (c) => SafeArea(
+                        child: ListView(
+                          shrinkWrap: true,
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
+                              child: Text(
+                                'Chọn chủ đề',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            for (final e in state.dict.topics.entries)
+                              ListTile(
+                                key: Key('pick-topic-${e.key}'),
+                                title: Text(e.value),
+                                trailing: e.key == saved.topic
+                                    ? const Icon(
+                                        Icons.check_rounded,
+                                        color: Brand.teal,
+                                      )
+                                    : null,
+                                onTap: () => Navigator.pop(c, e.key),
+                              ),
+                          ],
+                        ),
+                      ),
+                    );
+                    if (code != null) state.setTopic(word, code);
+                  },
+                ),
+                Chip(
+                  avatar: const Icon(Icons.visibility_rounded, size: 18),
+                  label: Text('Đã thấy ${saved.seen} lần'),
+                ),
+                if (d != null)
+                  Chip(
+                    avatar: const Icon(Icons.event_rounded, size: 18),
+                    label: Text('Lưu ${d.day}/${d.month}'),
+                  ),
               ],
             ),
           const SizedBox(height: 8),
@@ -57,12 +112,21 @@ class WordDetailScreen extends StatelessWidget {
                         backgroundColor: l.color.withValues(alpha: 0.12),
                         child: Text(
                           l.short,
-                          style: TextStyle(color: l.color, fontSize: 11, fontWeight: FontWeight.w800),
+                          style: TextStyle(
+                            color: l.color,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                       title: Text(
                         t.text,
-                        style: TextStyle(fontWeight: FontWeight.w700, color: state.langs.contains(l.code) ? Brand.ink : Colors.black45),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: state.langs.contains(l.code)
+                              ? Brand.ink
+                              : Colors.black45,
+                        ),
                       ),
                       subtitle: Text([l.name, ?t.reading].join(' · ')),
                       trailing: Row(
@@ -70,7 +134,12 @@ class WordDetailScreen extends StatelessWidget {
                         children: [
                           IconButton(
                             key: Key('practice-${l.code}'),
-                            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => SpeakScreen(word: word, lang: l.code))),
+                            onPressed: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    SpeakScreen(word: word, lang: l.code),
+                              ),
+                            ),
                             icon: const Icon(Icons.mic_none_rounded),
                             color: Brand.blue,
                             tooltip: 'Luyện nói ${l.name}',
@@ -88,7 +157,10 @@ class WordDetailScreen extends StatelessWidget {
               ],
             ),
           ),
-          if (word.example != null) ...[const SizedBox(height: 12), ExampleCard(word)],
+          if (word.example != null) ...[
+            const SizedBox(height: 12),
+            ExampleCard(word),
+          ],
           const SizedBox(height: 12),
           if (saved != null) ...[
             Card(
@@ -96,12 +168,16 @@ class WordDetailScreen extends StatelessWidget {
                 title: const Text('Đã thuộc từ này'),
                 value: saved.learned,
                 onChanged: (v) => state.setLearned(word, v),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
               ),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(foregroundColor: Colors.red.shade700),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.red.shade700,
+              ),
               onPressed: () async {
                 final ok = await showDialog<bool>(
                   context: context,
@@ -109,8 +185,14 @@ class WordDetailScreen extends StatelessWidget {
                     title: const Text('Xóa khỏi sổ?'),
                     content: Text('"${word.vi}" sẽ bị xóa khỏi sổ từ vựng.'),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Hủy')),
-                      FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Xóa')),
+                      TextButton(
+                        onPressed: () => Navigator.pop(c, false),
+                        child: const Text('Hủy'),
+                      ),
+                      FilledButton(
+                        onPressed: () => Navigator.pop(c, true),
+                        child: const Text('Xóa'),
+                      ),
                     ],
                   ),
                 );

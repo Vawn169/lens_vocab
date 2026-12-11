@@ -8,6 +8,8 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
@@ -34,8 +36,11 @@ class DeviceCamera implements CameraService {
 
   @override
   bool get canSwitch {
-    final dirs = {for (final c in _cameras ?? const <CameraDescription>[]) c.lensDirection};
-    return dirs.contains(CameraLensDirection.back) && dirs.contains(CameraLensDirection.front);
+    final dirs = {
+      for (final c in _cameras ?? const <CameraDescription>[]) c.lensDirection,
+    };
+    return dirs.contains(CameraLensDirection.back) &&
+        dirs.contains(CameraLensDirection.front);
   }
 
   @override
@@ -67,7 +72,9 @@ class DeviceCamera implements CameraService {
   }
 
   static CameraFailureKind _kindOf(String code) => switch (code) {
-    'CameraAccessDenied' || 'CameraAccessDeniedWithoutPrompt' || 'CameraAccessRestricted' => CameraFailureKind.denied,
+    'CameraAccessDenied' ||
+    'CameraAccessDeniedWithoutPrompt' ||
+    'CameraAccessRestricted' => CameraFailureKind.denied,
     _ => CameraFailureKind.error,
   };
 
@@ -96,7 +103,12 @@ class DeviceCamera implements CameraService {
   @override
   Future<String> takePicture() async {
     final c = _controller;
-    if (c == null) throw const CameraFailure(CameraFailureKind.error, 'Camera chưa sẵn sàng');
+    if (c == null) {
+      throw const CameraFailure(
+        CameraFailureKind.error,
+        'Camera chưa sẵn sàng',
+      );
+    }
     try {
       return (await c.takePicture()).path;
     } on CameraException catch (e) {
@@ -107,7 +119,9 @@ class DeviceCamera implements CameraService {
   @override
   Widget buildPreview() {
     final c = _controller;
-    if (c == null || !c.value.isInitialized) return const ColoredBox(color: Colors.black);
+    if (c == null || !c.value.isInitialized) {
+      return const ColoredBox(color: Colors.black);
+    }
     final size = c.value.previewSize;
     // previewSize tính theo chiều ngang của cảm biến; xoay lại cho màn hình dọc rồi phủ kín.
     return ClipRect(
@@ -115,7 +129,11 @@ class DeviceCamera implements CameraService {
         alignment: Alignment.center,
         child: FittedBox(
           fit: BoxFit.cover,
-          child: SizedBox(width: size?.height ?? 1080, height: size?.width ?? 1920, child: CameraPreview(c)),
+          child: SizedBox(
+            width: size?.height ?? 1080,
+            height: size?.width ?? 1920,
+            child: CameraPreview(c),
+          ),
         ),
       ),
     );
@@ -124,13 +142,18 @@ class DeviceCamera implements CameraService {
 
 /// Nhận diện bằng ML Kit Image Labeling (mô hình gốc, có sẵn trong app, chạy offline).
 class MlKitLabeler implements ImageLabelerService {
-  MlKitLabeler({double threshold = 0.3}) : _labeler = ImageLabeler(options: ImageLabelerOptions(confidenceThreshold: threshold));
+  MlKitLabeler({double threshold = 0.3})
+    : _labeler = ImageLabeler(
+        options: ImageLabelerOptions(confidenceThreshold: threshold),
+      );
 
   final ImageLabeler _labeler;
 
   @override
   Future<List<Candidate>> label(String imagePath) async {
-    final labels = await _labeler.processImage(InputImage.fromFilePath(imagePath));
+    final labels = await _labeler.processImage(
+      InputImage.fromFilePath(imagePath),
+    );
     return [for (final l in labels) Candidate(l.label, l.confidence)];
   }
 
@@ -144,7 +167,12 @@ class DeviceGallery implements GalleryService {
 
   @override
   Future<String?> pickImage() async {
-    final f = await _picker.pickImage(source: ImageSource.gallery, maxWidth: 1600, maxHeight: 1600, imageQuality: 88);
+    final f = await _picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1600,
+      maxHeight: 1600,
+      imageQuality: 88,
+    );
     return f?.path;
   }
 }
@@ -181,9 +209,14 @@ class DeviceTts implements TtsService {
         _configured = true;
       }
       await _tts.stop();
-      if (await _tts.isLanguageAvailable(locale) != true) return TtsOutcome.missingVoice;
+      if (await _tts.isLanguageAvailable(locale) != true) {
+        return TtsOutcome.missingVoice;
+      }
       // Android: ngôn ngữ được "hỗ trợ" nhưng dữ liệu giọng có thể chưa tải về máy.
-      if (Platform.isAndroid && await _tts.isLanguageInstalled(locale) == false) return TtsOutcome.missingVoice;
+      if (Platform.isAndroid &&
+          await _tts.isLanguageInstalled(locale) == false) {
+        return TtsOutcome.missingVoice;
+      }
       if (await _tts.setLanguage(locale) != 1) return TtsOutcome.missingVoice;
       return await _tts.speak(text) == 1 ? TtsOutcome.ok : TtsOutcome.error;
     } on PlatformException {
@@ -208,8 +241,12 @@ class DeviceStt implements SttService {
   @override
   Future<SttFailure?> init() async {
     try {
-      if (await _stt.initialize(onError: _onError, onStatus: _onStatus)) return null;
-      return await _stt.hasPermission ? SttFailure.unavailable : SttFailure.denied;
+      if (await _stt.initialize(onError: _onError, onStatus: _onStatus)) {
+        return null;
+      }
+      return await _stt.hasPermission
+          ? SttFailure.unavailable
+          : SttFailure.denied;
     } on PlatformException catch (e) {
       debugPrint('STT init: $e');
       return SttFailure.error;
@@ -218,7 +255,9 @@ class DeviceStt implements SttService {
 
   @override
   Future<SttResult> listen(String lang, {bool onDevice = true}) async {
-    if (_pending != null || _stt.isListening) return const SttResult.fail(SttFailure.busy);
+    if (_pending != null || _stt.isListening) {
+      return const SttResult.fail(SttFailure.busy);
+    }
     final done = _pending = Completer<SttResult>();
     _heard = const [];
     _onDevice = onDevice;
@@ -229,7 +268,13 @@ class DeviceStt implements SttService {
             for (final a in r.alternates)
               if (a.recognizedWords.trim().isNotEmpty) a.recognizedWords,
           ];
-          if (r.finalResult) _finish(_heard.isEmpty ? const SttResult.fail(SttFailure.noMatch) : SttResult(_heard));
+          if (r.finalResult) {
+            _finish(
+              _heard.isEmpty
+                  ? const SttResult.fail(SttFailure.noMatch)
+                  : SttResult(_heard),
+            );
+          }
         },
         listenOptions: SpeechListenOptions(
           localeId: speechLocale(lang),
@@ -250,7 +295,9 @@ class DeviceStt implements SttService {
       onTimeout: () {
         _stt.cancel();
         _pending = null;
-        return _heard.isEmpty ? const SttResult.fail(SttFailure.noMatch) : SttResult(_heard);
+        return _heard.isEmpty
+            ? const SttResult.fail(SttFailure.noMatch)
+            : SttResult(_heard);
       },
     );
   }
@@ -265,7 +312,11 @@ class DeviceStt implements SttService {
     // "done": phiên nghe kết thúc. Chờ chút để kết quả cuối (nếu có) tới trước.
     if (status == SpeechToText.doneStatus) {
       Future<void>.delayed(const Duration(milliseconds: 400), () {
-        _finish(_heard.isEmpty ? const SttResult.fail(SttFailure.noMatch) : SttResult(_heard));
+        _finish(
+          _heard.isEmpty
+              ? const SttResult.fail(SttFailure.noMatch)
+              : SttResult(_heard),
+        );
       });
     }
   }
@@ -283,14 +334,20 @@ class DeviceStt implements SttService {
 }
 
 /// Mã lỗi của speech_to_text (Android) → [SttFailure].
-SttFailure sttFailureOf(String code, {required bool onDevice}) => switch (code) {
-  'error_permission' => SttFailure.denied,
-  'error_no_match' || 'error_speech_timeout' => SttFailure.noMatch,
-  'error_busy' || 'error_too_many_requests' => SttFailure.busy,
-  'error_language_unavailable' || 'error_language_not_supported' => onDevice ? SttFailure.offlineUnavailable : SttFailure.unavailable,
-  'error_network' || 'error_network_timeout' || 'error_server' || 'error_server_disconnected' => onDevice ? SttFailure.offlineUnavailable : SttFailure.network,
-  _ => SttFailure.error,
-};
+SttFailure sttFailureOf(String code, {required bool onDevice}) =>
+    switch (code) {
+      'error_permission' => SttFailure.denied,
+      'error_no_match' || 'error_speech_timeout' => SttFailure.noMatch,
+      'error_busy' || 'error_too_many_requests' => SttFailure.busy,
+      'error_language_unavailable' || 'error_language_not_supported' =>
+        onDevice ? SttFailure.offlineUnavailable : SttFailure.unavailable,
+      'error_network' ||
+      'error_network_timeout' ||
+      'error_server' ||
+      'error_server_disconnected' =>
+        onDevice ? SttFailure.offlineUnavailable : SttFailure.network,
+      _ => SttFailure.error,
+    };
 
 Services deviceServices() => Services(
   camera: DeviceCamera(),
@@ -299,4 +356,30 @@ Services deviceServices() => Services(
   settings: DeviceSettings(),
   tts: DeviceTts(),
   stt: DeviceStt(),
+  share: DeviceShare(),
+  tempDir: getTemporaryDirectory,
 );
+
+/// Chia sẻ bằng share_plus. Trên Android, share_plus tự chép file vào thư mục chia sẻ riêng
+/// trước khi gửi, nên app có thể xóa file tạm của mình ngay sau đó.
+class DeviceShare implements ShareService {
+  @override
+  Future<ShareOutcome> shareFile(
+    String path, {
+    required String mimeType,
+    String? subject,
+  }) async {
+    final r = await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(path, mimeType: mimeType)],
+        subject: subject,
+        title: subject,
+      ),
+    );
+    return switch (r.status) {
+      ShareResultStatus.success => ShareOutcome.shared,
+      ShareResultStatus.dismissed => ShareOutcome.dismissed,
+      ShareResultStatus.unavailable => ShareOutcome.unknown,
+    };
+  }
+}

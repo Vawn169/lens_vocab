@@ -43,6 +43,7 @@ dependencies:
   google_mlkit_image_labeling: ^1.0.3
   flutter_tts: ^4.2.5
   speech_to_text: ^7.5.0
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:

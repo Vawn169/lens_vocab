@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:lens_vocab/data/repository.dart';
 import 'package:lens_vocab/services/speech.dart';
 import 'package:lens_vocab/services/vision.dart';
@@ -56,7 +58,8 @@ class FakeCamera implements CameraService {
   Future<String> takePicture() async => '/fake/cam_${++shots}.jpg';
 
   @override
-  Widget buildPreview() => const ColoredBox(key: Key('fake-preview'), color: Colors.black);
+  Widget buildPreview() =>
+      const ColoredBox(key: Key('fake-preview'), color: Colors.black);
 }
 
 /// ML Kit giả: trả lần lượt các kết quả trong [results] (lặp lại khi hết).
@@ -65,7 +68,11 @@ class FakeLabeler implements ImageLabelerService {
     : results =
           results ??
           const [
-            [Candidate('cup', 0.94), Candidate('book', 0.41), Candidate('plant', 0.33)],
+            [
+              Candidate('cup', 0.94),
+              Candidate('book', 0.41),
+              Candidate('plant', 0.33),
+            ],
             [Candidate('apple', 0.87), Candidate('plant', 0.3)],
           ];
 
@@ -129,7 +136,12 @@ class FakeTts implements TtsService {
 /// Nhận giọng nói giả: [initFailure] mô phỏng từ chối quyền; mỗi lần [listen] lấy một kết quả
 /// trong [results] (lặp lại kết quả cuối khi hết).
 class FakeStt implements SttService {
-  FakeStt({this.initFailure, List<SttResult>? results}) : results = results ?? [const SttResult(['cup'])];
+  FakeStt({this.initFailure, List<SttResult>? results})
+    : results =
+          results ??
+          [
+            const SttResult(['cup']),
+          ];
 
   SttFailure? initFailure;
   final List<SttResult> results;
@@ -148,6 +160,30 @@ class FakeStt implements SttService {
   Future<void> stop() async {}
 }
 
+/// Chia sẻ giả: đọc nội dung file ngay lúc chia sẻ (sau đó app sẽ xóa file tạm).
+class FakeShare implements ShareService {
+  FakeShare({this.outcome = ShareOutcome.shared, this.error});
+
+  ShareOutcome outcome;
+  Object? error;
+  final paths = <String>[];
+  final contents = <List<int>>[];
+  final mimeTypes = <String>[];
+
+  @override
+  Future<ShareOutcome> shareFile(
+    String path, {
+    required String mimeType,
+    String? subject,
+  }) async {
+    paths.add(path);
+    mimeTypes.add(mimeType);
+    contents.add(File(path).readAsBytesSync());
+    if (error != null) throw error!;
+    return outcome;
+  }
+}
+
 Services fakeServices({
   FakeCamera? camera,
   FakeLabeler? labeler,
@@ -155,6 +191,8 @@ Services fakeServices({
   FakeSettings? settings,
   FakeTts? tts,
   FakeStt? stt,
+  FakeShare? share,
+  Directory? tempDir,
 }) => Services(
   camera: camera ?? FakeCamera(),
   labeler: labeler ?? FakeLabeler(),
@@ -162,4 +200,6 @@ Services fakeServices({
   settings: settings ?? FakeSettings(),
   tts: tts ?? FakeTts(),
   stt: stt ?? FakeStt(),
+  share: share ?? FakeShare(),
+  tempDir: () async => tempDir ?? Directory.systemTemp,
 );

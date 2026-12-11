@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repository.dart';
@@ -77,6 +79,25 @@ abstract interface class SystemSettingsService {
   Future<void> openTtsSettings();
 }
 
+enum ShareOutcome {
+  shared,
+
+  /// Người dùng đóng bảng chia sẻ.
+  dismissed,
+
+  /// Hệ thống không cho biết người dùng chọn gì (Android cũ).
+  unknown,
+}
+
+/// Chia sẻ file qua các app khác (Zalo, Gmail, Drive, Files…).
+abstract interface class ShareService {
+  Future<ShareOutcome> shareFile(
+    String path, {
+    required String mimeType,
+    String? subject,
+  });
+}
+
 /// Gom các dịch vụ phần cứng để thay bằng bản giả khi test.
 class Services {
   const Services({
@@ -86,6 +107,8 @@ class Services {
     required this.settings,
     required this.tts,
     required this.stt,
+    required this.share,
+    required this.tempDir,
   });
 
   final CameraService camera;
@@ -94,14 +117,23 @@ class Services {
   final SystemSettingsService settings;
   final TtsService tts;
   final SttService stt;
+  final ShareService share;
+
+  /// Thư mục tạm để ghi file xuất (cache của app).
+  final Future<Directory> Function() tempDir;
 }
 
 class ServicesScope extends InheritedWidget {
-  const ServicesScope({super.key, required this.services, required super.child});
+  const ServicesScope({
+    super.key,
+    required this.services,
+    required super.child,
+  });
 
   final Services services;
 
-  static Services of(BuildContext context) => context.getInheritedWidgetOfExactType<ServicesScope>()!.services;
+  static Services of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ServicesScope>()!.services;
 
   @override
   bool updateShouldNotify(ServicesScope old) => old.services != services;

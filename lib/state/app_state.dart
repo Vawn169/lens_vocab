@@ -35,7 +35,12 @@ class AppState extends ChangeNotifier {
   AppState._(this.repo, this.dict, this.photos, this._clock);
 
   /// Nạp trạng thái đã lưu. [photos] = null khi test không cần ảnh.
-  static Future<AppState> load({required Repository repo, required Dictionary dict, PhotoStore? photos, DateTime Function()? clock}) async {
+  static Future<AppState> load({
+    required Repository repo,
+    required Dictionary dict,
+    PhotoStore? photos,
+    DateTime Function()? clock,
+  }) async {
     final s = AppState._(repo, dict, photos, clock ?? DateTime.now);
     await s._load();
     return s;
@@ -69,12 +74,18 @@ class AppState extends ChangeNotifier {
   Future<void> _load() async {
     final s = await repo.loadSettings();
     _onboarded = s[SettingKeys.onboarded] == '1';
-    final codes = (s[SettingKeys.langs] ?? '').split(',').where((c) => languages.any((l) => l.code == c)).toList();
+    final codes = (s[SettingKeys.langs] ?? '')
+        .split(',')
+        .where((c) => languages.any((l) => l.code == c))
+        .toList();
     _langs = codes.isEmpty ? [...defaultLangs] : codes;
     _darkMode = s[SettingKeys.darkMode] == '1';
     _autoSpeak = s[SettingKeys.autoSpeak] != '0';
     _reminder = parseTime(s[SettingKeys.reminder]);
-    _saved = [for (final r in await repo.loadWords()) SavedWord(dict.lookup(r.label), r)];
+    _saved = [
+      for (final r in await repo.loadWords())
+        SavedWord(dict.lookup(r.label), r),
+    ];
     _scans = await repo.loadScans();
   }
 
@@ -133,7 +144,12 @@ class AppState extends ChangeNotifier {
         ..seen += 1
         ..imagePath ??= imagePath;
     } else {
-      r = WordRecord(label: w.id, createdAt: _clock(), imagePath: imagePath, topic: w.topic);
+      r = WordRecord(
+        label: w.id,
+        createdAt: _clock(),
+        imagePath: imagePath,
+        topic: w.topic,
+      );
       _saved.add(SavedWord(w, r));
     }
     notifyListeners();
@@ -164,8 +180,36 @@ class AppState extends ChangeNotifier {
     final path = s.imagePath;
     _persist(() async {
       await repo.deleteWord(w.id);
-      if (path != null && !_scans.any((x) => x.imagePath == path)) await photos?.delete(path);
+      if (path != null && !_scans.any((x) => x.imagePath == path)) {
+        await photos?.delete(path);
+      }
     });
+  }
+
+  /// CN 15: đổi chủ đề của từ (mặc định lấy theo từ điển).
+  void setTopic(Word w, String topic) {
+    final s = savedOf(w);
+    if (s == null || s.topic == topic) return;
+    s.record.topic = topic;
+    notifyListeners();
+    final copy = s.record.copy();
+    _persist(() => repo.upsertWord(copy));
+  }
+
+  /// Các chủ đề đang có trong sổ kèm số từ, theo thứ tự trong từ điển.
+  List<(String, int)> topicCounts() {
+    final counts = <String, int>{};
+    for (final s in _saved) {
+      counts[s.topic] = (counts[s.topic] ?? 0) + 1;
+    }
+    final order = [
+      ...dict.topics.keys,
+      ...counts.keys.where((k) => !dict.topics.containsKey(k)),
+    ];
+    return [
+      for (final k in order)
+        if (counts[k] case final n?) (k, n),
+    ];
   }
 
   void setLearned(Word w, bool v) {
@@ -180,8 +224,19 @@ class AppState extends ChangeNotifier {
   // ---- Lịch sử quét (CN 16) ----
 
   /// Ghi một lần quét vào lịch sử, trả về bản ghi (id được gán sau khi ghi xong).
-  ScanRecord recordScan(String label, double confidence, {List<Candidate> candidates = const [], String? imagePath}) {
-    final rec = ScanRecord(label: label, confidence: confidence, createdAt: _clock(), candidates: candidates, imagePath: imagePath);
+  ScanRecord recordScan(
+    String label,
+    double confidence, {
+    List<Candidate> candidates = const [],
+    String? imagePath,
+  }) {
+    final rec = ScanRecord(
+      label: label,
+      confidence: confidence,
+      createdAt: _clock(),
+      candidates: candidates,
+      imagePath: imagePath,
+    );
     _scans.insert(0, rec);
     notifyListeners();
     _persist(() async => rec.id = await repo.addScan(rec));
@@ -222,7 +277,10 @@ class AppState extends ChangeNotifier {
 
   Future<void> _deleteIfUnused(String? path) async {
     if (path == null) return;
-    if (_saved.any((s) => s.imagePath == path) || _scans.any((s) => s.imagePath == path)) return;
+    if (_saved.any((s) => s.imagePath == path) ||
+        _scans.any((s) => s.imagePath == path)) {
+      return;
+    }
     await photos?.delete(path);
   }
 
@@ -244,7 +302,12 @@ class AppState extends ChangeNotifier {
   void setReminder(TimeOfDay? t) {
     _reminder = t;
     notifyListeners();
-    _persist(() => repo.setSetting(SettingKeys.reminder, t == null ? null : formatTime(t)));
+    _persist(
+      () => repo.setSetting(
+        SettingKeys.reminder,
+        t == null ? null : formatTime(t),
+      ),
+    );
   }
 
   /// Xóa toàn bộ dữ liệu: sổ từ, lịch sử, ảnh, cài đặt. App quay về màn giới thiệu.
@@ -268,7 +331,10 @@ class AppState extends ChangeNotifier {
 
   /// Số ngày liên tiếp có hoạt động (quét hoặc lưu từ), tính tới hôm nay
   /// (hoặc tới hôm qua nếu hôm nay chưa học).
-  int get streakDays => computeStreak([for (final s in _saved) s.savedAt, for (final s in _scans) s.createdAt], _clock());
+  int get streakDays => computeStreak([
+    for (final s in _saved) s.savedAt,
+    for (final s in _scans) s.createdAt,
+  ], _clock());
 }
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
@@ -286,7 +352,8 @@ int computeStreak(Iterable<DateTime> activity, DateTime now) {
   return n;
 }
 
-String formatTime(TimeOfDay t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+String formatTime(TimeOfDay t) =>
+    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
 TimeOfDay? parseTime(String? s) {
   final m = RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(s ?? '');
@@ -298,9 +365,12 @@ TimeOfDay? parseTime(String? s) {
 
 /// Đưa [AppState] xuống cây widget.
 class AppScope extends InheritedNotifier<AppState> {
-  const AppScope({super.key, required AppState state, required super.child}) : super(notifier: state);
+  const AppScope({super.key, required AppState state, required super.child})
+    : super(notifier: state);
 
-  static AppState of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+  static AppState of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
 
-  static AppState read(BuildContext context) => context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+  static AppState read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
 }
