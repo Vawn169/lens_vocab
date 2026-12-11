@@ -1,0 +1,131 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../app.dart';
+import '../data/language.dart';
+import '../data/word.dart';
+
+/// Ô vuông bo góc chứa hình đồ vật: ảnh người dùng chụp nếu có, không thì emoji.
+class ObjectThumb extends StatelessWidget {
+  const ObjectThumb(this.word, {super.key, this.imagePath, this.size = 64, this.radius = 16});
+
+  final Word word;
+  final String? imagePath;
+  final double size;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final path = imagePath;
+    if (path != null) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.file(
+          File(path),
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
+          errorBuilder: (_, _, _) => _emoji(),
+        ),
+      );
+    }
+    return _emoji();
+  }
+
+  Widget _emoji() {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Brand.teal.withValues(alpha: 0.14), Brand.blue.withValues(alpha: 0.18)],
+        ),
+      ),
+      alignment: Alignment.center,
+      child: Text(word.emoji, style: TextStyle(fontSize: size * 0.5)),
+    );
+  }
+}
+
+/// Nhãn ngôn ngữ nhỏ có chấm màu.
+class LangChip extends StatelessWidget {
+  const LangChip(this.lang, {super.key, this.dark = false});
+
+  final Language lang;
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: dark ? Colors.black.withValues(alpha: 0.35) : lang.color.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Container(width: 8, height: 8, decoration: BoxDecoration(color: lang.color, shape: BoxShape.circle)),
+        const SizedBox(width: 6),
+        Text(lang.short, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: dark ? Colors.white : lang.color)),
+      ]),
+    );
+  }
+}
+
+/// Logo app (lấy từ icon đã thiết kế).
+class AppLogo extends StatelessWidget {
+  const AppLogo({super.key, this.size = 88});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.26),
+      child: Image.asset('assets/logo.png', width: size, height: size, fit: BoxFit.cover),
+    );
+  }
+}
+
+/// Thông báo cho các nút chưa làm chức năng thật.
+void comingSoon(BuildContext context, String what) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text('$what sẽ làm ở bước sau')));
+}
+
+/// Vẽ 4 góc khung ngắm.
+class ScanFramePainter extends CustomPainter {
+  const ScanFramePainter({this.color = Colors.white, this.stroke = 5, this.arm = 36});
+
+  final Color color;
+  final double stroke;
+  final double arm;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = stroke
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    const r = 18.0;
+    final w = size.width, h = size.height;
+    final corners = [
+      Path()..moveTo(0, arm)..lineTo(0, r)..arcToPoint(const Offset(r, 0), radius: const Radius.circular(r))..lineTo(arm, 0),
+      Path()..moveTo(w - arm, 0)..lineTo(w - r, 0)..arcToPoint(Offset(w, r), radius: const Radius.circular(r))..lineTo(w, arm),
+      Path()..moveTo(w, h - arm)..lineTo(w, h - r)..arcToPoint(Offset(w - r, h), radius: const Radius.circular(r))..lineTo(w - arm, h),
+      Path()..moveTo(arm, h)..lineTo(r, h)..arcToPoint(Offset(0, h - r), radius: const Radius.circular(r))..lineTo(0, h - arm),
+    ];
+    for (final c in corners) {
+      canvas.drawPath(c, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant ScanFramePainter old) => old.color != color || old.stroke != stroke || old.arm != arm;
+}

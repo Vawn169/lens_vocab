@@ -1,0 +1,95 @@
+import 'dart:convert';
+
+/// Một từ đã lưu, đúng như trong bảng `words`.
+class WordRecord {
+  WordRecord({
+    required this.label,
+    required this.createdAt,
+    this.imagePath,
+    this.topic,
+    this.learned = false,
+    this.seen = 1,
+    this.box = 1,
+    this.dueAt,
+  });
+
+  final String label;
+  final DateTime createdAt;
+  String? imagePath;
+  String? topic;
+  bool learned;
+  int seen;
+
+  /// Hộp Leitner (1..5) và hạn ôn: dùng ở giai đoạn Ôn tập.
+  int box;
+  DateTime? dueAt;
+
+  WordRecord copy() => WordRecord(
+        label: label,
+        createdAt: createdAt,
+        imagePath: imagePath,
+        topic: topic,
+        learned: learned,
+        seen: seen,
+        box: box,
+        dueAt: dueAt,
+      );
+}
+
+/// Một nhãn máy đoán kèm độ tin cậy (0..1).
+class Candidate {
+  const Candidate(this.label, this.confidence);
+
+  final String label;
+  final double confidence;
+
+  Map<String, Object> toJson() => {'label': label, 'conf': confidence};
+
+  static List<Candidate> listFromJson(String s) => [
+        for (final e in jsonDecode(s) as List) Candidate((e as Map)['label'] as String, ((e)['conf'] as num).toDouble()),
+      ];
+
+  static String listToJson(List<Candidate> list) => jsonEncode([for (final c in list) c.toJson()]);
+}
+
+/// Một lần quét (kể cả khi không lưu từ).
+class ScanRecord {
+  ScanRecord({
+    this.id,
+    required this.label,
+    required this.confidence,
+    required this.createdAt,
+    this.candidates = const [],
+    this.imagePath,
+  });
+
+  int? id;
+  final String label;
+  final double confidence;
+  final DateTime createdAt;
+  final List<Candidate> candidates;
+  final String? imagePath;
+}
+
+/// Lớp lưu trữ. App dùng [SqliteRepository]; test có thể dùng bản trong bộ nhớ.
+abstract interface class Repository {
+  Future<Map<String, String>> loadSettings();
+
+  /// [value] = null để xóa khóa.
+  Future<void> setSetting(String key, String? value);
+
+  Future<List<WordRecord>> loadWords();
+  Future<void> upsertWord(WordRecord r);
+  Future<void> deleteWord(String label);
+
+  /// Mới nhất trước.
+  Future<List<ScanRecord>> loadScans();
+
+  /// Trả về id vừa tạo.
+  Future<int> addScan(ScanRecord s);
+  Future<void> deleteScan(int id);
+  Future<void> clearScans();
+
+  /// Xóa sạch mọi bảng.
+  Future<void> clearAll();
+}

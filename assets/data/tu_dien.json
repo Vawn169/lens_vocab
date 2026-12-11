@@ -1,0 +1,3984 @@
+{
+ "_note": "Ban dich, phien am va cau vi du do AI soan, CHUA duoc kiem chung. Nhom can kiem tra lai.",
+ "version": 1,
+ "topics": {
+  "kitchen": "Nhà bếp",
+  "food": "Đồ ăn",
+  "furniture": "Nội thất",
+  "study": "Phòng học",
+  "electronics": "Đồ điện tử",
+  "clothing": "Quần áo & phụ kiện",
+  "animal": "Động vật",
+  "nature": "Thiên nhiên",
+  "vehicle": "Phương tiện",
+  "other": "Khác"
+ },
+ "words": {
+  "Sink": {
+   "vi": "Bồn rửa",
+   "emoji": "🚰",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "sink",
+     "r": "/sɪŋk/"
+    },
+    "ja": {
+     "t": "シンク",
+     "r": "shinku"
+    },
+    "ko": {
+     "t": "싱크대",
+     "r": "singkeudae"
+    },
+    "zh": {
+     "t": "水池",
+     "r": "shuǐchí"
+    },
+    "fr": {
+     "t": "l'évier"
+    },
+    "de": {
+     "t": "die Spüle"
+    },
+    "es": {
+     "t": "el fregadero"
+    }
+   },
+   "example": {
+    "en": "Please put the dirty dishes in the sink.",
+    "vi": "Hãy để bát đĩa bẩn vào bồn rửa."
+   },
+   "similar": [
+    "Countertop",
+    "Tableware"
+   ]
+  },
+  "Cup": {
+   "vi": "Cái cốc",
+   "emoji": "☕",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "cup",
+     "r": "/kʌp/"
+    },
+    "ja": {
+     "t": "カップ",
+     "r": "kappu"
+    },
+    "ko": {
+     "t": "컵",
+     "r": "keop"
+    },
+    "zh": {
+     "t": "杯子",
+     "r": "bēizi"
+    },
+    "fr": {
+     "t": "la tasse"
+    },
+    "de": {
+     "t": "die Tasse"
+    },
+    "es": {
+     "t": "la taza"
+    }
+   },
+   "example": {
+    "en": "I drink coffee from a cup every morning.",
+    "vi": "Mỗi sáng tôi uống cà phê bằng cốc."
+   },
+   "similar": [
+    "Saucer",
+    "Coffee",
+    "Porcelain"
+   ]
+  },
+  "Saucer": {
+   "vi": "Đĩa lót cốc",
+   "emoji": "🍵",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "saucer",
+     "r": "/ˈsɔː.sər/"
+    },
+    "ja": {
+     "t": "ソーサー",
+     "r": "sōsā"
+    },
+    "ko": {
+     "t": "받침 접시",
+     "r": "batchim jeopsi"
+    },
+    "zh": {
+     "t": "茶碟",
+     "r": "chádié"
+    },
+    "fr": {
+     "t": "la soucoupe"
+    },
+    "de": {
+     "t": "die Untertasse"
+    },
+    "es": {
+     "t": "el platillo"
+    }
+   },
+   "example": {
+    "en": "Put the cup on the saucer.",
+    "vi": "Đặt cốc lên đĩa lót."
+   },
+   "similar": [
+    "Cup",
+    "Tableware"
+   ]
+  },
+  "Cutlery": {
+   "vi": "Dao, dĩa, thìa",
+   "emoji": "🍴",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "cutlery",
+     "r": "/ˈkʌt.lər.i/"
+    },
+    "ja": {
+     "t": "カトラリー",
+     "r": "katorarī"
+    },
+    "ko": {
+     "t": "식사 도구",
+     "r": "siksa dogu"
+    },
+    "zh": {
+     "t": "刀叉餐具",
+     "r": "dāochā cānjù"
+    },
+    "fr": {
+     "t": "les couverts"
+    },
+    "de": {
+     "t": "das Besteck"
+    },
+    "es": {
+     "t": "los cubiertos"
+    }
+   },
+   "example": {
+    "en": "The cutlery is in the top drawer.",
+    "vi": "Dao dĩa để ở ngăn kéo trên cùng."
+   },
+   "similar": [
+    "Tableware",
+    "Drawer"
+   ]
+  },
+  "Tableware": {
+   "vi": "Bát đĩa",
+   "emoji": "🍽️",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "tableware",
+     "r": "/ˈteɪ.bəl.weər/"
+    },
+    "ja": {
+     "t": "食器",
+     "r": "shokki"
+    },
+    "ko": {
+     "t": "식기",
+     "r": "sikgi"
+    },
+    "zh": {
+     "t": "碗碟",
+     "r": "wǎndié"
+    },
+    "fr": {
+     "t": "la vaisselle"
+    },
+    "de": {
+     "t": "das Geschirr"
+    },
+    "es": {
+     "t": "la vajilla"
+    }
+   },
+   "example": {
+    "en": "We bought new tableware for the party.",
+    "vi": "Chúng tôi mua bộ bát đĩa mới cho bữa tiệc."
+   },
+   "similar": [
+    "Porcelain",
+    "Cutlery",
+    "Cup"
+   ]
+  },
+  "Cookware and bakeware": {
+   "vi": "Nồi chảo",
+   "emoji": "🍳",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "cookware",
+     "r": "/ˈkʊk.weər/"
+    },
+    "ja": {
+     "t": "調理器具",
+     "r": "chōri kigu"
+    },
+    "ko": {
+     "t": "조리 도구",
+     "r": "jori dogu"
+    },
+    "zh": {
+     "t": "炊具",
+     "r": "chuījù"
+    },
+    "fr": {
+     "t": "les ustensiles de cuisine"
+    },
+    "de": {
+     "t": "das Kochgeschirr"
+    },
+    "es": {
+     "t": "los utensilios de cocina"
+    }
+   },
+   "example": {
+    "en": "Wash the cookware after cooking.",
+    "vi": "Rửa nồi chảo sau khi nấu ăn."
+   },
+   "similar": [
+    "Sink",
+    "Countertop"
+   ]
+  },
+  "Countertop": {
+   "vi": "Mặt bếp",
+   "emoji": "🔪",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "countertop",
+     "r": "/ˈkaʊn.tə.tɒp/"
+    },
+    "ja": {
+     "t": "調理台",
+     "r": "chōridai"
+    },
+    "ko": {
+     "t": "조리대",
+     "r": "joridae"
+    },
+    "zh": {
+     "t": "台面",
+     "r": "táimiàn"
+    },
+    "fr": {
+     "t": "le plan de travail"
+    },
+    "de": {
+     "t": "die Arbeitsplatte"
+    },
+    "es": {
+     "t": "la encimera"
+    }
+   },
+   "example": {
+    "en": "She cuts vegetables on the countertop.",
+    "vi": "Cô ấy thái rau trên mặt bếp."
+   },
+   "similar": [
+    "Sink",
+    "Cookware and bakeware"
+   ]
+  },
+  "Tablecloth": {
+   "vi": "Khăn trải bàn",
+   "emoji": "🧺",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "tablecloth",
+     "r": "/ˈteɪ.bəl.klɒθ/"
+    },
+    "ja": {
+     "t": "テーブルクロス",
+     "r": "tēburukurosu"
+    },
+    "ko": {
+     "t": "식탁보",
+     "r": "siktakbo"
+    },
+    "zh": {
+     "t": "桌布",
+     "r": "zhuōbù"
+    },
+    "fr": {
+     "t": "la nappe"
+    },
+    "de": {
+     "t": "die Tischdecke"
+    },
+    "es": {
+     "t": "el mantel"
+    }
+   },
+   "example": {
+    "en": "The tablecloth is white.",
+    "vi": "Khăn trải bàn màu trắng."
+   },
+   "similar": [
+    "Placemat",
+    "Tableware"
+   ]
+  },
+  "Placemat": {
+   "vi": "Tấm lót đĩa",
+   "emoji": "🍽️",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "placemat",
+     "r": "/ˈpleɪs.mæt/"
+    },
+    "ja": {
+     "t": "ランチョンマット",
+     "r": "ranchon matto"
+    },
+    "ko": {
+     "t": "식탁 매트",
+     "r": "siktak maeteu"
+    },
+    "zh": {
+     "t": "餐垫",
+     "r": "cāndiàn"
+    },
+    "fr": {
+     "t": "le set de table"
+    },
+    "de": {
+     "t": "das Platzset"
+    },
+    "es": {
+     "t": "el mantel individual"
+    }
+   },
+   "example": {
+    "en": "Put a placemat under each plate.",
+    "vi": "Đặt một tấm lót dưới mỗi cái đĩa."
+   },
+   "similar": [
+    "Tablecloth",
+    "Tableware"
+   ]
+  },
+  "Porcelain": {
+   "vi": "Đồ sứ",
+   "emoji": "🏺",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "porcelain",
+     "r": "/ˈpɔː.səl.ɪn/"
+    },
+    "ja": {
+     "t": "磁器",
+     "r": "jiki"
+    },
+    "ko": {
+     "t": "자기",
+     "r": "jagi"
+    },
+    "zh": {
+     "t": "瓷器",
+     "r": "cíqì"
+    },
+    "fr": {
+     "t": "la porcelaine"
+    },
+    "de": {
+     "t": "das Porzellan"
+    },
+    "es": {
+     "t": "la porcelana"
+    }
+   },
+   "example": {
+    "en": "This bowl is made of porcelain.",
+    "vi": "Cái bát này làm bằng sứ."
+   },
+   "similar": [
+    "Tableware",
+    "Cup"
+   ]
+  },
+  "Bread": {
+   "vi": "Bánh mì",
+   "emoji": "🍞",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "bread",
+     "r": "/bred/"
+    },
+    "ja": {
+     "t": "パン",
+     "r": "pan"
+    },
+    "ko": {
+     "t": "빵",
+     "r": "ppang"
+    },
+    "zh": {
+     "t": "面包",
+     "r": "miànbāo"
+    },
+    "fr": {
+     "t": "le pain"
+    },
+    "de": {
+     "t": "das Brot"
+    },
+    "es": {
+     "t": "el pan"
+    }
+   },
+   "example": {
+    "en": "I eat bread for breakfast.",
+    "vi": "Tôi ăn bánh mì vào bữa sáng."
+   },
+   "similar": [
+    "Cake",
+    "Cookie"
+   ]
+  },
+  "Cake": {
+   "vi": "Bánh ngọt",
+   "emoji": "🍰",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "cake",
+     "r": "/keɪk/"
+    },
+    "ja": {
+     "t": "ケーキ",
+     "r": "kēki"
+    },
+    "ko": {
+     "t": "케이크",
+     "r": "keikeu"
+    },
+    "zh": {
+     "t": "蛋糕",
+     "r": "dàngāo"
+    },
+    "fr": {
+     "t": "le gâteau"
+    },
+    "de": {
+     "t": "der Kuchen"
+    },
+    "es": {
+     "t": "el pastel"
+    }
+   },
+   "example": {
+    "en": "We made a cake for her birthday.",
+    "vi": "Chúng tôi làm bánh cho sinh nhật cô ấy."
+   },
+   "similar": [
+    "Pie",
+    "Cookie",
+    "Bread"
+   ]
+  },
+  "Cookie": {
+   "vi": "Bánh quy",
+   "emoji": "🍪",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "cookie",
+     "r": "/ˈkʊk.i/"
+    },
+    "ja": {
+     "t": "クッキー",
+     "r": "kukkī"
+    },
+    "ko": {
+     "t": "쿠키",
+     "r": "kuki"
+    },
+    "zh": {
+     "t": "饼干",
+     "r": "bǐnggān"
+    },
+    "fr": {
+     "t": "le biscuit"
+    },
+    "de": {
+     "t": "der Keks"
+    },
+    "es": {
+     "t": "la galleta"
+    }
+   },
+   "example": {
+    "en": "Can I have another cookie?",
+    "vi": "Cho tôi thêm một cái bánh quy được không?"
+   },
+   "similar": [
+    "Cake",
+    "Bread"
+   ]
+  },
+  "Pie": {
+   "vi": "Bánh nướng nhân",
+   "emoji": "🥧",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "pie",
+     "r": "/paɪ/"
+    },
+    "ja": {
+     "t": "パイ",
+     "r": "pai"
+    },
+    "ko": {
+     "t": "파이",
+     "r": "pai"
+    },
+    "zh": {
+     "t": "馅饼",
+     "r": "xiànbǐng"
+    },
+    "fr": {
+     "t": "la tarte"
+    },
+    "de": {
+     "t": "die Pastete"
+    },
+    "es": {
+     "t": "la tarta"
+    }
+   },
+   "example": {
+    "en": "My grandmother bakes an apple pie.",
+    "vi": "Bà tôi nướng bánh nhân táo."
+   },
+   "similar": [
+    "Cake",
+    "Bread"
+   ]
+  },
+  "Pizza": {
+   "vi": "Bánh pizza",
+   "emoji": "🍕",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "pizza",
+     "r": "/ˈpiːt.sə/"
+    },
+    "ja": {
+     "t": "ピザ",
+     "r": "piza"
+    },
+    "ko": {
+     "t": "피자",
+     "r": "pija"
+    },
+    "zh": {
+     "t": "比萨饼",
+     "r": "bǐsàbǐng"
+    },
+    "fr": {
+     "t": "la pizza"
+    },
+    "de": {
+     "t": "die Pizza"
+    },
+    "es": {
+     "t": "la pizza"
+    }
+   },
+   "example": {
+    "en": "Let's order a pizza tonight.",
+    "vi": "Tối nay mình gọi pizza nhé."
+   },
+   "similar": [
+    "Cheeseburger",
+    "Hot dog"
+   ]
+  },
+  "Sushi": {
+   "vi": "Sushi",
+   "emoji": "🍣",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "sushi",
+     "r": "/ˈsuː.ʃi/"
+    },
+    "ja": {
+     "t": "寿司",
+     "r": "sushi"
+    },
+    "ko": {
+     "t": "초밥",
+     "r": "chobap"
+    },
+    "zh": {
+     "t": "寿司",
+     "r": "shòusī"
+    },
+    "fr": {
+     "t": "le sushi"
+    },
+    "de": {
+     "t": "das Sushi"
+    },
+    "es": {
+     "t": "el sushi"
+    }
+   },
+   "example": {
+    "en": "Sushi is a famous Japanese dish.",
+    "vi": "Sushi là món ăn nổi tiếng của Nhật Bản."
+   },
+   "similar": [
+    "Pho"
+   ]
+  },
+  "Pho": {
+   "vi": "Phở",
+   "emoji": "🍜",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "pho",
+     "r": "/fɜː/"
+    },
+    "ja": {
+     "t": "フォー",
+     "r": "fō"
+    },
+    "ko": {
+     "t": "쌀국수",
+     "r": "ssalguksu"
+    },
+    "zh": {
+     "t": "越南河粉",
+     "r": "Yuènán héfěn"
+    },
+    "fr": {
+     "t": "le phở"
+    },
+    "de": {
+     "t": "die Pho-Suppe"
+    },
+    "es": {
+     "t": "el pho"
+    }
+   },
+   "example": {
+    "en": "Pho is a famous Vietnamese dish.",
+    "vi": "Phở là món ăn nổi tiếng của Việt Nam."
+   },
+   "similar": [
+    "Sushi"
+   ]
+  },
+  "Cheeseburger": {
+   "vi": "Bánh kẹp phô mai",
+   "emoji": "🍔",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "cheeseburger",
+     "r": "/ˈtʃiːzˌbɜː.ɡər/"
+    },
+    "ja": {
+     "t": "チーズバーガー",
+     "r": "chīzubāgā"
+    },
+    "ko": {
+     "t": "치즈버거",
+     "r": "chijeubeogeo"
+    },
+    "zh": {
+     "t": "芝士汉堡",
+     "r": "zhīshì hànbǎo"
+    },
+    "fr": {
+     "t": "le cheeseburger"
+    },
+    "de": {
+     "t": "der Cheeseburger"
+    },
+    "es": {
+     "t": "la hamburguesa con queso"
+    }
+   },
+   "example": {
+    "en": "He ordered a cheeseburger and fries.",
+    "vi": "Anh ấy gọi một bánh kẹp phô mai và khoai tây chiên."
+   },
+   "similar": [
+    "Hot dog",
+    "Pizza"
+   ]
+  },
+  "Hot dog": {
+   "vi": "Bánh mì xúc xích",
+   "emoji": "🌭",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "hot dog",
+     "r": "/ˈhɒt dɒɡ/"
+    },
+    "ja": {
+     "t": "ホットドッグ",
+     "r": "hottodoggu"
+    },
+    "ko": {
+     "t": "핫도그",
+     "r": "hatdogeu"
+    },
+    "zh": {
+     "t": "热狗",
+     "r": "règǒu"
+    },
+    "fr": {
+     "t": "le hot-dog"
+    },
+    "de": {
+     "t": "der Hotdog"
+    },
+    "es": {
+     "t": "el perrito caliente"
+    }
+   },
+   "example": {
+    "en": "We bought hot dogs at the stadium.",
+    "vi": "Chúng tôi mua bánh mì xúc xích ở sân vận động."
+   },
+   "similar": [
+    "Cheeseburger",
+    "Pizza"
+   ]
+  },
+  "Gelato": {
+   "vi": "Kem Ý",
+   "emoji": "🍨",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "gelato",
+     "r": "/dʒəˈlɑː.təʊ/"
+    },
+    "ja": {
+     "t": "ジェラート",
+     "r": "jerāto"
+    },
+    "ko": {
+     "t": "젤라토",
+     "r": "jellato"
+    },
+    "zh": {
+     "t": "意式冰淇淋",
+     "r": "yìshì bīngqílín"
+    },
+    "fr": {
+     "t": "la glace italienne"
+    },
+    "de": {
+     "t": "das italienische Eis"
+    },
+    "es": {
+     "t": "el helado italiano"
+    }
+   },
+   "example": {
+    "en": "Strawberry gelato is my favourite.",
+    "vi": "Kem Ý vị dâu là món tôi thích nhất."
+   },
+   "similar": [
+    "Cake"
+   ]
+  },
+  "Fruit": {
+   "vi": "Trái cây",
+   "emoji": "🍎",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "fruit",
+     "r": "/fruːt/"
+    },
+    "ja": {
+     "t": "果物",
+     "r": "kudamono"
+    },
+    "ko": {
+     "t": "과일",
+     "r": "gwail"
+    },
+    "zh": {
+     "t": "水果",
+     "r": "shuǐguǒ"
+    },
+    "fr": {
+     "t": "le fruit"
+    },
+    "de": {
+     "t": "das Obst"
+    },
+    "es": {
+     "t": "la fruta"
+    }
+   },
+   "example": {
+    "en": "Eat more fruit every day.",
+    "vi": "Hãy ăn nhiều trái cây hơn mỗi ngày."
+   },
+   "similar": [
+    "Vegetable",
+    "Juice"
+   ]
+  },
+  "Vegetable": {
+   "vi": "Rau củ",
+   "emoji": "🥦",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "vegetable",
+     "r": "/ˈvedʒ.tə.bəl/"
+    },
+    "ja": {
+     "t": "野菜",
+     "r": "yasai"
+    },
+    "ko": {
+     "t": "채소",
+     "r": "chaeso"
+    },
+    "zh": {
+     "t": "蔬菜",
+     "r": "shūcài"
+    },
+    "fr": {
+     "t": "le légume"
+    },
+    "de": {
+     "t": "das Gemüse"
+    },
+    "es": {
+     "t": "la verdura"
+    }
+   },
+   "example": {
+    "en": "Vegetables are good for your health.",
+    "vi": "Rau củ tốt cho sức khỏe."
+   },
+   "similar": [
+    "Fruit"
+   ]
+  },
+  "Juice": {
+   "vi": "Nước ép",
+   "emoji": "🧃",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "juice",
+     "r": "/dʒuːs/"
+    },
+    "ja": {
+     "t": "ジュース",
+     "r": "jūsu"
+    },
+    "ko": {
+     "t": "주스",
+     "r": "juseu"
+    },
+    "zh": {
+     "t": "果汁",
+     "r": "guǒzhī"
+    },
+    "fr": {
+     "t": "le jus"
+    },
+    "de": {
+     "t": "der Saft"
+    },
+    "es": {
+     "t": "el zumo"
+    }
+   },
+   "example": {
+    "en": "I drink orange juice.",
+    "vi": "Tôi uống nước cam ép."
+   },
+   "similar": [
+    "Fruit",
+    "Cola"
+   ]
+  },
+  "Cola": {
+   "vi": "Nước cola",
+   "emoji": "🥤",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "cola",
+     "r": "/ˈkəʊ.lə/"
+    },
+    "ja": {
+     "t": "コーラ",
+     "r": "kōra"
+    },
+    "ko": {
+     "t": "콜라",
+     "r": "kolla"
+    },
+    "zh": {
+     "t": "可乐",
+     "r": "kělè"
+    },
+    "fr": {
+     "t": "le coca"
+    },
+    "de": {
+     "t": "die Cola"
+    },
+    "es": {
+     "t": "la cola"
+    }
+   },
+   "example": {
+    "en": "He drinks a can of cola.",
+    "vi": "Anh ấy uống một lon cola."
+   },
+   "similar": [
+    "Juice",
+    "Coffee"
+   ]
+  },
+  "Coffee": {
+   "vi": "Cà phê",
+   "emoji": "☕",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "coffee",
+     "r": "/ˈkɒf.i/"
+    },
+    "ja": {
+     "t": "コーヒー",
+     "r": "kōhī"
+    },
+    "ko": {
+     "t": "커피",
+     "r": "keopi"
+    },
+    "zh": {
+     "t": "咖啡",
+     "r": "kāfēi"
+    },
+    "fr": {
+     "t": "le café"
+    },
+    "de": {
+     "t": "der Kaffee"
+    },
+    "es": {
+     "t": "el café"
+    }
+   },
+   "example": {
+    "en": "Vietnamese coffee is very strong.",
+    "vi": "Cà phê Việt Nam rất đậm."
+   },
+   "similar": [
+    "Cup",
+    "Juice"
+   ]
+  },
+  "Chair": {
+   "vi": "Cái ghế",
+   "emoji": "🪑",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "chair",
+     "r": "/tʃeər/"
+    },
+    "ja": {
+     "t": "椅子",
+     "r": "isu"
+    },
+    "ko": {
+     "t": "의자",
+     "r": "uija"
+    },
+    "zh": {
+     "t": "椅子",
+     "r": "yǐzi"
+    },
+    "fr": {
+     "t": "la chaise"
+    },
+    "de": {
+     "t": "der Stuhl"
+    },
+    "es": {
+     "t": "la silla"
+    }
+   },
+   "example": {
+    "en": "Please sit on this chair.",
+    "vi": "Mời bạn ngồi ghế này."
+   },
+   "similar": [
+    "Couch",
+    "Bench",
+    "Desk"
+   ]
+  },
+  "Couch": {
+   "vi": "Ghế sofa",
+   "emoji": "🛋️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "couch",
+     "r": "/kaʊtʃ/"
+    },
+    "ja": {
+     "t": "ソファー",
+     "r": "sofā"
+    },
+    "ko": {
+     "t": "소파",
+     "r": "sopa"
+    },
+    "zh": {
+     "t": "沙发",
+     "r": "shāfā"
+    },
+    "fr": {
+     "t": "le canapé"
+    },
+    "de": {
+     "t": "das Sofa"
+    },
+    "es": {
+     "t": "el sofá"
+    }
+   },
+   "example": {
+    "en": "The cat is sleeping on the couch.",
+    "vi": "Con mèo đang ngủ trên ghế sofa."
+   },
+   "similar": [
+    "Loveseat",
+    "Cushion",
+    "Chair"
+   ]
+  },
+  "Loveseat": {
+   "vi": "Ghế sofa đôi",
+   "emoji": "🛋️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "loveseat",
+     "r": "/ˈlʌv.siːt/"
+    },
+    "ja": {
+     "t": "二人掛けソファー",
+     "r": "nininkake sofā"
+    },
+    "ko": {
+     "t": "2인용 소파",
+     "r": "iinyong sopa"
+    },
+    "zh": {
+     "t": "双人沙发",
+     "r": "shuāngrén shāfā"
+    },
+    "fr": {
+     "t": "le canapé deux places"
+    },
+    "de": {
+     "t": "das Zweisitzersofa"
+    },
+    "es": {
+     "t": "el sofá de dos plazas"
+    }
+   },
+   "example": {
+    "en": "There is a small loveseat by the window.",
+    "vi": "Có một ghế sofa đôi nhỏ cạnh cửa sổ."
+   },
+   "similar": [
+    "Couch",
+    "Cushion"
+   ]
+  },
+  "Desk": {
+   "vi": "Bàn làm việc",
+   "emoji": "🗄️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "desk",
+     "r": "/desk/"
+    },
+    "ja": {
+     "t": "机",
+     "r": "tsukue"
+    },
+    "ko": {
+     "t": "책상",
+     "r": "chaeksang"
+    },
+    "zh": {
+     "t": "书桌",
+     "r": "shūzhuō"
+    },
+    "fr": {
+     "t": "le bureau"
+    },
+    "de": {
+     "t": "der Schreibtisch"
+    },
+    "es": {
+     "t": "el escritorio"
+    }
+   },
+   "example": {
+    "en": "My laptop is on the desk.",
+    "vi": "Máy tính của tôi ở trên bàn."
+   },
+   "similar": [
+    "Chair",
+    "Shelf",
+    "Drawer"
+   ]
+  },
+  "Bench": {
+   "vi": "Ghế dài",
+   "emoji": "🪑",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "bench",
+     "r": "/bentʃ/"
+    },
+    "ja": {
+     "t": "ベンチ",
+     "r": "benchi"
+    },
+    "ko": {
+     "t": "벤치",
+     "r": "benchi"
+    },
+    "zh": {
+     "t": "长椅",
+     "r": "chángyǐ"
+    },
+    "fr": {
+     "t": "le banc"
+    },
+    "de": {
+     "t": "die Bank"
+    },
+    "es": {
+     "t": "el banco"
+    }
+   },
+   "example": {
+    "en": "We sat on a bench in the park.",
+    "vi": "Chúng tôi ngồi trên ghế dài trong công viên."
+   },
+   "similar": [
+    "Chair",
+    "Couch"
+   ]
+  },
+  "Bunk bed": {
+   "vi": "Giường tầng",
+   "emoji": "🛏️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "bunk bed",
+     "r": "/ˈbʌŋk bed/"
+    },
+    "ja": {
+     "t": "二段ベッド",
+     "r": "nidan beddo"
+    },
+    "ko": {
+     "t": "2층 침대",
+     "r": "icheung chimdae"
+    },
+    "zh": {
+     "t": "双层床",
+     "r": "shuāngcéngchuáng"
+    },
+    "fr": {
+     "t": "le lit superposé"
+    },
+    "de": {
+     "t": "das Etagenbett"
+    },
+    "es": {
+     "t": "la litera"
+    }
+   },
+   "example": {
+    "en": "My brother sleeps on the top bunk bed.",
+    "vi": "Em trai tôi ngủ tầng trên của giường tầng."
+   },
+   "similar": [
+    "Pillow"
+   ]
+  },
+  "Cushion": {
+   "vi": "Gối tựa",
+   "emoji": "🛋️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "cushion",
+     "r": "/ˈkʊʃ.ən/"
+    },
+    "ja": {
+     "t": "クッション",
+     "r": "kusshon"
+    },
+    "ko": {
+     "t": "쿠션",
+     "r": "kusyeon"
+    },
+    "zh": {
+     "t": "靠垫",
+     "r": "kàodiàn"
+    },
+    "fr": {
+     "t": "le coussin"
+    },
+    "de": {
+     "t": "das Kissen"
+    },
+    "es": {
+     "t": "el cojín"
+    }
+   },
+   "example": {
+    "en": "Put the cushion on the sofa.",
+    "vi": "Đặt gối tựa lên ghế sofa."
+   },
+   "similar": [
+    "Pillow",
+    "Couch"
+   ]
+  },
+  "Pillow": {
+   "vi": "Cái gối",
+   "emoji": "🛏️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "pillow",
+     "r": "/ˈpɪl.əʊ/"
+    },
+    "ja": {
+     "t": "枕",
+     "r": "makura"
+    },
+    "ko": {
+     "t": "베개",
+     "r": "begae"
+    },
+    "zh": {
+     "t": "枕头",
+     "r": "zhěntou"
+    },
+    "fr": {
+     "t": "l'oreiller"
+    },
+    "de": {
+     "t": "das Kopfkissen"
+    },
+    "es": {
+     "t": "la almohada"
+    }
+   },
+   "example": {
+    "en": "I need a soft pillow.",
+    "vi": "Tôi cần một cái gối mềm."
+   },
+   "similar": [
+    "Cushion",
+    "Bunk bed"
+   ]
+  },
+  "Curtain": {
+   "vi": "Rèm cửa",
+   "emoji": "🪟",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "curtain",
+     "r": "/ˈkɜː.tən/"
+    },
+    "ja": {
+     "t": "カーテン",
+     "r": "kāten"
+    },
+    "ko": {
+     "t": "커튼",
+     "r": "keoteun"
+    },
+    "zh": {
+     "t": "窗帘",
+     "r": "chuānglián"
+    },
+    "fr": {
+     "t": "le rideau"
+    },
+    "de": {
+     "t": "der Vorhang"
+    },
+    "es": {
+     "t": "la cortina"
+    }
+   },
+   "example": {
+    "en": "Please close the curtains.",
+    "vi": "Làm ơn kéo rèm cửa lại."
+   },
+   "similar": [
+    "Lampshade"
+   ]
+  },
+  "Cabinetry": {
+   "vi": "Cái tủ",
+   "emoji": "🗄️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "cabinet",
+     "r": "/ˈkæb.ɪ.nət/"
+    },
+    "ja": {
+     "t": "戸棚",
+     "r": "todana"
+    },
+    "ko": {
+     "t": "수납장",
+     "r": "sunapjang"
+    },
+    "zh": {
+     "t": "柜子",
+     "r": "guìzi"
+    },
+    "fr": {
+     "t": "le placard"
+    },
+    "de": {
+     "t": "der Schrank"
+    },
+    "es": {
+     "t": "el armario"
+    }
+   },
+   "example": {
+    "en": "The plates are in the cabinet.",
+    "vi": "Đĩa để ở trong tủ."
+   },
+   "similar": [
+    "Drawer",
+    "Shelf"
+   ]
+  },
+  "Drawer": {
+   "vi": "Ngăn kéo",
+   "emoji": "🗃️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "drawer",
+     "r": "/drɔːr/"
+    },
+    "ja": {
+     "t": "引き出し",
+     "r": "hikidashi"
+    },
+    "ko": {
+     "t": "서랍",
+     "r": "seorap"
+    },
+    "zh": {
+     "t": "抽屉",
+     "r": "chōuti"
+    },
+    "fr": {
+     "t": "le tiroir"
+    },
+    "de": {
+     "t": "die Schublade"
+    },
+    "es": {
+     "t": "el cajón"
+    }
+   },
+   "example": {
+    "en": "My keys are in the drawer.",
+    "vi": "Chìa khóa của tôi ở trong ngăn kéo."
+   },
+   "similar": [
+    "Cabinetry",
+    "Desk"
+   ]
+  },
+  "Shelf": {
+   "vi": "Cái kệ",
+   "emoji": "📚",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "shelf",
+     "r": "/ʃelf/"
+    },
+    "ja": {
+     "t": "棚",
+     "r": "tana"
+    },
+    "ko": {
+     "t": "선반",
+     "r": "seonban"
+    },
+    "zh": {
+     "t": "架子",
+     "r": "jiàzi"
+    },
+    "fr": {
+     "t": "l'étagère"
+    },
+    "de": {
+     "t": "das Regal"
+    },
+    "es": {
+     "t": "la estantería"
+    }
+   },
+   "example": {
+    "en": "The books are on the shelf.",
+    "vi": "Sách ở trên kệ."
+   },
+   "similar": [
+    "Cabinetry",
+    "Drawer"
+   ]
+  },
+  "Lampshade": {
+   "vi": "Chụp đèn",
+   "emoji": "💡",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "lampshade",
+     "r": "/ˈlæmp.ʃeɪd/"
+    },
+    "ja": {
+     "t": "ランプシェード",
+     "r": "ranpushēdo"
+    },
+    "ko": {
+     "t": "전등갓",
+     "r": "jeondeunggat"
+    },
+    "zh": {
+     "t": "灯罩",
+     "r": "dēngzhào"
+    },
+    "fr": {
+     "t": "l'abat-jour"
+    },
+    "de": {
+     "t": "der Lampenschirm"
+    },
+    "es": {
+     "t": "la pantalla de lámpara"
+    }
+   },
+   "example": {
+    "en": "The lampshade is made of paper.",
+    "vi": "Chụp đèn làm bằng giấy."
+   },
+   "similar": [
+    "Curtain"
+   ]
+  },
+  "Flowerpot": {
+   "vi": "Chậu hoa",
+   "emoji": "🪴",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "flowerpot",
+     "r": "/ˈflaʊ.ə.pɒt/"
+    },
+    "ja": {
+     "t": "植木鉢",
+     "r": "uekibachi"
+    },
+    "ko": {
+     "t": "화분",
+     "r": "hwabun"
+    },
+    "zh": {
+     "t": "花盆",
+     "r": "huāpén"
+    },
+    "fr": {
+     "t": "le pot de fleurs"
+    },
+    "de": {
+     "t": "der Blumentopf"
+    },
+    "es": {
+     "t": "la maceta"
+    }
+   },
+   "example": {
+    "en": "She put the flowerpot on the balcony.",
+    "vi": "Cô ấy đặt chậu hoa ngoài ban công."
+   },
+   "similar": [
+    "Plant",
+    "Flower"
+   ]
+  },
+  "Clock": {
+   "vi": "Đồng hồ",
+   "emoji": "🕰️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "clock",
+     "r": "/klɒk/"
+    },
+    "ja": {
+     "t": "時計",
+     "r": "tokei"
+    },
+    "ko": {
+     "t": "시계",
+     "r": "sigye"
+    },
+    "zh": {
+     "t": "钟",
+     "r": "zhōng"
+    },
+    "fr": {
+     "t": "l'horloge"
+    },
+    "de": {
+     "t": "die Uhr"
+    },
+    "es": {
+     "t": "el reloj"
+    }
+   },
+   "example": {
+    "en": "The clock on the wall is slow.",
+    "vi": "Đồng hồ trên tường chạy chậm."
+   },
+   "similar": [
+    "Shelf"
+   ]
+  },
+  "Whiteboard": {
+   "vi": "Bảng trắng",
+   "emoji": "📋",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "whiteboard",
+     "r": "/ˈwaɪt.bɔːd/"
+    },
+    "ja": {
+     "t": "ホワイトボード",
+     "r": "howaitobōdo"
+    },
+    "ko": {
+     "t": "화이트보드",
+     "r": "hwaiteubodeu"
+    },
+    "zh": {
+     "t": "白板",
+     "r": "báibǎn"
+    },
+    "fr": {
+     "t": "le tableau blanc"
+    },
+    "de": {
+     "t": "das Whiteboard"
+    },
+    "es": {
+     "t": "la pizarra blanca"
+    }
+   },
+   "example": {
+    "en": "The teacher writes on the whiteboard.",
+    "vi": "Cô giáo viết lên bảng trắng."
+   },
+   "similar": [
+    "Blackboard"
+   ]
+  },
+  "Blackboard": {
+   "vi": "Bảng đen",
+   "emoji": "🧑‍🏫",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "blackboard",
+     "r": "/ˈblæk.bɔːd/"
+    },
+    "ja": {
+     "t": "黒板",
+     "r": "kokuban"
+    },
+    "ko": {
+     "t": "칠판",
+     "r": "chilpan"
+    },
+    "zh": {
+     "t": "黑板",
+     "r": "hēibǎn"
+    },
+    "fr": {
+     "t": "le tableau noir"
+    },
+    "de": {
+     "t": "die Tafel"
+    },
+    "es": {
+     "t": "la pizarra"
+    }
+   },
+   "example": {
+    "en": "Please clean the blackboard.",
+    "vi": "Làm ơn lau bảng đen."
+   },
+   "similar": [
+    "Whiteboard"
+   ]
+  },
+  "Paper": {
+   "vi": "Tờ giấy",
+   "emoji": "📄",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "paper",
+     "r": "/ˈpeɪ.pər/"
+    },
+    "ja": {
+     "t": "紙",
+     "r": "kami"
+    },
+    "ko": {
+     "t": "종이",
+     "r": "jongi"
+    },
+    "zh": {
+     "t": "纸",
+     "r": "zhǐ"
+    },
+    "fr": {
+     "t": "le papier"
+    },
+    "de": {
+     "t": "das Papier"
+    },
+    "es": {
+     "t": "el papel"
+    }
+   },
+   "example": {
+    "en": "Write your name on the paper.",
+    "vi": "Viết tên bạn lên tờ giấy."
+   },
+   "similar": [
+    "Newspaper",
+    "Poster"
+   ]
+  },
+  "Newspaper": {
+   "vi": "Tờ báo",
+   "emoji": "📰",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "newspaper",
+     "r": "/ˈnjuːzˌpeɪ.pər/"
+    },
+    "ja": {
+     "t": "新聞",
+     "r": "shinbun"
+    },
+    "ko": {
+     "t": "신문",
+     "r": "sinmun"
+    },
+    "zh": {
+     "t": "报纸",
+     "r": "bàozhǐ"
+    },
+    "fr": {
+     "t": "le journal"
+    },
+    "de": {
+     "t": "die Zeitung"
+    },
+    "es": {
+     "t": "el periódico"
+    }
+   },
+   "example": {
+    "en": "My father reads the newspaper every morning.",
+    "vi": "Bố tôi đọc báo mỗi sáng."
+   },
+   "similar": [
+    "Paper",
+    "Comics"
+   ]
+  },
+  "Comics": {
+   "vi": "Truyện tranh",
+   "emoji": "💬",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "comics",
+     "r": "/ˈkɒm.ɪks/"
+    },
+    "ja": {
+     "t": "漫画",
+     "r": "manga"
+    },
+    "ko": {
+     "t": "만화",
+     "r": "manhwa"
+    },
+    "zh": {
+     "t": "漫画",
+     "r": "mànhuà"
+    },
+    "fr": {
+     "t": "la bande dessinée"
+    },
+    "de": {
+     "t": "der Comic"
+    },
+    "es": {
+     "t": "el cómic"
+    }
+   },
+   "example": {
+    "en": "He likes reading comics.",
+    "vi": "Cậu ấy thích đọc truyện tranh."
+   },
+   "similar": [
+    "Newspaper",
+    "Poster"
+   ]
+  },
+  "Poster": {
+   "vi": "Áp phích",
+   "emoji": "🖼️",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "poster",
+     "r": "/ˈpəʊ.stər/"
+    },
+    "ja": {
+     "t": "ポスター",
+     "r": "posutā"
+    },
+    "ko": {
+     "t": "포스터",
+     "r": "poseuteo"
+    },
+    "zh": {
+     "t": "海报",
+     "r": "hǎibào"
+    },
+    "fr": {
+     "t": "l'affiche"
+    },
+    "de": {
+     "t": "das Poster"
+    },
+    "es": {
+     "t": "el póster"
+    }
+   },
+   "example": {
+    "en": "There is a movie poster on the wall.",
+    "vi": "Có một tấm áp phích phim trên tường."
+   },
+   "similar": [
+    "Paper",
+    "Comics"
+   ]
+  },
+  "Mortarboard": {
+   "vi": "Mũ tốt nghiệp",
+   "emoji": "🎓",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "mortarboard",
+     "r": "/ˈmɔː.tə.bɔːd/"
+    },
+    "ja": {
+     "t": "角帽",
+     "r": "kakubō"
+    },
+    "ko": {
+     "t": "학사모",
+     "r": "haksamo"
+    },
+    "zh": {
+     "t": "学位帽",
+     "r": "xuéwèimào"
+    },
+    "fr": {
+     "t": "la toque universitaire"
+    },
+    "de": {
+     "t": "der Doktorhut"
+    },
+    "es": {
+     "t": "el birrete"
+    }
+   },
+   "example": {
+    "en": "Students throw their mortarboards after graduation.",
+    "vi": "Sinh viên tung mũ tốt nghiệp sau buổi lễ."
+   },
+   "similar": [
+    "Hat",
+    "Cap"
+   ]
+  },
+  "Computer": {
+   "vi": "Máy tính",
+   "emoji": "💻",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "computer",
+     "r": "/kəmˈpjuː.tər/"
+    },
+    "ja": {
+     "t": "コンピューター",
+     "r": "konpyūtā"
+    },
+    "ko": {
+     "t": "컴퓨터",
+     "r": "keompyuteo"
+    },
+    "zh": {
+     "t": "电脑",
+     "r": "diànnǎo"
+    },
+    "fr": {
+     "t": "l'ordinateur"
+    },
+    "de": {
+     "t": "der Computer"
+    },
+    "es": {
+     "t": "el ordenador"
+    }
+   },
+   "example": {
+    "en": "I use the computer to do my homework.",
+    "vi": "Tôi dùng máy tính để làm bài tập."
+   },
+   "similar": [
+    "Mobile phone",
+    "Television"
+   ]
+  },
+  "Mobile phone": {
+   "vi": "Điện thoại di động",
+   "emoji": "📱",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "mobile phone",
+     "r": "/ˌməʊ.baɪl ˈfəʊn/"
+    },
+    "ja": {
+     "t": "携帯電話",
+     "r": "keitai denwa"
+    },
+    "ko": {
+     "t": "휴대폰",
+     "r": "hyudaepon"
+    },
+    "zh": {
+     "t": "手机",
+     "r": "shǒujī"
+    },
+    "fr": {
+     "t": "le téléphone portable"
+    },
+    "de": {
+     "t": "das Handy"
+    },
+    "es": {
+     "t": "el teléfono móvil"
+    }
+   },
+   "example": {
+    "en": "My mobile phone is ringing.",
+    "vi": "Điện thoại của tôi đang đổ chuông."
+   },
+   "similar": [
+    "Computer",
+    "Television"
+   ]
+  },
+  "Television": {
+   "vi": "Ti vi",
+   "emoji": "📺",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "television",
+     "r": "/ˈtel.ɪ.vɪʒ.ən/"
+    },
+    "ja": {
+     "t": "テレビ",
+     "r": "terebi"
+    },
+    "ko": {
+     "t": "텔레비전",
+     "r": "tellebijeon"
+    },
+    "zh": {
+     "t": "电视",
+     "r": "diànshì"
+    },
+    "fr": {
+     "t": "la télévision"
+    },
+    "de": {
+     "t": "der Fernseher"
+    },
+    "es": {
+     "t": "la televisión"
+    }
+   },
+   "example": {
+    "en": "We watch television after dinner.",
+    "vi": "Chúng tôi xem ti vi sau bữa tối."
+   },
+   "similar": [
+    "Computer",
+    "Subwoofer"
+   ]
+  },
+  "Subwoofer": {
+   "vi": "Loa siêu trầm",
+   "emoji": "🔊",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "subwoofer",
+     "r": "/ˈsʌbˌwʊf.ər/"
+    },
+    "ja": {
+     "t": "サブウーファー",
+     "r": "sabuūfā"
+    },
+    "ko": {
+     "t": "서브우퍼",
+     "r": "seobeuupeo"
+    },
+    "zh": {
+     "t": "低音炮",
+     "r": "dīyīnpào"
+    },
+    "fr": {
+     "t": "le caisson de basses"
+    },
+    "de": {
+     "t": "der Subwoofer"
+    },
+    "es": {
+     "t": "el subwoofer"
+    }
+   },
+   "example": {
+    "en": "The subwoofer plays deep bass sounds.",
+    "vi": "Loa siêu trầm phát ra tiếng bass sâu."
+   },
+   "similar": [
+    "Television"
+   ]
+  },
+  "Sunglasses": {
+   "vi": "Kính râm",
+   "emoji": "🕶️",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "sunglasses",
+     "r": "/ˈsʌŋˌɡlɑː.sɪz/"
+    },
+    "ja": {
+     "t": "サングラス",
+     "r": "sangurasu"
+    },
+    "ko": {
+     "t": "선글라스",
+     "r": "seongeullaseu"
+    },
+    "zh": {
+     "t": "太阳镜",
+     "r": "tàiyángjìng"
+    },
+    "fr": {
+     "t": "les lunettes de soleil"
+    },
+    "de": {
+     "t": "die Sonnenbrille"
+    },
+    "es": {
+     "t": "las gafas de sol"
+    }
+   },
+   "example": {
+    "en": "Wear sunglasses on sunny days.",
+    "vi": "Hãy đeo kính râm vào những ngày nắng."
+   },
+   "similar": [
+    "Glasses",
+    "Hat"
+   ]
+  },
+  "Glasses": {
+   "vi": "Kính mắt",
+   "emoji": "👓",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "glasses",
+     "r": "/ˈɡlɑː.sɪz/"
+    },
+    "ja": {
+     "t": "眼鏡",
+     "r": "megane"
+    },
+    "ko": {
+     "t": "안경",
+     "r": "angyeong"
+    },
+    "zh": {
+     "t": "眼镜",
+     "r": "yǎnjìng"
+    },
+    "fr": {
+     "t": "les lunettes"
+    },
+    "de": {
+     "t": "die Brille"
+    },
+    "es": {
+     "t": "las gafas"
+    }
+   },
+   "example": {
+    "en": "I can't read without my glasses.",
+    "vi": "Tôi không đọc được nếu không đeo kính."
+   },
+   "similar": [
+    "Sunglasses"
+   ]
+  },
+  "Tie": {
+   "vi": "Cà vạt",
+   "emoji": "👔",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "tie",
+     "r": "/taɪ/"
+    },
+    "ja": {
+     "t": "ネクタイ",
+     "r": "nekutai"
+    },
+    "ko": {
+     "t": "넥타이",
+     "r": "nektai"
+    },
+    "zh": {
+     "t": "领带",
+     "r": "lǐngdài"
+    },
+    "fr": {
+     "t": "la cravate"
+    },
+    "de": {
+     "t": "die Krawatte"
+    },
+    "es": {
+     "t": "la corbata"
+    }
+   },
+   "example": {
+    "en": "He wears a tie to work.",
+    "vi": "Anh ấy đeo cà vạt đi làm."
+   },
+   "similar": [
+    "Jacket"
+   ]
+  },
+  "Hat": {
+   "vi": "Cái mũ",
+   "emoji": "👒",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "hat",
+     "r": "/hæt/"
+    },
+    "ja": {
+     "t": "帽子",
+     "r": "bōshi"
+    },
+    "ko": {
+     "t": "모자",
+     "r": "moja"
+    },
+    "zh": {
+     "t": "帽子",
+     "r": "màozi"
+    },
+    "fr": {
+     "t": "le chapeau"
+    },
+    "de": {
+     "t": "der Hut"
+    },
+    "es": {
+     "t": "el sombrero"
+    }
+   },
+   "example": {
+    "en": "She is wearing a big hat.",
+    "vi": "Cô ấy đội một cái mũ rộng vành."
+   },
+   "similar": [
+    "Cap",
+    "Helmet"
+   ]
+  },
+  "Cap": {
+   "vi": "Mũ lưỡi trai",
+   "emoji": "🧢",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "cap",
+     "r": "/kæp/"
+    },
+    "ja": {
+     "t": "キャップ",
+     "r": "kyappu"
+    },
+    "ko": {
+     "t": "야구 모자",
+     "r": "yagu moja"
+    },
+    "zh": {
+     "t": "鸭舌帽",
+     "r": "yāshémào"
+    },
+    "fr": {
+     "t": "la casquette"
+    },
+    "de": {
+     "t": "die Kappe"
+    },
+    "es": {
+     "t": "la gorra"
+    }
+   },
+   "example": {
+    "en": "My cap protects me from the sun.",
+    "vi": "Mũ lưỡi trai che nắng cho tôi."
+   },
+   "similar": [
+    "Hat",
+    "Helmet"
+   ]
+  },
+  "Scarf": {
+   "vi": "Khăn quàng cổ",
+   "emoji": "🧣",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "scarf",
+     "r": "/skɑːf/"
+    },
+    "ja": {
+     "t": "マフラー",
+     "r": "mafurā"
+    },
+    "ko": {
+     "t": "목도리",
+     "r": "mokdori"
+    },
+    "zh": {
+     "t": "围巾",
+     "r": "wéijīn"
+    },
+    "fr": {
+     "t": "l'écharpe"
+    },
+    "de": {
+     "t": "der Schal"
+    },
+    "es": {
+     "t": "la bufanda"
+    }
+   },
+   "example": {
+    "en": "It's cold, so wear a scarf.",
+    "vi": "Trời lạnh, hãy quàng khăn vào."
+   },
+   "similar": [
+    "Jacket"
+   ]
+  },
+  "Jacket": {
+   "vi": "Áo khoác",
+   "emoji": "🧥",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "jacket",
+     "r": "/ˈdʒæk.ɪt/"
+    },
+    "ja": {
+     "t": "ジャケット",
+     "r": "jaketto"
+    },
+    "ko": {
+     "t": "재킷",
+     "r": "jaekit"
+    },
+    "zh": {
+     "t": "夹克",
+     "r": "jiákè"
+    },
+    "fr": {
+     "t": "la veste"
+    },
+    "de": {
+     "t": "die Jacke"
+    },
+    "es": {
+     "t": "la chaqueta"
+    }
+   },
+   "example": {
+    "en": "Take your jacket, it's windy.",
+    "vi": "Mang áo khoác theo, trời đang gió."
+   },
+   "similar": [
+    "Scarf",
+    "Tie"
+   ]
+  },
+  "Jeans": {
+   "vi": "Quần bò",
+   "emoji": "👖",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "jeans",
+     "r": "/dʒiːnz/"
+    },
+    "ja": {
+     "t": "ジーンズ",
+     "r": "jīnzu"
+    },
+    "ko": {
+     "t": "청바지",
+     "r": "cheongbaji"
+    },
+    "zh": {
+     "t": "牛仔裤",
+     "r": "niúzǎikù"
+    },
+    "fr": {
+     "t": "le jean"
+    },
+    "de": {
+     "t": "die Jeans"
+    },
+    "es": {
+     "t": "los vaqueros"
+    }
+   },
+   "example": {
+    "en": "These jeans are too long.",
+    "vi": "Chiếc quần bò này dài quá."
+   },
+   "similar": [
+    "Shorts"
+   ]
+  },
+  "Shorts": {
+   "vi": "Quần đùi",
+   "emoji": "🩳",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "shorts",
+     "r": "/ʃɔːts/"
+    },
+    "ja": {
+     "t": "短パン",
+     "r": "tanpan"
+    },
+    "ko": {
+     "t": "반바지",
+     "r": "banbaji"
+    },
+    "zh": {
+     "t": "短裤",
+     "r": "duǎnkù"
+    },
+    "fr": {
+     "t": "le short"
+    },
+    "de": {
+     "t": "die kurze Hose"
+    },
+    "es": {
+     "t": "los pantalones cortos"
+    }
+   },
+   "example": {
+    "en": "I wear shorts in summer.",
+    "vi": "Tôi mặc quần đùi vào mùa hè."
+   },
+   "similar": [
+    "Jeans"
+   ]
+  },
+  "Dress": {
+   "vi": "Váy liền",
+   "emoji": "👗",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "dress",
+     "r": "/dres/"
+    },
+    "ja": {
+     "t": "ワンピース",
+     "r": "wanpīsu"
+    },
+    "ko": {
+     "t": "원피스",
+     "r": "wonpiseu"
+    },
+    "zh": {
+     "t": "连衣裙",
+     "r": "liányīqún"
+    },
+    "fr": {
+     "t": "la robe"
+    },
+    "de": {
+     "t": "das Kleid"
+    },
+    "es": {
+     "t": "el vestido"
+    }
+   },
+   "example": {
+    "en": "She bought a red dress.",
+    "vi": "Cô ấy mua một chiếc váy đỏ."
+   },
+   "similar": [
+    "Handbag"
+   ]
+  },
+  "Shoe": {
+   "vi": "Chiếc giày",
+   "emoji": "👞",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "shoe",
+     "r": "/ʃuː/"
+    },
+    "ja": {
+     "t": "靴",
+     "r": "kutsu"
+    },
+    "ko": {
+     "t": "신발",
+     "r": "sinbal"
+    },
+    "zh": {
+     "t": "鞋",
+     "r": "xié"
+    },
+    "fr": {
+     "t": "la chaussure"
+    },
+    "de": {
+     "t": "der Schuh"
+    },
+    "es": {
+     "t": "el zapato"
+    }
+   },
+   "example": {
+    "en": "Take off your shoes, please.",
+    "vi": "Làm ơn cởi giày ra."
+   },
+   "similar": [
+    "Sneakers"
+   ]
+  },
+  "Sneakers": {
+   "vi": "Giày thể thao",
+   "emoji": "👟",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "sneakers",
+     "r": "/ˈsniː.kəz/"
+    },
+    "ja": {
+     "t": "スニーカー",
+     "r": "sunīkā"
+    },
+    "ko": {
+     "t": "운동화",
+     "r": "undonghwa"
+    },
+    "zh": {
+     "t": "运动鞋",
+     "r": "yùndòngxié"
+    },
+    "fr": {
+     "t": "les baskets"
+    },
+    "de": {
+     "t": "die Turnschuhe"
+    },
+    "es": {
+     "t": "las zapatillas"
+    }
+   },
+   "example": {
+    "en": "I run in my new sneakers.",
+    "vi": "Tôi chạy bộ bằng đôi giày thể thao mới."
+   },
+   "similar": [
+    "Shoe"
+   ]
+  },
+  "Handbag": {
+   "vi": "Túi xách",
+   "emoji": "👜",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "handbag",
+     "r": "/ˈhænd.bæɡ/"
+    },
+    "ja": {
+     "t": "ハンドバッグ",
+     "r": "handobaggu"
+    },
+    "ko": {
+     "t": "핸드백",
+     "r": "haendeubaek"
+    },
+    "zh": {
+     "t": "手提包",
+     "r": "shǒutíbāo"
+    },
+    "fr": {
+     "t": "le sac à main"
+    },
+    "de": {
+     "t": "die Handtasche"
+    },
+    "es": {
+     "t": "el bolso"
+    }
+   },
+   "example": {
+    "en": "Her phone is in her handbag.",
+    "vi": "Điện thoại của cô ấy ở trong túi xách."
+   },
+   "similar": [
+    "Bag"
+   ]
+  },
+  "Bag": {
+   "vi": "Cái túi",
+   "emoji": "🛍️",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "bag",
+     "r": "/bæɡ/"
+    },
+    "ja": {
+     "t": "かばん",
+     "r": "kaban"
+    },
+    "ko": {
+     "t": "가방",
+     "r": "gabang"
+    },
+    "zh": {
+     "t": "包",
+     "r": "bāo"
+    },
+    "fr": {
+     "t": "le sac"
+    },
+    "de": {
+     "t": "die Tasche"
+    },
+    "es": {
+     "t": "la bolsa"
+    }
+   },
+   "example": {
+    "en": "Put your books in your bag.",
+    "vi": "Cất sách vào túi của bạn."
+   },
+   "similar": [
+    "Handbag"
+   ]
+  },
+  "Necklace": {
+   "vi": "Vòng cổ",
+   "emoji": "📿",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "necklace",
+     "r": "/ˈnek.ləs/"
+    },
+    "ja": {
+     "t": "ネックレス",
+     "r": "nekkuresu"
+    },
+    "ko": {
+     "t": "목걸이",
+     "r": "mokgeori"
+    },
+    "zh": {
+     "t": "项链",
+     "r": "xiàngliàn"
+    },
+    "fr": {
+     "t": "le collier"
+    },
+    "de": {
+     "t": "die Halskette"
+    },
+    "es": {
+     "t": "el collar"
+    }
+   },
+   "example": {
+    "en": "This necklace was a gift from my mother.",
+    "vi": "Chiếc vòng cổ này là quà của mẹ tôi."
+   },
+   "similar": [
+    "Ring"
+   ]
+  },
+  "Ring": {
+   "vi": "Chiếc nhẫn",
+   "emoji": "💍",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "ring",
+     "r": "/rɪŋ/"
+    },
+    "ja": {
+     "t": "指輪",
+     "r": "yubiwa"
+    },
+    "ko": {
+     "t": "반지",
+     "r": "banji"
+    },
+    "zh": {
+     "t": "戒指",
+     "r": "jièzhi"
+    },
+    "fr": {
+     "t": "la bague"
+    },
+    "de": {
+     "t": "der Ring"
+    },
+    "es": {
+     "t": "el anillo"
+    }
+   },
+   "example": {
+    "en": "He gave her a ring.",
+    "vi": "Anh ấy tặng cô ấy một chiếc nhẫn."
+   },
+   "similar": [
+    "Necklace"
+   ]
+  },
+  "Helmet": {
+   "vi": "Mũ bảo hiểm",
+   "emoji": "⛑️",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "helmet",
+     "r": "/ˈhel.mət/"
+    },
+    "ja": {
+     "t": "ヘルメット",
+     "r": "herumetto"
+    },
+    "ko": {
+     "t": "헬멧",
+     "r": "helmet"
+    },
+    "zh": {
+     "t": "头盔",
+     "r": "tóukuī"
+    },
+    "fr": {
+     "t": "le casque"
+    },
+    "de": {
+     "t": "der Helm"
+    },
+    "es": {
+     "t": "el casco"
+    }
+   },
+   "example": {
+    "en": "Always wear a helmet on a motorbike.",
+    "vi": "Luôn đội mũ bảo hiểm khi đi xe máy."
+   },
+   "similar": [
+    "Hat",
+    "Cap",
+    "Motorcycle"
+   ]
+  },
+  "Umbrella": {
+   "vi": "Cái ô",
+   "emoji": "☂️",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "umbrella",
+     "r": "/ʌmˈbrel.ə/"
+    },
+    "ja": {
+     "t": "傘",
+     "r": "kasa"
+    },
+    "ko": {
+     "t": "우산",
+     "r": "usan"
+    },
+    "zh": {
+     "t": "雨伞",
+     "r": "yǔsǎn"
+    },
+    "fr": {
+     "t": "le parapluie"
+    },
+    "de": {
+     "t": "der Regenschirm"
+    },
+    "es": {
+     "t": "el paraguas"
+    }
+   },
+   "example": {
+    "en": "Take an umbrella, it might rain.",
+    "vi": "Mang theo ô, trời có thể mưa."
+   },
+   "similar": [
+    "Hat"
+   ]
+  },
+  "Bird": {
+   "vi": "Con chim",
+   "emoji": "🐦",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "bird",
+     "r": "/bɜːd/"
+    },
+    "ja": {
+     "t": "鳥",
+     "r": "tori"
+    },
+    "ko": {
+     "t": "새",
+     "r": "sae"
+    },
+    "zh": {
+     "t": "鸟",
+     "r": "niǎo"
+    },
+    "fr": {
+     "t": "l'oiseau"
+    },
+    "de": {
+     "t": "der Vogel"
+    },
+    "es": {
+     "t": "el pájaro"
+    }
+   },
+   "example": {
+    "en": "A bird is singing in the tree.",
+    "vi": "Một con chim đang hót trên cây."
+   },
+   "similar": [
+    "Duck",
+    "Penguin"
+   ]
+  },
+  "Cat": {
+   "vi": "Con mèo",
+   "emoji": "🐈",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "cat",
+     "r": "/kæt/"
+    },
+    "ja": {
+     "t": "猫",
+     "r": "neko"
+    },
+    "ko": {
+     "t": "고양이",
+     "r": "goyangi"
+    },
+    "zh": {
+     "t": "猫",
+     "r": "māo"
+    },
+    "fr": {
+     "t": "le chat"
+    },
+    "de": {
+     "t": "die Katze"
+    },
+    "es": {
+     "t": "el gato"
+    }
+   },
+   "example": {
+    "en": "My cat likes to sleep in the sun.",
+    "vi": "Con mèo của tôi thích ngủ dưới nắng."
+   },
+   "similar": [
+    "Dog"
+   ]
+  },
+  "Dog": {
+   "vi": "Con chó",
+   "emoji": "🐕",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "dog",
+     "r": "/dɒɡ/"
+    },
+    "ja": {
+     "t": "犬",
+     "r": "inu"
+    },
+    "ko": {
+     "t": "개",
+     "r": "gae"
+    },
+    "zh": {
+     "t": "狗",
+     "r": "gǒu"
+    },
+    "fr": {
+     "t": "le chien"
+    },
+    "de": {
+     "t": "der Hund"
+    },
+    "es": {
+     "t": "el perro"
+    }
+   },
+   "example": {
+    "en": "I walk my dog every evening.",
+    "vi": "Tối nào tôi cũng dắt chó đi dạo."
+   },
+   "similar": [
+    "Cat"
+   ]
+  },
+  "Horse": {
+   "vi": "Con ngựa",
+   "emoji": "🐎",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "horse",
+     "r": "/hɔːs/"
+    },
+    "ja": {
+     "t": "馬",
+     "r": "uma"
+    },
+    "ko": {
+     "t": "말",
+     "r": "mal"
+    },
+    "zh": {
+     "t": "马",
+     "r": "mǎ"
+    },
+    "fr": {
+     "t": "le cheval"
+    },
+    "de": {
+     "t": "das Pferd"
+    },
+    "es": {
+     "t": "el caballo"
+    }
+   },
+   "example": {
+    "en": "The horse runs very fast.",
+    "vi": "Con ngựa chạy rất nhanh."
+   },
+   "similar": [
+    "Cattle"
+   ]
+  },
+  "Duck": {
+   "vi": "Con vịt",
+   "emoji": "🦆",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "duck",
+     "r": "/dʌk/"
+    },
+    "ja": {
+     "t": "アヒル",
+     "r": "ahiru"
+    },
+    "ko": {
+     "t": "오리",
+     "r": "ori"
+    },
+    "zh": {
+     "t": "鸭子",
+     "r": "yāzi"
+    },
+    "fr": {
+     "t": "le canard"
+    },
+    "de": {
+     "t": "die Ente"
+    },
+    "es": {
+     "t": "el pato"
+    }
+   },
+   "example": {
+    "en": "The ducks are swimming in the pond.",
+    "vi": "Đàn vịt đang bơi trong ao."
+   },
+   "similar": [
+    "Bird"
+   ]
+  },
+  "Butterfly": {
+   "vi": "Con bướm",
+   "emoji": "🦋",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "butterfly",
+     "r": "/ˈbʌt.ə.flaɪ/"
+    },
+    "ja": {
+     "t": "蝶",
+     "r": "chō"
+    },
+    "ko": {
+     "t": "나비",
+     "r": "nabi"
+    },
+    "zh": {
+     "t": "蝴蝶",
+     "r": "húdié"
+    },
+    "fr": {
+     "t": "le papillon"
+    },
+    "de": {
+     "t": "der Schmetterling"
+    },
+    "es": {
+     "t": "la mariposa"
+    }
+   },
+   "example": {
+    "en": "A butterfly landed on the flower.",
+    "vi": "Một con bướm đậu trên bông hoa."
+   },
+   "similar": [
+    "Insect"
+   ]
+  },
+  "Insect": {
+   "vi": "Côn trùng",
+   "emoji": "🐞",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "insect",
+     "r": "/ˈɪn.sekt/"
+    },
+    "ja": {
+     "t": "昆虫",
+     "r": "konchū"
+    },
+    "ko": {
+     "t": "곤충",
+     "r": "gonchung"
+    },
+    "zh": {
+     "t": "昆虫",
+     "r": "kūnchóng"
+    },
+    "fr": {
+     "t": "l'insecte"
+    },
+    "de": {
+     "t": "das Insekt"
+    },
+    "es": {
+     "t": "el insecto"
+    }
+   },
+   "example": {
+    "en": "An ant is a small insect.",
+    "vi": "Kiến là một loài côn trùng nhỏ."
+   },
+   "similar": [
+    "Butterfly"
+   ]
+  },
+  "Turtle": {
+   "vi": "Con rùa",
+   "emoji": "🐢",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "turtle",
+     "r": "/ˈtɜː.təl/"
+    },
+    "ja": {
+     "t": "亀",
+     "r": "kame"
+    },
+    "ko": {
+     "t": "거북이",
+     "r": "geobugi"
+    },
+    "zh": {
+     "t": "乌龟",
+     "r": "wūguī"
+    },
+    "fr": {
+     "t": "la tortue"
+    },
+    "de": {
+     "t": "die Schildkröte"
+    },
+    "es": {
+     "t": "la tortuga"
+    }
+   },
+   "example": {
+    "en": "The turtle moves slowly.",
+    "vi": "Con rùa di chuyển chậm chạp."
+   },
+   "similar": [
+    "Duck"
+   ]
+  },
+  "Penguin": {
+   "vi": "Chim cánh cụt",
+   "emoji": "🐧",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "penguin",
+     "r": "/ˈpeŋ.ɡwɪn/"
+    },
+    "ja": {
+     "t": "ペンギン",
+     "r": "pengin"
+    },
+    "ko": {
+     "t": "펭귄",
+     "r": "penggwin"
+    },
+    "zh": {
+     "t": "企鹅",
+     "r": "qǐ'é"
+    },
+    "fr": {
+     "t": "le manchot"
+    },
+    "de": {
+     "t": "der Pinguin"
+    },
+    "es": {
+     "t": "el pingüino"
+    }
+   },
+   "example": {
+    "en": "Penguins cannot fly.",
+    "vi": "Chim cánh cụt không biết bay."
+   },
+   "similar": [
+    "Bird"
+   ]
+  },
+  "Cattle": {
+   "vi": "Con bò",
+   "emoji": "🐄",
+   "topic": "animal",
+   "terms": {
+    "en": {
+     "t": "cow",
+     "r": "/kaʊ/"
+    },
+    "ja": {
+     "t": "牛",
+     "r": "ushi"
+    },
+    "ko": {
+     "t": "소",
+     "r": "so"
+    },
+    "zh": {
+     "t": "牛",
+     "r": "niú"
+    },
+    "fr": {
+     "t": "la vache"
+    },
+    "de": {
+     "t": "die Kuh"
+    },
+    "es": {
+     "t": "la vaca"
+    }
+   },
+   "example": {
+    "en": "The cow is eating grass.",
+    "vi": "Con bò đang ăn cỏ."
+   },
+   "similar": [
+    "Horse"
+   ]
+  },
+  "Plant": {
+   "vi": "Cây cảnh",
+   "emoji": "🪴",
+   "topic": "nature",
+   "terms": {
+    "en": {
+     "t": "plant",
+     "r": "/plɑːnt/"
+    },
+    "ja": {
+     "t": "植物",
+     "r": "shokubutsu"
+    },
+    "ko": {
+     "t": "식물",
+     "r": "sikmul"
+    },
+    "zh": {
+     "t": "植物",
+     "r": "zhíwù"
+    },
+    "fr": {
+     "t": "la plante"
+    },
+    "de": {
+     "t": "die Pflanze"
+    },
+    "es": {
+     "t": "la planta"
+    }
+   },
+   "example": {
+    "en": "Water the plant twice a week.",
+    "vi": "Tưới cây hai lần một tuần."
+   },
+   "similar": [
+    "Flowerpot",
+    "Flower",
+    "Twig"
+   ]
+  },
+  "Flower": {
+   "vi": "Bông hoa",
+   "emoji": "🌸",
+   "topic": "nature",
+   "terms": {
+    "en": {
+     "t": "flower",
+     "r": "/flaʊər/"
+    },
+    "ja": {
+     "t": "花",
+     "r": "hana"
+    },
+    "ko": {
+     "t": "꽃",
+     "r": "kkot"
+    },
+    "zh": {
+     "t": "花",
+     "r": "huā"
+    },
+    "fr": {
+     "t": "la fleur"
+    },
+    "de": {
+     "t": "die Blume"
+    },
+    "es": {
+     "t": "la flor"
+    }
+   },
+   "example": {
+    "en": "This flower smells sweet.",
+    "vi": "Bông hoa này có mùi thơm dịu."
+   },
+   "similar": [
+    "Petal",
+    "Plant"
+   ]
+  },
+  "Petal": {
+   "vi": "Cánh hoa",
+   "emoji": "🌺",
+   "topic": "nature",
+   "terms": {
+    "en": {
+     "t": "petal",
+     "r": "/ˈpet.əl/"
+    },
+    "ja": {
+     "t": "花びら",
+     "r": "hanabira"
+    },
+    "ko": {
+     "t": "꽃잎",
+     "r": "kkonnip"
+    },
+    "zh": {
+     "t": "花瓣",
+     "r": "huābàn"
+    },
+    "fr": {
+     "t": "le pétale"
+    },
+    "de": {
+     "t": "das Blütenblatt"
+    },
+    "es": {
+     "t": "el pétalo"
+    }
+   },
+   "example": {
+    "en": "The rose has red petals.",
+    "vi": "Hoa hồng có cánh màu đỏ."
+   },
+   "similar": [
+    "Flower"
+   ]
+  },
+  "Twig": {
+   "vi": "Cành cây nhỏ",
+   "emoji": "🌿",
+   "topic": "nature",
+   "terms": {
+    "en": {
+     "t": "twig",
+     "r": "/twɪɡ/"
+    },
+    "ja": {
+     "t": "小枝",
+     "r": "koeda"
+    },
+    "ko": {
+     "t": "잔가지",
+     "r": "jangaji"
+    },
+    "zh": {
+     "t": "小树枝",
+     "r": "xiǎo shùzhī"
+    },
+    "fr": {
+     "t": "la brindille"
+    },
+    "de": {
+     "t": "der Zweig"
+    },
+    "es": {
+     "t": "la ramita"
+    }
+   },
+   "example": {
+    "en": "The bird built a nest with twigs.",
+    "vi": "Con chim làm tổ bằng những cành cây nhỏ."
+   },
+   "similar": [
+    "Plant"
+   ]
+  },
+  "Rock": {
+   "vi": "Hòn đá",
+   "emoji": "🪨",
+   "topic": "nature",
+   "terms": {
+    "en": {
+     "t": "rock",
+     "r": "/rɒk/"
+    },
+    "ja": {
+     "t": "岩",
+     "r": "iwa"
+    },
+    "ko": {
+     "t": "바위",
+     "r": "bawi"
+    },
+    "zh": {
+     "t": "岩石",
+     "r": "yánshí"
+    },
+    "fr": {
+     "t": "le rocher"
+    },
+    "de": {
+     "t": "der Felsen"
+    },
+    "es": {
+     "t": "la roca"
+    }
+   },
+   "example": {
+    "en": "He sat on a big rock.",
+    "vi": "Anh ấy ngồi trên một tảng đá lớn."
+   },
+   "similar": [
+    "Sand",
+    "Shell"
+   ]
+  },
+  "Shell": {
+   "vi": "Vỏ sò",
+   "emoji": "🐚",
+   "topic": "nature",
+   "terms": {
+    "en": {
+     "t": "shell",
+     "r": "/ʃel/"
+    },
+    "ja": {
+     "t": "貝殻",
+     "r": "kaigara"
+    },
+    "ko": {
+     "t": "조개껍데기",
+     "r": "jogaekkeopdegi"
+    },
+    "zh": {
+     "t": "贝壳",
+     "r": "bèiké"
+    },
+    "fr": {
+     "t": "le coquillage"
+    },
+    "de": {
+     "t": "die Muschel"
+    },
+    "es": {
+     "t": "la concha"
+    }
+   },
+   "example": {
+    "en": "We collected shells on the beach.",
+    "vi": "Chúng tôi nhặt vỏ sò trên bãi biển."
+   },
+   "similar": [
+    "Sand",
+    "Rock"
+   ]
+  },
+  "Sand": {
+   "vi": "Cát",
+   "emoji": "🏖️",
+   "topic": "nature",
+   "terms": {
+    "en": {
+     "t": "sand",
+     "r": "/sænd/"
+    },
+    "ja": {
+     "t": "砂",
+     "r": "suna"
+    },
+    "ko": {
+     "t": "모래",
+     "r": "morae"
+    },
+    "zh": {
+     "t": "沙子",
+     "r": "shāzi"
+    },
+    "fr": {
+     "t": "le sable"
+    },
+    "de": {
+     "t": "der Sand"
+    },
+    "es": {
+     "t": "la arena"
+    }
+   },
+   "example": {
+    "en": "The children are playing in the sand.",
+    "vi": "Bọn trẻ đang chơi cát."
+   },
+   "similar": [
+    "Shell",
+    "Rock"
+   ]
+  },
+  "Bicycle": {
+   "vi": "Xe đạp",
+   "emoji": "🚲",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "bicycle",
+     "r": "/ˈbaɪ.sɪ.kəl/"
+    },
+    "ja": {
+     "t": "自転車",
+     "r": "jitensha"
+    },
+    "ko": {
+     "t": "자전거",
+     "r": "jajeongeo"
+    },
+    "zh": {
+     "t": "自行车",
+     "r": "zìxíngchē"
+    },
+    "fr": {
+     "t": "le vélo"
+    },
+    "de": {
+     "t": "das Fahrrad"
+    },
+    "es": {
+     "t": "la bicicleta"
+    }
+   },
+   "example": {
+    "en": "I ride my bicycle to school.",
+    "vi": "Tôi đạp xe đến trường."
+   },
+   "similar": [
+    "Motorcycle",
+    "Tire"
+   ]
+  },
+  "Motorcycle": {
+   "vi": "Xe máy",
+   "emoji": "🏍️",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "motorcycle",
+     "r": "/ˈməʊ.təˌsaɪ.kəl/"
+    },
+    "ja": {
+     "t": "バイク",
+     "r": "baiku"
+    },
+    "ko": {
+     "t": "오토바이",
+     "r": "otobai"
+    },
+    "zh": {
+     "t": "摩托车",
+     "r": "mótuōchē"
+    },
+    "fr": {
+     "t": "la moto"
+    },
+    "de": {
+     "t": "das Motorrad"
+    },
+    "es": {
+     "t": "la moto"
+    }
+   },
+   "example": {
+    "en": "Many people in Vietnam ride motorcycles.",
+    "vi": "Nhiều người ở Việt Nam đi xe máy."
+   },
+   "similar": [
+    "Bicycle",
+    "Helmet"
+   ]
+  },
+  "Car": {
+   "vi": "Ô tô",
+   "emoji": "🚗",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "car",
+     "r": "/kɑːr/"
+    },
+    "ja": {
+     "t": "車",
+     "r": "kuruma"
+    },
+    "ko": {
+     "t": "자동차",
+     "r": "jadongcha"
+    },
+    "zh": {
+     "t": "汽车",
+     "r": "qìchē"
+    },
+    "fr": {
+     "t": "la voiture"
+    },
+    "de": {
+     "t": "das Auto"
+    },
+    "es": {
+     "t": "el coche"
+    }
+   },
+   "example": {
+    "en": "My father drives a car to work.",
+    "vi": "Bố tôi lái ô tô đi làm."
+   },
+   "similar": [
+    "Van",
+    "Bus"
+   ]
+  },
+  "Bus": {
+   "vi": "Xe buýt",
+   "emoji": "🚌",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "bus",
+     "r": "/bʌs/"
+    },
+    "ja": {
+     "t": "バス",
+     "r": "basu"
+    },
+    "ko": {
+     "t": "버스",
+     "r": "beoseu"
+    },
+    "zh": {
+     "t": "公共汽车",
+     "r": "gōnggòng qìchē"
+    },
+    "fr": {
+     "t": "le bus"
+    },
+    "de": {
+     "t": "der Bus"
+    },
+    "es": {
+     "t": "el autobús"
+    }
+   },
+   "example": {
+    "en": "I take the bus to school.",
+    "vi": "Tôi đi xe buýt đến trường."
+   },
+   "similar": [
+    "Car",
+    "Van",
+    "Train"
+   ]
+  },
+  "Train": {
+   "vi": "Tàu hỏa",
+   "emoji": "🚆",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "train",
+     "r": "/treɪn/"
+    },
+    "ja": {
+     "t": "電車",
+     "r": "densha"
+    },
+    "ko": {
+     "t": "기차",
+     "r": "gicha"
+    },
+    "zh": {
+     "t": "火车",
+     "r": "huǒchē"
+    },
+    "fr": {
+     "t": "le train"
+    },
+    "de": {
+     "t": "der Zug"
+    },
+    "es": {
+     "t": "el tren"
+    }
+   },
+   "example": {
+    "en": "The train leaves at eight o'clock.",
+    "vi": "Tàu chạy lúc tám giờ."
+   },
+   "similar": [
+    "Bus"
+   ]
+  },
+  "Van": {
+   "vi": "Xe tải nhỏ",
+   "emoji": "🚐",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "van",
+     "r": "/væn/"
+    },
+    "ja": {
+     "t": "バン",
+     "r": "ban"
+    },
+    "ko": {
+     "t": "승합차",
+     "r": "seunghapcha"
+    },
+    "zh": {
+     "t": "面包车",
+     "r": "miànbāochē"
+    },
+    "fr": {
+     "t": "la camionnette"
+    },
+    "de": {
+     "t": "der Transporter"
+    },
+    "es": {
+     "t": "la furgoneta"
+    }
+   },
+   "example": {
+    "en": "They moved the furniture in a van.",
+    "vi": "Họ chở đồ đạc bằng xe tải nhỏ."
+   },
+   "similar": [
+    "Car",
+    "Bus"
+   ]
+  },
+  "Airplane": {
+   "vi": "Máy bay",
+   "emoji": "✈️",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "airplane",
+     "r": "/ˈeə.pleɪn/"
+    },
+    "ja": {
+     "t": "飛行機",
+     "r": "hikōki"
+    },
+    "ko": {
+     "t": "비행기",
+     "r": "bihaenggi"
+    },
+    "zh": {
+     "t": "飞机",
+     "r": "fēijī"
+    },
+    "fr": {
+     "t": "l'avion"
+    },
+    "de": {
+     "t": "das Flugzeug"
+    },
+    "es": {
+     "t": "el avión"
+    }
+   },
+   "example": {
+    "en": "The airplane is flying above the clouds.",
+    "vi": "Máy bay đang bay trên những đám mây."
+   },
+   "similar": [
+    "Boat"
+   ]
+  },
+  "Boat": {
+   "vi": "Con thuyền",
+   "emoji": "⛵",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "boat",
+     "r": "/bəʊt/"
+    },
+    "ja": {
+     "t": "船",
+     "r": "fune"
+    },
+    "ko": {
+     "t": "배",
+     "r": "bae"
+    },
+    "zh": {
+     "t": "船",
+     "r": "chuán"
+    },
+    "fr": {
+     "t": "le bateau"
+    },
+    "de": {
+     "t": "das Boot"
+    },
+    "es": {
+     "t": "el barco"
+    }
+   },
+   "example": {
+    "en": "We crossed the river by boat.",
+    "vi": "Chúng tôi qua sông bằng thuyền."
+   },
+   "similar": [
+    "Airplane"
+   ]
+  },
+  "Tire": {
+   "vi": "Lốp xe",
+   "emoji": "🛞",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "tire",
+     "r": "/taɪər/"
+    },
+    "ja": {
+     "t": "タイヤ",
+     "r": "taiya"
+    },
+    "ko": {
+     "t": "타이어",
+     "r": "taieo"
+    },
+    "zh": {
+     "t": "轮胎",
+     "r": "lúntāi"
+    },
+    "fr": {
+     "t": "le pneu"
+    },
+    "de": {
+     "t": "der Reifen"
+    },
+    "es": {
+     "t": "el neumático"
+    }
+   },
+   "example": {
+    "en": "My bike has a flat tire.",
+    "vi": "Xe đạp của tôi bị xẹp lốp."
+   },
+   "similar": [
+    "Bicycle",
+    "Car"
+   ]
+  },
+  "Skateboard": {
+   "vi": "Ván trượt",
+   "emoji": "🛹",
+   "topic": "vehicle",
+   "terms": {
+    "en": {
+     "t": "skateboard",
+     "r": "/ˈskeɪt.bɔːd/"
+    },
+    "ja": {
+     "t": "スケートボード",
+     "r": "sukētobōdo"
+    },
+    "ko": {
+     "t": "스케이트보드",
+     "r": "seukeiteubodeu"
+    },
+    "zh": {
+     "t": "滑板",
+     "r": "huábǎn"
+    },
+    "fr": {
+     "t": "le skateboard"
+    },
+    "de": {
+     "t": "das Skateboard"
+    },
+    "es": {
+     "t": "el monopatín"
+    }
+   },
+   "example": {
+    "en": "He goes to the park on his skateboard.",
+    "vi": "Cậu ấy đi ván trượt ra công viên."
+   },
+   "similar": [
+    "Bicycle"
+   ]
+  },
+  "Toy": {
+   "vi": "Đồ chơi",
+   "emoji": "🧸",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "toy",
+     "r": "/tɔɪ/"
+    },
+    "ja": {
+     "t": "おもちゃ",
+     "r": "omocha"
+    },
+    "ko": {
+     "t": "장난감",
+     "r": "jangnangam"
+    },
+    "zh": {
+     "t": "玩具",
+     "r": "wánjù"
+    },
+    "fr": {
+     "t": "le jouet"
+    },
+    "de": {
+     "t": "das Spielzeug"
+    },
+    "es": {
+     "t": "el juguete"
+    }
+   },
+   "example": {
+    "en": "The child is playing with a toy.",
+    "vi": "Đứa bé đang chơi đồ chơi."
+   },
+   "similar": [
+    "Balloon"
+   ]
+  },
+  "Balloon": {
+   "vi": "Bóng bay",
+   "emoji": "🎈",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "balloon",
+     "r": "/bəˈluːn/"
+    },
+    "ja": {
+     "t": "風船",
+     "r": "fūsen"
+    },
+    "ko": {
+     "t": "풍선",
+     "r": "pungseon"
+    },
+    "zh": {
+     "t": "气球",
+     "r": "qìqiú"
+    },
+    "fr": {
+     "t": "le ballon"
+    },
+    "de": {
+     "t": "der Luftballon"
+    },
+    "es": {
+     "t": "el globo"
+    }
+   },
+   "example": {
+    "en": "The kids love red balloons.",
+    "vi": "Bọn trẻ thích bóng bay màu đỏ."
+   },
+   "similar": [
+    "Toy"
+   ]
+  },
+  "Piano": {
+   "vi": "Đàn piano",
+   "emoji": "🎹",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "piano",
+     "r": "/piˈæn.əʊ/"
+    },
+    "ja": {
+     "t": "ピアノ",
+     "r": "piano"
+    },
+    "ko": {
+     "t": "피아노",
+     "r": "piano"
+    },
+    "zh": {
+     "t": "钢琴",
+     "r": "gāngqín"
+    },
+    "fr": {
+     "t": "le piano"
+    },
+    "de": {
+     "t": "das Klavier"
+    },
+    "es": {
+     "t": "el piano"
+    }
+   },
+   "example": {
+    "en": "She plays the piano every day.",
+    "vi": "Cô ấy chơi đàn piano mỗi ngày."
+   },
+   "similar": [
+    "Toy"
+   ]
+  },
+  "Money": {
+   "vi": "Tiền",
+   "emoji": "💵",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "money",
+     "r": "/ˈmʌn.i/"
+    },
+    "ja": {
+     "t": "お金",
+     "r": "okane"
+    },
+    "ko": {
+     "t": "돈",
+     "r": "don"
+    },
+    "zh": {
+     "t": "钱",
+     "r": "qián"
+    },
+    "fr": {
+     "t": "l'argent"
+    },
+    "de": {
+     "t": "das Geld"
+    },
+    "es": {
+     "t": "el dinero"
+    }
+   },
+   "example": {
+    "en": "I keep my money in a wallet.",
+    "vi": "Tôi để tiền trong ví."
+   },
+   "similar": [
+    "Paper"
+   ]
+  }
+ }
+}
