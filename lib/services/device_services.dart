@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
+import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
+import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
@@ -18,6 +20,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../data/repository.dart';
 import 'reminders.dart';
 import 'speech.dart';
+import 'translation.dart';
 import 'vision.dart';
 
 /// Camera thật qua gói `camera` (CameraX trên Android).
@@ -63,7 +66,15 @@ class DeviceCamera implements CameraService {
     }
     final desc = _current;
     if (desc == null) throw const CameraFailure(CameraFailureKind.unavailable);
-    final c = CameraController(desc, ResolutionPreset.high, enableAudio: false);
+    final c = CameraController(
+      desc,
+      ResolutionPreset.high,
+      enableAudio: false,
+      // NV21: định dạng khung hình ML Kit đọc được trên Android (quét liên tục).
+      imageFormatGroup: Platform.isAndroid
+          ? ImageFormatGroup.nv21
+          : ImageFormatGroup.bgra8888,
+    );
     try {
       await c.initialize();
       await c.setFlashMode(FlashMode.off);
@@ -86,6 +97,67 @@ class DeviceCamera implements CameraService {
     final c = _controller;
     _controller = null;
     await c?.dispose();
+  }
+
+  @override
+  bool get streaming => _controller?.value.isStreamingImages ?? false;
+
+  @override
+  Future<void> startFrames(void Function(CameraFrame frame) onFrame) async {
+    final c = _controller;
+    if (c == null || c.value.isStreamingImages) return;
+    try {
+      await c.startImageStream((img) {
+        final input = _toInputImage(img, c);
+        if (input != null) onFrame(CameraFrame(input));
+      });
+    } on CameraException catch (e) {
+      throw CameraFailure(CameraFailureKind.error, e.description);
+    }
+  }
+
+  @override
+  Future<void> stopFrames() async {
+    final c = _controller;
+    if (c == null || !c.value.isStreamingImages) return;
+    try {
+      await c.stopImageStream();
+    } on CameraException catch (e) {
+      debugPrint('Không dừng được luồng khung hình: ${e.description}');
+    }
+  }
+
+  static const _deviceRotation = {
+    DeviceOrientation.portraitUp: 0,
+    DeviceOrientation.landscapeLeft: 90,
+    DeviceOrientation.portraitDown: 180,
+    DeviceOrientation.landscapeRight: 270,
+  };
+
+  /// Đổi khung hình NV21 của camera sang InputImage (theo ví dụ của google_mlkit_commons).
+  static InputImage? _toInputImage(CameraImage img, CameraController c) {
+    final sensor = c.description.sensorOrientation;
+    final device = _deviceRotation[c.value.deviceOrientation] ?? 0;
+    final deg = c.description.lensDirection == CameraLensDirection.front
+        ? (sensor + device) % 360
+        : (sensor - device + 360) % 360;
+    final rotation = InputImageRotationValue.fromRawValue(deg);
+    final format = InputImageFormatValue.fromRawValue(img.format.raw as int);
+    if (rotation == null ||
+        format != InputImageFormat.nv21 ||
+        img.planes.length != 1) {
+      return null;
+    }
+    final plane = img.planes.first;
+    return InputImage.fromBytes(
+      bytes: plane.bytes,
+      metadata: InputImageMetadata(
+        size: Size(img.width.toDouble(), img.height.toDouble()),
+        rotation: rotation,
+        format: format!,
+        bytesPerRow: plane.bytesPerRow,
+      ),
+    );
   }
 
   @override
@@ -157,6 +229,12 @@ class MlKitLabeler implements ImageLabelerService {
     final labels = await _labeler.processImage(
       InputImage.fromFilePath(imagePath),
     );
+    return [for (final l in labels) Candidate(l.label, l.confidence)];
+  }
+
+  @override
+  Future<List<Candidate>> labelFrame(CameraFrame frame) async {
+    final labels = await _labeler.processImage(frame.data as InputImage);
     return [for (final l in labels) Candidate(l.label, l.confidence)];
   }
 
@@ -368,7 +446,73 @@ Services deviceServices() => Services(
   share: DeviceShare(),
   tempDir: getTemporaryDirectory,
   reminders: DeviceReminders(),
+  text: MlKitTextReader(),
+  translator: MlKitTranslator(),
 );
+
+/// Đọc chữ Latin bằng ML Kit Text Recognition (mô hình có sẵn trong app, chạy offline).
+class MlKitTextReader implements TextRecognizerService {
+  final _recognizer = TextRecognizer();
+
+  @override
+  Future<String> read(String imagePath) async {
+    final r = await _recognizer.processImage(
+      InputImage.fromFilePath(imagePath),
+    );
+    return [
+      for (final b in r.blocks)
+        for (final l in b.lines) l.text,
+    ].join('\n');
+  }
+
+  @override
+  Future<void> close() => _recognizer.close();
+}
+
+/// Dịch trên máy bằng ML Kit Translation. Gói ngôn ngữ (~30 MB) chỉ tải khi gọi [download].
+class MlKitTranslator implements TranslatorService {
+  final _models = OnDeviceTranslatorModelManager();
+
+  static TranslateLanguage _lang(String code) => switch (code) {
+    'vi' => TranslateLanguage.vietnamese,
+    'en' => TranslateLanguage.english,
+    'ja' => TranslateLanguage.japanese,
+    'ko' => TranslateLanguage.korean,
+    'zh' => TranslateLanguage.chinese,
+    'fr' => TranslateLanguage.french,
+    'de' => TranslateLanguage.german,
+    'es' => TranslateLanguage.spanish,
+    _ => throw ArgumentError.value(code, 'code', 'Ngôn ngữ chưa hỗ trợ dịch'),
+  };
+
+  @override
+  Future<bool> isDownloaded(String lang) =>
+      _models.isModelDownloaded(_lang(lang).bcpCode);
+
+  @override
+  Future<bool> download(String lang, {required bool wifiOnly}) =>
+      _models.downloadModel(_lang(lang).bcpCode, isWifiRequired: wifiOnly);
+
+  @override
+  Future<bool> delete(String lang) => _models.deleteModel(_lang(lang).bcpCode);
+
+  @override
+  Future<String> translate(
+    String text, {
+    required String from,
+    required String to,
+  }) async {
+    final t = OnDeviceTranslator(
+      sourceLanguage: _lang(from),
+      targetLanguage: _lang(to),
+    );
+    try {
+      return await t.translateText(text);
+    } finally {
+      await t.close();
+    }
+  }
+}
 
 /// Nhắc học bằng flutter_local_notifications. Hẹn kiểu inexact (không cần quyền
 /// SCHEDULE_EXACT_ALARM): Android có thể dời thông báo vài phút để tiết kiệm pin.
@@ -388,7 +532,8 @@ class DeviceReminders implements ReminderService {
   Future<void> _init() => _ready ??= _plugin
       .initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          // Icon trắng đơn sắc tạo từ lớp monochrome của icon app (drawable-*/ic_stat_lensvocab.png).
+          android: AndroidInitializationSettings('ic_stat_lensvocab'),
         ),
       )
       .then((_) {});

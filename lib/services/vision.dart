@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/repository.dart';
 import 'reminders.dart';
 import 'speech.dart';
+import 'translation.dart';
 
 /// Lý do camera không mở được.
 enum CameraFailureKind {
@@ -26,6 +27,14 @@ class CameraFailure implements Exception {
 
   @override
   String toString() => 'CameraFailure($kind, $message)';
+}
+
+/// Một khung hình từ camera để quét liên tục (CN 6). [data] là dữ liệu gốc của plugin
+/// (bản thật: `InputImage` của ML Kit), chỉ [ImageLabelerService] tương ứng mới đọc được.
+class CameraFrame {
+  const CameraFrame(this.data);
+
+  final Object data;
 }
 
 /// Camera của máy. Bản thật: [DeviceCamera]; test dùng bản giả.
@@ -52,8 +61,16 @@ abstract interface class CameraService {
   /// Bật/tắt đèn (dạng đèn pin, sáng liên tục khi ngắm).
   Future<void> setTorch(bool on);
 
-  /// Chụp ảnh, trả về đường dẫn file tạm.
+  /// Chụp ảnh, trả về đường dẫn file tạm. Phải dừng [startFrames] trước khi chụp.
   Future<String> takePicture();
+
+  /// Bắt đầu nhận khung hình xem trước (quét liên tục). Không làm gì nếu đang nhận.
+  Future<void> startFrames(void Function(CameraFrame frame) onFrame);
+
+  /// Dừng nhận khung hình. Gọi nhiều lần không sao.
+  Future<void> stopFrames();
+
+  bool get streaming;
 
   /// Khung xem trước, phủ kín chỗ được cấp.
   Widget buildPreview();
@@ -62,6 +79,17 @@ abstract interface class CameraService {
 /// Nhận diện đồ vật trong ảnh, chạy trên máy. Trả về nhãn tiếng Anh kèm độ tin cậy.
 abstract interface class ImageLabelerService {
   Future<List<Candidate>> label(String imagePath);
+
+  /// Nhận diện một khung hình của camera (quét liên tục).
+  Future<List<Candidate>> labelFrame(CameraFrame frame);
+
+  Future<void> close();
+}
+
+/// Đọc chữ trong ảnh (CN 7), chạy trên máy. Chỉ đọc chữ cái Latin (Anh, Pháp, Đức, Tây Ban Nha…).
+abstract interface class TextRecognizerService {
+  /// Toàn bộ chữ đọc được, mỗi dòng một hàng. Chuỗi rỗng nếu không thấy chữ.
+  Future<String> read(String imagePath);
 
   Future<void> close();
 }
@@ -114,6 +142,8 @@ class Services {
     required this.share,
     required this.tempDir,
     required this.reminders,
+    required this.text,
+    required this.translator,
   });
 
   final CameraService camera;
@@ -128,6 +158,8 @@ class Services {
   final Future<Directory> Function() tempDir;
 
   final ReminderService reminders;
+  final TextRecognizerService text;
+  final TranslatorService translator;
 }
 
 class ServicesScope extends InheritedWidget {

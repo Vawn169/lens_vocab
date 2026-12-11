@@ -129,3 +129,44 @@ Tất cả các mục dưới đây **chưa được kiểm tra**. Trong `flutte
    - Chụp đúng một đồ vật trong danh sách. Kết quả đúng: hiện "Săn được: … +10 điểm".
    - Chọn ảnh từ thư viện. Kết quả đúng: **không** được tính điểm.
 9. [ ] Chuỗi ngày học: một ngày chỉ ôn tập, không quét gì. Kết quả đúng: chuỗi ngày vẫn tăng.
+
+## Giai đoạn 6: Quét liên tục, đọc chữ và thống kê (CN 6, 7, 23)
+
+### Chỉ kiểm tra được trên máy thật
+
+- [ ] **Quét liên tục:**
+  - Nhãn có hiện đúng khi rê camera không, và có bị chậm hay giật không.
+  - App xử lý tối đa khoảng 1 khung hình mỗi 0,7 giây. Cần thử xem máy có nóng hoặc tốn pin không.
+  - Cách đổi khung hình camera sang dạng ML Kit đọc được (định dạng NV21 và hướng xoay) **chưa chạy thật lần nào**. Nếu nhãn hiện lung tung trong khi chụp thì đúng, ghi lại để mình sửa.
+  - Bật quét liên tục rồi bấm chụp: ảnh phải chụp được bình thường. App tạm dừng luồng khung hình trước khi chụp.
+  - Thử cả camera trước và camera sau.
+- [ ] **Đọc chữ (ML Kit Text Recognition):** độ chính xác với nhãn và bao bì thật. App chỉ đọc chữ cái Latin; chữ Nhật, Hàn, Trung sẽ không đọc được.
+- [ ] **Gói dịch (ML Kit Translation):**
+  - Dung lượng thật của mỗi gói. App đang ghi "khoảng 30 MB" theo tài liệu của Google, chưa đo.
+  - Gói Tiếng Anh có sẵn trên máy hay phải tải. App luôn kiểm tra cả gói Tiếng Anh vì ML Kit dịch qua tiếng Anh.
+  - Chọn "Chỉ tải khi có Wi-Fi" trong lúc chỉ có 4G: app hiện "Đang tải…" và chờ. Cần xem có chờ mãi không.
+  - **Quan trọng:** app không được tự tải gói khi bấm "Dịch". Kiểm tra bằng cách xem trong màn Dữ liệu ngoại tuyến, sau khi dịch, có gói nào tự xuất hiện không.
+- [ ] **Icon thông báo mới (ic_stat_lensvocab):** trên thanh trạng thái phải hiện đúng hình khung quét có chữ A, không còn là ô trắng.
+- [ ] **Quyền trong file manifest gộp:** từ Giai đoạn 2 đã có sẵn `WAKE_LOCK` và `com.google.android.c2dm.permission.RECEIVE`, do `firebase-iid` đi kèm ML Kit Image Labeling. Cần quyết định giữ hay bỏ, xem báo cáo Giai đoạn 6.
+
+### Việc cần tự thử
+
+1. [ ] **Quét liên tục:**
+   - Ở tab Quét, bấm nút quét liên tục (hình tròn, cạnh nút flash) rồi rê camera qua cốc, ghế, điện thoại. Kết quả đúng: tên và % hiện ngay dưới khung.
+   - Bấm vào tên. Kết quả đúng: mở màn kết quả như khi chụp.
+   - Tắt app rồi mở lại. Kết quả đúng: công tắc vẫn giữ như trước.
+2. [ ] **Chuyển tab khi đang quét liên tục:** đèn báo camera tắt; quay lại tab Quét thì quét tiếp.
+3. [ ] **Đọc chữ:**
+   - Chọn "Đọc chữ" rồi chụp một bao bì tiếng Anh. Kết quả đúng: thấy chữ đọc được và các từ có trong từ điển, ví dụ "apple → Quả táo".
+   - Bấm lưu một từ vào sổ.
+4. [ ] **Dịch khi chưa tải gói:** khi chưa tải gói, app báo "Cần tải gói dịch…" và **không** tự tải. Bật chế độ máy bay: các từ có trong từ điển vẫn hiện.
+5. [ ] **Tải gói dịch:**
+   - Bấm "Quản lý gói dịch", tải gói Tiếng Việt (và Tiếng Anh nếu cần), rồi quay lại bấm "Dịch". Kết quả đúng: có bản dịch.
+   - Bật chế độ máy bay rồi dịch lại. Kết quả đúng: vẫn dịch được.
+6. [ ] **Màn Dữ liệu ngoại tuyến** (Cá nhân → Dữ liệu ngoại tuyến):
+   - Xóa một gói. Kết quả đúng: trạng thái về "Chưa tải".
+   - Dòng "Giọng đọc" vẫn mở được cài đặt giọng đọc như trước.
+7. [ ] **Thống kê** (Cá nhân → Thống kê):
+   - Biểu đồ 7 ngày đúng với những gì đã học. Chạm vào một cột để xem số của ngày đó.
+   - Tỉ lệ đúng và số liệu theo ngôn ngữ đúng sau khi làm vài lượt đố vui hoặc thẻ lật.
+   - Bật chế độ tối: biểu đồ vẫn dễ đọc.

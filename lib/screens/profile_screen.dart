@@ -7,6 +7,8 @@ import '../services/vision.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
 import 'language_screen.dart';
+import 'offline_data_screen.dart';
+import 'stats_screen.dart';
 
 /// Cá nhân và cài đặt.
 class ProfileScreen extends StatelessWidget {
@@ -82,6 +84,19 @@ class ProfileScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
+                  key: const Key('open-stats'),
+                  leading: const Icon(Icons.insights_rounded),
+                  title: const Text('Thống kê'),
+                  subtitle: const Text(
+                    'Số từ học 7 ngày qua, theo ngôn ngữ, tỉ lệ đúng',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const StatsScreen()),
+                  ),
+                ),
+                const Divider(height: 1, indent: 56),
+                ListTile(
                   leading: const Icon(Icons.translate_rounded),
                   title: const Text('Ngôn ngữ học'),
                   subtitle: Text(
@@ -147,14 +162,18 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1, indent: 56),
                 ListTile(
+                  key: const Key('open-offline-data'),
                   leading: const Icon(Icons.download_for_offline_rounded),
                   title: const Text('Dữ liệu ngoại tuyến'),
                   subtitle: const Text(
-                    'Tải giọng đọc cho các ngôn ngữ (đọc được khi không có mạng)',
+                    'Gói dịch (tải, xóa) và giọng đọc cho các ngôn ngữ',
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () =>
-                      ServicesScope.of(context).settings.openTtsSettings(),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const OfflineDataScreen(),
+                    ),
+                  ),
                 ),
                 const Divider(height: 1, indent: 56),
                 ListTile(

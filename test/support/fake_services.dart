@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:lens_vocab/data/repository.dart';
 import 'package:lens_vocab/services/reminders.dart';
 import 'package:lens_vocab/services/speech.dart';
+import 'package:lens_vocab/services/translation.dart';
 import 'package:lens_vocab/services/vision.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,7 +58,36 @@ class FakeCamera implements CameraService {
   Future<void> setTorch(bool on) async => torch = on;
 
   @override
-  Future<String> takePicture() async => '/fake/cam_${++shots}.jpg';
+  Future<String> takePicture() async {
+    if (streaming) {
+      throw StateError('Phải dừng luồng khung hình trước khi chụp');
+    }
+    return '/fake/cam_${++shots}.jpg';
+  }
+
+  void Function(CameraFrame frame)? _onFrame;
+  int frameStarts = 0;
+  int frameStops = 0;
+
+  @override
+  bool get streaming => _onFrame != null;
+
+  @override
+  Future<void> startFrames(void Function(CameraFrame frame) onFrame) async {
+    if (_onFrame != null) return;
+    frameStarts++;
+    _onFrame = onFrame;
+  }
+
+  @override
+  Future<void> stopFrames() async {
+    if (_onFrame == null) return;
+    frameStops++;
+    _onFrame = null;
+  }
+
+  /// Giả lập camera gửi một khung hình (không làm gì nếu chưa bật quét liên tục).
+  void emitFrame([Object data = 'frame']) => _onFrame?.call(CameraFrame(data));
 
   @override
   Widget buildPreview() =>
@@ -86,8 +117,86 @@ class FakeLabeler implements ImageLabelerService {
     return results[(paths.length - 1) % results.length];
   }
 
+  /// Kết quả cho quét liên tục (lặp lại kết quả cuối khi hết).
+  List<List<Candidate>> frameResults = const [
+    [Candidate('cup', 0.81)],
+  ];
+  int frames = 0;
+
+  @override
+  Future<List<Candidate>> labelFrame(CameraFrame frame) async {
+    frames++;
+    return frameResults[(frames - 1).clamp(0, frameResults.length - 1)];
+  }
+
   @override
   Future<void> close() async {}
+}
+
+/// Đọc chữ giả: trả về [text] cho mọi ảnh.
+class FakeTextReader implements TextRecognizerService {
+  FakeTextReader([
+    this.text = 'FRESH MILK\nApple juice 1L\nKeep in a cool place',
+  ]);
+
+  String text;
+  final paths = <String>[];
+
+  @override
+  Future<String> read(String imagePath) async {
+    paths.add(imagePath);
+    return text;
+  }
+
+  @override
+  Future<void> close() async {}
+}
+
+/// Dịch giả: [downloaded] là các gói đã có. Tải xong khi [downloadGate] (nếu có) hoàn tất.
+class FakeTranslator implements TranslatorService {
+  FakeTranslator({Set<String>? downloaded, this.downloadOk = true})
+    : downloaded = downloaded ?? {};
+
+  final Set<String> downloaded;
+  bool downloadOk;
+  Completer<void>? downloadGate;
+  final downloads = <(String, bool)>[];
+  final deletes = <String>[];
+  final translations = <(String, String, String)>[];
+
+  @override
+  Future<bool> isDownloaded(String lang) async => downloaded.contains(lang);
+
+  @override
+  Future<bool> download(String lang, {required bool wifiOnly}) async {
+    downloads.add((lang, wifiOnly));
+    await downloadGate?.future;
+    if (downloadOk) downloaded.add(lang);
+    return downloadOk;
+  }
+
+  @override
+  Future<bool> delete(String lang) async {
+    deletes.add(lang);
+    return downloaded.remove(lang);
+  }
+
+  @override
+  Future<String> translate(
+    String text, {
+    required String from,
+    required String to,
+  }) async {
+    for (final c in requiredModels(from, to)) {
+      if (!downloaded.contains(c)) {
+        throw StateError(
+          'Gói $c chưa tải: plugin thật sẽ tự tải, app không được gọi',
+        );
+      }
+    }
+    translations.add((text, from, to));
+    return '[$from→$to] $text';
+  }
 }
 
 class FakeGallery implements GalleryService {
@@ -226,6 +335,8 @@ Services fakeServices({
   FakeShare? share,
   Directory? tempDir,
   FakeReminders? reminders,
+  FakeTextReader? text,
+  FakeTranslator? translator,
 }) => Services(
   camera: camera ?? FakeCamera(),
   labeler: labeler ?? FakeLabeler(),
@@ -236,4 +347,6 @@ Services fakeServices({
   share: share ?? FakeShare(),
   tempDir: () async => tempDir ?? Directory.systemTemp,
   reminders: reminders ?? FakeReminders(),
+  text: text ?? FakeTextReader(),
+  translator: translator ?? FakeTranslator(),
 );

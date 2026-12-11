@@ -387,6 +387,8 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).last,
     );
+    await t.ensureVisible(find.byKey(const Key('clear-all')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('clear-all')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('confirm-clear-all')));

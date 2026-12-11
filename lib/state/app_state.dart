@@ -30,6 +30,7 @@ abstract final class SettingKeys {
   static const darkMode = 'dark_mode';
   static const autoSpeak = 'auto_speak';
   static const reminder = 'reminder'; // "HH:mm", không có = tắt nhắc
+  static const liveScan = 'continuous_scan';
 }
 
 /// Trạng thái chung của app. Đọc từ [Repository] khi mở app; mọi thay đổi
@@ -59,6 +60,7 @@ class AppState extends ChangeNotifier {
   bool _darkMode = false;
   bool _autoSpeak = true;
   TimeOfDay? _reminder;
+  bool _liveScan = false;
   List<SavedWord> _saved = [];
   List<ScanRecord> _scans = [];
   List<ReviewRecord> _reviews = [];
@@ -69,6 +71,9 @@ class AppState extends ChangeNotifier {
   bool get darkMode => _darkMode;
   bool get autoSpeak => _autoSpeak;
   TimeOfDay? get reminder => _reminder;
+
+  /// CN 6: chế độ quét liên tục (rê camera là hiện nhãn).
+  bool get liveScan => _liveScan;
 
   /// Từ đã lưu, cũ nhất trước.
   List<SavedWord> get saved => List.unmodifiable(_saved);
@@ -96,6 +101,7 @@ class AppState extends ChangeNotifier {
     _darkMode = s[SettingKeys.darkMode] == '1';
     _autoSpeak = s[SettingKeys.autoSpeak] != '0';
     _reminder = parseTime(s[SettingKeys.reminder]);
+    _liveScan = s[SettingKeys.liveScan] == '1';
     _saved = [
       for (final r in await repo.loadWords())
         SavedWord(dict.lookup(r.label), r),
@@ -308,6 +314,12 @@ class AppState extends ChangeNotifier {
     _persist(() => repo.setSetting(SettingKeys.autoSpeak, v ? '1' : '0'));
   }
 
+  void setLiveScan(bool v) {
+    _liveScan = v;
+    notifyListeners();
+    _persist(() => repo.setSetting(SettingKeys.liveScan, v ? '1' : '0'));
+  }
+
   void setDarkMode(bool v) {
     _darkMode = v;
     notifyListeners();
@@ -333,6 +345,7 @@ class AppState extends ChangeNotifier {
     _darkMode = false;
     _autoSpeak = true;
     _reminder = null;
+    _liveScan = false;
     _saved = [];
     _scans = [];
     _reviews = [];
