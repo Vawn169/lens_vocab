@@ -5,6 +5,7 @@ import '../data/language.dart';
 import '../data/word.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import 'speak_screen.dart';
 
 /// Chi tiết một từ trong sổ: đủ mọi ngôn ngữ (cả ngôn ngữ chưa chọn).
 class WordDetailScreen extends StatelessWidget {
@@ -64,7 +65,25 @@ class WordDetailScreen extends StatelessWidget {
                         style: TextStyle(fontWeight: FontWeight.w700, color: state.langs.contains(l.code) ? Brand.ink : Colors.black45),
                       ),
                       subtitle: Text([l.name, ?t.reading].join(' · ')),
-                      trailing: IconButton(onPressed: () => comingSoon(context, 'Phát âm'), icon: const Icon(Icons.volume_up_rounded), color: Brand.teal),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            key: Key('practice-${l.code}'),
+                            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => SpeakScreen(word: word, lang: l.code))),
+                            icon: const Icon(Icons.mic_none_rounded),
+                            color: Brand.blue,
+                            tooltip: 'Luyện nói ${l.name}',
+                          ),
+                          IconButton(
+                            key: Key('speak-${l.code}'),
+                            onPressed: () => speakText(context, t.text, l.code),
+                            icon: const Icon(Icons.volume_up_rounded),
+                            color: Brand.teal,
+                            tooltip: 'Nghe ${l.name}',
+                          ),
+                        ],
+                      ),
                     ),
               ],
             ),

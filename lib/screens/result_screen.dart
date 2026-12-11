@@ -10,6 +10,7 @@ import '../data/repository.dart';
 import '../data/word.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import 'speak_screen.dart';
 
 /// Kết quả nhận diện: tên đồ vật bằng tiếng Việt và các ngôn ngữ đã chọn (kèm phiên âm),
 /// câu ví dụ, và chọn lại tên khi máy đoán sai.
@@ -45,6 +46,23 @@ class _ResultScreenState extends State<ResultScreen> {
   /// Từ đã bấm Lưu trong lần mở này: bấm lại không tăng số lần gặp nữa.
   final _savedHere = <String>{};
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _autoSpeak());
+  }
+
+  /// CN 10: "Tự động đọc" — đọc tên theo ngôn ngữ học đầu tiên.
+  void _autoSpeak() {
+    if (!mounted) return;
+    final state = AppScope.read(context);
+    final w = _word;
+    if (!state.autoSpeak || !w.translated) return;
+    final lang = state.langs.first;
+    final term = w.terms[lang];
+    if (term != null) speakText(context, term.text, lang, quiet: true);
+  }
+
   double? _confOf(String label) {
     for (final c in widget.candidates) {
       if (c.label.toLowerCase() == label.toLowerCase()) return c.confidence;
@@ -59,6 +77,7 @@ class _ResultScreenState extends State<ResultScreen> {
       _confidence = _confOf(w.id);
     });
     if (widget.scan case final scan?) state.relabelScan(scan, w.id);
+    _autoSpeak();
   }
 
   void _snack(String msg) {
@@ -196,7 +215,12 @@ class _ResultScreenState extends State<ResultScreen> {
                             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: Brand.ink),
                           ),
                         ),
-                        IconButton.filledTonal(onPressed: () => comingSoon(context, 'Phát âm'), icon: const Icon(Icons.volume_up_rounded), tooltip: 'Nghe'),
+                        IconButton.filledTonal(
+                          key: const Key('speak-vi'),
+                          onPressed: () => speakText(context, word.vi, word.translated ? 'vi' : 'en'),
+                          icon: const Icon(Icons.volume_up_rounded),
+                          tooltip: 'Nghe',
+                        ),
                       ],
                     ),
                     Text(
@@ -210,7 +234,7 @@ class _ResultScreenState extends State<ResultScreen> {
                         children: [
                           for (final (i, code) in state.langs.indexed) ...[
                             if (i > 0) const Divider(height: 1, indent: 64),
-                            _TermRow(lang: languageOf(code), term: word.terms[code]),
+                            _TermRow(word: word, lang: languageOf(code), term: word.terms[code]),
                           ],
                         ],
                       ),
@@ -296,8 +320,9 @@ class _ResultScreenState extends State<ResultScreen> {
 }
 
 class _TermRow extends StatelessWidget {
-  const _TermRow({required this.lang, required this.term});
+  const _TermRow({required this.word, required this.lang, required this.term});
 
+  final Word word;
   final Language lang;
   final Term? term;
 
@@ -331,11 +356,24 @@ class _TermRow extends StatelessWidget {
         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Brand.ink),
       ),
       subtitle: Text([lang.name, ?term.reading].join(' · ')),
-      trailing: IconButton(
-        onPressed: () => comingSoon(context, 'Phát âm'),
-        icon: const Icon(Icons.volume_up_rounded),
-        color: Brand.teal,
-        tooltip: 'Nghe ${lang.name}',
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            key: Key('practice-${lang.code}'),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => SpeakScreen(word: word, lang: lang.code))),
+            icon: const Icon(Icons.mic_none_rounded),
+            color: Brand.blue,
+            tooltip: 'Luyện nói ${lang.name}',
+          ),
+          IconButton(
+            key: Key('speak-${lang.code}'),
+            onPressed: () => speakText(context, term.text, lang.code),
+            icon: const Icon(Icons.volume_up_rounded),
+            color: Brand.teal,
+            tooltip: 'Nghe ${lang.name}',
+          ),
+        ],
       ),
     );
   }

@@ -1,12 +1,18 @@
 import 'dart:io';
 
+import 'dart:async';
+
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:speech_to_text/speech_recognition_error.dart';
+import 'package:speech_to_text/speech_to_text.dart';
 
 import '../data/repository.dart';
+import 'speech.dart';
 import 'vision.dart';
 
 /// Camera thật qua gói `camera` (CameraX trên Android).
@@ -152,6 +158,145 @@ class DeviceSettings implements SystemSettingsService {
     if (!Platform.isAndroid) return;
     await _channel.invokeMethod<void>('openAppSettings');
   }
+
+  @override
+  Future<void> openTtsSettings() async {
+    if (!Platform.isAndroid) return;
+    await _channel.invokeMethod<void>('openTtsSettings');
+  }
 }
 
-Services deviceServices() => Services(camera: DeviceCamera(), labeler: MlKitLabeler(), gallery: DeviceGallery(), settings: DeviceSettings());
+/// Phát âm bằng engine TTS của máy (thường là Google Text-to-Speech), chạy offline nếu đã tải giọng.
+class DeviceTts implements TtsService {
+  final _tts = FlutterTts();
+  bool _configured = false;
+
+  @override
+  Future<TtsOutcome> speak(String text, String lang) async {
+    final locale = speechLocale(lang);
+    try {
+      if (!_configured) {
+        await _tts.awaitSpeakCompletion(false);
+        await _tts.setSpeechRate(0.45);
+        _configured = true;
+      }
+      await _tts.stop();
+      if (await _tts.isLanguageAvailable(locale) != true) return TtsOutcome.missingVoice;
+      // Android: ngôn ngữ được "hỗ trợ" nhưng dữ liệu giọng có thể chưa tải về máy.
+      if (Platform.isAndroid && await _tts.isLanguageInstalled(locale) == false) return TtsOutcome.missingVoice;
+      if (await _tts.setLanguage(locale) != 1) return TtsOutcome.missingVoice;
+      return await _tts.speak(text) == 1 ? TtsOutcome.ok : TtsOutcome.error;
+    } on PlatformException {
+      return TtsOutcome.error;
+    }
+  }
+
+  @override
+  Future<void> stop() async {
+    await _tts.stop();
+  }
+}
+
+/// Nhận giọng nói qua dịch vụ của Android. onDevice = true: dùng bộ nhận diện trên máy
+/// (Android 13+ khi có) hoặc yêu cầu ưu tiên offline, âm thanh không gửi đi.
+class DeviceStt implements SttService {
+  final _stt = SpeechToText();
+  Completer<SttResult>? _pending;
+  List<String> _heard = const [];
+  bool _onDevice = true;
+
+  @override
+  Future<SttFailure?> init() async {
+    try {
+      if (await _stt.initialize(onError: _onError, onStatus: _onStatus)) return null;
+      return await _stt.hasPermission ? SttFailure.unavailable : SttFailure.denied;
+    } on PlatformException catch (e) {
+      debugPrint('STT init: $e');
+      return SttFailure.error;
+    }
+  }
+
+  @override
+  Future<SttResult> listen(String lang, {bool onDevice = true}) async {
+    if (_pending != null || _stt.isListening) return const SttResult.fail(SttFailure.busy);
+    final done = _pending = Completer<SttResult>();
+    _heard = const [];
+    _onDevice = onDevice;
+    try {
+      await _stt.listen(
+        onResult: (r) {
+          _heard = [
+            for (final a in r.alternates)
+              if (a.recognizedWords.trim().isNotEmpty) a.recognizedWords,
+          ];
+          if (r.finalResult) _finish(_heard.isEmpty ? const SttResult.fail(SttFailure.noMatch) : SttResult(_heard));
+        },
+        listenOptions: SpeechListenOptions(
+          localeId: speechLocale(lang),
+          onDevice: onDevice,
+          partialResults: true,
+          cancelOnError: true,
+          listenMode: ListenMode.confirmation,
+          listenFor: const Duration(seconds: 8),
+          pauseFor: const Duration(seconds: 3),
+        ),
+      );
+    } on Object catch (e) {
+      debugPrint('STT listen: $e');
+      _finish(const SttResult.fail(SttFailure.error));
+    }
+    return done.future.timeout(
+      const Duration(seconds: 15),
+      onTimeout: () {
+        _stt.cancel();
+        _pending = null;
+        return _heard.isEmpty ? const SttResult.fail(SttFailure.noMatch) : SttResult(_heard);
+      },
+    );
+  }
+
+  void _finish(SttResult r) {
+    final p = _pending;
+    _pending = null;
+    if (p != null && !p.isCompleted) p.complete(r);
+  }
+
+  void _onStatus(String status) {
+    // "done": phiên nghe kết thúc. Chờ chút để kết quả cuối (nếu có) tới trước.
+    if (status == SpeechToText.doneStatus) {
+      Future<void>.delayed(const Duration(milliseconds: 400), () {
+        _finish(_heard.isEmpty ? const SttResult.fail(SttFailure.noMatch) : SttResult(_heard));
+      });
+    }
+  }
+
+  void _onError(SpeechRecognitionError e) {
+    debugPrint('STT lỗi: ${e.errorMsg}');
+    _finish(SttResult.fail(sttFailureOf(e.errorMsg, onDevice: _onDevice)));
+  }
+
+  @override
+  Future<void> stop() async {
+    await _stt.cancel();
+    _finish(const SttResult.fail(SttFailure.noMatch));
+  }
+}
+
+/// Mã lỗi của speech_to_text (Android) → [SttFailure].
+SttFailure sttFailureOf(String code, {required bool onDevice}) => switch (code) {
+  'error_permission' => SttFailure.denied,
+  'error_no_match' || 'error_speech_timeout' => SttFailure.noMatch,
+  'error_busy' || 'error_too_many_requests' => SttFailure.busy,
+  'error_language_unavailable' || 'error_language_not_supported' => onDevice ? SttFailure.offlineUnavailable : SttFailure.unavailable,
+  'error_network' || 'error_network_timeout' || 'error_server' || 'error_server_disconnected' => onDevice ? SttFailure.offlineUnavailable : SttFailure.network,
+  _ => SttFailure.error,
+};
+
+Services deviceServices() => Services(
+  camera: DeviceCamera(),
+  labeler: MlKitLabeler(),
+  gallery: DeviceGallery(),
+  settings: DeviceSettings(),
+  tts: DeviceTts(),
+  stt: DeviceStt(),
+);

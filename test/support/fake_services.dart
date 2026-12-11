@@ -1,4 +1,5 @@
 import 'package:lens_vocab/data/repository.dart';
+import 'package:lens_vocab/services/speech.dart';
 import 'package:lens_vocab/services/vision.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -96,10 +97,69 @@ class FakeGallery implements GalleryService {
 
 class FakeSettings implements SystemSettingsService {
   int opens = 0;
+  int ttsOpens = 0;
 
   @override
   Future<void> openAppSettings() async => opens++;
+
+  @override
+  Future<void> openTtsSettings() async => ttsOpens++;
 }
 
-Services fakeServices({FakeCamera? camera, FakeLabeler? labeler, FakeGallery? gallery, FakeSettings? settings}) =>
-    Services(camera: camera ?? FakeCamera(), labeler: labeler ?? FakeLabeler(), gallery: gallery ?? FakeGallery(), settings: settings ?? FakeSettings());
+/// TTS giả: ghi lại các câu đã đọc. Ngôn ngữ trong [missing] coi như máy chưa có giọng.
+class FakeTts implements TtsService {
+  FakeTts({this.missing = const {}, this.outcome = TtsOutcome.ok});
+
+  Set<String> missing;
+  TtsOutcome outcome;
+  final spoken = <(String, String)>[];
+  int stops = 0;
+
+  @override
+  Future<TtsOutcome> speak(String text, String lang) async {
+    if (missing.contains(lang)) return TtsOutcome.missingVoice;
+    spoken.add((text, lang));
+    return outcome;
+  }
+
+  @override
+  Future<void> stop() async => stops++;
+}
+
+/// Nhận giọng nói giả: [initFailure] mô phỏng từ chối quyền; mỗi lần [listen] lấy một kết quả
+/// trong [results] (lặp lại kết quả cuối khi hết).
+class FakeStt implements SttService {
+  FakeStt({this.initFailure, List<SttResult>? results}) : results = results ?? [const SttResult(['cup'])];
+
+  SttFailure? initFailure;
+  final List<SttResult> results;
+  final calls = <(String, bool)>[];
+
+  @override
+  Future<SttFailure?> init() async => initFailure;
+
+  @override
+  Future<SttResult> listen(String lang, {bool onDevice = true}) async {
+    calls.add((lang, onDevice));
+    return results[(calls.length - 1).clamp(0, results.length - 1)];
+  }
+
+  @override
+  Future<void> stop() async {}
+}
+
+Services fakeServices({
+  FakeCamera? camera,
+  FakeLabeler? labeler,
+  FakeGallery? gallery,
+  FakeSettings? settings,
+  FakeTts? tts,
+  FakeStt? stt,
+}) => Services(
+  camera: camera ?? FakeCamera(),
+  labeler: labeler ?? FakeLabeler(),
+  gallery: gallery ?? FakeGallery(),
+  settings: settings ?? FakeSettings(),
+  tts: tts ?? FakeTts(),
+  stt: stt ?? FakeStt(),
+);

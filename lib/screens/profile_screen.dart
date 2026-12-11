@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../data/language.dart';
+import '../services/vision.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
 import 'language_screen.dart';
@@ -94,9 +95,9 @@ class ProfileScreen extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.download_for_offline_rounded),
               title: const Text('Dữ liệu ngoại tuyến'),
-              subtitle: const Text('Tải gói ngôn ngữ và giọng đọc'),
+              subtitle: const Text('Tải giọng đọc cho các ngôn ngữ (đọc được khi không có mạng)'),
               trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => comingSoon(context, 'Tải gói ngôn ngữ'),
+              onTap: () => ServicesScope.of(context).settings.openTtsSettings(),
             ),
             const Divider(height: 1, indent: 56),
             ListTile(

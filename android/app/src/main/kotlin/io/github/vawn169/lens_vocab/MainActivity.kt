@@ -1,8 +1,10 @@
 package io.github.vawn169.lens_vocab
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import android.speech.tts.TextToSpeech
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -18,6 +20,24 @@ class MainActivity : FlutterActivity() {
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     startActivity(intent)
                     result.success(null)
+                }
+                // Mở cài đặt giọng đọc (Text-to-Speech) để tải giọng ja/ko/zh… còn thiếu.
+                "openTtsSettings" -> {
+                    val tries = listOf(
+                        Intent("com.android.settings.TTS_SETTINGS"),
+                        Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA),
+                        Intent(Settings.ACTION_SETTINGS),
+                    )
+                    var opened = false
+                    for (intent in tries) {
+                        try {
+                            startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                            opened = true
+                            break
+                        } catch (_: ActivityNotFoundException) {
+                        }
+                    }
+                    if (opened) result.success(null) else result.error("no_settings", "Không mở được cài đặt giọng đọc", null)
                 }
                 else -> result.notImplemented()
             }

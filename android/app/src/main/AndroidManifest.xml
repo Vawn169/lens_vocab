@@ -2,6 +2,8 @@
     <!-- Camera: chụp và nhận diện đồ vật trên máy (Giai đoạn 2). -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Micro: luyện nói, nhận giọng nói (Giai đoạn 3). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <application
         android:label="LensVocab"
         android:name="${applicationName}"
@@ -43,6 +45,13 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Android 11+: cần khai báo để thấy engine đọc chữ và dịch vụ nhận giọng nói. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
         </intent>
     </queries>
 </manifest>

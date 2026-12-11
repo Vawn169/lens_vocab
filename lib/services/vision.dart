@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repository.dart';
+import 'speech.dart';
 
 /// Lý do camera không mở được.
 enum CameraFailureKind {
@@ -67,19 +68,32 @@ abstract interface class GalleryService {
   Future<String?> pickImage();
 }
 
-/// Mở trang cài đặt của app (để cấp lại quyền đã từ chối).
+/// Mở các trang cài đặt hệ thống.
 abstract interface class SystemSettingsService {
+  /// Trang "Thông tin ứng dụng" (để cấp lại quyền đã từ chối).
   Future<void> openAppSettings();
+
+  /// Trang cài đặt giọng đọc (Text-to-Speech) để tải giọng ngôn ngữ còn thiếu.
+  Future<void> openTtsSettings();
 }
 
 /// Gom các dịch vụ phần cứng để thay bằng bản giả khi test.
 class Services {
-  const Services({required this.camera, required this.labeler, required this.gallery, required this.settings});
+  const Services({
+    required this.camera,
+    required this.labeler,
+    required this.gallery,
+    required this.settings,
+    required this.tts,
+    required this.stt,
+  });
 
   final CameraService camera;
   final ImageLabelerService labeler;
   final GalleryService gallery;
   final SystemSettingsService settings;
+  final TtsService tts;
+  final SttService stt;
 }
 
 class ServicesScope extends InheritedWidget {

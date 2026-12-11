@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../data/language.dart';
 import '../data/word.dart';
+import '../services/speech.dart';
+import '../services/vision.dart';
 
 /// Ô vuông bo góc chứa hình đồ vật: ảnh người dùng chụp nếu có, không thì emoji.
 class ObjectThumb extends StatelessWidget {
@@ -189,4 +191,69 @@ class ExampleCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Tên ngôn ngữ để hiển thị (gồm cả tiếng Việt).
+String langName(String code) => code == 'vi' ? 'Tiếng Việt' : languageOf(code).name;
+
+/// Phát âm [text] bằng giọng của [lang] (CN 10). Nếu máy chưa có giọng đọc ngôn ngữ đó thì
+/// không im lặng: hiện hướng dẫn cài. [quiet] = tự đọc khi mở màn hình: chỉ báo bằng thanh
+/// thông báo nhỏ có nút "Cách cài" thay vì hộp thoại.
+Future<TtsOutcome> speakText(BuildContext context, String text, String lang, {bool quiet = false}) async {
+  final services = ServicesScope.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final outcome = await services.tts.speak(text, lang);
+  if (!context.mounted) return outcome;
+  switch (outcome) {
+    case TtsOutcome.ok:
+      break;
+    case TtsOutcome.missingVoice:
+      if (quiet) {
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(
+            content: Text('Máy chưa có giọng đọc ${langName(lang)}'),
+            action: SnackBarAction(label: 'Cách cài', onPressed: () => showMissingVoiceDialog(context, lang)),
+          ));
+      } else {
+        await showMissingVoiceDialog(context, lang);
+      }
+    case TtsOutcome.error:
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Không phát âm được. Kiểm tra âm lượng và thử lại.')));
+  }
+  return outcome;
+}
+
+/// Hướng dẫn tải giọng đọc còn thiếu (thường gặp với tiếng Nhật, Hàn, Trung).
+Future<void> showMissingVoiceDialog(BuildContext context, String lang) {
+  final services = ServicesScope.of(context);
+  final name = langName(lang);
+  return showDialog<void>(
+    context: context,
+    builder: (c) => AlertDialog(
+      key: const Key('missing-voice'),
+      icon: const Icon(Icons.record_voice_over_rounded),
+      title: Text('Máy chưa có giọng đọc $name'),
+      content: Text(
+        'Để nghe phát âm $name, hãy tải giọng đọc về máy (chỉ cần làm một lần, sau đó đọc được khi không có mạng):\n\n'
+        '1. Bấm "Mở cài đặt giọng đọc" bên dưới.\n'
+        '2. Chọn công cụ Google (biểu tượng bánh răng) → Cài đặt dữ liệu giọng nói.\n'
+        '3. Chọn $name rồi bấm tải xuống.\n\n'
+        'Tên mục có thể khác một chút tùy hãng điện thoại.',
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c), child: const Text('Để sau')),
+        FilledButton(
+          key: const Key('open-tts-settings'),
+          onPressed: () {
+            Navigator.pop(c);
+            services.settings.openTtsSettings();
+          },
+          child: const Text('Mở cài đặt giọng đọc'),
+        ),
+      ],
+    ),
+  );
 }
