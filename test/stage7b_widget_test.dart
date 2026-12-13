@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lens_vocab/data/repository.dart';
 import 'package:lens_vocab/screens/backup_screen.dart';
-import 'package:lens_vocab/screens/listen_screen.dart';
 import 'package:lens_vocab/screens/match_screen.dart';
 import 'package:lens_vocab/screens/word_detail_screen.dart';
 import 'package:lens_vocab/services/vision.dart';
@@ -68,64 +67,7 @@ Future<void> _waitIo(WidgetTester t) async {
 String _text(WidgetTester t, String key) =>
     t.widget<Text>(find.byKey(Key(key))).data!;
 
-/// Đáp án của câu đố nghe đang hiện: từ cuối cùng vừa được đọc.
-String _heard(FakeTts tts, AppState s) {
-  final (text, lang) = tts.spoken.last;
-  return s.dict.words.firstWhere((w) => w.terms[lang]?.text == text).id;
-}
-
 void main() {
-  testWidgets(
-    'CN 30: đố nghe tự đọc tên, có nút nghe lại, chọn ảnh đúng/sai, ghi reviews kiểu listen',
-    (t) async {
-      final tts = FakeTts();
-      final s = await makeState(onboarded: true, seed: true);
-      await _pumpPage(
-        t,
-        s,
-        const ListenScreen(seed: 3),
-        services: fakeServices(tts: tts),
-      );
-      expect(tts.spoken, hasLength(1), reason: 'tự đọc khi mở câu đầu');
-      await t.tap(find.byKey(const Key('listen-replay')));
-      await t.pumpAndSettle();
-      expect(tts.spoken, hasLength(2));
-      expect(tts.spoken[0], tts.spoken[1]);
-
-      for (var i = 0; i < listenLength; i++) {
-        final answer = _heard(tts, s);
-        // Câu đầu chọn sai, các câu sau chọn đúng.
-        final Finder pick;
-        if (i == 0) {
-          pick = find
-              .byWidgetPredicate(
-                (w) =>
-                    w.key is ValueKey<String> &&
-                    (w.key! as ValueKey<String>).value.startsWith(
-                      'listen-opt-',
-                    ) &&
-                    (w.key! as ValueKey<String>).value != 'listen-opt-$answer',
-              )
-              .first;
-        } else {
-          pick = find.byKey(Key('listen-opt-$answer'));
-        }
-        await t.tap(pick);
-        await t.pumpAndSettle();
-        expect(
-          _text(t, 'listen-feedback'),
-          i == 0 ? startsWith('Chưa đúng') : 'Chính xác!',
-        );
-        await t.tap(find.byKey(const Key('listen-next')));
-        await t.pumpAndSettle();
-      }
-      expect(_text(t, 'listen-score'), '4/5');
-      final listen = s.reviews.where((r) => r.mode == ReviewMode.listen);
-      expect(listen, hasLength(5));
-      expect(listen.where((r) => !r.correct), hasLength(1));
-    },
-  );
-
   testWidgets(
     'CN 31: ghép cặp: chạm ảnh rồi tên, đếm giờ, đếm sai, lưu kỷ lục, ghi reviews kiểu match',
     (t) async {
@@ -207,55 +149,6 @@ void main() {
     },
   );
 
-  testWidgets(
-    'CN 32: Chi tiết từ xem song song 7 ngôn ngữ, đọc lần lượt, dừng được',
-    (t) async {
-      final tts = FakeTts();
-      final s = await makeState(onboarded: true, seed: true);
-      final cup = wordById('cup');
-      await _pumpPage(
-        t,
-        s,
-        WordDetailScreen(word: cup),
-        services: fakeServices(tts: tts),
-      );
-      expect(find.byKey(const Key('compare-grid')), findsNothing);
-      await t.tap(find.byKey(const Key('view-compare')));
-      await t.pumpAndSettle();
-      expect(find.byKey(const Key('compare-grid')), findsOneWidget);
-      for (final code in cup.terms.keys) {
-        expect(find.byKey(Key('compare-$code')), findsOneWidget);
-      }
-
-      await t.ensureVisible(find.byKey(const Key('read-all')));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('read-all')));
-      await t.pump();
-      expect(find.byKey(const Key('read-stop')), findsOneWidget);
-      // Mỗi ngôn ngữ đọc 0,5 giây + nghỉ 0,4 giây.
-      await t.pump(const Duration(milliseconds: 950));
-      expect(tts.spoken.map((e) => e.$2), ['en', 'ja']);
-      await t.tap(find.byKey(const Key('read-stop')));
-      await t.pump();
-      expect(tts.stops, greaterThanOrEqualTo(1));
-      await t.pump(const Duration(seconds: 5));
-      expect(tts.spoken, hasLength(2), reason: 'đã dừng thì không đọc tiếp');
-      expect(find.byKey(const Key('read-all')), findsOneWidget);
-
-      // Đọc hết một lượt.
-      tts.spoken.clear();
-      await t.tap(find.byKey(const Key('read-all')));
-      await t.pump();
-      await t.pump(const Duration(seconds: 10));
-      await t.pumpAndSettle();
-      expect(tts.spoken.map((e) => e.$2).toList(), [
-        for (final l in ['en', 'ja', 'ko', 'zh', 'fr', 'de', 'es'])
-          if (cup.terms.containsKey(l)) l,
-      ]);
-      expect(find.byKey(const Key('read-all')), findsOneWidget);
-    },
-  );
-
   testWidgets('CN 32: máy thiếu giọng thì bỏ qua và báo sau khi đọc xong', (
     t,
   ) async {
@@ -267,8 +160,6 @@ void main() {
       WordDetailScreen(word: wordById('cup')),
       services: fakeServices(tts: tts),
     );
-    await t.tap(find.byKey(const Key('view-compare')));
-    await t.pumpAndSettle();
     await t.ensureVisible(find.byKey(const Key('read-all')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('read-all')));
@@ -412,17 +303,14 @@ void main() {
     );
   });
 
-  testWidgets('Ôn tập có ô Đố nghe và Ghép cặp; thống kê có 2 kiểu mới', (
-    t,
-  ) async {
-    final s = await makeState(onboarded: true, seed: true);
-    await pumpApp(t, s);
-    await _openTab(t, 'Ôn tập');
-    await _scrollTap(t, find.byKey(const Key('open-listen')));
-    expect(find.byType(ListenScreen), findsOneWidget);
-    await t.pageBack();
-    await t.pumpAndSettle();
-    await _scrollTap(t, find.byKey(const Key('open-match')));
-    expect(find.byType(MatchScreen), findsOneWidget);
-  });
+  testWidgets(
+    'Ôn tập có ô Ghép cặp (Đố nghe đã gộp vào Đố vui ở Giai đoạn 8a)',
+    (t) async {
+      final s = await makeState(onboarded: true, seed: true);
+      await pumpApp(t, s);
+      await _openTab(t, 'Ôn tập');
+      await _scrollTap(t, find.byKey(const Key('open-match')));
+      expect(find.byType(MatchScreen), findsOneWidget);
+    },
+  );
 }

@@ -97,7 +97,7 @@ void main() {
     await t.pumpWidget(
       AppScope(
         state: s,
-        child: const MaterialApp(home: QuizScreen(seed: 1)),
+        child: const MaterialApp(home: QuizScreen(seed: 1, kind: QuizKind.see)),
       ),
     );
     await t.pumpAndSettle();

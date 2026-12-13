@@ -9,12 +9,11 @@ import '../data/review.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
 import 'flashcard_screen.dart';
-import 'listen_screen.dart';
 import 'match_screen.dart';
 import 'quiz_screen.dart';
 
 /// Tab Ôn tập: từ của ngày (CN 25), mục tiêu hằng ngày (CN 29), số từ đến hạn (CN 20),
-/// đố vui (CN 18), thẻ lật (CN 19), đố nghe (CN 30), ghép cặp (CN 31), săn đồ vật (CN 22).
+/// đố vui gồm cả câu nghe (CN 18 + 30), thẻ lật (CN 19), ghép cặp (CN 31), săn đồ vật (CN 22).
 class ReviewScreen extends StatelessWidget {
   const ReviewScreen({super.key, this.onHunt, this.seed});
 
@@ -132,7 +131,7 @@ class ReviewScreen extends StatelessWidget {
             icon: Icons.quiz_rounded,
             color: Brand.blue,
             title: 'Đố vui',
-            subtitle: 'Nhìn ảnh, chọn đúng tên',
+            subtitle: 'Nhìn ảnh chọn tên, nghe chọn ảnh, hoặc trộn cả hai',
             onTap: () => open(const QuizScreen()),
           ),
           _ModeTile(
@@ -142,14 +141,6 @@ class ReviewScreen extends StatelessWidget {
             title: 'Thẻ lật',
             subtitle: 'Xem ảnh, nhớ tên rồi lật thẻ kiểm tra',
             onTap: () => open(const FlashcardScreen()),
-          ),
-          _ModeTile(
-            key: const Key('open-listen'),
-            icon: Icons.hearing_rounded,
-            color: Brand.orange,
-            title: 'Đố nghe',
-            subtitle: 'Nghe tên đồ vật, chọn đúng ảnh',
-            onTap: () => open(const ListenScreen()),
           ),
           _ModeTile(
             key: const Key('open-match'),

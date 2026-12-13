@@ -11,20 +11,49 @@ import '../widgets/common.dart';
 
 const quizLength = 5;
 
+/// Dạng câu hỏi của đố vui (CN 18, gộp cả đố nghe CN 30 từ Giai đoạn 8a).
+enum QuizKind {
+  /// Nhìn ảnh, chọn tên.
+  see('Nhìn ảnh chọn tên'),
+
+  /// Nghe tên (TTS), chọn ảnh. Ghi vào `reviews` với kiểu `listen`.
+  listen('Nghe chọn ảnh'),
+
+  /// Mỗi câu ngẫu nhiên một trong hai dạng trên.
+  mixed('Trộn cả hai');
+
+  const QuizKind(this.label);
+
+  final String label;
+}
+
 class _Question {
-  _Question(this.word, this.lang, this.options);
+  _Question(this.word, this.lang, this.options, {this.listen = false});
 
   final Word word;
   final String lang;
   final List<Word> options;
+
+  /// true = câu nghe chọn ảnh.
+  final bool listen;
 }
 
-/// CN 18: đố vui. Xem ảnh đồ vật (ảnh người dùng chụp nếu có), chọn đúng tên trong 4 đáp án.
+/// CN 18: đố vui. Có 3 dạng câu hỏi ([QuizKind]), mặc định trộn:
+/// - Nhìn ảnh đồ vật (ảnh người dùng chụp nếu có), chọn đúng tên trong 4 đáp án.
+/// - Nghe tên đồ vật bằng một ngôn ngữ học, chọn đúng ảnh trong 4 ảnh (có nút nghe lại).
 ///
 /// Câu hỏi lấy từ sổ từ, từ đến hạn ôn (Leitner) trước; sổ ít từ thì thêm từ trong từ điển.
 /// Mỗi câu trả lời được ghi vào bảng `reviews`; từ sai về hộp 1 nên được hỏi lại sớm hơn.
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key, this.seed, this.only});
+  const QuizScreen({
+    super.key,
+    this.seed,
+    this.only,
+    this.kind = QuizKind.mixed,
+  });
+
+  /// Dạng câu hỏi lúc mở màn (người dùng đổi được ở câu 1).
+  final QuizKind kind;
 
   /// Cho test cố định thứ tự câu hỏi.
   final int? seed;
@@ -39,6 +68,10 @@ class QuizScreen extends StatefulWidget {
 class _QuizScreenState extends State<QuizScreen> {
   late Random _rng = Random(widget.seed);
   late List<String>? _only = widget.only;
+  late QuizKind _kind = widget.kind;
+
+  /// Câu đã tự đọc (câu nghe), để chỉ đọc 1 lần mỗi câu.
+  int _spokenFor = -1;
   List<_Question>? _qs;
   int _i = 0;
   int _score = 0;
@@ -78,8 +111,17 @@ class _QuizScreenState extends State<QuizScreen> {
       final others =
           all.where((x) => x.id != w.id && x.terms.containsKey(lang)).toList()
             ..shuffle(_rng);
-      final opts = [w, ...others.take(3)]..shuffle(_rng);
-      qs.add(_Question(w, lang, opts));
+      final listen = switch (_kind) {
+        QuizKind.see => false,
+        QuizKind.listen => true,
+        QuizKind.mixed => _rng.nextBool(),
+      };
+      // Câu nghe chọn ảnh: 4 ảnh bất kỳ (không cần có tên ở ngôn ngữ đó).
+      final pool = listen
+          ? (all.where((x) => x.id != w.id).toList()..shuffle(_rng))
+          : others;
+      final opts = [w, ...pool.take(3)]..shuffle(_rng);
+      qs.add(_Question(w, lang, opts, listen: listen));
     }
     return qs;
   }
@@ -95,7 +137,7 @@ class _QuizScreenState extends State<QuizScreen> {
       q.word,
       lang: q.lang,
       correct: ok,
-      mode: ReviewMode.quiz,
+      mode: q.listen ? ReviewMode.listen : ReviewMode.quiz,
       schedule: _scheduled.add(q.word.id),
     );
   }
@@ -107,9 +149,13 @@ class _QuizScreenState extends State<QuizScreen> {
     _i = 0;
     _score = 0;
     _picked = null;
+    _spokenFor = -1;
     _scheduled.clear();
     _wrong.clear();
   });
+
+  void _speak(_Question q, {bool quiet = false}) =>
+      speakText(context, q.word.nameIn(q.lang), q.lang, quiet: quiet);
 
   @override
   Widget build(BuildContext context) {
@@ -133,6 +179,13 @@ class _QuizScreenState extends State<QuizScreen> {
     }
     final q = qs[_i];
     final lang = languageOf(q.lang);
+    // Câu nghe: tự đọc 1 lần khi mở câu.
+    if (q.listen && _spokenFor != _i) {
+      _spokenFor = _i;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _speak(q, quiet: true);
+      });
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -188,55 +241,35 @@ class _QuizScreenState extends State<QuizScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          Center(
-            child: ObjectThumb(
-              q.word,
-              imagePath: state.savedOf(q.word)?.imagePath,
-              size: 170,
-              radius: 32,
-            ),
-          ),
-          const SizedBox(height: 20),
-          Text.rich(
-            TextSpan(
-              children: [
-                const TextSpan(text: 'Đồ vật này trong '),
-                TextSpan(
-                  text: lang.name.toLowerCase(),
-                  style: TextStyle(
-                    color: lang.color,
-                    fontWeight: FontWeight.w800,
+          // Chọn dạng câu hỏi: chỉ ở câu 1 khi chưa trả lời (đổi thì làm lượt mới).
+          if (_i == 0 && _picked == null && _only == null) ...[
+            const SizedBox(height: 12),
+            SegmentedButton<QuizKind>(
+              segments: [
+                for (final k in QuizKind.values)
+                  ButtonSegment(
+                    value: k,
+                    label: Text(
+                      k.label,
+                      key: Key('kind-${k.name}'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ),
-                ),
-                const TextSpan(text: ' là gì?'),
               ],
+              selected: {_kind},
+              showSelectedIcon: false,
+              onSelectionChanged: (v) {
+                final k = v.first;
+                _restart();
+                setState(() => _kind = k);
+              },
             ),
-            key: const Key('quiz-question'),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-              color: Brand.ink,
-            ),
-          ),
-          const SizedBox(height: 18),
-          for (final o in q.options) ...[
-            _Option(
-              key: Key('opt-${o.id}'),
-              text: o.terms[q.lang]!.text,
-              reading: o.terms[q.lang]!.reading,
-              state: _picked == null
-                  ? _OptState.idle
-                  : o.id == q.word.id
-                  ? _OptState.correct
-                  : o.id == _picked!.id
-                  ? _OptState.wrong
-                  : _OptState.dim,
-              onTap: _picked != null ? null : () => _answer(state, q, o),
-            ),
-            const SizedBox(height: 10),
           ],
+          if (q.listen)
+            ..._listenBody(state, q, lang)
+          else
+            ..._seeBody(state, q, lang),
           if (_picked != null) ...[
             const SizedBox(height: 6),
             Text(
@@ -273,6 +306,114 @@ class _QuizScreenState extends State<QuizScreen> {
       ),
     );
   }
+
+  /// Câu nhìn ảnh chọn tên.
+  List<Widget> _seeBody(AppState state, _Question q, Language lang) => [
+    const SizedBox(height: 20),
+    Center(
+      child: ObjectThumb(
+        q.word,
+        imagePath: state.savedOf(q.word)?.imagePath,
+        size: 170,
+        radius: 32,
+      ),
+    ),
+    const SizedBox(height: 20),
+    Text.rich(
+      TextSpan(
+        children: [
+          const TextSpan(text: 'Đồ vật này trong '),
+          TextSpan(
+            text: lang.name.toLowerCase(),
+            style: TextStyle(color: lang.color, fontWeight: FontWeight.w800),
+          ),
+          const TextSpan(text: ' là gì?'),
+        ],
+      ),
+      key: const Key('quiz-question'),
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        color: Brand.ink,
+      ),
+    ),
+    const SizedBox(height: 18),
+    for (final o in q.options) ...[
+      _Option(
+        key: Key('opt-${o.id}'),
+        text: o.terms[q.lang]!.text,
+        reading: o.terms[q.lang]!.reading,
+        state: _picked == null
+            ? _OptState.idle
+            : o.id == q.word.id
+            ? _OptState.correct
+            : o.id == _picked!.id
+            ? _OptState.wrong
+            : _OptState.dim,
+        onTap: _picked != null ? null : () => _answer(state, q, o),
+      ),
+      const SizedBox(height: 10),
+    ],
+  ];
+
+  /// Câu nghe chọn ảnh (CN 30 cũ).
+  List<Widget> _listenBody(AppState state, _Question q, Language lang) => [
+    const SizedBox(height: 20),
+    Text.rich(
+      TextSpan(
+        children: [
+          const TextSpan(text: 'Nghe tên bằng '),
+          TextSpan(
+            text: lang.name.toLowerCase(),
+            style: TextStyle(color: lang.color, fontWeight: FontWeight.w800),
+          ),
+          const TextSpan(text: ' rồi chọn đúng ảnh'),
+        ],
+      ),
+      key: const Key('quiz-question'),
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        color: Brand.ink,
+      ),
+    ),
+    const SizedBox(height: 12),
+    Center(
+      child: FilledButton.tonalIcon(
+        key: const Key('quiz-replay'),
+        onPressed: () => _speak(q),
+        icon: const Icon(Icons.volume_up_rounded),
+        label: const Text('Nghe lại'),
+      ),
+    ),
+    const SizedBox(height: 16),
+    GridView.count(
+      crossAxisCount: 2,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+      children: [
+        for (final o in q.options)
+          _ImageOption(
+            key: Key('opt-${o.id}'),
+            word: o,
+            imagePath: state.savedOf(o)?.imagePath,
+            // Sau khi chọn thì hiện tên để học luôn.
+            label: _picked == null ? null : o.nameIn(q.lang),
+            state: _picked == null
+                ? null
+                : (o.id == q.word.id
+                      ? true
+                      : (o.id == _picked!.id ? false : null)),
+            onTap: _picked != null ? null : () => _answer(state, q, o),
+          ),
+      ],
+    ),
+    const SizedBox(height: 10),
+  ];
 }
 
 enum _OptState { idle, correct, wrong, dim }
@@ -447,6 +588,72 @@ class _Summary extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ImageOption extends StatelessWidget {
+  const _ImageOption({
+    super.key,
+    required this.word,
+    required this.imagePath,
+    required this.label,
+    required this.state,
+    this.onTap,
+  });
+
+  final Word word;
+  final String? imagePath;
+  final String? label;
+
+  /// true = đáp án đúng, false = chọn sai, null = bình thường.
+  final bool? state;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final border = switch (state) {
+      true => Brand.teal,
+      false => Colors.red.shade400,
+      null => const Color(0xFFE3E8EF),
+    };
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: border, width: state == null ? 1.5 : 3),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: ObjectThumb(
+                    word,
+                    imagePath: imagePath,
+                    size: 96,
+                    radius: 18,
+                  ),
+                ),
+              ),
+              if (label != null)
+                Text(
+                  label!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: Brand.ink,
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

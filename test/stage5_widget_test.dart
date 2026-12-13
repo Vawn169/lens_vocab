@@ -55,7 +55,7 @@ void main() {
     'CN 18 + 20: đố vui hỏi từ trong sổ, ghi reviews, từ sai về hộp 1 và ôn lại được ngay',
     (t) async {
       final s = await makeState(onboarded: true, seed: true);
-      await _pumpPage(t, s, const QuizScreen(seed: 3));
+      await _pumpPage(t, s, const QuizScreen(seed: 3, kind: QuizKind.see));
 
       String? wrongId;
       for (var i = 0; i < quizLength; i++) {
@@ -118,7 +118,7 @@ void main() {
       imagePath: '/photos/cup.jpg',
     );
     final s = await makeState(onboarded: true, repo: repo);
-    await _pumpPage(t, s, const QuizScreen(seed: 1));
+    await _pumpPage(t, s, const QuizScreen(seed: 1, kind: QuizKind.see));
     var found = false;
     for (var i = 0; i < quizLength; i++) {
       final thumb = t.widget<ObjectThumb>(find.byType(ObjectThumb));

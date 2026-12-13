@@ -230,24 +230,42 @@ Tất cả các mục dưới đây **chưa được kiểm tra**. Trong `flutte
 - [ ] **Tắt sao lưu của Android (`allowBackup="false"` + `dataExtractionRules`):**
   - Kiểm tra bằng cách: Cài đặt → Google → Sao lưu, xem LensVocab có trong danh sách không.
   - Hoặc khi chuyển dữ liệu sang máy mới bằng cáp hay Smart Switch, xem dữ liệu app có bị chép theo không.
-- [ ] **Đố nghe:** giọng đọc ja/ko/zh nếu máy chưa tải thì có thanh thông báo "Cách cài" (như ở các màn khác).
+- [ ] **Câu nghe trong Đố vui** (Đố nghe đã gộp vào Đố vui ở Giai đoạn 8a): giọng đọc ja/ko/zh nếu máy chưa tải thì có thanh thông báo "Cách cài" (như ở các màn khác).
 
 ### Việc cần tự thử
 
-1. [ ] **Đố nghe** (Ôn tập → Đố nghe):
-   - Mỗi câu app tự đọc tên. Bấm "Nghe lại" thì đọc lại.
-   - Chọn 1 trong 4 ảnh: đúng thì viền xanh, sai thì viền đỏ và hiện đáp án.
-   - Hết 5 câu thì ra điểm. Kiểm tra Thống kê có thêm dòng "Đố nghe".
+1. [ ] **Đố nghe:** đã gộp vào Đố vui ở Giai đoạn 8a. Thử theo mục Giai đoạn 8a bên dưới.
 2. [ ] **Ghép cặp** (Ôn tập → Ghép cặp):
    - Đồng hồ chạy từ lần chạm ảnh đầu tiên.
    - Chạm ảnh rồi chạm tên: đúng thì cặp mờ đi, sai thì tên viền đỏ và "Sai" tăng 1.
    - Xong 5 cặp: hiện thời gian. Lần đầu (hoặc nhanh hơn kỷ lục) có dòng "Kỷ lục mới!".
    - Học nhiều ngôn ngữ thì đổi ngôn ngữ bằng các nút phía trên.
-3. [ ] **So sánh ngôn ngữ** (Chi tiết từ → "Song song"):
-   - Thấy các ô ngôn ngữ cạnh nhau. Chạm 1 ô thì đọc ngôn ngữ đó.
-   - Bấm "Đọc lần lượt": từng ô sáng lên theo thứ tự đọc. Bấm "Dừng" giữa chừng.
+3. [ ] **So sánh ngôn ngữ:** chế độ "Song song" đã bỏ ở Giai đoạn 8a. Thử "Đọc lần lượt" theo mục Giai đoạn 8a bên dưới.
 4. [ ] **Sao lưu** (Cá nhân → Sao lưu / khôi phục → Tạo file sao lưu): chọn lưu vào Drive hoặc gửi cho chính mình.
 5. [ ] **Khôi phục trên máy khác** (hoặc sau khi "Xóa toàn bộ dữ liệu"):
    - Chọn file .lvbak. App hiện số từ / ảnh / lượt ôn và hỏi lại; bấm "Hủy" thì không đổi gì.
    - Bấm "Khôi phục": sổ từ, ảnh, ghi chú, sao, lịch sử, mục tiêu, giờ nhắc học quay lại như máy cũ.
 6. [ ] **File hỏng:** chọn một file bất kỳ (ví dụ ảnh .jpg) để khôi phục. Kết quả đúng: báo "không phải file sao lưu" và dữ liệu hiện có vẫn còn.
+
+## Giai đoạn 8a: Dọn chức năng trùng lặp (gộp Đố nghe vào Đố vui, bỏ chế độ Song song)
+
+### Chỉ kiểm tra được trên máy thật
+
+- [ ] **Câu nghe trong Đố vui:**
+  - App tự đọc tên khi sang câu nghe.
+  - Nếu vừa trả lời câu trước mà còn đang đọc, cần nghe thử xem tiếng có bị chồng lên nhau không.
+- [ ] **Dòng đang đọc được tô sáng:** khi "Đọc lần lượt", màu tô sáng phải dễ thấy ở cả chế độ sáng và chế độ tối.
+
+### Việc cần tự thử
+
+1. [ ] **Ôn tập:** không còn mục "Đố nghe" riêng. Dòng chữ của mục "Đố vui" nói có 3 dạng câu hỏi.
+2. [ ] **Đố vui**, ở câu 1 có 3 nút dạng câu hỏi, mặc định chọn "Trộn cả hai":
+   - Trộn: có câu nhìn ảnh chọn tên, có câu nghe chọn ảnh.
+   - "Nghe chọn ảnh": câu nào cũng tự đọc, có nút "Nghe lại", chọn 1 trong 4 ảnh.
+   - "Nhìn ảnh chọn tên": giống đố vui cũ.
+   - "Ôn lại từ sai" giữ dạng câu hỏi đã chọn.
+3. [ ] **Đúng hết 5/5 ở dạng Trộn:** được tính huy hiệu "đố vui đúng hết" và tính vào vòng mục tiêu hằng ngày.
+4. [ ] **Thống kê:** có 2 dòng "Đố vui – nhìn ảnh chọn tên" và "Đố vui – nghe chọn ảnh". Số lượt "Đố nghe" làm từ trước vẫn còn, nằm ở dòng "nghe chọn ảnh".
+5. [ ] **Chi tiết từ:**
+   - Không còn nút "Danh sách | Song song". Nút "Đọc lần lượt" nằm ngay trên danh sách.
+   - Bấm "Đọc lần lượt": dòng đang đọc sáng lên. Bấm "Dừng": hết tô sáng, im tiếng.

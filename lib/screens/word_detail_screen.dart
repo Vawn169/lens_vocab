@@ -254,8 +254,8 @@ class _NoteDialogState extends State<_NoteDialog> {
   }
 }
 
-/// Danh sách ngôn ngữ của từ, có 2 kiểu xem: danh sách (luyện nói, nghe từng ngôn ngữ) và
-/// song song 7 ngôn ngữ (CN 32) có nút "Đọc lần lượt" phát âm nối tiếp, dừng được.
+/// Danh sách đủ các ngôn ngữ của từ (luyện nói, nghe từng ngôn ngữ). Nút "Đọc lần lượt" (CN 32)
+/// ở ngay trên danh sách phát âm nối tiếp từng ngôn ngữ, dòng đang đọc được tô sáng, dừng được.
 class _LanguagesSection extends StatefulWidget {
   const _LanguagesSection({required this.word});
 
@@ -267,8 +267,6 @@ class _LanguagesSection extends StatefulWidget {
 
 class _LanguagesSectionState extends State<_LanguagesSection> {
   static const _gap = Duration(milliseconds: 400);
-
-  bool _compare = false;
 
   /// Ngôn ngữ đang đọc khi "Đọc lần lượt"; null = không đọc.
   String? _reading;
@@ -341,179 +339,82 @@ class _LanguagesSectionState extends State<_LanguagesSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: SegmentedButton<bool>(
-                segments: const [
-                  ButtonSegment(
-                    value: false,
-                    label: Text('Danh sách', key: Key('view-list')),
-                    icon: Icon(Icons.view_list_rounded),
-                  ),
-                  ButtonSegment(
-                    value: true,
-                    label: Text('Song song', key: Key('view-compare')),
-                    icon: Icon(Icons.grid_view_rounded),
-                  ),
-                ],
-                selected: {_compare},
-                showSelectedIcon: false,
-                onSelectionChanged: (v) {
-                  if (_reading != null) _stopReading();
-                  setState(() => _compare = v.first);
-                },
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        if (!_compare)
-          Card(
-            child: Column(
-              children: [
-                for (final l in languages)
-                  if (word.terms[l.code] case final t?)
-                    ListTile(
-                      leading: CircleAvatar(
-                        radius: 16,
-                        backgroundColor: l.color.withValues(alpha: 0.12),
-                        child: Text(
-                          l.short,
-                          style: TextStyle(
-                            color: l.color,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                      title: Text(
-                        t.text,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: state.langs.contains(l.code)
-                              ? Brand.ink
-                              : Colors.black45,
-                        ),
-                      ),
-                      subtitle: Text([l.name, ?t.reading].join(' · ')),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            key: Key('practice-${l.code}'),
-                            onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) =>
-                                    SpeakScreen(word: word, lang: l.code),
-                              ),
-                            ),
-                            icon: const Icon(Icons.mic_none_rounded),
-                            color: Brand.blue,
-                            tooltip: 'Luyện nói ${l.name}',
-                          ),
-                          IconButton(
-                            key: Key('speak-${l.code}'),
-                            onPressed: () => speakText(context, t.text, l.code),
-                            icon: const Icon(Icons.volume_up_rounded),
-                            color: Brand.teal,
-                            tooltip: 'Nghe ${l.name}',
-                          ),
-                        ],
-                      ),
-                    ),
-              ],
-            ),
-          ),
-        if (_compare) ...[
-          GridView.count(
-            key: const Key('compare-grid'),
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: 1.5,
-            children: [
-              for (final l in languages)
-                if (word.terms[l.code] case final t?)
-                  Material(
-                    key: Key('compare-${l.code}'),
-                    color: _reading == l.code
-                        ? l.color.withValues(alpha: 0.18)
-                        : Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      side: BorderSide(
-                        color: _reading == l.code
-                            ? l.color
-                            : const Color(0xFFE3E8EF),
-                        width: _reading == l.code ? 2.5 : 1,
-                      ),
-                    ),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(16),
-                      onTap: _reading != null
-                          ? null
-                          : () => speakText(context, t.text, l.code),
-                      child: Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l.name,
-                              style: TextStyle(
-                                color: l.color,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            const Spacer(),
-                            Text(
-                              t.text,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: state.langs.contains(l.code)
-                                    ? Brand.ink
-                                    : Colors.black54,
-                              ),
-                            ),
-                            if (t.reading != null)
-                              Text(
-                                t.reading!,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.black54,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          _reading == null
-              ? FilledButton.icon(
+        Align(
+          alignment: Alignment.centerRight,
+          child: _reading == null
+              ? FilledButton.tonalIcon(
                   key: const Key('read-all'),
                   onPressed: _readAll,
                   icon: const Icon(Icons.queue_music_rounded),
                   label: const Text('Đọc lần lượt'),
                 )
-              : FilledButton.tonalIcon(
+              : FilledButton.icon(
                   key: const Key('read-stop'),
                   onPressed: _stopReading,
                   icon: const Icon(Icons.stop_rounded),
                   label: const Text('Dừng'),
                 ),
-        ],
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Column(
+            children: [
+              for (final l in languages)
+                if (word.terms[l.code] case final t?)
+                  ListTile(
+                    key: Key('lang-row-${l.code}'),
+                    selected: _reading == l.code,
+                    selectedTileColor: l.color.withValues(alpha: 0.14),
+                    leading: CircleAvatar(
+                      radius: 16,
+                      backgroundColor: l.color.withValues(alpha: 0.12),
+                      child: Text(
+                        l.short,
+                        style: TextStyle(
+                          color: l.color,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    title: Text(
+                      t.text,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: state.langs.contains(l.code)
+                            ? Brand.ink
+                            : Colors.black45,
+                      ),
+                    ),
+                    subtitle: Text([l.name, ?t.reading].join(' · ')),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          key: Key('practice-${l.code}'),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  SpeakScreen(word: word, lang: l.code),
+                            ),
+                          ),
+                          icon: const Icon(Icons.mic_none_rounded),
+                          color: Brand.blue,
+                          tooltip: 'Luyện nói ${l.name}',
+                        ),
+                        IconButton(
+                          key: Key('speak-${l.code}'),
+                          onPressed: () => speakText(context, t.text, l.code),
+                          icon: const Icon(Icons.volume_up_rounded),
+                          color: Brand.teal,
+                          tooltip: 'Nghe ${l.name}',
+                        ),
+                      ],
+                    ),
+                  ),
+            ],
+          ),
+        ),
       ],
     );
   }
