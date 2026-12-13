@@ -8,6 +8,10 @@ import '../data/dictionary.dart';
 import '../data/language.dart';
 import '../data/repository.dart';
 import '../data/word.dart';
+import '../services/image_tools.dart';
+import '../services/recognition.dart';
+import '../services/recognition_tuning.dart';
+import '../services/vision.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
 import 'speak_screen.dart';
@@ -15,11 +19,31 @@ import 'speak_screen.dart';
 /// Kết quả nhận diện: tên đồ vật bằng tiếng Việt và các ngôn ngữ đã chọn (kèm phiên âm),
 /// câu ví dụ, và chọn lại tên khi máy đoán sai.
 class ResultScreen extends StatefulWidget {
-  const ResultScreen({super.key, required this.word, this.confidence, this.imagePath, this.candidates = const [], this.scan});
+  const ResultScreen({
+    super.key,
+    required this.word,
+    this.confidence,
+    this.imagePath,
+    this.candidates = const [],
+    this.scan,
+    this.blurry = false,
+  });
 
   /// Mở từ một lần quét (màn Quét hoặc Lịch sử).
-  factory ResultScreen.fromScan(ScanRecord scan, Dictionary dict, {Key? key}) =>
-      ResultScreen(key: key, word: dict.lookup(scan.label), confidence: scan.confidence, imagePath: scan.imagePath, candidates: scan.candidates, scan: scan);
+  factory ResultScreen.fromScan(
+    ScanRecord scan,
+    Dictionary dict, {
+    Key? key,
+    bool blurry = false,
+  }) => ResultScreen(
+    key: key,
+    word: dict.lookup(scan.label),
+    confidence: scan.confidence,
+    imagePath: scan.imagePath,
+    candidates: scan.candidates,
+    scan: scan,
+    blurry: blurry,
+  );
 
   final Word word;
 
@@ -35,6 +59,9 @@ class ResultScreen extends StatefulWidget {
   /// Lần quét tương ứng, để ghi lại tên người dùng chọn.
   final ScanRecord? scan;
 
+  /// CN 36: ảnh hơi mờ (vẫn đủ tin cậy) → hiện thêm dòng cảnh báo.
+  final bool blurry;
+
   @override
   State<ResultScreen> createState() => _ResultScreenState();
 }
@@ -42,6 +69,15 @@ class ResultScreen extends StatefulWidget {
 class _ResultScreenState extends State<ResultScreen> {
   late Word _word = widget.word;
   late double? _confidence = _confOf(widget.word.id) ?? widget.confidence;
+
+  /// Các nhãn máy đoán; chạm vào ảnh (CN 38) thì thêm nhãn của vùng chạm lên đầu.
+  late List<Candidate> _candidates = widget.candidates;
+
+  /// CN 38: điểm đang chạm trên ảnh (đang nhận diện vùng quanh đó).
+  Offset? _tapAt;
+
+  /// CN 36: cảnh báo ảnh mờ chỉ áp dụng cho kết quả ban đầu của cả ảnh.
+  late bool _blurry = widget.blurry;
 
   /// Từ đã bấm Lưu trong lần mở này: bấm lại không tăng số lần gặp nữa.
   final _savedHere = <String>{};
@@ -64,7 +100,7 @@ class _ResultScreenState extends State<ResultScreen> {
   }
 
   double? _confOf(String label) {
-    for (final c in widget.candidates) {
+    for (final c in _candidates) {
       if (c.label.toLowerCase() == label.toLowerCase()) return c.confidence;
     }
     return null;
@@ -78,6 +114,71 @@ class _ResultScreenState extends State<ResultScreen> {
     });
     if (widget.scan case final scan?) state.relabelScan(scan, w.id);
     _autoSpeak();
+  }
+
+  /// CN 38: cắt vùng quanh điểm chạm trên ảnh rồi nhận diện vùng đó.
+  Future<void> _tapImage(Offset tap, Size box) async {
+    final path = widget.imagePath;
+    if (path == null || _tapAt != null) return;
+    final services = ServicesScope.of(context);
+    final dict = AppScope.read(context).dict;
+    setState(() => _tapAt = tap);
+    Candidate? found;
+    List<Candidate> top = const [];
+    String? cropPath;
+    try {
+      final size = await services.images.size(path);
+      final rect = size == null ? null : tapCropRect(tap, box, size);
+      if (size != null && rect != null) {
+        final dir = await services.tempDir();
+        cropPath =
+            '${dir.path}${Platform.pathSeparator}tap_crop_${DateTime.now().microsecondsSinceEpoch}.png';
+        final norm = Rect.fromLTRB(
+          rect.left / size.width,
+          rect.top / size.height,
+          rect.right / size.width,
+          rect.bottom / size.height,
+        );
+        if (await services.images.crop(path, norm, cropPath)) {
+          top = topCandidates(await services.labeler.label(cropPath));
+          final best = pickBest(top, dict);
+          if (best != null && judgePhoto(best, null) == PhotoVerdict.ok) {
+            found = best;
+          }
+          tuningLog(
+            () =>
+                '[8b-cham] vung=$norm top=${top.map((c) => '${c.label}:${c.confidence.toStringAsFixed(2)}').join(',')}',
+          );
+        }
+      }
+    } on Object catch (e) {
+      debugPrint('Nhận diện vùng chạm lỗi: $e');
+    } finally {
+      if (cropPath != null) {
+        try {
+          await File(cropPath).delete();
+        } on FileSystemException {
+          // Bỏ qua: file cắt tạm có thể chưa được tạo.
+        }
+      }
+    }
+    if (!mounted) return;
+    setState(() => _tapAt = null);
+    final best = found;
+    if (best == null) {
+      _snack('Không nhận ra đồ vật ở đây');
+      return;
+    }
+    final keep = {for (final c in top) c.label.toLowerCase()};
+    setState(() {
+      _blurry = false;
+      _candidates = [
+        best,
+        ...top.where((c) => c != best),
+        ..._candidates.where((c) => !keep.contains(c.label.toLowerCase())),
+      ].take(maxCandidates).toList();
+    });
+    _choose(dict.lookup(best.label));
   }
 
   void _snack(String msg) {
@@ -94,7 +195,11 @@ class _ResultScreenState extends State<ResultScreen> {
     }
     _savedHere.add(w.id);
     final added = state.save(w, imagePath: widget.imagePath);
-    _snack(added ? 'Đã lưu "${w.vi}" vào sổ từ' : 'Từ này đã có trong sổ · đã gặp ${state.savedOf(w)?.seen ?? 1} lần');
+    _snack(
+      added
+          ? 'Đã lưu "${w.vi}" vào sổ từ'
+          : 'Từ này đã có trong sổ · đã gặp ${state.savedOf(w)?.seen ?? 1} lần',
+    );
   }
 
   Future<void> _searchOther(AppState state) async {
@@ -102,7 +207,8 @@ class _ResultScreenState extends State<ResultScreen> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => _DictionaryPicker(dict: state.dict, lang: state.langs.first),
+      builder: (_) =>
+          _DictionaryPicker(dict: state.dict, lang: state.langs.first),
     );
     if (w != null && mounted) _choose(w);
   }
@@ -117,8 +223,10 @@ class _ResultScreenState extends State<ResultScreen> {
     // Gợi ý chọn lại: các nhãn máy đoán (trừ nhãn đang chọn) rồi tới nhãn gần giống trong từ điển.
     final others = <(Word, double?)>[];
     final seen = {word.id.toLowerCase()};
-    for (final c in widget.candidates) {
-      if (seen.add(c.label.toLowerCase())) others.add((state.dict.lookup(c.label), c.confidence));
+    for (final c in _candidates) {
+      if (seen.add(c.label.toLowerCase())) {
+        others.add((state.dict.lookup(c.label), c.confidence));
+      }
     }
     for (final a in word.alternatives) {
       if (seen.add(a.toLowerCase())) others.add((state.dict.lookup(a), null));
@@ -136,13 +244,30 @@ class _ResultScreenState extends State<ResultScreen> {
               child: Stack(
                 children: [
                   if (imagePath != null)
+                    // CN 38: chạm vào chỗ nào trên ảnh thì nhận diện vùng quanh chỗ đó.
                     Positioned.fill(
-                      child: Image.file(File(imagePath), fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox()),
+                      child: LayoutBuilder(
+                        builder: (context, box) => GestureDetector(
+                          key: const Key('result-image'),
+                          behavior: HitTestBehavior.opaque,
+                          onTapUp: (d) =>
+                              _tapImage(d.localPosition, box.biggest),
+                          child: Image.file(
+                            File(imagePath),
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, _, _) => const SizedBox(),
+                          ),
+                        ),
+                      ),
                     )
                   else
                     Container(
                       decoration: const BoxDecoration(
-                        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF2E4053), Color(0xFF111A23)]),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFF2E4053), Color(0xFF111A23)],
+                        ),
                       ),
                       alignment: Alignment.center,
                       child: Container(
@@ -153,7 +278,53 @@ class _ResultScreenState extends State<ResultScreen> {
                           borderRadius: BorderRadius.circular(24),
                         ),
                         alignment: Alignment.center,
-                        child: Text(word.emoji, style: const TextStyle(fontSize: 100)),
+                        child: Text(
+                          word.emoji,
+                          style: const TextStyle(fontSize: 100),
+                        ),
+                      ),
+                    ),
+                  if (_tapAt case final at?)
+                    Positioned(
+                      key: const Key('tap-marker'),
+                      left: at.dx - 28,
+                      top: at.dy - 28,
+                      child: IgnorePointer(
+                        child: Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Brand.teal, width: 3),
+                          ),
+                          padding: const EdgeInsets.all(14),
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (imagePath != null)
+                    Positioned(
+                      left: 12,
+                      bottom: 12,
+                      child: IgnorePointer(
+                        child: Container(
+                          key: const Key('tap-hint'),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.black45,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Text(
+                            'Chạm vào đồ vật khác trên ảnh để nhận diện',
+                            style: TextStyle(color: Colors.white, fontSize: 12),
+                          ),
+                        ),
                       ),
                     ),
                   SafeArea(
@@ -163,18 +334,36 @@ class _ResultScreenState extends State<ResultScreen> {
                         children: [
                           IconButton(
                             onPressed: () => Navigator.of(context).pop(),
-                            icon: const Icon(Icons.close_rounded, color: Colors.white),
+                            icon: const Icon(
+                              Icons.close_rounded,
+                              color: Colors.white,
+                            ),
                             tooltip: 'Đóng',
-                            style: IconButton.styleFrom(backgroundColor: Colors.black26),
+                            style: IconButton.styleFrom(
+                              backgroundColor: Colors.black26,
+                            ),
                           ),
                           const Spacer(),
                           Container(
                             key: const Key('result-confidence'),
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(color: _confidence == null ? Brand.blue : Brand.teal, borderRadius: BorderRadius.circular(20)),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: _confidence == null
+                                  ? Brand.blue
+                                  : Brand.teal,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
                             child: Text(
-                              _confidence == null ? 'Bạn đã chọn' : 'Độ chính xác ${(_confidence! * 100).round()}%',
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+                              _confidence == null
+                                  ? 'Bạn đã chọn'
+                                  : 'Độ chính xác ${(_confidence! * 100).round()}%',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -192,7 +381,9 @@ class _ResultScreenState extends State<ResultScreen> {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: Theme.of(context).scaffoldBackgroundColor,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(28),
+                  ),
                 ),
                 child: ListView(
                   key: const Key('result-list'),
@@ -202,29 +393,75 @@ class _ResultScreenState extends State<ResultScreen> {
                       child: Container(
                         width: 40,
                         height: 4,
-                        decoration: BoxDecoration(color: const Color(0xFFD0D7E1), borderRadius: BorderRadius.circular(2)),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFD0D7E1),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 14),
+                    if (_blurry) ...[
+                      Container(
+                        key: const Key('blur-warning'),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Brand.orange.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Row(
+                          children: [
+                            Icon(
+                              Icons.blur_on_rounded,
+                              color: Brand.orange,
+                              size: 20,
+                            ),
+                            SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                RecognitionOutcome.blurryWarning,
+                                style: TextStyle(
+                                  color: Brand.ink,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
                     Row(
                       children: [
                         Expanded(
                           child: Text(
                             word.vi,
                             key: const Key('result-vi'),
-                            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: Brand.ink),
+                            style: const TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w800,
+                              color: Brand.ink,
+                            ),
                           ),
                         ),
                         IconButton.filledTonal(
                           key: const Key('speak-vi'),
-                          onPressed: () => speakText(context, word.vi, word.translated ? 'vi' : 'en'),
+                          onPressed: () => speakText(
+                            context,
+                            word.vi,
+                            word.translated ? 'vi' : 'en',
+                          ),
                           icon: const Icon(Icons.volume_up_rounded),
                           tooltip: 'Nghe',
                         ),
                       ],
                     ),
                     Text(
-                      word.translated ? 'Tiếng Việt · ${state.dict.topicName(word.topic)}' : 'Nhãn tiếng Anh · chưa có bản dịch',
+                      word.translated
+                          ? 'Tiếng Việt · ${state.dict.topicName(word.topic)}'
+                          : 'Nhãn tiếng Anh · chưa có bản dịch',
                       key: const Key('result-sub'),
                       style: const TextStyle(color: Colors.black54),
                     ),
@@ -234,16 +471,26 @@ class _ResultScreenState extends State<ResultScreen> {
                         children: [
                           for (final (i, code) in state.langs.indexed) ...[
                             if (i > 0) const Divider(height: 1, indent: 64),
-                            _TermRow(word: word, lang: languageOf(code), term: word.terms[code]),
+                            _TermRow(
+                              word: word,
+                              lang: languageOf(code),
+                              term: word.terms[code],
+                            ),
                           ],
                         ],
                       ),
                     ),
-                    if (word.example != null) ...[const SizedBox(height: 14), ExampleCard(word)],
+                    if (word.example != null) ...[
+                      const SizedBox(height: 14),
+                      ExampleCard(word),
+                    ],
                     const SizedBox(height: 14),
                     const Text(
                       'Không đúng? Chọn tên khác',
-                      style: TextStyle(fontWeight: FontWeight.w600, color: Brand.ink),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: Brand.ink,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -253,7 +500,11 @@ class _ResultScreenState extends State<ResultScreen> {
                         for (final (w, conf) in others)
                           ActionChip(
                             key: Key('alt-${w.id}'),
-                            label: Text(conf == null ? w.vi : '${w.vi} · ${(conf * 100).round()}%'),
+                            label: Text(
+                              conf == null
+                                  ? w.vi
+                                  : '${w.vi} · ${(conf * 100).round()}%',
+                            ),
                             onPressed: () => _choose(w),
                           ),
                         ActionChip(
@@ -264,7 +515,9 @@ class _ResultScreenState extends State<ResultScreen> {
                         ),
                       ],
                     ),
-                    if (saved != null && imagePath != null && saved.imagePath != imagePath) ...[
+                    if (saved != null &&
+                        imagePath != null &&
+                        saved.imagePath != imagePath) ...[
                       const SizedBox(height: 8),
                       Align(
                         alignment: Alignment.centerLeft,
@@ -303,7 +556,11 @@ class _ResultScreenState extends State<ResultScreen> {
                         child: FilledButton.icon(
                           key: const Key('save-word'),
                           onPressed: () => _save(state),
-                          icon: Icon(saved != null ? Icons.bookmark_added_rounded : Icons.bookmark_add_rounded),
+                          icon: Icon(
+                            saved != null
+                                ? Icons.bookmark_added_rounded
+                                : Icons.bookmark_add_rounded,
+                          ),
                           label: Text(saved != null ? 'Đã lưu' : 'Lưu vào sổ'),
                         ),
                       ),
@@ -334,7 +591,11 @@ class _TermRow extends StatelessWidget {
       backgroundColor: lang.color.withValues(alpha: 0.12),
       child: Text(
         lang.short,
-        style: TextStyle(color: lang.color, fontWeight: FontWeight.w800, fontSize: 12),
+        style: TextStyle(
+          color: lang.color,
+          fontWeight: FontWeight.w800,
+          fontSize: 12,
+        ),
       ),
     );
     if (term == null) {
@@ -353,7 +614,11 @@ class _TermRow extends StatelessWidget {
       leading: avatar,
       title: Text(
         term.text,
-        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Brand.ink),
+        style: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: Brand.ink,
+        ),
       ),
       subtitle: Text([lang.name, ?term.reading].join(' · ')),
       trailing: Row(
@@ -361,7 +626,11 @@ class _TermRow extends StatelessWidget {
         children: [
           IconButton(
             key: Key('practice-${lang.code}'),
-            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => SpeakScreen(word: word, lang: lang.code))),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => SpeakScreen(word: word, lang: lang.code),
+              ),
+            ),
             icon: const Icon(Icons.mic_none_rounded),
             color: Brand.blue,
             tooltip: 'Luyện nói ${lang.name}',
@@ -397,7 +666,14 @@ class _DictionaryPickerState extends State<_DictionaryPicker> {
   Widget build(BuildContext context) {
     final q = _q.trim().toLowerCase();
     final words =
-        widget.dict.words.where((w) => q.isEmpty || w.vi.toLowerCase().contains(q) || w.terms.values.any((t) => t.text.toLowerCase().contains(q))).toList()
+        widget.dict.words
+            .where(
+              (w) =>
+                  q.isEmpty ||
+                  w.vi.toLowerCase().contains(q) ||
+                  w.terms.values.any((t) => t.text.toLowerCase().contains(q)),
+            )
+            .toList()
           ..sort((a, b) => a.vi.compareTo(b.vi));
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * 0.7,
@@ -409,13 +685,19 @@ class _DictionaryPickerState extends State<_DictionaryPicker> {
               key: const Key('dict-search'),
               autofocus: true,
               onChanged: (v) => setState(() => _q = v),
-              decoration: const InputDecoration(hintText: 'Tìm tên đồ vật…', prefixIcon: Icon(Icons.search_rounded)),
+              decoration: const InputDecoration(
+                hintText: 'Tìm tên đồ vật…',
+                prefixIcon: Icon(Icons.search_rounded),
+              ),
             ),
           ),
           Expanded(
             child: words.isEmpty
                 ? const Center(
-                    child: Text('Không có trong từ điển', style: TextStyle(color: Colors.black54)),
+                    child: Text(
+                      'Không có trong từ điển',
+                      style: TextStyle(color: Colors.black54),
+                    ),
                   )
                 : ListView.builder(
                     itemCount: words.length,
@@ -423,7 +705,10 @@ class _DictionaryPickerState extends State<_DictionaryPicker> {
                       final w = words[i];
                       return ListTile(
                         key: Key('dict-${w.id}'),
-                        leading: Text(w.emoji, style: const TextStyle(fontSize: 26)),
+                        leading: Text(
+                          w.emoji,
+                          style: const TextStyle(fontSize: 26),
+                        ),
                         title: Text(w.vi),
                         subtitle: Text(w.nameIn(widget.lang)),
                         onTap: () => Navigator.pop(context, w),

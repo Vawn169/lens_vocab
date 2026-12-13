@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/repository.dart';
 import 'files.dart';
+import 'image_tools.dart';
 import 'reminders.dart';
 import 'speech.dart';
 import 'translation.dart';
@@ -33,9 +34,12 @@ class CameraFailure implements Exception {
 /// Một khung hình từ camera để quét liên tục (CN 6). [data] là dữ liệu gốc của plugin
 /// (bản thật: `InputImage` của ML Kit), chỉ [ImageLabelerService] tương ứng mới đọc được.
 class CameraFrame {
-  const CameraFrame(this.data);
+  const CameraFrame(this.data, {this.luma});
 
   final Object data;
+
+  /// Kênh sáng để đo độ nét (CN 35); null = không có, coi như khung nét.
+  final LumaPlane? luma;
 }
 
 /// Camera của máy. Bản thật: [DeviceCamera]; test dùng bản giả.
@@ -146,6 +150,7 @@ class Services {
     required this.text,
     required this.translator,
     required this.files,
+    this.images = const DeviceImageTools(),
   });
 
   final CameraService camera;
@@ -163,6 +168,9 @@ class Services {
   final TextRecognizerService text;
   final TranslatorService translator;
   final BackupFileService files;
+
+  /// Đo độ nét, cắt ảnh (CN 36, 38).
+  final ImageToolsService images;
 }
 
 class ServicesScope extends InheritedWidget {

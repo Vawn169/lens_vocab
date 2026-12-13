@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:lens_vocab/data/repository.dart';
 import 'package:lens_vocab/services/files.dart';
+import 'package:lens_vocab/services/image_tools.dart';
 import 'package:lens_vocab/services/reminders.dart';
 import 'package:lens_vocab/services/speech.dart';
 import 'package:lens_vocab/services/translation.dart';
@@ -88,7 +89,8 @@ class FakeCamera implements CameraService {
   }
 
   /// Giả lập camera gửi một khung hình (không làm gì nếu chưa bật quét liên tục).
-  void emitFrame([Object data = 'frame']) => _onFrame?.call(CameraFrame(data));
+  void emitFrame([Object data = 'frame', LumaPlane? luma]) =>
+      _onFrame?.call(CameraFrame(data, luma: luma));
 
   @override
   Widget buildPreview() =>
@@ -356,6 +358,7 @@ Services fakeServices({
   FakeTextReader? text,
   FakeTranslator? translator,
   FakeBackupFiles? files,
+  FakeImageTools? images,
 }) => Services(
   camera: camera ?? FakeCamera(),
   labeler: labeler ?? FakeLabeler(),
@@ -369,7 +372,33 @@ Services fakeServices({
   text: text ?? FakeTextReader(),
   translator: translator ?? FakeTranslator(),
   files: files ?? FakeBackupFiles(),
+  images: images ?? FakeImageTools(),
 );
+
+/// Đo độ nét / cắt ảnh giả: không đọc file thật.
+class FakeImageTools implements ImageToolsService {
+  FakeImageTools({this.sharp = 1000, this.imageSize = const Size(400, 300)});
+
+  /// Độ nét trả về cho mọi ảnh (null = không đo được).
+  double? sharp;
+  Size? imageSize;
+  bool cropOk = true;
+  final crops = <Rect>[];
+  final cropPaths = <String>[];
+
+  @override
+  Future<double?> sharpness(String path) async => sharp;
+
+  @override
+  Future<Size?> size(String path) async => imageSize;
+
+  @override
+  Future<bool> crop(String path, Rect rect, String outPath) async {
+    crops.add(rect);
+    cropPaths.add(outPath);
+    return cropOk;
+  }
+}
 
 /// Trình chọn file giả: trả về [path] (null = người dùng hủy).
 class FakeBackupFiles implements BackupFileService {

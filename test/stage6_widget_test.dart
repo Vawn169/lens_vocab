@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lens_vocab/data/repository.dart';
 import 'package:lens_vocab/screens/stats_screen.dart';
+import 'package:lens_vocab/services/recognition_tuning.dart';
 import 'package:lens_vocab/state/app_state.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,6 +48,11 @@ void main() {
       expect(s.liveScan, isTrue);
       expect(cam.streaming, isTrue);
       expect(find.text('Đang quét… rê camera tới đồ vật'), findsOneWidget);
+      cam.emitFrame();
+      await t.pumpAndSettle();
+      // 8b (CN 35): cần ít nhất Tuning.liveMinVotes khung cùng nhãn mới hiện.
+      expect(find.byKey(const Key('live-label')), findsNothing);
+      await t.runAsync(() => Future<void>.delayed(Tuning.liveFrameInterval));
       cam.emitFrame();
       await t.pumpAndSettle();
       expect(find.byKey(const Key('live-label')), findsOneWidget);

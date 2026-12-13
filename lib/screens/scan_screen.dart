@@ -281,18 +281,21 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       labeler: _services.labeler,
       dict: state.dict,
       photos: state.photos,
+      images: _services.images,
     );
-    final Recognition? r;
+    final RecognitionOutcome outcome;
     try {
-      r = await recognizer.recognize(path, sourceIsTemp: temp);
+      outcome = await recognizer.recognize(path, sourceIsTemp: temp);
     } on Object catch (e) {
       debugPrint('Nhận diện lỗi: $e');
       _snack('Nhận diện bị lỗi, thử lại nhé');
       return;
     }
     if (!mounted) return;
+    final r = outcome.recognition;
     if (r == null) {
-      _snack('Chưa nhận ra đồ vật nào. Thử đưa lại gần và đủ sáng hơn.');
+      // CN 36: ảnh quá mờ / không đủ tin cậy.
+      _snack(outcome.message ?? RecognitionOutcome.noResultMessage);
       return;
     }
     final scan = state.recordScan(
@@ -322,7 +325,8 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     }
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => ResultScreen.fromScan(scan, state.dict),
+        builder: (_) =>
+            ResultScreen.fromScan(scan, state.dict, blurry: r.blurry),
       ),
     );
     // Thông báo của màn kết quả (vd. "Đã lưu…") không được che nút chụp khi quay lại.

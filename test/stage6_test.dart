@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lens_vocab/data/repository.dart';
 import 'package:lens_vocab/data/stats.dart';
 import 'package:lens_vocab/services/live_scan.dart';
+import 'package:lens_vocab/services/recognition_tuning.dart';
 import 'package:lens_vocab/services/translation.dart';
 import 'package:lens_vocab/services/vision.dart';
 import 'package:lens_vocab/state/app_state.dart';
@@ -33,36 +34,53 @@ void main() {
       );
     });
 
-    test('mỗi 700 ms xử lý 1 khung, bỏ khung khi đang bận; dừng thì tắt luồng khung hình', () async {
+    test('mỗi khoảng Tuning.liveFrameInterval xử lý 1 khung, bỏ khung khi đang bận; 8b: cần đủ phiếu mới hiện; dừng thì tắt luồng', () async {
       labeler.frameResults = [
+        [const Candidate('Room', 0.8), const Candidate('chair', 0.7)],
         [const Candidate('Room', 0.8), const Candidate('chair', 0.7)],
         [],
       ];
+      const step = Tuning.liveFrameInterval;
       await live.start();
       expect(cam.streaming, isTrue);
       final first = live.handle(const CameraFrame(1));
       expect(first, isNotNull);
       expect(live.handle(const CameraFrame(2)), isNull, reason: 'đang bận');
       await first;
+      expect(
+        results,
+        isEmpty,
+        reason: 'mới 1 khung, chưa đủ ${Tuning.liveMinVotes} phiếu',
+      );
+
+      now = now.add(step ~/ 2);
+      expect(
+        live.handle(const CameraFrame(3)),
+        isNull,
+        reason: 'chưa đủ khoảng cách giữa hai khung',
+      );
+      now = now.add(step);
+      await live.handle(const CameraFrame(4));
       expect(results, [
         'chair',
       ], reason: 'ưu tiên nhãn có trong từ điển như khi chụp');
 
-      now = now.add(const Duration(milliseconds: 300));
-      expect(
-        live.handle(const CameraFrame(3)),
-        isNull,
-        reason: 'chưa đủ 700 ms',
-      );
-      now = now.add(const Duration(milliseconds: 500));
-      await live.handle(const CameraFrame(4));
-      expect(results, ['chair', null], reason: 'khung không nhận ra gì');
-      expect(labeler.frames, 2);
+      // Các phiếu "chair" đã quá cửa sổ gộp; hai khung trống liên tiếp mới ẩn nhãn.
+      now = now.add(Tuning.liveWindow * 2);
+      await live.handle(const CameraFrame(5));
+      expect(results, ['chair'], reason: '1 khung trống chưa đủ để ẩn');
+      now = now.add(step);
+      await live.handle(const CameraFrame(6));
+      expect(results, [
+        'chair',
+        null,
+      ], reason: 'các khung gần đây không nhận ra gì');
+      expect(labeler.frames, 4);
 
       await live.stop();
       expect(cam.streaming, isFalse);
       now = now.add(const Duration(seconds: 2));
-      expect(live.handle(const CameraFrame(5)), isNull);
+      expect(live.handle(const CameraFrame(7)), isNull);
     });
 
     test('bật/tắt quét liên tục được lưu lại', () async {

@@ -269,3 +269,83 @@ Tất cả các mục dưới đây **chưa được kiểm tra**. Trong `flutte
 5. [ ] **Chi tiết từ:**
    - Không còn nút "Danh sách | Song song". Nút "Đọc lần lượt" nằm ngay trên danh sách.
    - Bấm "Đọc lần lượt": dòng đang đọc sáng lên. Bấm "Dừng": hết tô sáng, im tiếng.
+
+## Giai đoạn 8b: Nhận diện chắc hơn (CN 35, 36, 38, 39)
+
+### Các ngưỡng tạm: giá trị tạm, cần chỉnh khi thử trên máy thật
+
+Mọi ngưỡng nằm trong một file: `lib/services/recognition_tuning.dart` (lớp `Tuning`). Các số dưới đây **chưa được đo trên máy thật**. Tôi tự đặt cho hợp lý, nên phải chỉnh lại theo số liệu bạn thu được.
+
+| Hằng số | Giá trị tạm | Dùng để |
+|---|---|---|
+| `minConfidence` | 0.55 | Từ mức này trở lên là "đủ tin cậy": ảnh chụp có kết quả, khung hình quét liên tục được tính phiếu |
+| `labelerThreshold` | 0.3 | ML Kit bỏ các nhãn dưới mức này (giá trị cũ, chỉ chuyển vào file này) |
+| `preferDictionaryRatio` | 0.8 | Ưu tiên nhãn có trong từ điển nếu đạt 80% độ tin cậy của nhãn cao nhất (giá trị cũ) |
+| `sharpPhoto` | 80 | Ảnh chụp / ảnh thư viện có độ nét dưới mức này là "mờ" |
+| `sharpFrame` | 50 | Khung hình quét liên tục có độ nét dưới mức này là "mờ" |
+| `sharpnessSampleSize` | 512 px | Thu ảnh về cạnh dài khoảng chừng này rồi mới đo độ nét. Đổi số này thì phải đo lại 2 ngưỡng độ nét |
+| `liveFrameInterval` | 250 ms | Hai khung hình được nhận diện cách nhau ít nhất chừng này (trước 8b là 700 ms) |
+| `liveWindow` | 900 ms | Chỉ gộp các khung hình trong khoảng thời gian gần nhất này |
+| `liveMinVotes` | 2 | Số khung cùng một nhãn để nhãn đó hiện ra. Cũng là số khung "không thấy gì" để ẩn nhãn |
+| `tapCropFraction` | 0.35 | Vùng cắt khi chạm ảnh: cạnh bằng 35% cạnh ngắn của ảnh |
+| `tapCropMinPx` | 160 px | Cạnh vùng cắt nhỏ nhất (tính trên ảnh gốc) |
+| `cropDecodeMaxPx` | 1600 px | Khi cắt, chỉ giải mã ảnh ở cạnh dài tối đa chừng này để đỡ tốn RAM |
+
+"Độ nét" là phương sai Laplacian trên ảnh xám (thang 0–255): càng nhiều cạnh sắc thì số càng lớn. Ảnh trắng trơn cho số 0.
+
+### Cách thu số liệu để chỉnh ngưỡng
+
+Hiện app **chưa hiện** số độ nét lên màn hình. Lúc thu số liệu, bạn nhắn tôi để thêm tạm một dòng log in ra **nhãn, độ tin cậy, độ nét và kết luận** của mỗi ảnh và mỗi khung hình. Bạn đọc log bằng `flutter run` hoặc `adb logcat`. Thu xong thì gỡ dòng log đó.
+
+1. **Chuẩn bị** khoảng 5 đồ vật quen thuộc có trong từ điển (cốc, sách, ghế, điện thoại, chai nước…). Thử ở 2 kiểu ánh sáng: đủ sáng và hơi tối.
+2. **Ảnh rõ:** chụp mỗi đồ vật 2–3 lần, giữ máy yên, đồ vật chiếm phần lớn khung hình.
+3. **Ảnh mờ:**
+   - Chụp lại các đồ vật đó trong lúc rung tay hoặc lia máy.
+   - Chụp lại khi để máy quá gần, để camera không lấy nét được.
+   - Thêm vài ảnh mờ từ thư viện.
+4. **Ảnh nhiều đồ vật:**
+   - Chụp 3–5 cảnh có 2–3 đồ vật cùng lúc (cốc cạnh sách trên bàn…).
+   - Trên màn kết quả, chạm lần lượt vào từng đồ vật. Ghi lại chạm vào đâu thì ra nhãn gì.
+5. **Quét liên tục:**
+   - Rê camera chậm qua từng đồ vật, rồi rê nhanh.
+   - Ghi lại nhãn có hiện ra không, hiện chậm bao lâu và có bị nhảy qua lại không.
+6. **Ghi vào bảng**, mỗi ảnh một dòng:
+
+   | Ảnh | Rõ / mờ (mắt bạn thấy) | Nhãn đúng | Nhãn app ra | Độ tin cậy | Độ nét | App báo gì |
+   |---|---|---|---|---|---|---|
+
+7. **Gửi bảng cho tôi**, tôi chỉnh ngưỡng theo nguyên tắc sau:
+   - `sharpPhoto` đặt ở giữa: độ nét của ảnh bạn thấy rõ phải cao hơn, ảnh bạn thấy mờ phải thấp hơn.
+   - `minConfidence` đặt thấp hơn hầu hết các nhãn đúng và cao hơn hầu hết các nhãn sai.
+   - Quét liên tục: nhãn hiện chậm quá thì giảm `liveMinVotes` hoặc `liveFrameInterval`. Nhãn nhảy nhiều thì tăng `liveWindow` hoặc `liveMinVotes`.
+   - Chạm ảnh: thường ra nhãn của cả cảnh (ví dụ "Table" thay vì "Cup") thì giảm `tapCropFraction`. Không nhận ra gì thì tăng nó.
+
+### Chỉ kiểm tra được trên máy thật
+
+- [ ] **Độ nét khung hình quét liên tục:** app đọc kênh sáng (Y) từ khung hình NV21 của camera. Chưa chắc mọi máy đều gửi đúng định dạng này.
+- [ ] **Chạm ảnh chụp dọc:**
+  - Ảnh camera thường ghi chiều xoay trong EXIF. App giải mã ảnh bằng chính bộ giải mã Flutter dùng để hiện ảnh, nên cắt sẽ đúng chiều.
+  - Điều này **chưa kiểm chứng trên máy thật**. Phải thử chạm vào đồ vật ở góc ảnh chụp dọc xem cắt có đúng chỗ không.
+- [ ] **Tốc độ:**
+  - Ảnh lớn: đo độ nét mất bao lâu, chạm ảnh chờ bao lâu.
+  - Quét liên tục lúc này nhận diện khoảng 4 khung/giây (trước đây khoảng 1,4 khung/giây). Xem máy có nóng hay giật không.
+- [ ] **Từ điển mới:** bản dịch của 100 nhãn mới do AI dịch, **chưa kiểm chứng**. Soát kỹ các nhóm từ đã liệt kê trong báo cáo Giai đoạn 8b.
+
+### Việc cần tự thử
+
+1. [ ] **Ảnh rõ:** chụp một đồ vật rõ. Màn kết quả hiện như cũ, không có dòng cảnh báo.
+2. [ ] **Hơi mờ mà vẫn nhận ra:** có kết quả, kèm dòng "Ảnh hơi mờ, kết quả có thể chưa chính xác".
+3. [ ] **Mờ hẳn:** báo "Ảnh quá mờ, không nhận diện được. Hãy giữ máy yên rồi chụp lại", không vào màn kết quả, không ghi lịch sử.
+4. [ ] **Rõ nhưng không có gì đáng tin** (bức tường trơn, trần nhà): báo "Không tìm được kết quả".
+5. [ ] **Ảnh thư viện:** chọn một ảnh mờ và một ảnh rõ. Cách báo giống như khi chụp.
+6. [ ] **Quét liên tục:**
+   - Nhãn hiện sau khoảng nửa giây.
+   - Rê qua lại giữa 2 đồ vật thì nhãn không nhảy liên tục.
+   - Lia máy nhanh (khung mờ) thì nhãn cũ vẫn giữ, không bị xóa.
+   - Chĩa vào chỗ trống khoảng 1 giây thì nhãn mất.
+7. [ ] **Chạm ảnh trên màn kết quả:**
+   - Có dòng "Chạm vào đồ vật khác trên ảnh để nhận diện".
+   - Chạm vào một đồ vật khác: có vòng tròn đánh dấu, rồi tên đổi sang đồ vật đó.
+   - Mở Lịch sử: lượt quét ghi tên mới.
+   - Chạm vào chỗ trống: báo "Không nhận ra đồ vật ở đây", tên giữ nguyên.
+8. [ ] **Từ điển:** quét người, cảnh vật (bầu trời, bãi biển, núi…), hoạt động (chạy, nhảy múa…). Có tên tiếng Việt, xếp vào chủ đề "Con người", "Cảnh vật", "Hoạt động".

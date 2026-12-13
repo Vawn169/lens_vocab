@@ -19,6 +19,8 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../data/repository.dart';
 import 'files.dart';
+import 'image_tools.dart';
+import 'recognition_tuning.dart';
 import 'reminders.dart';
 import 'speech.dart';
 import 'translation.dart';
@@ -110,7 +112,20 @@ class DeviceCamera implements CameraService {
     try {
       await c.startImageStream((img) {
         final input = _toInputImage(img, c);
-        if (input != null) onFrame(CameraFrame(input));
+        if (input == null) return;
+        // NV21: width×height byte đầu tiên (mỗi dòng bytesPerRow byte) là kênh sáng Y.
+        final plane = img.planes.first;
+        onFrame(
+          CameraFrame(
+            input,
+            luma: LumaPlane(
+              plane.bytes,
+              img.width,
+              img.height,
+              plane.bytesPerRow,
+            ),
+          ),
+        );
       });
     } on CameraException catch (e) {
       throw CameraFailure(CameraFailureKind.error, e.description);
@@ -218,7 +233,7 @@ class DeviceCamera implements CameraService {
 
 /// Nhận diện bằng ML Kit Image Labeling (mô hình gốc, có sẵn trong app, chạy offline).
 class MlKitLabeler implements ImageLabelerService {
-  MlKitLabeler({double threshold = 0.3})
+  MlKitLabeler({double threshold = Tuning.labelerThreshold})
     : _labeler = ImageLabeler(
         options: ImageLabelerOptions(confidenceThreshold: threshold),
       );
@@ -459,6 +474,7 @@ Services deviceServices() => Services(
   text: MlKitTextReader(),
   translator: MlKitTranslator(),
   files: DeviceBackupFiles(),
+  images: const DeviceImageTools(),
 );
 
 /// Mở trình chọn file của Android (ACTION_OPEN_DOCUMENT) qua kênh tự viết trong MainActivity.kt.
