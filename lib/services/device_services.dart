@@ -555,16 +555,33 @@ class DeviceReminders implements ReminderService {
   }
 
   @override
-  Future<void> scheduleDaily(TimeOfDay time) async {
+  Future<void> scheduleDaily(
+    TimeOfDay time, {
+    List<String> bodies = const [],
+  }) async {
     if (!Platform.isAndroid) return;
     await _init();
-    await _plugin.cancel(id: _id);
+    // Xóa mọi lịch cũ (bản trước chỉ có id 1; bản này dùng id 1..n+1).
+    await _plugin.cancelAll();
+    final first = nextReminder(time, DateTime.now());
+    // Mỗi ngày kế tiếp một thông báo riêng kèm từ của ngày đó (hẹn một lần).
+    for (var i = 0; i < bodies.length; i++) {
+      await _plugin.zonedSchedule(
+        id: _id + i,
+        title: reminderTitle,
+        body: bodies[i],
+        scheduledDate: tz.TZDateTime.from(first.add(Duration(days: i)), tz.UTC),
+        notificationDetails: _details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    }
+    // Sau đó nhắc lặp lại mỗi ngày với nội dung chung (app hẹn lại mỗi lần mở).
     await _plugin.zonedSchedule(
-      id: _id,
+      id: _id + bodies.length,
       title: reminderTitle,
       body: reminderBody,
       scheduledDate: tz.TZDateTime.from(
-        nextReminder(time, DateTime.now()),
+        first.add(Duration(days: bodies.length)),
         tz.UTC,
       ),
       notificationDetails: _details,
@@ -577,7 +594,7 @@ class DeviceReminders implements ReminderService {
   Future<void> cancel() async {
     if (!Platform.isAndroid) return;
     await _init();
-    await _plugin.cancel(id: _id);
+    await _plugin.cancelAll();
   }
 }
 

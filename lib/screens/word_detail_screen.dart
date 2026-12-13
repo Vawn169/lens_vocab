@@ -19,7 +19,21 @@ class WordDetailScreen extends StatelessWidget {
     final saved = state.savedOf(word);
     final d = saved?.savedAt;
     return Scaffold(
-      appBar: AppBar(title: Text(word.vi)),
+      appBar: AppBar(
+        title: Text(word.vi),
+        actions: [
+          if (saved != null)
+            IconButton(
+              key: const Key('favorite'),
+              tooltip: saved.favorite ? 'Bỏ yêu thích' : 'Yêu thích',
+              icon: Icon(
+                saved.favorite ? Icons.star_rounded : Icons.star_border_rounded,
+                color: saved.favorite ? Brand.orange : null,
+              ),
+              onPressed: () => state.setFavorite(word, !saved.favorite),
+            ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
@@ -163,6 +177,36 @@ class WordDetailScreen extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           if (saved != null) ...[
+            // CN 27: ghi chú riêng (câu tự đặt, mẹo nhớ...).
+            Card(
+              key: const Key('note-card'),
+              child: ListTile(
+                leading: const Icon(Icons.edit_note_rounded, color: Brand.blue),
+                title: const Text(
+                  'Ghi chú của bạn',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(
+                  saved.note ?? 'Chưa có. Bấm để thêm câu tự đặt hoặc mẹo nhớ.',
+                  key: const Key('note-text'),
+                  style: saved.note == null
+                      ? const TextStyle(color: Colors.black45)
+                      : null,
+                ),
+                trailing: const Icon(Icons.edit_rounded),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                onTap: () async {
+                  final text = await showDialog<String>(
+                    context: context,
+                    builder: (_) => _NoteDialog(initial: saved.note ?? ''),
+                  );
+                  if (text != null) state.setNote(word, text);
+                },
+              ),
+            ),
+            const SizedBox(height: 12),
             Card(
               child: SwitchListTile(
                 title: const Text('Đã thuộc từ này'),
@@ -207,6 +251,56 @@ class WordDetailScreen extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Hộp sửa ghi chú. Trả về nội dung mới (chuỗi rỗng = xóa), null nếu hủy.
+class _NoteDialog extends StatefulWidget {
+  const _NoteDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_NoteDialog> createState() => _NoteDialogState();
+}
+
+class _NoteDialogState extends State<_NoteDialog> {
+  late final _text = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Ghi chú'),
+      content: TextField(
+        key: const Key('note-field'),
+        controller: _text,
+        autofocus: true,
+        minLines: 2,
+        maxLines: 5,
+        maxLength: 500,
+        textCapitalization: TextCapitalization.sentences,
+        decoration: const InputDecoration(
+          hintText: 'Ví dụ: câu tự đặt, mẹo nhớ…',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Hủy'),
+        ),
+        FilledButton(
+          key: const Key('note-save'),
+          onPressed: () => Navigator.pop(context, _text.text),
+          child: const Text('Lưu'),
+        ),
+      ],
     );
   }
 }

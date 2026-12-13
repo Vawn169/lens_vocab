@@ -1,8 +1,8 @@
-# Nhiệm vụ: làm 24 chức năng cho app LensVocab
+# Nhiệm vụ: làm 34 chức năng cho app LensVocab
 
 Bạn đang làm trong project Flutter `D:\DevMobile\lens_vocab`. Đây là đồ án môn Lập trình di động: **app học từ vựng qua nhận diện đồ vật**. Người dùng chụp một đồ vật bằng camera, app hiện tên đồ vật bằng các ngôn ngữ người dùng chọn, sau đó họ lưu từ và ôn tập.
 
-Hiện app mới có **khung giao diện, dùng dữ liệu mẫu**. Nhiệm vụ của bạn là làm cho 24 chức năng bên dưới chạy thật.
+> **Cập nhật 13/12/2026:** Giai đoạn 0–6 (chức năng 1–24) đã xong và đã commit (mới nhất `e9d97e8`), đã push lên GitHub. Mục 2 bên dưới mô tả hiện trạng **lúc bắt đầu**, không còn đúng; hãy đọc code hiện tại. Việc tiếp theo là **Giai đoạn 7 (chức năng 25–34)**, xem mục 3.F và mục 5.
 
 ## 1. Quy tắc bắt buộc
 
@@ -24,7 +24,7 @@ Hiện app mới có **khung giao diện, dùng dữ liệu mẫu**. Nhiệm v�
   - Chữ hiển thị trên giao diện bằng tiếng Việt.
 - Không xóa màn hình hay test đang có, trừ khi cần thay bằng bản thật. Nếu phải thay thì nói rõ.
 
-## 2. Hiện trạng code
+## 2. Hiện trạng code (lúc bắt đầu, trước Giai đoạn 1; nay đã cũ)
 
 - `lib/data/mock_data.dart`: `Language` (7 ngôn ngữ en, ja, ko, zh, fr, de, es), `Term(text, reading)`, `Word`, và `mockWords` gồm 8 đồ vật (dùng emoji thay ảnh).
 - `lib/state/app_state.dart`: `AppState` (ChangeNotifier) cùng `AppScope` (InheritedNotifier). Dữ liệu chỉ nằm trong bộ nhớ, tắt app là mất.
@@ -34,7 +34,7 @@ Hiện app mới có **khung giao diện, dùng dữ liệu mẫu**. Nhiệm v�
 - Nút nào chưa làm thì đang gọi `comingSoon(context, '...')`. Đó là các chỗ cần thay bằng chức năng thật.
 - Icon adaptive đã xong trong `android/app/src/main/res`. **Không sửa icon.**
 
-## 3. Danh sách 24 chức năng
+## 3. Danh sách chức năng (1–24 đã xong, 25–34 cần làm)
 
 **A. Nhận diện**
 1. Chụp ảnh bằng camera thật, xem trước (preview) trong khung ngắm của màn Quét.
@@ -74,6 +74,19 @@ Hiện app mới có **khung giao diện, dùng dữ liệu mẫu**. Nhiệm v�
 23. Thống kê: số từ học theo ngày (7 ngày gần nhất), theo ngôn ngữ, tỉ lệ trả lời đúng.
 24. Cài đặt lưu được khi tắt app: chế độ tối, tự đọc, giờ nhắc học. Thêm nút xóa toàn bộ dữ liệu, có hỏi xác nhận trước.
 
+**F. Mở rộng (Giai đoạn 7, thêm ngày 13/12/2026)**
+
+25. Từ của ngày: mỗi ngày gợi ý 1 đồ vật trong từ điển mà người dùng chưa lưu; cố định trong ngày, đổi khi sang ngày mới. Hiện ở đầu tab Ôn tập (ảnh/emoji, tên tiếng Việt và ngôn ngữ học, nút loa, nút "Lưu vào sổ"); dùng làm nội dung thông báo nhắc học.
+26. Yêu thích: nút ngôi sao ở Chi tiết từ và trên thẻ từ ở Sổ từ; thêm bộ lọc "Yêu thích", dùng chung được với các bộ lọc khác.
+27. Ghi chú riêng: mỗi từ có ô ghi chú (câu tự đặt, mẹo nhớ), lưu vào database, hiện ở Chi tiết từ; ô tìm kiếm ở Sổ từ tìm được cả trong ghi chú.
+28. Huy hiệu thành tích: tối thiểu 8 huy hiệu (ví dụ: lưu từ đầu tiên, lưu 10 / 50 từ, chuỗi 3 / 7 ngày, đố vui 10/10, săn đủ 5 món, học đủ 3 ngôn ngữ). Tính từ dữ liệu thật trong database. Có màn xem huy hiệu (đã đạt / chưa đạt kèm tiến độ), mở từ tab Cá nhân. Đạt huy hiệu mới thì hiện thông báo trong app.
+29. Mục tiêu hằng ngày: người dùng đặt số lượt ôn mỗi ngày (5 / 10 / 20), lưu trong cài đặt. Tab Ôn tập có vòng tiến độ "x / mục tiêu"; đạt mục tiêu thì có lời chúc.
+30. Đố nghe: app đọc tên đồ vật bằng TTS theo một ngôn ngữ học, người dùng chọn đúng ảnh trong 4 ảnh. Có nút nghe lại. Ghi vào bảng reviews với mode `listen`.
+31. Ghép cặp: 5 ảnh và 5 tên (một ngôn ngữ học) xáo trộn, chạm ảnh rồi chạm tên để nối. Có đếm giờ, đếm số lần sai, lưu thời gian tốt nhất. Ghi vào reviews với mode `match`.
+32. So sánh ngôn ngữ: ở Chi tiết từ có chế độ xem 7 ngôn ngữ song song, nút "Đọc lần lượt" phát âm từng ngôn ngữ nối tiếp nhau (dừng được).
+33. Sao lưu / khôi phục: xuất toàn bộ dữ liệu (sổ từ, lịch sử, ôn tập, cài đặt, kèm ảnh) ra 1 file, chia sẻ qua share_plus; nhập lại từ file khi đổi máy, có hỏi xác nhận vì sẽ ghi đè. Kiểm tra file hợp lệ, file hỏng thì báo lỗi rõ ràng, không làm mất dữ liệu đang có.
+34. Chính sách quyền riêng tư: trang giải thích app dùng quyền gì (camera, micro, thông báo), ảnh và dữ liệu lưu ở đâu, khi nào cần mạng (tải gói dịch, nhận giọng nói qua mạng nếu người dùng chọn), cách xóa dữ liệu. Thay `comingSoon` ở mục "Quyền riêng tư" của tab Cá nhân. Nội dung phải đúng với code thật; quyền nào thư viện tự gộp vào manifest (INTERNET…) cũng phải nhắc tới.
+
 ## 4. Lưu ý về dữ liệu từ điển (quan trọng)
 
 - ML Kit Image Labeling **chỉ trả nhãn tiếng Anh**. Vì vậy cần một file `assets/data/tu_dien.json`:
@@ -100,6 +113,14 @@ Hiện app mới có **khung giao diện, dùng dữ liệu mẫu**. Nhiệm v�
 - **Giai đoạn 4: Sổ từ nâng cao.** Chức năng 15, 17.
 - **Giai đoạn 5: Ôn tập.** Chức năng 18, 19, 20, 21, 22.
 - **Giai đoạn 6: Nâng cao.** Chức năng 6, 7, 23.
+- **Giai đoạn 7a: Mở rộng (dễ).** Chức năng 25, 26, 27, 28, 29, 34.
+  - Thêm cột hoặc bảng mới thì nâng phiên bản database, có bước nâng cấp giữ nguyên dữ liệu cũ, có test kiểm tra việc nâng cấp.
+- **Giai đoạn 7b: Mở rộng (trò chơi và sao lưu).** Chức năng 30, 31, 32, 33.
+  - Chức năng 33 nếu cần chọn file để nhập (ví dụ `file_picker`) thì **dừng lại hỏi tôi duyệt thư viện trước**. Ưu tiên cách không cần thư viện mới nếu có.
+- Từ Giai đoạn 4 trở đi, cuối mỗi giai đoạn còn phải:
+  - build thử `flutter build apk --debug` (không cài, không bật máy ảo), rồi tắt Gradle;
+  - cập nhật `docs/kiem_thu_tren_may.md`;
+  - commit cục bộ, **không push**.
 
 **Báo cáo cuối mỗi giai đoạn** gồm:
 - Chức năng nào xong, chức năng nào chưa.

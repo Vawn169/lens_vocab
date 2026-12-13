@@ -14,7 +14,9 @@ class SqliteRepository implements Repository {
 
   /// 2: bảng `reviews` thành nhật ký ôn tập, không còn khóa ngoại tới `words`
   /// (ôn được cả từ chưa lưu, xóa từ không làm mất chuỗi ngày học).
-  static const schemaVersion = 2;
+  ///
+  /// 3: bảng `words` thêm cột `favorite` (CN 26) và `note` (CN 27).
+  static const schemaVersion = 3;
 
   /// [factory]: `databaseFactory` của sqflite trên điện thoại, `databaseFactoryFfi` khi test.
   static Future<SqliteRepository> open(
@@ -46,6 +48,14 @@ class SqliteRepository implements Repository {
               await t.execute(_reviewsIndex);
             });
           }
+          if (from < 3) {
+            await db.transaction((t) async {
+              await t.execute(
+                'ALTER TABLE words ADD COLUMN favorite INTEGER NOT NULL DEFAULT 0',
+              );
+              await t.execute('ALTER TABLE words ADD COLUMN note TEXT');
+            });
+          }
         },
       ),
     );
@@ -62,7 +72,9 @@ class SqliteRepository implements Repository {
       seen INTEGER NOT NULL DEFAULT 1,
       created_at INTEGER NOT NULL,
       box INTEGER NOT NULL DEFAULT 1,
-      due_at INTEGER)''',
+      due_at INTEGER,
+      favorite INTEGER NOT NULL DEFAULT 0,
+      note TEXT)''',
     '''CREATE TABLE scans (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       label TEXT NOT NULL,
@@ -128,6 +140,8 @@ class SqliteRepository implements Repository {
           seen: r['seen'] as int,
           box: r['box'] as int,
           dueAt: r['due_at'] == null ? null : _dt(r['due_at']),
+          favorite: r['favorite'] == 1,
+          note: r['note'] as String?,
         ),
     ];
   }
@@ -142,6 +156,8 @@ class SqliteRepository implements Repository {
     'created_at': _ms(r.createdAt),
     'box': r.box,
     'due_at': r.dueAt == null ? null : _ms(r.dueAt!),
+    'favorite': r.favorite ? 1 : 0,
+    'note': r.note,
   }, conflictAlgorithm: ConflictAlgorithm.replace);
 
   @override

@@ -170,3 +170,44 @@ Tất cả các mục dưới đây **chưa được kiểm tra**. Trong `flutte
    - Biểu đồ 7 ngày đúng với những gì đã học. Chạm vào một cột để xem số của ngày đó.
    - Tỉ lệ đúng và số liệu theo ngôn ngữ đúng sau khi làm vài lượt đố vui hoặc thẻ lật.
    - Bật chế độ tối: biểu đồ vẫn dễ đọc.
+
+## Giai đoạn 7a: Từ của ngày, yêu thích, ghi chú, huy hiệu, mục tiêu, quyền riêng tư (CN 25–29, 34)
+
+### Chỉ kiểm tra được trên máy thật
+
+- [ ] **Nâng database lên bản 3:** cài đè bản mới lên bản Giai đoạn 6 đang có dữ liệu (không gỡ app). Sổ từ, lịch sử, kết quả ôn tập phải còn nguyên. Đã có test tự động cho bước nâng cấp, nhưng chưa thử trên máy.
+- [ ] **Thông báo kèm từ của ngày:**
+  - App hẹn sẵn 14 thông báo, mỗi ngày một từ, rồi thêm 1 thông báo lặp mỗi ngày với nội dung chung. Mỗi lần mở app thì hẹn lại từ đầu.
+  - Cần xem thông báo có hiện đúng từ của ngày đó không (giống thẻ "Từ của ngày" ở tab Ôn tập).
+  - Cần xem có bị hiện 2 thông báo cùng lúc không.
+  - Cách hẹn này **chưa chạy thật lần nào**.
+- [ ] **Dải thông báo huy hiệu / mục tiêu:** dải hiện ở đầu màn hình khoảng 4 giây. Cần xem nó có bị tai thỏ / camera đục lỗ che không, và có che thanh tiêu đề quá lâu không.
+- [ ] **Trang Quyền riêng tư:**
+  - Danh sách quyền trong trang lấy từ file manifest gộp của bản debug. Bản release có thể khác, ví dụ không có quyền `INTERNET` do Flutter thêm cho bản debug; nhưng ML Kit dịch cũng thêm `INTERNET` nên vẫn còn. Chưa build release để so.
+  - Câu "ML Kit và Google Play services có thể tự gửi thông tin chẩn đoán về Google" là **chưa kiểm tra**: lấy theo tài liệu của Google, chưa đo mạng thật.
+  - Câu về sao lưu: app chưa tắt `allowBackup` nên Android có thể sao lưu dữ liệu lên Google nếu người dùng bật sao lưu. Cần quyết định giữ hay tắt.
+
+### Việc cần tự thử
+
+1. [ ] **Từ của ngày** (tab Ôn tập, thẻ trên cùng):
+   - Thấy ảnh hoặc emoji, tên Việt, tên theo ngôn ngữ học đầu tiên. Từ này chưa có trong sổ.
+   - Bấm loa: nghe đúng giọng.
+   - Bấm "Lưu vào sổ". Kết quả đúng: nút đổi thành "Đã có trong sổ từ", từ có trong tab Sổ từ, và thẻ vẫn giữ từ đó tới hết ngày.
+   - Hôm sau mở app: thấy từ khác.
+2. [ ] **Yêu thích:**
+   - Bấm ngôi sao trên thẻ từ ở Sổ từ, và trong Chi tiết từ (góc trên bên phải).
+   - Bấm lọc "Yêu thích": chỉ còn từ có sao. Thử kết hợp với "Chưa thuộc" và với chủ đề.
+   - Tắt app rồi mở lại: sao vẫn còn.
+3. [ ] **Ghi chú:**
+   - Trong Chi tiết từ bấm "Ghi chú của bạn", gõ có dấu tiếng Việt, bấm Lưu.
+   - Ở Sổ từ, gõ một chữ trong ghi chú vào ô tìm: từ đó hiện ra.
+   - Xóa hết chữ rồi Lưu: ghi chú bị xóa.
+4. [ ] **Huy hiệu** (Cá nhân → Huy hiệu):
+   - Thấy 10 huy hiệu, cái chưa đạt có thanh tiến độ "x / y".
+   - Lưu từ đầu tiên (nếu sổ trống), hoặc làm một lượt đố vui đúng hết 5 câu. Kết quả đúng: dải "Huy hiệu mới: …" hiện ở đầu màn hình, chỉ hiện 1 lần.
+   - Người đang có sẵn dữ liệu cũ: lần đầu mở bản mới **không** bị hiện dồn nhiều huy hiệu.
+5. [ ] **Mục tiêu hằng ngày:**
+   - Tab Ôn tập: vòng "0/10". Bấm vào để chọn 5, 10 hoặc 20. Ở Cá nhân → "Mục tiêu mỗi ngày" cũng đổi được.
+   - Ôn đủ số lượt (đố vui, thẻ lật, luyện nói, săn đồ vật đều tính). Kết quả đúng: dòng chúc mừng và dải "Đạt mục tiêu hôm nay" hiện 1 lần.
+6. [ ] **Quyền riêng tư** (Cá nhân → Quyền riêng tư): mở được trang (không còn "sắp có"), đọc lại xem có dễ hiểu không.
+7. [ ] **Xóa toàn bộ dữ liệu:** mục tiêu về 10, huy hiệu về 0, sao và ghi chú mất hết.

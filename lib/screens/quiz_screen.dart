@@ -254,10 +254,18 @@ class _QuizScreenState extends State<QuizScreen> {
             const SizedBox(height: 12),
             FilledButton(
               key: const Key('quiz-next'),
-              onPressed: () => setState(() {
-                _i++;
-                _picked = null;
-              }),
+              onPressed: () {
+                // CN 28: lượt đố vui đủ câu (không phải lượt làm lại câu sai) mà đúng hết.
+                if (_i == qs.length - 1 &&
+                    _only == null &&
+                    qs.length >= quizLength) {
+                  state.recordQuizResult(_score, qs.length);
+                }
+                setState(() {
+                  _i++;
+                  _picked = null;
+                });
+              },
               child: Text(_i == qs.length - 1 ? 'Xem kết quả' : 'Câu tiếp'),
             ),
           ],

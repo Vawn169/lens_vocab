@@ -7,7 +7,9 @@ abstract interface class ReminderService {
   Future<bool> requestPermission();
 
   /// Hẹn nhắc mỗi ngày lúc [time] (giờ trên máy). Thay lịch cũ nếu có.
-  Future<void> scheduleDaily(TimeOfDay time);
+  /// [bodies]: nội dung cho các ngày kế tiếp (ngày 1, 2, ...), thường kèm từ của ngày (CN 25).
+  /// Sau các ngày đó thì nhắc bằng nội dung chung [reminderBody].
+  Future<void> scheduleDaily(TimeOfDay time, {List<String> bodies = const []});
 
   /// Hủy lịch nhắc.
   Future<void> cancel();

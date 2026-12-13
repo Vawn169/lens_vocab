@@ -26,7 +26,7 @@ Future<void> main() async {
   if (reminder != null) {
     unawaited(
       services.reminders
-          .scheduleDaily(reminder)
+          .scheduleDaily(reminder, bodies: state.reminderBodies(reminder))
           .then(
             (_) {},
             onError: (Object e) => debugPrint('Không hẹn được nhắc học: $e'),

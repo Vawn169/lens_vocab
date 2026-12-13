@@ -6,8 +6,11 @@ import '../data/language.dart';
 import '../services/vision.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import 'badges_screen.dart';
 import 'language_screen.dart';
 import 'offline_data_screen.dart';
+import 'privacy_screen.dart';
+import 'review_screen.dart';
 import 'stats_screen.dart';
 
 /// Cá nhân và cài đặt.
@@ -97,6 +100,28 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1, indent: 56),
                 ListTile(
+                  key: const Key('open-badges'),
+                  leading: const Icon(Icons.military_tech_rounded),
+                  title: const Text('Huy hiệu'),
+                  subtitle: Text(
+                    'Đã đạt ${state.badges().where((b) => b.earned).length}/${state.badges().length}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const BadgesScreen()),
+                  ),
+                ),
+                const Divider(height: 1, indent: 56),
+                ListTile(
+                  key: const Key('daily-goal'),
+                  leading: const Icon(Icons.flag_rounded),
+                  title: const Text('Mục tiêu mỗi ngày'),
+                  subtitle: Text('${state.dailyGoal} lượt ôn'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => showDailyGoalPicker(context, state),
+                ),
+                const Divider(height: 1, indent: 56),
+                ListTile(
                   leading: const Icon(Icons.translate_rounded),
                   title: const Text('Ngôn ngữ học'),
                   subtitle: Text(
@@ -177,11 +202,14 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1, indent: 56),
                 ListTile(
+                  key: const Key('open-privacy'),
                   leading: const Icon(Icons.privacy_tip_outlined),
                   title: const Text('Quyền riêng tư'),
                   subtitle: const Text('Ảnh chụp chỉ xử lý trên máy'),
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => comingSoon(context, 'Chính sách quyền riêng tư'),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const PrivacyScreen()),
+                  ),
                 ),
                 const Divider(height: 1, indent: 56),
                 ListTile(
@@ -253,7 +281,7 @@ Future<void> _enableReminder(
       if (context.mounted) await _showNotificationDenied(context, services);
       return;
     }
-    await services.reminders.scheduleDaily(t);
+    await services.reminders.scheduleDaily(t, bodies: state.reminderBodies(t));
   } on PlatformException catch (e) {
     debugPrint('Không hẹn được nhắc học: $e');
     snack('Không đặt được lịch nhắc, thử lại nhé');

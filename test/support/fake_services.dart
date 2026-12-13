@@ -315,8 +315,17 @@ class FakeReminders implements ReminderService {
     return granted;
   }
 
+  /// Nội dung từng ngày đã hẹn.
+  List<String> bodies = [];
+
   @override
-  Future<void> scheduleDaily(TimeOfDay time) async => scheduled = time;
+  Future<void> scheduleDaily(
+    TimeOfDay time, {
+    List<String> bodies = const [],
+  }) async {
+    scheduled = time;
+    this.bodies = bodies;
+  }
 
   @override
   Future<void> cancel() async {

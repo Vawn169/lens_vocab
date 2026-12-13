@@ -11,6 +11,8 @@ class WordRecord {
     this.seen = 1,
     this.box = 1,
     this.dueAt,
+    this.favorite = false,
+    this.note,
   });
 
   final String label;
@@ -24,6 +26,10 @@ class WordRecord {
   int box;
   DateTime? dueAt;
 
+  /// CN 26: đánh dấu yêu thích. CN 27: ghi chú riêng (null = chưa có).
+  bool favorite;
+  String? note;
+
   WordRecord copy() => WordRecord(
     label: label,
     createdAt: createdAt,
@@ -33,6 +39,8 @@ class WordRecord {
     seen: seen,
     box: box,
     dueAt: dueAt,
+    favorite: favorite,
+    note: note,
   );
 }
 

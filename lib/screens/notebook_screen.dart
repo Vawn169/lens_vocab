@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../data/word.dart';
 import '../services/csv_export.dart';
 import '../services/vision.dart';
 import '../state/app_state.dart';
@@ -20,6 +21,9 @@ class NotebookScreen extends StatefulWidget {
 class _NotebookScreenState extends State<NotebookScreen> {
   final _search = TextEditingController();
   _Filter _filter = _Filter.all;
+
+  /// CN 26: chỉ hiện từ yêu thích (kết hợp với các bộ lọc khác).
+  bool _favoriteOnly = false;
 
   /// Mã chủ đề đang lọc; null = mọi chủ đề.
   String? _topic;
@@ -70,9 +74,11 @@ class _NotebookScreenState extends State<NotebookScreen> {
       if (_topic != null && s.topic != _topic) return false;
       if (_filter == _Filter.learned && !s.learned) return false;
       if (_filter == _Filter.learning && s.learned) return false;
+      if (_favoriteOnly && !s.favorite) return false;
       if (q.isEmpty) return true;
       return s.word.vi.toLowerCase().contains(q) ||
           s.word.label.toLowerCase().contains(q) ||
+          (s.note?.toLowerCase().contains(q) ?? false) ||
           s.word.terms.values.any(
             (t) =>
                 t.text.toLowerCase().contains(q) ||
@@ -124,7 +130,7 @@ class _NotebookScreenState extends State<NotebookScreen> {
             controller: _search,
             onChanged: (_) => setState(() {}),
             decoration: const InputDecoration(
-              hintText: 'Tìm từ…',
+              hintText: 'Tìm từ hoặc ghi chú…',
               prefixIcon: Icon(Icons.search_rounded),
             ),
           ),
@@ -142,6 +148,20 @@ class _NotebookScreenState extends State<NotebookScreen> {
                   selected: _filter == f,
                   onSelected: (_) => setState(() => _filter = f),
                 ),
+              FilterChip(
+                key: const Key('filter-favorite'),
+                avatar: Icon(
+                  _favoriteOnly
+                      ? Icons.star_rounded
+                      : Icons.star_border_rounded,
+                  size: 18,
+                  color: Brand.orange,
+                ),
+                showCheckmark: false,
+                label: const Text('Yêu thích'),
+                selected: _favoriteOnly,
+                onSelected: (v) => setState(() => _favoriteOnly = v),
+              ),
             ],
           ),
           if (topics.length > 1) ...[
@@ -247,8 +267,33 @@ class _WordCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = saved.word;
+    final state = AppScope.of(context);
     return Card(
       clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Positioned.fill(child: _cardBody(context, w)),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: IconButton(
+              key: Key('star-${w.id}'),
+              tooltip: saved.favorite ? 'Bỏ yêu thích' : 'Yêu thích',
+              icon: Icon(
+                saved.favorite ? Icons.star_rounded : Icons.star_border_rounded,
+                color: saved.favorite ? Brand.orange : Colors.black38,
+              ),
+              onPressed: () => state.setFavorite(w, !saved.favorite),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cardBody(BuildContext context, Word w) {
+    return Material(
+      type: MaterialType.transparency,
       child: InkWell(
         key: Key('word-${w.id}'),
         onTap: () => Navigator.of(context)

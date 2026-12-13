@@ -1,0 +1,233 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app.dart';
+
+/// CN 34: chính sách quyền riêng tư. Nội dung khớp với code và manifest gộp của bản build
+/// (kiểm tra ở Giai đoạn 6–7a). Sửa quyền hay thư viện thì phải sửa trang này theo.
+class PrivacyScreen extends StatelessWidget {
+  const PrivacyScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Quyền riêng tư')),
+      body: ListView(
+        key: const Key('privacy'),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+        children: const [
+          _Lead(
+            'LensVocab không có tài khoản, không có máy chủ riêng và không gửi ảnh của bạn đi đâu. '
+            'Nhận diện đồ vật và đọc chữ chạy ngay trên điện thoại.',
+          ),
+          _Section(
+            icon: Icons.verified_user_rounded,
+            title: 'Quyền app xin bạn cho phép',
+            items: [
+              (
+                'Camera',
+                'Chụp và quét đồ vật, đọc chữ trong ảnh. Xin khi tab Quét bật camera lần đầu. Từ chối thì vẫn chọn ảnh có sẵn được.',
+              ),
+              (
+                'Micro (ghi âm)',
+                'Luyện nói: nghe bạn đọc từ để chấm phát âm. Chỉ xin khi bạn bấm nút micro. App không lưu bản ghi âm.',
+              ),
+              (
+                'Thông báo',
+                'Nhắc học mỗi ngày (Android 13 trở lên). Chỉ xin khi bạn bật "Giờ nhắc học".',
+              ),
+            ],
+          ),
+          _Section(
+            icon: Icons.settings_suggest_rounded,
+            title: 'Quyền tự có, không hiện hộp thoại',
+            items: [
+              (
+                'Chạy sau khi khởi động máy (RECEIVE_BOOT_COMPLETED)',
+                'Đặt lại lịch nhắc học sau khi bạn khởi động lại điện thoại.',
+              ),
+              (
+                'Rung (VIBRATE)',
+                'Do thư viện thông báo thêm vào, dùng khi hiện thông báo nhắc học.',
+              ),
+              (
+                'Truy cập mạng (INTERNET, ACCESS_NETWORK_STATE)',
+                'Do thư viện dịch và nhận diện của Google ML Kit thêm vào: dùng để tải gói dịch khi bạn bấm tải.',
+              ),
+              (
+                'Giữ máy thức (WAKE_LOCK) và nhận tin Google (c2dm RECEIVE)',
+                'Do thư viện firebase-iid đi kèm ML Kit nhận diện đồ vật thêm vào. App không dùng Firebase và không gửi tin nhắn đẩy.',
+              ),
+              (
+                'Ghi / đọc bộ nhớ ngoài',
+                'Quyền ghi do thư viện camera thêm vào (chỉ Android 9 trở xuống); quyền đọc do công cụ build tự thêm kèm. App không bao giờ hỏi xin hai quyền này nên chúng không được cấp. Ảnh lưu trong thư mục riêng của app; chọn ảnh có sẵn dùng trình chọn ảnh của hệ thống.',
+              ),
+            ],
+          ),
+          _Section(
+            icon: Icons.sd_storage_rounded,
+            title: 'Dữ liệu lưu ở đâu',
+            items: [
+              (
+                'Sổ từ, lịch sử quét, kết quả ôn tập, cài đặt',
+                'File cơ sở dữ liệu lens_vocab.db trong bộ nhớ riêng của app. Gồm cả ghi chú, từ yêu thích, huy hiệu và mục tiêu hằng ngày.',
+              ),
+              (
+                'Ảnh bạn chụp',
+                'Thư mục photos trong bộ nhớ riêng của app. App khác không đọc được.',
+              ),
+              (
+                'Ảnh chụp để đọc chữ',
+                'Xóa ngay sau khi đọc xong, không lưu lại.',
+              ),
+              (
+                'File CSV khi xuất sổ từ',
+                'Tạo tạm trong bộ nhớ đệm, xóa sau khi chia sẻ. File chỉ rời máy khi bạn tự chọn app để gửi.',
+              ),
+              (
+                'Gói dịch, giọng đọc',
+                'Do Google ML Kit và Android quản lý trên máy.',
+              ),
+              (
+                'Sao lưu của Android',
+                'App chưa tắt tính năng sao lưu tự động của Android. Nếu bạn bật sao lưu Google trên điện thoại, hệ thống có thể sao lưu dữ liệu của app vào tài khoản Google của bạn.',
+              ),
+            ],
+          ),
+          _Section(
+            icon: Icons.wifi_rounded,
+            title: 'Khi nào app cần mạng',
+            items: [
+              (
+                'Tải gói dịch',
+                'Chỉ khi bạn bấm tải trong "Dữ liệu ngoại tuyến" (khoảng 30 MB mỗi ngôn ngữ, nên dùng Wi-Fi). Dịch xong thì chạy trên máy.',
+              ),
+              (
+                'Nhận giọng nói trực tuyến',
+                'Mặc định app nhận giọng nói trên máy. Chỉ khi máy thiếu gói và bạn bấm cho phép dùng trực tuyến, giọng nói mới được gửi tới dịch vụ nhận giọng nói của Google.',
+              ),
+              (
+                'Tải giọng đọc',
+                'Làm trong Cài đặt của Android, không phải trong app.',
+              ),
+              (
+                'Thư viện của Google',
+                'ML Kit và Google Play services có thể tự gửi thông tin chẩn đoán (ví dụ số lần dùng, lỗi) về Google. Mục này chưa được kiểm tra trên máy thật. Ảnh không nằm trong đó.',
+              ),
+            ],
+          ),
+          _Section(
+            icon: Icons.delete_sweep_rounded,
+            title: 'Cách xóa dữ liệu',
+            items: [
+              (
+                'Từng mục',
+                'Xóa từ trong Chi tiết từ; vuốt để xóa từng lượt trong Lịch sử quét.',
+              ),
+              (
+                'Toàn bộ',
+                'Cá nhân → "Xóa toàn bộ dữ liệu": xóa sổ từ, ảnh, lịch sử, kết quả ôn tập và cài đặt.',
+              ),
+              ('Gói dịch', 'Cá nhân → Dữ liệu ngoại tuyến → xóa từng gói.'),
+              ('Gỡ app', 'Android xóa hết dữ liệu của app khi bạn gỡ cài đặt.'),
+              (
+                'Thu hồi quyền',
+                'Cài đặt Android → Ứng dụng → LensVocab → Quyền.',
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Lead extends StatelessWidget {
+  const _Lead(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Brand.teal.withValues(alpha: 0.1),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(Icons.shield_rounded, color: Brand.teal),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                text,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: Brand.ink,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({
+    required this.icon,
+    required this.title,
+    required this.items,
+  });
+
+  final IconData icon;
+  final String title;
+  final List<(String, String)> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: Brand.blue, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: Brand.ink,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Column(
+                children: [
+                  for (final (head, body) in items)
+                    ListTile(
+                      dense: true,
+                      title: Text(
+                        head,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text(body),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

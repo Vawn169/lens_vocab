@@ -365,7 +365,13 @@ void main() {
       expect(reminders.scheduled, const TimeOfDay(hour: 20, minute: 0));
       expect(s.reminder, const TimeOfDay(hour: 20, minute: 0));
       expect(find.text('Sẽ nhắc học lúc 20:00 mỗi ngày'), findsOneWidget);
-
+      // Thanh thông báo có thể che nút tắt khi danh sách Cá nhân dài ra.
+      t
+          .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
+          .hideCurrentSnackBar();
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byTooltip('Tắt nhắc học'));
+      await t.pumpAndSettle();
       await t.tap(find.byTooltip('Tắt nhắc học'));
       await t.pumpAndSettle();
       expect(reminders.cancels, 1);

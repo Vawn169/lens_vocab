@@ -1,13 +1,17 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/badges.dart';
+import '../data/daily.dart';
 import '../data/dictionary.dart';
 import '../data/language.dart';
 import '../data/photo_store.dart';
 import '../data/repository.dart';
 import '../data/review.dart';
 import '../data/word.dart';
+import '../services/reminders.dart';
 
 /// Một từ đã lưu vào sổ: [word] lấy từ từ điển, [record] là dòng trong database.
 class SavedWord {
@@ -21,6 +25,8 @@ class SavedWord {
   int get seen => record.seen;
   String? get imagePath => record.imagePath;
   String get topic => record.topic ?? word.topic;
+  bool get favorite => record.favorite;
+  String? get note => record.note;
 }
 
 /// Khóa trong bảng `settings`.
@@ -31,6 +37,16 @@ abstract final class SettingKeys {
   static const autoSpeak = 'auto_speak';
   static const reminder = 'reminder'; // "HH:mm", không có = tắt nhắc
   static const liveScan = 'continuous_scan';
+  static const dailyGoal = 'daily_goal';
+
+  /// JSON {"yyyy-MM-dd": nhãn}: từ của ngày đã chọn (hôm nay và các ngày đã hẹn nhắc).
+  static const wordOfDay = 'word_of_day';
+
+  /// Các huy hiệu đã báo (mã cách nhau bởi dấu phẩy). Chưa có khóa = chưa khởi tạo.
+  static const badgesSeen = 'badges_seen';
+
+  /// Số lượt đố vui đúng hết.
+  static const perfectQuizzes = 'quiz_perfect';
 }
 
 /// Trạng thái chung của app. Đọc từ [Repository] khi mở app; mọi thay đổi
@@ -61,6 +77,10 @@ class AppState extends ChangeNotifier {
   bool _autoSpeak = true;
   TimeOfDay? _reminder;
   bool _liveScan = false;
+  int _dailyGoal = defaultDailyGoal;
+  Map<String, String> _wotd = {};
+  Set<String> _badgesSeen = {};
+  int _perfectQuizzes = 0;
   List<SavedWord> _saved = [];
   List<ScanRecord> _scans = [];
   List<ReviewRecord> _reviews = [];
@@ -74,6 +94,9 @@ class AppState extends ChangeNotifier {
 
   /// CN 6: chế độ quét liên tục (rê camera là hiện nhãn).
   bool get liveScan => _liveScan;
+
+  /// CN 29: số lượt ôn mỗi ngày muốn đạt.
+  int get dailyGoal => _dailyGoal;
 
   /// Từ đã lưu, cũ nhất trước.
   List<SavedWord> get saved => List.unmodifiable(_saved);
@@ -102,6 +125,16 @@ class AppState extends ChangeNotifier {
     _autoSpeak = s[SettingKeys.autoSpeak] != '0';
     _reminder = parseTime(s[SettingKeys.reminder]);
     _liveScan = s[SettingKeys.liveScan] == '1';
+    final goal = int.tryParse(s[SettingKeys.dailyGoal] ?? '');
+    _dailyGoal = dailyGoalOptions.contains(goal) ? goal! : defaultDailyGoal;
+    _perfectQuizzes = int.tryParse(s[SettingKeys.perfectQuizzes] ?? '') ?? 0;
+    try {
+      _wotd = (jsonDecode(s[SettingKeys.wordOfDay] ?? '{}') as Map)
+          .cast<String, String>();
+    } on Object {
+      _wotd = {};
+    }
+    final seen = s[SettingKeys.badgesSeen];
     _saved = [
       for (final r in await repo.loadWords())
         SavedWord(dict.lookup(r.label), r),
@@ -109,6 +142,18 @@ class AppState extends ChangeNotifier {
     _scans = await repo.loadScans();
     _reviews = await repo.loadReviews();
     _hunts = await repo.loadHunts();
+    if (seen == null) {
+      // Lần đầu có tính năng huy hiệu (hoặc dữ liệu cũ): coi các huy hiệu đã đạt là đã báo,
+      // để không bật hàng loạt thông báo ngay khi mở app.
+      _badgesSeen = {
+        for (final b in badges())
+          if (b.earned) b.def.id,
+      };
+      final v = _badgesSeen.join(',');
+      _persist(() => repo.setSetting(SettingKeys.badgesSeen, v));
+    } else {
+      _badgesSeen = seen.split(',').where((e) => e.isNotEmpty).toSet();
+    }
   }
 
   // ---- ghi xuống máy theo thứ tự ----
@@ -234,6 +279,28 @@ class AppState extends ChangeNotifier {
     ];
   }
 
+  /// CN 26: đánh dấu / bỏ yêu thích.
+  void setFavorite(Word w, bool v) {
+    final s = savedOf(w);
+    if (s == null || s.favorite == v) return;
+    s.record.favorite = v;
+    notifyListeners();
+    final copy = s.record.copy();
+    _persist(() => repo.upsertWord(copy));
+  }
+
+  /// CN 27: ghi chú riêng của từ. Chuỗi rỗng = xóa ghi chú.
+  void setNote(Word w, String? text) {
+    final s = savedOf(w);
+    final v = (text ?? '').trim();
+    final note = v.isEmpty ? null : v;
+    if (s == null || s.note == note) return;
+    s.record.note = note;
+    notifyListeners();
+    final copy = s.record.copy();
+    _persist(() => repo.upsertWord(copy));
+  }
+
   void setLearned(Word w, bool v) {
     final s = savedOf(w);
     if (s == null) return;
@@ -346,6 +413,10 @@ class AppState extends ChangeNotifier {
     _autoSpeak = true;
     _reminder = null;
     _liveScan = false;
+    _dailyGoal = defaultDailyGoal;
+    _wotd = {};
+    _badgesSeen = {};
+    _perfectQuizzes = 0;
     _saved = [];
     _scans = [];
     _reviews = [];
@@ -489,14 +560,150 @@ class AppState extends ChangeNotifier {
 
   /// Số ngày liên tiếp có hoạt động (quét, lưu từ hoặc ôn tập), tính tới hôm nay
   /// (hoặc tới hôm qua nếu hôm nay chưa học).
-  int get streakDays => computeStreak([
+  int get streakDays => computeStreak(_activity, _clock());
+
+  Iterable<DateTime> get _activity => [
     for (final s in _saved) s.savedAt,
     for (final s in _scans) s.createdAt,
     for (final r in _reviews) r.createdAt,
-  ], _clock());
+  ];
+
+  // ---- Mục tiêu hằng ngày (CN 29) ----
+
+  void setDailyGoal(int goal) {
+    if (!dailyGoalOptions.contains(goal) || goal == _dailyGoal) return;
+    _dailyGoal = goal;
+    notifyListeners();
+    _persist(() => repo.setSetting(SettingKeys.dailyGoal, '$goal'));
+  }
+
+  /// Số lượt ôn hôm nay (mọi kiểu ôn).
+  int reviewsToday() {
+    final today = dayKey(_clock());
+    return _reviews.where((r) => dayKey(r.createdAt) == today).length;
+  }
+
+  // ---- Từ của ngày (CN 25) ----
+
+  /// Từ của ngày [day] (mặc định hôm nay): một đồ vật trong từ điển chưa có trong sổ.
+  /// Hôm nay đã chọn thì giữ nguyên cả ngày (kể cả khi người dùng vừa lưu nó vào sổ).
+  /// Ngày sau (đã chọn sẵn cho thông báo nhắc) thì chọn lại nếu từ đó đã được lưu.
+  /// null nếu từ điển không có từ nào đã dịch.
+  Word? wordOfDay([DateTime? day]) {
+    final now = _clock();
+    final d = day ?? now;
+    final key = dayKey(d);
+    final picked = _wotd[key];
+    if (picked != null) {
+      final w = dict.find(picked);
+      if (w != null && (key.compareTo(dayKey(now)) <= 0 || !isSaved(w))) {
+        return w;
+      }
+    }
+    // Giữ 7 ngày gần nhất để từ mới không trùng từ các ngày trước và các ngày đã hẹn nhắc.
+    final keep = dayKey(DateTime(now.year, now.month, now.day - 7));
+    _wotd
+      ..removeWhere((k, _) => k.compareTo(keep) < 0)
+      ..remove(key);
+    final taken = _wotd.values.toSet();
+    final all = [
+      for (final w in dict.words)
+        if (w.translated) w.id,
+    ]..sort();
+    final unsaved = [
+      for (final id in all)
+        if (!isSaved(dict.lookup(id))) id,
+    ];
+    final fresh = [
+      for (final id in unsaved)
+        if (!taken.contains(id)) id,
+    ];
+    final label = pickWordOfDay(
+      d,
+      fresh.isNotEmpty ? fresh : (unsaved.isNotEmpty ? unsaved : all),
+    );
+    if (label == null) return null;
+    _wotd[key] = label;
+    final json = jsonEncode(_wotd);
+    _persist(() => repo.setSetting(SettingKeys.wordOfDay, json));
+    return dict.lookup(label);
+  }
+
+  /// Nội dung [days] thông báo nhắc học kế tiếp lúc [time], mỗi ngày kèm từ của ngày đó.
+  List<String> reminderBodies(TimeOfDay time, {int days = 14}) {
+    final first = nextReminder(time, _clock()).toLocal();
+    return [
+      for (var i = 0; i < days; i++)
+        if (wordOfDay(DateTime(first.year, first.month, first.day + i))
+            case final w?)
+          reminderBodyFor(w, _langs.first),
+    ];
+  }
+
+  // ---- Huy hiệu (CN 28) ----
+
+  List<HuntRecord> get hunts => List.unmodifiable(_hunts);
+
+  int get perfectQuizzes => _perfectQuizzes;
+
+  /// Gọi khi xong một lượt đố vui đủ câu.
+  void recordQuizResult(int score, int total) {
+    if (total <= 0 || score < total) return;
+    _perfectQuizzes++;
+    notifyListeners();
+    final v = '$_perfectQuizzes';
+    _persist(() => repo.setSetting(SettingKeys.perfectQuizzes, v));
+  }
+
+  List<BadgeStatus> badges() => computeBadges(
+    BadgeInput(
+      saved: _saved.length,
+      learned: _saved.where((s) => s.learned).length,
+      longestStreak: computeLongestStreak(_activity),
+      perfectQuizzes: _perfectQuizzes,
+      fullHunts: _hunts
+          .where(
+            (h) => h.targets.isNotEmpty && h.found.length >= h.targets.length,
+          )
+          .length,
+      langsCorrect: {
+        for (final r in _reviews)
+          if (r.correct && r.mode != ReviewMode.hunt) r.lang,
+      }.length,
+      reviews: _reviews.length,
+    ),
+  );
+
+  /// Huy hiệu vừa đạt mà chưa báo; đánh dấu là đã báo.
+  List<BadgeDef> takeNewBadges() {
+    final fresh = [
+      for (final b in badges())
+        if (b.earned && !_badgesSeen.contains(b.def.id)) b.def,
+    ];
+    if (fresh.isEmpty) return const [];
+    _badgesSeen.addAll(fresh.map((d) => d.id));
+    final v = _badgesSeen.join(',');
+    _persist(() => repo.setSetting(SettingKeys.badgesSeen, v));
+    return fresh;
+  }
 }
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
+
+/// Chuỗi ngày liên tiếp dài nhất trong [activity].
+int computeLongestStreak(Iterable<DateTime> activity) {
+  final days = {for (final d in activity) _day(d.toLocal())}.toList()..sort();
+  var best = 0, run = 0;
+  DateTime? prev;
+  for (final d in days) {
+    run = prev != null && DateTime(prev.year, prev.month, prev.day + 1) == d
+        ? run + 1
+        : 1;
+    best = max(best, run);
+    prev = d;
+  }
+  return best;
+}
 
 /// Đếm số ngày liên tiếp có trong [activity], lùi từ [now].
 int computeStreak(Iterable<DateTime> activity, DateTime now) {

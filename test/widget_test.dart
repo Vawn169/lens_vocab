@@ -79,7 +79,11 @@ void main() {
     await t.tap(find.byKey(const Key('word-laptop')));
     await t.pumpAndSettle();
     expect(find.text('ノートパソコン'), findsOneWidget);
-    await t.scrollUntilVisible(find.text('Đã thuộc từ này'), 200, scrollable: find.byType(Scrollable).last);
+    await t.scrollUntilVisible(
+      find.text('Đã thuộc từ này'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await t.tap(find.text('Đã thuộc từ này'));
     await t.pump();
     expect(s.savedOf(wordById('laptop'))!.learned, isTrue);
@@ -90,11 +94,24 @@ void main() {
     t.view.physicalSize = const Size(1080, 2400);
     t.view.devicePixelRatio = 2.75;
     addTearDown(t.view.reset);
-    await t.pumpWidget(AppScope(state: s, child: const MaterialApp(home: QuizScreen(seed: 1))));
+    await t.pumpWidget(
+      AppScope(
+        state: s,
+        child: const MaterialApp(home: QuizScreen(seed: 1)),
+      ),
+    );
     await t.pumpAndSettle();
     for (var i = 0; i < quizLength; i++) {
       expect(find.text('Câu ${i + 1}/$quizLength'), findsOneWidget);
-      await t.tap(find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('opt-')).first);
+      await t.tap(
+        find
+            .byWidgetPredicate(
+              (w) =>
+                  w.key is ValueKey<String> &&
+                  (w.key! as ValueKey<String>).value.startsWith('opt-'),
+            )
+            .first,
+      );
       await t.pump();
       await t.tap(find.byKey(const Key('quiz-next')));
       await t.pumpAndSettle();
@@ -106,6 +123,12 @@ void main() {
     final s = await makeState(onboarded: true);
     await _pump(t, s);
     await t.tap(find.text('Cá nhân'));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      find.text('Chế độ tối'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await t.pumpAndSettle();
     await t.tap(find.text('Chế độ tối'));
     await t.pumpAndSettle();

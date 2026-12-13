@@ -247,7 +247,7 @@ void main() {
     await old.close();
 
     final r = await openRepo();
-    expect(await r.db.getVersion(), 2);
+    expect(await r.db.getVersion(), SqliteRepository.schemaVersion);
     expect((await r.loadSettings())['langs'], 'en,fr');
     expect((await r.loadWords()).single.label, 'cup');
     expect((await r.loadReviews()).single.label, 'cup');

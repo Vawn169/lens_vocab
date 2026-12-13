@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../data/daily.dart';
 import '../data/language.dart';
 import '../data/review.dart';
 import '../state/app_state.dart';
@@ -10,7 +11,8 @@ import '../widgets/common.dart';
 import 'flashcard_screen.dart';
 import 'quiz_screen.dart';
 
-/// Tab Ôn tập: số từ đến hạn (CN 20), đố vui (CN 18), thẻ lật (CN 19), săn đồ vật (CN 22).
+/// Tab Ôn tập: từ của ngày (CN 25), mục tiêu hằng ngày (CN 29), số từ đến hạn (CN 20),
+/// đố vui (CN 18), thẻ lật (CN 19), săn đồ vật (CN 22).
 class ReviewScreen extends StatelessWidget {
   const ReviewScreen({super.key, this.onHunt, this.seed});
 
@@ -62,6 +64,8 @@ class ReviewScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
+          const _WordOfDayCard(),
+          const _DailyGoalCard(),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -140,6 +144,198 @@ class ReviewScreen extends StatelessWidget {
           const SizedBox(height: 8),
           _HuntCard(onHunt: onHunt, seed: seed),
         ],
+      ),
+    );
+  }
+}
+
+/// CN 29: chọn số lượt ôn mỗi ngày (5 / 10 / 20).
+Future<void> showDailyGoalPicker(BuildContext context, AppState state) async {
+  final goal = await showDialog<int>(
+    context: context,
+    builder: (c) => SimpleDialog(
+      title: const Text('Mục tiêu mỗi ngày'),
+      children: [
+        for (final g in dailyGoalOptions)
+          ListTile(
+            key: Key('goal-$g'),
+            leading: Icon(
+              g == state.dailyGoal
+                  ? Icons.radio_button_checked_rounded
+                  : Icons.radio_button_unchecked_rounded,
+              color: Brand.teal,
+            ),
+            title: Text('$g lượt ôn'),
+            onTap: () => Navigator.pop(c, g),
+          ),
+      ],
+    ),
+  );
+  if (goal != null) state.setDailyGoal(goal);
+}
+
+/// CN 25: một đồ vật trong từ điển chưa có trong sổ, cố định trong ngày.
+class _WordOfDayCard extends StatelessWidget {
+  const _WordOfDayCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final w = state.wordOfDay();
+    if (w == null) return const SizedBox.shrink();
+    final lang = state.langs.first;
+    final saved = state.isSaved(w);
+    return Card(
+      key: const Key('wotd'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'TỪ CỦA NGÀY',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1,
+                color: Brand.orange,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                ObjectThumb(w, size: 64, radius: 16),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        w.vi,
+                        key: const Key('wotd-vi'),
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          color: Brand.ink,
+                        ),
+                      ),
+                      Text(
+                        '${languageOf(lang).name}: ${w.nameIn(lang)}',
+                        key: const Key('wotd-term'),
+                        style: const TextStyle(color: Colors.black54),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  key: const Key('wotd-speak'),
+                  tooltip: 'Nghe phát âm',
+                  icon: const Icon(Icons.volume_up_rounded, color: Brand.blue),
+                  onPressed: () => speakText(context, w.nameIn(lang), lang),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: saved
+                  ? const OutlinedButton(
+                      key: Key('wotd-saved'),
+                      onPressed: null,
+                      child: Text('Đã có trong sổ từ'),
+                    )
+                  : FilledButton.icon(
+                      key: const Key('wotd-save'),
+                      onPressed: () {
+                        state.save(w);
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            SnackBar(
+                              content: Text('Đã lưu "${w.vi}" vào sổ từ'),
+                            ),
+                          );
+                      },
+                      icon: const Icon(Icons.bookmark_add_rounded),
+                      label: const Text('Lưu vào sổ'),
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// CN 29: vòng tiến độ "x / mục tiêu" lượt ôn hôm nay.
+class _DailyGoalCard extends StatelessWidget {
+  const _DailyGoalCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final done = state.reviewsToday();
+    final goal = state.dailyGoal;
+    final reached = done >= goal;
+    return Card(
+      child: InkWell(
+        key: const Key('daily-goal-card'),
+        borderRadius: BorderRadius.circular(20),
+        onTap: () => showDailyGoalPicker(context, state),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 64,
+                height: 64,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CircularProgressIndicator(
+                      key: const Key('daily-goal-ring'),
+                      value: (done / goal).clamp(0.0, 1.0),
+                      strokeWidth: 7,
+                      backgroundColor: Brand.teal.withValues(alpha: 0.15),
+                      color: reached ? Brand.orange : Brand.teal,
+                      semanticsLabel: 'Đã ôn $done trên $goal lượt hôm nay',
+                    ),
+                    Center(
+                      child: Text(
+                        '${min(done, 999)}/$goal',
+                        key: const Key('daily-goal-text'),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: Brand.ink,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: reached
+                    ? const Text(
+                        'Tuyệt vời! Bạn đã đạt mục tiêu hôm nay 🎉',
+                        key: Key('goal-reached'),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: Brand.orange,
+                        ),
+                      )
+                    : Text(
+                        'Mục tiêu hôm nay: $goal lượt ôn. Còn ${goal - done} lượt nữa.',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: Brand.ink,
+                        ),
+                      ),
+              ),
+              const Icon(Icons.tune_rounded, color: Colors.black38),
+            ],
+          ),
+        ),
       ),
     );
   }
