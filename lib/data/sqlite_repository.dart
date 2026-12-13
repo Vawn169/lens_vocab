@@ -147,7 +147,13 @@ class SqliteRepository implements Repository {
   }
 
   @override
-  Future<void> upsertWord(WordRecord r) => db.insert('words', {
+  Future<void> upsertWord(WordRecord r) => db.insert(
+    'words',
+    _wordRow(r),
+    conflictAlgorithm: ConflictAlgorithm.replace,
+  );
+
+  static Map<String, Object?> _wordRow(WordRecord r) => {
     'label': r.label,
     'image_path': r.imagePath,
     'topic': r.topic,
@@ -158,7 +164,7 @@ class SqliteRepository implements Repository {
     'due_at': r.dueAt == null ? null : _ms(r.dueAt!),
     'favorite': r.favorite ? 1 : 0,
     'note': r.note,
-  }, conflictAlgorithm: ConflictAlgorithm.replace);
+  };
 
   @override
   Future<void> deleteWord(String label) =>
@@ -181,13 +187,15 @@ class SqliteRepository implements Repository {
   }
 
   @override
-  Future<int> addScan(ScanRecord s) => db.insert('scans', {
+  Future<int> addScan(ScanRecord s) => db.insert('scans', _scanRow(s));
+
+  static Map<String, Object?> _scanRow(ScanRecord s) => {
     'label': s.label,
     'confidence': s.confidence,
     'candidates': Candidate.listToJson(s.candidates),
     'image_path': s.imagePath,
     'created_at': _ms(s.createdAt),
-  });
+  };
 
   @override
   Future<void> deleteScan(int id) =>
@@ -217,13 +225,15 @@ class SqliteRepository implements Repository {
   }
 
   @override
-  Future<void> addReview(ReviewRecord r) => db.insert('reviews', {
+  Future<void> addReview(ReviewRecord r) => db.insert('reviews', _reviewRow(r));
+
+  static Map<String, Object?> _reviewRow(ReviewRecord r) => {
     'word_label': r.label,
     'lang': r.lang,
     'correct': r.correct ? 1 : 0,
     'mode': r.mode.name,
     'created_at': _ms(r.createdAt),
-  });
+  };
 
   @override
   Future<List<HuntRecord>> loadHunts() async {
@@ -247,15 +257,17 @@ class SqliteRepository implements Repository {
     ];
   }
 
+  static Map<String, Object?> _huntRow(HuntRecord h) => {
+    'targets': jsonEncode(h.targets),
+    'found': jsonEncode(h.found),
+    'score': h.score,
+    'created_at': _ms(h.createdAt),
+    'finished_at': h.finishedAt == null ? null : _ms(h.finishedAt!),
+  };
+
   @override
   Future<int> saveHunt(HuntRecord h) async {
-    final row = {
-      'targets': jsonEncode(h.targets),
-      'found': jsonEncode(h.found),
-      'score': h.score,
-      'created_at': _ms(h.createdAt),
-      'finished_at': h.finishedAt == null ? null : _ms(h.finishedAt!),
-    };
+    final row = _huntRow(h);
     if (h.id == null) return db.insert('hunts', row);
     await db.update('hunts', row, where: 'id = ?', whereArgs: [h.id]);
     return h.id!;
@@ -269,6 +281,40 @@ class SqliteRepository implements Repository {
       }
     });
   }
+
+  @override
+  Future<void> replaceAll({
+    required Map<String, String> settings,
+    required List<WordRecord> words,
+    required List<ScanRecord> scans,
+    required List<ReviewRecord> reviews,
+    required List<HuntRecord> hunts,
+  }) => db.transaction((t) async {
+    for (final table in ['reviews', 'hunts', 'scans', 'words', 'settings']) {
+      await t.delete(table);
+    }
+    final b = t.batch();
+    for (final e in settings.entries) {
+      b.insert('settings', {'key': e.key, 'value': e.value});
+    }
+    for (final w in words) {
+      b.insert(
+        'words',
+        _wordRow(w),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+    for (final s in scans) {
+      b.insert('scans', _scanRow(s));
+    }
+    for (final r in reviews) {
+      b.insert('reviews', _reviewRow(r));
+    }
+    for (final h in hunts) {
+      b.insert('hunts', _huntRow(h));
+    }
+    await b.commit(noResult: true);
+  });
 
   Future<void> close() => db.close();
 }

@@ -1,18 +1,47 @@
 package io.github.vawn169.lens_vocab
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 
 class MainActivity : FlutterActivity() {
+    private val pickBackupRequest = 4233
+    private var pendingPick: MethodChannel.Result? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // CN 33: chọn file sao lưu bằng trình chọn file của hệ thống (không cần quyền đọc bộ nhớ).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "lens_vocab/files").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "pickBackupFile" -> {
+                    if (pendingPick != null) {
+                        result.error("busy", "Đang mở trình chọn file", null)
+                        return@setMethodCallHandler
+                    }
+                    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("*/*")
+                    try {
+                        pendingPick = result
+                        startActivityForResult(intent, pickBackupRequest)
+                    } catch (_: ActivityNotFoundException) {
+                        pendingPick = null
+                        result.error("no_picker", "Máy không có trình chọn file", null)
+                    }
+                }
+                else -> result.notImplemented()
+            }
+        }
         // Mở trang "Thông tin ứng dụng" để người dùng cấp lại quyền đã từ chối.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "lens_vocab/system").setMethodCallHandler { call, result ->
             when (call.method) {
@@ -60,5 +89,31 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    @Deprecated("Dùng cho trình chọn file sao lưu")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != pickBackupRequest) return
+        val result = pendingPick ?: return
+        pendingPick = null
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            result.success(null)
+            return
+        }
+        // Chép file đã chọn vào thư mục tạm của app (chạy ở luồng phụ để không đứng giao diện).
+        val main = Handler(Looper.getMainLooper())
+        Thread {
+            try {
+                val dir = File(cacheDir, "import").apply { mkdirs() }
+                val out = File(dir, "backup-import.lvbak")
+                val input = contentResolver.openInputStream(uri) ?: throw IllegalStateException("Không mở được file")
+                input.use { src -> out.outputStream().use { dst -> src.copyTo(dst) } }
+                main.post { result.success(out.absolutePath) }
+            } catch (e: Exception) {
+                main.post { result.error("read_failed", e.message, null) }
+            }
+        }.start()
     }
 }

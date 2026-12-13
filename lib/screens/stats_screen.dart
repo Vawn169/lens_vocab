@@ -155,6 +155,8 @@ class StatsScreen extends StatelessWidget {
                     (ReviewMode.quiz, 'Đố vui', Icons.quiz_rounded),
                     (ReviewMode.flashcard, 'Thẻ lật', Icons.style_rounded),
                     (ReviewMode.speak, 'Luyện nói', Icons.mic_rounded),
+                    (ReviewMode.listen, 'Đố nghe', Icons.hearing_rounded),
+                    (ReviewMode.match, 'Ghép cặp', Icons.extension_rounded),
                     (
                       ReviewMode.hunt,
                       'Săn đồ vật (đồ tìm được)',

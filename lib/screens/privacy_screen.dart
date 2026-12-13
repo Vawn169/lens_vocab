@@ -84,12 +84,16 @@ class PrivacyScreen extends StatelessWidget {
                 'Tạo tạm trong bộ nhớ đệm, xóa sau khi chia sẻ. File chỉ rời máy khi bạn tự chọn app để gửi.',
               ),
               (
+                'File sao lưu (.lvbak)',
+                'Chứa toàn bộ dữ liệu và ảnh, không mã hóa. Tạo tạm trong bộ nhớ đệm rồi xóa sau khi chia sẻ; file chỉ rời máy khi bạn tự chọn nơi gửi. Khi khôi phục, app chép tạm file bạn chọn vào bộ nhớ đệm rồi xóa sau khi xong.',
+              ),
+              (
                 'Gói dịch, giọng đọc',
                 'Do Google ML Kit và Android quản lý trên máy.',
               ),
               (
                 'Sao lưu của Android',
-                'App chưa tắt tính năng sao lưu tự động của Android. Nếu bạn bật sao lưu Google trên điện thoại, hệ thống có thể sao lưu dữ liệu của app vào tài khoản Google của bạn.',
+                'Dữ liệu của app không được Android tự sao lưu lên tài khoản Google hay tự chuyển sang máy mới. Muốn chuyển máy thì dùng Cá nhân → "Sao lưu / khôi phục": app tạo 1 file sao lưu, bạn tự chọn nơi gửi file đó.',
               ),
             ],
           ),

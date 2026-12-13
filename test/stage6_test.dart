@@ -169,6 +169,8 @@ void main() {
           ReviewMode.flashcard: 1,
           ReviewMode.speak: 1,
           ReviewMode.hunt: 1,
+          ReviewMode.listen: 0,
+          ReviewMode.match: 0,
         });
       },
     );

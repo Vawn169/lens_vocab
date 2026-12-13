@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:lens_vocab/data/repository.dart';
+import 'package:lens_vocab/services/files.dart';
 import 'package:lens_vocab/services/reminders.dart';
 import 'package:lens_vocab/services/speech.dart';
 import 'package:lens_vocab/services/translation.dart';
@@ -236,10 +237,18 @@ class FakeTts implements TtsService {
   final spoken = <(String, String)>[];
   int stops = 0;
 
+  /// Thời gian giả của một lần đọc khi gọi với wait = true.
+  Duration speakTime = const Duration(milliseconds: 500);
+
   @override
-  Future<TtsOutcome> speak(String text, String lang) async {
+  Future<TtsOutcome> speak(
+    String text,
+    String lang, {
+    bool wait = false,
+  }) async {
     if (missing.contains(lang)) return TtsOutcome.missingVoice;
     spoken.add((text, lang));
+    if (wait) await Future<void>.delayed(speakTime);
     return outcome;
   }
 
@@ -346,6 +355,7 @@ Services fakeServices({
   FakeReminders? reminders,
   FakeTextReader? text,
   FakeTranslator? translator,
+  FakeBackupFiles? files,
 }) => Services(
   camera: camera ?? FakeCamera(),
   labeler: labeler ?? FakeLabeler(),
@@ -358,4 +368,19 @@ Services fakeServices({
   reminders: reminders ?? FakeReminders(),
   text: text ?? FakeTextReader(),
   translator: translator ?? FakeTranslator(),
+  files: files ?? FakeBackupFiles(),
 );
+
+/// Trình chọn file giả: trả về [path] (null = người dùng hủy).
+class FakeBackupFiles implements BackupFileService {
+  FakeBackupFiles([this.path]);
+
+  String? path;
+  int picks = 0;
+
+  @override
+  Future<String?> pickBackupFile() async {
+    picks++;
+    return path;
+  }
+}

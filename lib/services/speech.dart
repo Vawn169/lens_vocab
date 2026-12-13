@@ -10,7 +10,8 @@ enum TtsOutcome {
 /// Đọc chữ thành tiếng (Text-to-Speech) bằng giọng có sẵn trong máy.
 abstract interface class TtsService {
   /// [lang]: mã ngôn ngữ của app (en, ja, ko, zh, fr, de, es, vi).
-  Future<TtsOutcome> speak(String text, String lang);
+  /// [wait] = true: chỉ trả về khi đọc xong (hoặc bị [stop]); dùng cho "Đọc lần lượt" (CN 32).
+  Future<TtsOutcome> speak(String text, String lang, {bool wait = false});
 
   Future<void> stop();
 }

@@ -33,6 +33,14 @@ Future<void> _openTab(WidgetTester t, String label) async {
 }
 
 Future<void> _tapVisible(WidgetTester t, Key key) async {
+  // Danh sách dựng dần: mục ở xa chưa có thì cuộn xuống tới khi thấy.
+  if (find.byKey(key).evaluate().isEmpty) {
+    await t.scrollUntilVisible(
+      find.byKey(key),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+  }
   await t.ensureVisible(find.byKey(key));
   await t.pumpAndSettle();
   await t.tap(find.byKey(key));

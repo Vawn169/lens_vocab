@@ -79,6 +79,32 @@ class MemoryRepository implements Repository {
     return c.id!;
   }
 
+  /// Cho test: làm [replaceAll] lỗi để kiểm tra dữ liệu cũ còn nguyên.
+  bool failReplace = false;
+
+  @override
+  Future<void> replaceAll({
+    required Map<String, String> settings,
+    required List<WordRecord> words,
+    required List<ScanRecord> scans,
+    required List<ReviewRecord> reviews,
+    required List<HuntRecord> hunts,
+  }) async {
+    if (failReplace) throw StateError('lỗi giả khi ghi');
+    await clearAll();
+    this.settings.addAll(settings);
+    for (final w in words) {
+      this.words[w.label] = w.copy();
+    }
+    for (final s in scans) {
+      await addScan(s);
+    }
+    this.reviews.addAll(reviews);
+    for (final h in hunts) {
+      await saveHunt(h.copy()..id = null);
+    }
+  }
+
   @override
   Future<void> clearAll() async {
     settings.clear();

@@ -285,6 +285,8 @@ void main() {
         'INTERNET, ACCESS_NETWORK_STATE',
         'WAKE_LOCK',
         'lens_vocab.db',
+        'File sao lưu (.lvbak)',
+        'không được Android tự sao lưu',
         'Tải gói dịch',
         'Nhận giọng nói trực tuyến',
         'Xóa toàn bộ dữ liệu',

@@ -18,6 +18,7 @@ import 'package:speech_to_text/speech_to_text.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../data/repository.dart';
+import 'files.dart';
 import 'reminders.dart';
 import 'speech.dart';
 import 'translation.dart';
@@ -286,14 +287,23 @@ class DeviceTts implements TtsService {
   final _tts = FlutterTts();
   bool _configured = false;
 
+  bool? _waiting;
+
   @override
-  Future<TtsOutcome> speak(String text, String lang) async {
+  Future<TtsOutcome> speak(
+    String text,
+    String lang, {
+    bool wait = false,
+  }) async {
     final locale = speechLocale(lang);
     try {
       if (!_configured) {
-        await _tts.awaitSpeakCompletion(false);
         await _tts.setSpeechRate(0.45);
         _configured = true;
+      }
+      if (_waiting != wait) {
+        await _tts.awaitSpeakCompletion(wait);
+        _waiting = wait;
       }
       await _tts.stop();
       if (await _tts.isLanguageAvailable(locale) != true) {
@@ -448,7 +458,20 @@ Services deviceServices() => Services(
   reminders: DeviceReminders(),
   text: MlKitTextReader(),
   translator: MlKitTranslator(),
+  files: DeviceBackupFiles(),
 );
+
+/// Mở trình chọn file của Android (ACTION_OPEN_DOCUMENT) qua kênh tự viết trong MainActivity.kt.
+/// Android chép file đã chọn vào thư mục tạm của app rồi trả về đường dẫn.
+class DeviceBackupFiles implements BackupFileService {
+  static const _channel = MethodChannel('lens_vocab/files');
+
+  @override
+  Future<String?> pickBackupFile() async {
+    if (!Platform.isAndroid) return null;
+    return _channel.invokeMethod<String>('pickBackupFile');
+  }
+}
 
 /// Đọc chữ Latin bằng ML Kit Text Recognition (mô hình có sẵn trong app, chạy offline).
 class MlKitTextReader implements TextRecognizerService {

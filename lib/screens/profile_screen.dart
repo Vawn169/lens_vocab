@@ -6,6 +6,7 @@ import '../data/language.dart';
 import '../services/vision.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import 'backup_screen.dart';
 import 'badges_screen.dart';
 import 'language_screen.dart';
 import 'offline_data_screen.dart';
@@ -235,6 +236,24 @@ class ProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           const _Section('Dữ liệu'),
+          Card(
+            child: ListTile(
+              key: const Key('open-backup'),
+              leading: const Icon(Icons.backup_rounded, color: Brand.teal),
+              title: const Text('Sao lưu / khôi phục'),
+              subtitle: const Text(
+                'Tạo 1 file chứa toàn bộ dữ liệu để chuyển máy',
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const BackupScreen())),
+            ),
+          ),
+          const SizedBox(height: 8),
           Card(
             child: ListTile(
               key: const Key('clear-all'),

@@ -84,9 +84,10 @@ class ScanRecord {
 }
 
 /// Kiểu ôn tập, ghi trong cột `mode` của bảng `reviews`.
-enum ReviewMode { quiz, flashcard, speak, hunt }
+/// `listen`: đố nghe (CN 30). `match`: ghép cặp (CN 31).
+enum ReviewMode { quiz, flashcard, speak, hunt, listen, match }
 
-/// Một lần trả lời khi ôn tập (đố vui, thẻ lật, luyện nói, săn đồ vật).
+/// Một lần trả lời khi ôn tập (đố vui, thẻ lật, luyện nói, săn đồ vật, đố nghe, ghép cặp).
 class ReviewRecord {
   const ReviewRecord({
     required this.label,
@@ -167,4 +168,14 @@ abstract interface class Repository {
 
   /// Xóa sạch mọi bảng.
   Future<void> clearAll();
+
+  /// CN 33: thay toàn bộ dữ liệu bằng dữ liệu khôi phục, trong 1 giao dịch:
+  /// lỗi giữa chừng thì dữ liệu cũ còn nguyên.
+  Future<void> replaceAll({
+    required Map<String, String> settings,
+    required List<WordRecord> words,
+    required List<ScanRecord> scans,
+    required List<ReviewRecord> reviews,
+    required List<HuntRecord> hunts,
+  });
 }

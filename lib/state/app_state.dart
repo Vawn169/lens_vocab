@@ -1,8 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
 
+import '../data/backup.dart';
 import '../data/badges.dart';
 import '../data/daily.dart';
 import '../data/dictionary.dart';
@@ -47,6 +50,9 @@ abstract final class SettingKeys {
 
   /// Số lượt đố vui đúng hết.
   static const perfectQuizzes = 'quiz_perfect';
+
+  /// CN 31: thời gian ghép cặp nhanh nhất (mili giây).
+  static const matchBest = 'match_best_ms';
 }
 
 /// Trạng thái chung của app. Đọc từ [Repository] khi mở app; mọi thay đổi
@@ -128,6 +134,8 @@ class AppState extends ChangeNotifier {
     final goal = int.tryParse(s[SettingKeys.dailyGoal] ?? '');
     _dailyGoal = dailyGoalOptions.contains(goal) ? goal! : defaultDailyGoal;
     _perfectQuizzes = int.tryParse(s[SettingKeys.perfectQuizzes] ?? '') ?? 0;
+    final best = int.tryParse(s[SettingKeys.matchBest] ?? '');
+    _bestMatch = best == null ? null : Duration(milliseconds: best);
     try {
       _wotd = (jsonDecode(s[SettingKeys.wordOfDay] ?? '{}') as Map)
           .cast<String, String>();
@@ -417,6 +425,7 @@ class AppState extends ChangeNotifier {
     _wotd = {};
     _badgesSeen = {};
     _perfectQuizzes = 0;
+    _bestMatch = null;
     _saved = [];
     _scans = [];
     _reviews = [];
@@ -685,6 +694,140 @@ class AppState extends ChangeNotifier {
     final v = _badgesSeen.join(',');
     _persist(() => repo.setSetting(SettingKeys.badgesSeen, v));
     return fresh;
+  }
+
+  // ---- Đố nghe, ghép cặp (CN 30, 31) ----
+
+  /// [n] từ đã có bản dịch để luyện: từ đến hạn ôn trước, rồi theo thứ tự nên ôn;
+  /// sổ ít từ thì thêm từ trong từ điển cho đủ. Đã xáo trộn.
+  List<Word> practiceWords(int n, Random rng) {
+    final picked = <String, Word>{};
+    for (final s in [...dueWords(), ...wordsByPriority()]) {
+      if (picked.length >= n) break;
+      if (s.word.translated) picked.putIfAbsent(s.word.id, () => s.word);
+    }
+    final extra = [
+      for (final w in dict.words)
+        if (w.translated && !picked.containsKey(w.id)) w,
+    ]..shuffle(rng);
+    return [...picked.values, ...extra.take(n - picked.length)]..shuffle(rng);
+  }
+
+  /// Thời gian ghép cặp nhanh nhất, null nếu chưa chơi xong lượt nào.
+  Duration? get bestMatchTime => _bestMatch;
+  Duration? _bestMatch;
+
+  /// Ghi thời gian một lượt ghép cặp. Trả về true nếu là kỷ lục mới.
+  bool recordMatchTime(Duration t) {
+    final best = _bestMatch;
+    if (best != null && t >= best) return false;
+    _bestMatch = t;
+    notifyListeners();
+    final v = '${t.inMilliseconds}';
+    _persist(() => repo.setSetting(SettingKeys.matchBest, v));
+    return true;
+  }
+
+  // ---- Sao lưu / khôi phục (CN 33) ----
+
+  /// Ghi toàn bộ dữ liệu (kèm ảnh) ra 1 file trong [dir]. Trả về file đã ghi.
+  Future<File> writeBackup(Directory dir) async {
+    await flush();
+    final words = await repo.loadWords();
+    final scans = await repo.loadScans();
+    final reviews = await repo.loadReviews();
+    final hunts = await repo.loadHunts();
+    final photos = <String, String>{};
+    String? keep(String? path) {
+      final store = this.photos;
+      if (path == null || store == null || !store.owns(path)) return null;
+      if (!File(path).existsSync()) return null;
+      final name = p.basename(path);
+      photos[name] = path;
+      return name;
+    }
+
+    final now = _clock();
+    final data = BackupData(
+      createdAt: now,
+      settings: await repo.loadSettings(),
+      words: [for (final w in words) w.copy()..imagePath = keep(w.imagePath)],
+      scans: [
+        // Cũ nhất trước để khi khôi phục thứ tự id giữ như cũ.
+        for (final s in scans.reversed)
+          ScanRecord(
+            label: s.label,
+            confidence: s.confidence,
+            createdAt: s.createdAt,
+            candidates: s.candidates,
+            imagePath: keep(s.imagePath),
+          ),
+      ],
+      reviews: reviews,
+      hunts: [for (final h in hunts.reversed) h.copy()..id = null],
+    );
+    await dir.create(recursive: true);
+    final file = File(p.join(dir.path, backupFileName(now)));
+    await writeBackupFile(file, data, photos);
+    return file;
+  }
+
+  /// Thay toàn bộ dữ liệu bằng bản sao lưu [backup] (đã kiểm tra bằng [readBackupFile]).
+  /// Ảnh được chép ra thư mục tạm trước; database được thay trong 1 giao dịch.
+  /// Lỗi ở bất kỳ bước nào trước khi ghi xong database thì dữ liệu đang có còn nguyên.
+  Future<void> restoreBackup(BackupContents backup) async {
+    await flush();
+    final data = backup.data;
+    final store = photos;
+    final available = <String>{};
+    if (store != null) {
+      final staging = store.staging;
+      if (await staging.exists()) await staging.delete(recursive: true);
+      await staging.create(recursive: true);
+      try {
+        final names = backup.photoNames.toSet();
+        for (final name in data.photoNames) {
+          if (!names.contains(name)) continue;
+          await backup.extractPhoto(name, File(p.join(staging.path, name)));
+          available.add(name);
+        }
+      } on Object {
+        await staging.delete(recursive: true);
+        rethrow;
+      }
+    }
+    String? path(String? name) => name != null && available.contains(name)
+        ? p.join(store!.dir.path, name)
+        : null;
+    try {
+      await repo.replaceAll(
+        settings: data.settings,
+        words: [
+          for (final w in data.words) w.copy()..imagePath = path(w.imagePath),
+        ],
+        scans: [
+          for (final s in data.scans)
+            ScanRecord(
+              label: s.label,
+              confidence: s.confidence,
+              createdAt: s.createdAt,
+              candidates: s.candidates,
+              imagePath: path(s.imagePath),
+            ),
+        ],
+        reviews: data.reviews,
+        hunts: [for (final h in data.hunts) h.copy()..id = null],
+      );
+    } on Object {
+      if (store != null && await store.staging.exists()) {
+        await store.staging.delete(recursive: true);
+      }
+      rethrow;
+    }
+    await store?.replaceWithStaging();
+    _bestMatch = null;
+    await _load();
+    notifyListeners();
   }
 }
 

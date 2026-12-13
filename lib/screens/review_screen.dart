@@ -9,10 +9,12 @@ import '../data/review.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
 import 'flashcard_screen.dart';
+import 'listen_screen.dart';
+import 'match_screen.dart';
 import 'quiz_screen.dart';
 
 /// Tab Ôn tập: từ của ngày (CN 25), mục tiêu hằng ngày (CN 29), số từ đến hạn (CN 20),
-/// đố vui (CN 18), thẻ lật (CN 19), săn đồ vật (CN 22).
+/// đố vui (CN 18), thẻ lật (CN 19), đố nghe (CN 30), ghép cặp (CN 31), săn đồ vật (CN 22).
 class ReviewScreen extends StatelessWidget {
   const ReviewScreen({super.key, this.onHunt, this.seed});
 
@@ -140,6 +142,24 @@ class ReviewScreen extends StatelessWidget {
             title: 'Thẻ lật',
             subtitle: 'Xem ảnh, nhớ tên rồi lật thẻ kiểm tra',
             onTap: () => open(const FlashcardScreen()),
+          ),
+          _ModeTile(
+            key: const Key('open-listen'),
+            icon: Icons.hearing_rounded,
+            color: Brand.orange,
+            title: 'Đố nghe',
+            subtitle: 'Nghe tên đồ vật, chọn đúng ảnh',
+            onTap: () => open(const ListenScreen()),
+          ),
+          _ModeTile(
+            key: const Key('open-match'),
+            icon: Icons.extension_rounded,
+            color: Brand.blue,
+            title: 'Ghép cặp',
+            subtitle: state.bestMatchTime == null
+                ? 'Nối 5 ảnh với 5 tên, càng nhanh càng tốt'
+                : 'Nối ảnh với tên · kỷ lục ${formatMatchTime(state.bestMatchTime!)}',
+            onTap: () => open(const MatchScreen()),
           ),
           const SizedBox(height: 8),
           _HuntCard(onHunt: onHunt, seed: seed),

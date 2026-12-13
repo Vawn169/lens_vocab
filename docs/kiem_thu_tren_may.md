@@ -185,7 +185,7 @@ Tất cả các mục dưới đây **chưa được kiểm tra**. Trong `flutte
 - [ ] **Trang Quyền riêng tư:**
   - Danh sách quyền trong trang lấy từ file manifest gộp của bản debug. Bản release có thể khác, ví dụ không có quyền `INTERNET` do Flutter thêm cho bản debug; nhưng ML Kit dịch cũng thêm `INTERNET` nên vẫn còn. Chưa build release để so.
   - Câu "ML Kit và Google Play services có thể tự gửi thông tin chẩn đoán về Google" là **chưa kiểm tra**: lấy theo tài liệu của Google, chưa đo mạng thật.
-  - Câu về sao lưu: app chưa tắt `allowBackup` nên Android có thể sao lưu dữ liệu lên Google nếu người dùng bật sao lưu. Cần quyết định giữ hay tắt.
+  - Sao lưu tự động của Android: đã tắt ở Giai đoạn 7b (xem bên dưới).
 
 ### Việc cần tự thử
 
@@ -211,3 +211,43 @@ Tất cả các mục dưới đây **chưa được kiểm tra**. Trong `flutte
    - Ôn đủ số lượt (đố vui, thẻ lật, luyện nói, săn đồ vật đều tính). Kết quả đúng: dòng chúc mừng và dải "Đạt mục tiêu hôm nay" hiện 1 lần.
 6. [ ] **Quyền riêng tư** (Cá nhân → Quyền riêng tư): mở được trang (không còn "sắp có"), đọc lại xem có dễ hiểu không.
 7. [ ] **Xóa toàn bộ dữ liệu:** mục tiêu về 10, huy hiệu về 0, sao và ghi chú mất hết.
+
+## Giai đoạn 7b: Đố nghe, ghép cặp, so sánh ngôn ngữ, sao lưu / khôi phục (CN 30–33)
+
+### Chỉ kiểm tra được trên máy thật
+
+- [ ] **Trình chọn file khi khôi phục:**
+  - Dùng trình chọn file của Android qua đoạn code tự viết trong MainActivity.kt, không thêm thư viện. Đoạn này **chưa chạy thật lần nào**.
+  - Cần thử chọn file từ Tải xuống, từ Google Drive và từ thẻ nhớ.
+  - Cần thử bấm Hủy trong trình chọn file.
+  - File được chép vào bộ nhớ đệm của app trước khi đọc. File lớn (nhiều ảnh) có thể mất vài giây.
+- [ ] **Kích thước file sao lưu:** ảnh được giữ nguyên, không nén lại, nên sổ có nhiều ảnh thì file lớn. Cần xem gửi qua Zalo/Gmail có bị giới hạn dung lượng không.
+- [ ] **"Đọc lần lượt":**
+  - App chờ đọc xong từng ngôn ngữ (flutter_tts `awaitSpeakCompletion`) rồi nghỉ 0,4 giây.
+  - Cần nghe thử xem có bị chồng tiếng hoặc ngắt giữa chừng không.
+  - Bấm "Dừng" phải tắt tiếng ngay.
+  - Ngôn ngữ chưa có giọng đọc thì bị bỏ qua và báo tên ở cuối.
+- [ ] **Tắt sao lưu của Android (`allowBackup="false"` + `dataExtractionRules`):**
+  - Kiểm tra bằng cách: Cài đặt → Google → Sao lưu, xem LensVocab có trong danh sách không.
+  - Hoặc khi chuyển dữ liệu sang máy mới bằng cáp hay Smart Switch, xem dữ liệu app có bị chép theo không.
+- [ ] **Đố nghe:** giọng đọc ja/ko/zh nếu máy chưa tải thì có thanh thông báo "Cách cài" (như ở các màn khác).
+
+### Việc cần tự thử
+
+1. [ ] **Đố nghe** (Ôn tập → Đố nghe):
+   - Mỗi câu app tự đọc tên. Bấm "Nghe lại" thì đọc lại.
+   - Chọn 1 trong 4 ảnh: đúng thì viền xanh, sai thì viền đỏ và hiện đáp án.
+   - Hết 5 câu thì ra điểm. Kiểm tra Thống kê có thêm dòng "Đố nghe".
+2. [ ] **Ghép cặp** (Ôn tập → Ghép cặp):
+   - Đồng hồ chạy từ lần chạm ảnh đầu tiên.
+   - Chạm ảnh rồi chạm tên: đúng thì cặp mờ đi, sai thì tên viền đỏ và "Sai" tăng 1.
+   - Xong 5 cặp: hiện thời gian. Lần đầu (hoặc nhanh hơn kỷ lục) có dòng "Kỷ lục mới!".
+   - Học nhiều ngôn ngữ thì đổi ngôn ngữ bằng các nút phía trên.
+3. [ ] **So sánh ngôn ngữ** (Chi tiết từ → "Song song"):
+   - Thấy các ô ngôn ngữ cạnh nhau. Chạm 1 ô thì đọc ngôn ngữ đó.
+   - Bấm "Đọc lần lượt": từng ô sáng lên theo thứ tự đọc. Bấm "Dừng" giữa chừng.
+4. [ ] **Sao lưu** (Cá nhân → Sao lưu / khôi phục → Tạo file sao lưu): chọn lưu vào Drive hoặc gửi cho chính mình.
+5. [ ] **Khôi phục trên máy khác** (hoặc sau khi "Xóa toàn bộ dữ liệu"):
+   - Chọn file .lvbak. App hiện số từ / ảnh / lượt ôn và hỏi lại; bấm "Hủy" thì không đổi gì.
+   - Bấm "Khôi phục": sổ từ, ảnh, ghi chú, sao, lịch sử, mục tiêu, giờ nhắc học quay lại như máy cũ.
+6. [ ] **File hỏng:** chọn một file bất kỳ (ví dụ ảnh .jpg) để khôi phục. Kết quả đúng: báo "không phải file sao lưu" và dữ liệu hiện có vẫn còn.

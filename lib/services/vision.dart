@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repository.dart';
+import 'files.dart';
 import 'reminders.dart';
 import 'speech.dart';
 import 'translation.dart';
@@ -144,6 +145,7 @@ class Services {
     required this.reminders,
     required this.text,
     required this.translator,
+    required this.files,
   });
 
   final CameraService camera;
@@ -160,6 +162,7 @@ class Services {
   final ReminderService reminders;
   final TextRecognizerService text;
   final TranslatorService translator;
+  final BackupFileService files;
 }
 
 class ServicesScope extends InheritedWidget {
