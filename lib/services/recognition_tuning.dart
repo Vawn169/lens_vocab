@@ -63,6 +63,33 @@ abstract final class Tuning {
   /// Khi cắt, giải mã ảnh gốc ở cạnh dài tối đa chừng này để đỡ tốn RAM.
   /// Giá trị tạm, cần chỉnh khi thử trên máy thật.
   static const cropDecodeMaxPx = 1600;
+
+  // ---- Nhiều đồ vật trong một ảnh (CN 37) ----
+
+  /// Số đồ vật tối đa lấy từ Object Detection (thư viện cũng trả tối đa 5).
+  static const maxObjects = 5;
+
+  /// Bỏ đồ vật có khung nhỏ hơn tỉ lệ này của diện tích ảnh.
+  /// Giá trị tạm, cần chỉnh khi thử trên máy thật.
+  static const minObjectArea = 0.02;
+
+  /// Nới khung mỗi bên thêm tỉ lệ này (theo cạnh khung) trước khi cắt để gắn nhãn.
+  /// Giá trị tạm, cần chỉnh khi thử trên máy thật.
+  static const objectCropPadding = 0.1;
+
+  /// Độ "nổi bật" = độ tin cậy × √(diện tích) × (1 − [centerWeight] × khoảng cách tới giữa ảnh).
+  /// Giá trị tạm, cần chỉnh khi thử trên máy thật.
+  static const centerWeight = 0.5;
+
+  /// Chờ Object Detection tối đa chừng này; quá thì coi như không tìm được khung
+  /// (ví dụ mô hình chưa tải xong). Giá trị tạm, cần chỉnh khi thử trên máy thật.
+  static const detectTimeout = Duration(seconds: 3);
+
+  /// Viền quanh đồ vật hiện rõ trong khoảng này...
+  static const boxShowDuration = Duration(milliseconds: 1000);
+
+  /// ...rồi mờ dần trong khoảng này.
+  static const boxFadeDuration = Duration(milliseconds: 600);
 }
 
 /// In số liệu để chỉnh ngưỡng (docs/kiem_thu_tren_may.md, Giai đoạn 8b).

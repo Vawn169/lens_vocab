@@ -317,6 +317,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.3"
+  google_mlkit_object_detection:
+    dependency: "direct main"
+    description:
+      name: google_mlkit_object_detection
+      sha256: "25fb16223fab76c8aa04c1cad98e252ef0c79c59ad10e2bcdd603092fb58023e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.3"
   google_mlkit_text_recognition:
     dependency: "direct main"
     description:

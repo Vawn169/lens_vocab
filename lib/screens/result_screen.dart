@@ -9,11 +9,13 @@ import '../data/language.dart';
 import '../data/repository.dart';
 import '../data/word.dart';
 import '../services/image_tools.dart';
+import '../services/objects.dart';
 import '../services/recognition.dart';
 import '../services/recognition_tuning.dart';
 import '../services/vision.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import '../widgets/object_boxes.dart';
 import 'speak_screen.dart';
 
 /// Kết quả nhận diện: tên đồ vật bằng tiếng Việt và các ngôn ngữ đã chọn (kèm phiên âm),
@@ -27,6 +29,8 @@ class ResultScreen extends StatefulWidget {
     this.candidates = const [],
     this.scan,
     this.blurry = false,
+    this.objects = const [],
+    this.imageSize,
   });
 
   /// Mở từ một lần quét (màn Quét hoặc Lịch sử).
@@ -35,6 +39,8 @@ class ResultScreen extends StatefulWidget {
     Dictionary dict, {
     Key? key,
     bool blurry = false,
+    List<FoundObject> objects = const [],
+    Size? imageSize,
   }) => ResultScreen(
     key: key,
     word: dict.lookup(scan.label),
@@ -43,6 +49,8 @@ class ResultScreen extends StatefulWidget {
     candidates: scan.candidates,
     scan: scan,
     blurry: blurry,
+    objects: objects,
+    imageSize: imageSize,
   );
 
   final Word word;
@@ -62,11 +70,18 @@ class ResultScreen extends StatefulWidget {
   /// CN 36: ảnh hơi mờ (vẫn đủ tin cậy) → hiện thêm dòng cảnh báo.
   final bool blurry;
 
+  /// CN 37: các đồ vật tìm được (nổi bật nhất đứng đầu, ứng với [word]); rỗng = ảnh như cũ.
+  final List<FoundObject> objects;
+
+  /// Kích thước ảnh, để vẽ viền đồ vật đúng chỗ.
+  final Size? imageSize;
+
   @override
   State<ResultScreen> createState() => _ResultScreenState();
 }
 
-class _ResultScreenState extends State<ResultScreen> {
+class _ResultScreenState extends State<ResultScreen>
+    with SingleTickerProviderStateMixin {
   late Word _word = widget.word;
   late double? _confidence = _confOf(widget.word.id) ?? widget.confidence;
 
@@ -79,6 +94,29 @@ class _ResultScreenState extends State<ResultScreen> {
   /// CN 36: cảnh báo ảnh mờ chỉ áp dụng cho kết quả ban đầu của cả ảnh.
   late bool _blurry = widget.blurry;
 
+  /// CN 37: đồ vật đang chọn (chỉ số trong [ResultScreen.objects]); null = không chọn đồ vật nào.
+  late int? _selected = _hasObjects ? 0 : null;
+
+  /// CN 37: chỉ sáng viền của một đồ vật (khi bấm lại vào nó); null = sáng tất cả.
+  int? _flash;
+
+  /// CN 37: viền hiện rõ [Tuning.boxShowDuration] rồi mờ dần trong [Tuning.boxFadeDuration].
+  late final AnimationController _boxes = AnimationController(
+    vsync: this,
+    duration: Tuning.boxShowDuration + Tuning.boxFadeDuration,
+  );
+
+  bool get _hasObjects => widget.objects.isNotEmpty && widget.imageSize != null;
+
+  double get _boxOpacity {
+    final total =
+        (Tuning.boxShowDuration + Tuning.boxFadeDuration).inMilliseconds;
+    final show = Tuning.boxShowDuration.inMilliseconds / total;
+    final t = _boxes.value;
+    if (t <= show) return 1;
+    return (1 - (t - show) / (1 - show)).clamp(0.0, 1.0);
+  }
+
   /// Từ đã bấm Lưu trong lần mở này: bấm lại không tăng số lần gặp nữa.
   final _savedHere = <String>{};
 
@@ -86,6 +124,27 @@ class _ResultScreenState extends State<ResultScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _autoSpeak());
+    if (_hasObjects) _boxes.forward();
+  }
+
+  @override
+  void dispose() {
+    _boxes.dispose();
+    super.dispose();
+  }
+
+  /// CN 37: bấm vào vùng một đồ vật → viền đồ vật đó sáng lại, kết quả đổi sang đồ vật đó.
+  void _selectObject(int i) {
+    final o = widget.objects[i];
+    setState(() {
+      _selected = i;
+      _flash = i;
+    });
+    _boxes.forward(from: 0);
+    _choose(
+      AppScope.read(context).dict.lookup(o.label.label),
+      confidence: o.label.confidence,
+    );
   }
 
   /// CN 10: "Tự động đọc" — đọc tên theo ngôn ngữ học đầu tiên.
@@ -106,11 +165,11 @@ class _ResultScreenState extends State<ResultScreen> {
     return null;
   }
 
-  void _choose(Word w) {
+  void _choose(Word w, {double? confidence}) {
     final state = AppScope.read(context);
     setState(() {
       _word = w;
-      _confidence = _confOf(w.id);
+      _confidence = confidence ?? _confOf(w.id);
     });
     if (widget.scan case final scan?) state.relabelScan(scan, w.id);
     _autoSpeak();
@@ -120,6 +179,21 @@ class _ResultScreenState extends State<ResultScreen> {
   Future<void> _tapImage(Offset tap, Size box) async {
     final path = widget.imagePath;
     if (path == null || _tapAt != null) return;
+    // CN 37: bấm trúng vùng một đồ vật (kể cả khi viền đã ẩn) thì chọn đồ vật đó.
+    if (_hasObjects) {
+      final size = widget.imageSize!;
+      final at = coverToImage(tap, box, size);
+      final i = at == null
+          ? null
+          : objectAt(
+              widget.objects,
+              Offset(at.dx / size.width, at.dy / size.height),
+            );
+      if (i != null) {
+        _selectObject(i);
+        return;
+      }
+    }
     final services = ServicesScope.of(context);
     final dict = AppScope.read(context).dict;
     setState(() => _tapAt = tap);
@@ -172,6 +246,7 @@ class _ResultScreenState extends State<ResultScreen> {
     final keep = {for (final c in top) c.label.toLowerCase()};
     setState(() {
       _blurry = false;
+      _selected = null;
       _candidates = [
         best,
         ...top.where((c) => c != best),
@@ -252,10 +327,36 @@ class _ResultScreenState extends State<ResultScreen> {
                           behavior: HitTestBehavior.opaque,
                           onTapUp: (d) =>
                               _tapImage(d.localPosition, box.biggest),
-                          child: Image.file(
-                            File(imagePath),
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) => const SizedBox(),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.file(
+                                File(imagePath),
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) => const SizedBox(),
+                              ),
+                              if (_hasObjects)
+                                AnimatedBuilder(
+                                  animation: _boxes,
+                                  builder: (context, _) => CustomPaint(
+                                    key: const Key('object-boxes'),
+                                    painter: ObjectBoxesPainter(
+                                      rects: [
+                                        for (final (i, o)
+                                            in widget.objects.indexed)
+                                          if (_flash == null || _flash == i)
+                                            imageToCover(
+                                              o.box,
+                                              box.biggest,
+                                              widget.imageSize!,
+                                            ),
+                                      ],
+                                      opacity: _boxOpacity,
+                                      selected: _flash == null ? _selected : 0,
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
                       ),
@@ -301,28 +402,6 @@ class _ResultScreenState extends State<ResultScreen> {
                           child: const CircularProgressIndicator(
                             strokeWidth: 2.5,
                             color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
-                  if (imagePath != null)
-                    Positioned(
-                      left: 12,
-                      bottom: 12,
-                      child: IgnorePointer(
-                        child: Container(
-                          key: const Key('tap-hint'),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.black45,
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: const Text(
-                            'Chạm vào đồ vật khác trên ảnh để nhận diện',
-                            style: TextStyle(color: Colors.white, fontSize: 12),
                           ),
                         ),
                       ),

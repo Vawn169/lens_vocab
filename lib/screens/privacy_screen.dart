@@ -114,6 +114,10 @@ class PrivacyScreen extends StatelessWidget {
                 'Làm trong Cài đặt của Android, không phải trong app.',
               ),
               (
+                'Mô hình tìm đồ vật',
+                'Mô hình tìm nhiều đồ vật trong một ảnh có thể được tải về qua Google Play services khi máy có mạng. Ảnh vẫn được xử lý trên máy, không gửi đi. Khi chưa có mô hình, app vẫn nhận diện như bình thường, chỉ chưa khoanh từng đồ vật.',
+              ),
+              (
                 'Thư viện của Google',
                 'ML Kit và Google Play services có thể tự gửi thông tin chẩn đoán (ví dụ số lần dùng, lỗi) về Google. Mục này chưa được kiểm tra trên máy thật. Ảnh không nằm trong đó.',
               ),

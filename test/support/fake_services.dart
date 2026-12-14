@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:lens_vocab/data/repository.dart';
 import 'package:lens_vocab/services/files.dart';
 import 'package:lens_vocab/services/image_tools.dart';
+import 'package:lens_vocab/services/objects.dart';
 import 'package:lens_vocab/services/reminders.dart';
 import 'package:lens_vocab/services/speech.dart';
 import 'package:lens_vocab/services/translation.dart';
@@ -359,6 +360,7 @@ Services fakeServices({
   FakeTranslator? translator,
   FakeBackupFiles? files,
   FakeImageTools? images,
+  ObjectDetectorService? detector,
 }) => Services(
   camera: camera ?? FakeCamera(),
   labeler: labeler ?? FakeLabeler(),
@@ -373,7 +375,30 @@ Services fakeServices({
   translator: translator ?? FakeTranslator(),
   files: files ?? FakeBackupFiles(),
   images: images ?? FakeImageTools(),
+  detector: detector ?? FakeObjectDetector(),
 );
+
+/// Object Detection giả: trả [boxes] (điểm ảnh); [error] khác null thì ném lỗi
+/// (giả lập mô hình chưa tải về); [hang] = không bao giờ trả lời.
+class FakeObjectDetector implements ObjectDetectorService {
+  FakeObjectDetector([this.boxes = const []]);
+
+  List<Rect> boxes;
+  Object? error;
+  bool hang = false;
+  int calls = 0;
+
+  @override
+  Future<List<Rect>> detect(String imagePath) {
+    calls++;
+    if (hang) return Completer<List<Rect>>().future;
+    if (error != null) return Future.error(error!);
+    return Future.value(boxes);
+  }
+
+  @override
+  Future<void> close() async {}
+}
 
 /// Đo độ nét / cắt ảnh giả: không đọc file thật.
 class FakeImageTools implements ImageToolsService {
@@ -398,6 +423,16 @@ class FakeImageTools implements ImageToolsService {
     cropPaths.add(outPath);
     return cropOk;
   }
+
+  @override
+  Future<List<bool>> cropAll(
+    String path,
+    List<Rect> rects,
+    List<String> outPaths,
+  ) async => [
+    for (var i = 0; i < rects.length; i++)
+      await crop(path, rects[i], outPaths[i]),
+  ];
 }
 
 /// Trình chọn file giả: trả về [path] (null = người dùng hủy).

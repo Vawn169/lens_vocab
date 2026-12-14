@@ -290,6 +290,11 @@ Mọi ngưỡng nằm trong một file: `lib/services/recognition_tuning.dart` (
 | `tapCropFraction` | 0.35 | Vùng cắt khi chạm ảnh: cạnh bằng 35% cạnh ngắn của ảnh |
 | `tapCropMinPx` | 160 px | Cạnh vùng cắt nhỏ nhất (tính trên ảnh gốc) |
 | `cropDecodeMaxPx` | 1600 px | Khi cắt, chỉ giải mã ảnh ở cạnh dài tối đa chừng này để đỡ tốn RAM |
+| `minObjectArea` (8c) | 0.02 | Bỏ đồ vật có khung nhỏ hơn 2% diện tích ảnh |
+| `objectCropPadding` (8c) | 0.1 | Nới khung đồ vật mỗi bên 10% trước khi cắt để gắn nhãn |
+| `centerWeight` (8c) | 0.5 | Mức ưu tiên đồ vật gần giữa ảnh khi chọn đồ vật nổi bật nhất |
+| `detectTimeout` (8c) | 3 giây | Chờ Object Detection tối đa chừng này, quá thì chạy như cũ |
+| `boxShowDuration` / `boxFadeDuration` (8c) | 1 giây / 0,6 giây | Viền hiện rõ rồi mờ dần |
 
 "Độ nét" là phương sai Laplacian trên ảnh xám (thang 0–255): càng nhiều cạnh sắc thì số càng lớn. Ảnh trắng trơn cho số 0.
 
@@ -344,8 +349,45 @@ Hiện app **chưa hiện** số độ nét lên màn hình. Lúc thu số liệ
    - Lia máy nhanh (khung mờ) thì nhãn cũ vẫn giữ, không bị xóa.
    - Chĩa vào chỗ trống khoảng 1 giây thì nhãn mất.
 7. [ ] **Chạm ảnh trên màn kết quả:**
-   - Có dòng "Chạm vào đồ vật khác trên ảnh để nhận diện".
+   - Không có dòng gợi ý nào trên ảnh (đã bỏ ở Giai đoạn 8c).
    - Chạm vào một đồ vật khác: có vòng tròn đánh dấu, rồi tên đổi sang đồ vật đó.
    - Mở Lịch sử: lượt quét ghi tên mới.
    - Chạm vào chỗ trống: báo "Không nhận ra đồ vật ở đây", tên giữ nguyên.
 8. [ ] **Từ điển:** quét người, cảnh vật (bầu trời, bãi biển, núi…), hoạt động (chạy, nhảy múa…). Có tên tiếng Việt, xếp vào chủ đề "Con người", "Cảnh vật", "Hoạt động".
+
+## Giai đoạn 8c: Nhiều đồ vật trong một ảnh (CN 37)
+
+Thư viện mới: `google_mlkit_object_detection` 1.0.3 (bạn đã duyệt). Các ngưỡng của 8c nằm trong bảng ngưỡng ở mục 8b phía trên, cũng là **giá trị tạm, cần chỉnh khi thử trên máy thật**. Log bản debug có thêm dòng `[8c-vat]`: số khung tìm được, nhãn của từng vùng cắt và đồ vật nào được giữ.
+
+### Chỉ kiểm tra được trên máy thật
+
+- [ ] **Tải mô hình:** Google ghi mô hình tìm đồ vật có thể phải tải qua Google Play services. Chưa biết trên máy bạn nó tải lúc nào, mất bao lâu.
+- [ ] **Khung đúng chỗ:**
+  - Ảnh chụp dọc có ghi chiều xoay trong EXIF. Cần xem viền có khoanh đúng đồ vật không, hay bị lệch hoặc xoay.
+  - Phần này **chưa kiểm chứng**.
+- [ ] **Tốc độ:** mỗi ảnh có nhiều đồ vật phải gắn nhãn thêm tối đa 5 lần. Đo thời gian từ lúc bấm chụp tới khi hiện kết quả.
+- [ ] **Không treo khi chưa có mô hình:**
+  - App chờ Object Detection tối đa 3 giây rồi chạy như cũ.
+  - Nếu chụp lúc chưa có mạng mà phải chờ lâu, ghi lại thời gian chờ.
+
+### Việc cần tự thử
+
+1. [ ] **Lần đầu, ở chế độ máy bay:**
+   - Cài app mới (hoặc xóa dữ liệu Google Play services nếu muốn thử lại từ đầu), bật chế độ máy bay.
+   - Chụp một bàn có 2–3 đồ vật. App phải chạy bình thường: có kết quả cả ảnh như trước, **không có viền**, không báo lỗi lạ, không treo.
+   - Chạm vào ảnh vẫn nhận diện được vùng quanh chỗ chạm (CN 38).
+2. [ ] **Bật mạng:** tắt chế độ máy bay, để máy có mạng vài phút cho thư viện tự tải mô hình. Chụp lại cảnh đó: lần này **phải có viền**.
+   - Nếu vẫn không có viền: xem log `[8c-vat]`. Nếu dòng log báo "khong tim duoc khung" thì mô hình chưa tải xong, chờ thêm rồi thử lại.
+3. [ ] **Viền:**
+   - Viền xanh hiện quanh các đồ vật khoảng 1 giây rồi mờ dần.
+   - Không có dòng gợi ý nào.
+   - Không có viền khi đang ngắm camera.
+4. [ ] **Đồ vật nổi bật nhất:** khung kết quả bên dưới là đồ vật to và gần giữa ảnh nhất.
+5. [ ] **Bấm vào đồ vật khác sau khi viền đã ẩn:**
+   - Viền của đồ vật đó sáng lại rồi mờ đi.
+   - Tên, độ chính xác, phát âm đổi theo đồ vật đó.
+   - Bấm "Lưu vào sổ" thì lưu đồ vật đó. Lịch sử ghi tên đồ vật đó.
+6. [ ] **Bấm chỗ không có đồ vật:** cắt vùng quanh chỗ bấm để nhận diện (CN 38). Không ra thì báo "Không nhận ra đồ vật ở đây".
+7. [ ] **Ảnh chỉ có 1 đồ vật:** chạy như trước (gắn nhãn cả ảnh, không viền).
+8. [ ] **Mở lại từ Lịch sử:** không có viền, vì vị trí các đồ vật không được lưu. Chạm ảnh vẫn nhận diện được vùng quanh chỗ chạm.
+9. [ ] **Quyền riêng tư:** có mục "Mô hình tìm đồ vật" trong phần "Khi nào app cần mạng".

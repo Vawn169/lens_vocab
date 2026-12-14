@@ -18,6 +18,13 @@ abstract interface class ImageToolsService {
   /// Cắt vùng [rect] (tọa độ 0..1 theo chiều rộng/cao ảnh) rồi ghi ra [outPath] dạng PNG.
   /// false nếu không cắt được.
   Future<bool> crop(String path, ui.Rect rect, String outPath);
+
+  /// Như [crop] nhưng cắt nhiều vùng một lần (chỉ giải mã ảnh một lần). Trả về từng kết quả.
+  Future<List<bool>> cropAll(
+    String path,
+    List<ui.Rect> rects,
+    List<String> outPaths,
+  );
 }
 
 /// Độ nét = phương sai của bộ lọc Laplacian (4·giữa − trái − phải − trên − dưới) trên ảnh xám.
@@ -121,6 +128,20 @@ ui.Rect? tapCropRect(
   double fraction = Tuning.tapCropFraction,
   double minPx = Tuning.tapCropMinPx,
 }) {
+  final at = coverToImage(tap, box, image);
+  if (at == null) return null;
+  final x = at.dx;
+  final y = at.dy;
+  final shortSide = math.min(image.width, image.height);
+  final side = math.min(shortSide, math.max(shortSide * fraction, minPx));
+  final left = (x - side / 2).clamp(0.0, image.width - side);
+  final top = (y - side / 2).clamp(0.0, image.height - side);
+  return ui.Rect.fromLTWH(left, top, side, side);
+}
+
+/// Điểm [tap] trên khung [box] đang hiện ảnh cỡ [image] kiểu BoxFit.cover (căn giữa)
+/// → tọa độ trên ảnh gốc (cùng đơn vị với [image]). null nếu ra ngoài phần ảnh.
+ui.Offset? coverToImage(ui.Offset tap, ui.Size box, ui.Size image) {
   if (box.isEmpty || image.isEmpty) return null;
   final scale = math.max(box.width / image.width, box.height / image.height);
   final dx = (box.width - image.width * scale) / 2;
@@ -128,11 +149,22 @@ ui.Rect? tapCropRect(
   final x = (tap.dx - dx) / scale;
   final y = (tap.dy - dy) / scale;
   if (x < 0 || y < 0 || x > image.width || y > image.height) return null;
-  final shortSide = math.min(image.width, image.height);
-  final side = math.min(shortSide, math.max(shortSide * fraction, minPx));
-  final left = (x - side / 2).clamp(0.0, image.width - side);
-  final top = (y - side / 2).clamp(0.0, image.height - side);
-  return ui.Rect.fromLTWH(left, top, side, side);
+  return ui.Offset(x, y);
+}
+
+/// Ngược lại với [coverToImage]: vùng [norm] (tọa độ 0..1 của ảnh) → vị trí trên khung [box].
+ui.Rect imageToCover(ui.Rect norm, ui.Size box, ui.Size image) {
+  final scale = math.max(box.width / image.width, box.height / image.height);
+  final dx = (box.width - image.width * scale) / 2;
+  final dy = (box.height - image.height * scale) / 2;
+  final w = image.width * scale;
+  final h = image.height * scale;
+  return ui.Rect.fromLTRB(
+    dx + norm.left * w,
+    dy + norm.top * h,
+    dx + norm.right * w,
+    dy + norm.bottom * h,
+  );
 }
 
 /// Bản thật: giải mã bằng bộ giải mã ảnh của Flutter (giống khi hiện ảnh nên đúng chiều xoay).
@@ -210,48 +242,67 @@ class DeviceImageTools implements ImageToolsService {
   }
 
   @override
-  Future<bool> crop(String path, ui.Rect rect, String outPath) async {
+  Future<bool> crop(String path, ui.Rect rect, String outPath) async =>
+      (await cropAll(path, [rect], [outPath])).single;
+
+  @override
+  Future<List<bool>> cropAll(
+    String path,
+    List<ui.Rect> rects,
+    List<String> outPaths,
+  ) async {
+    final ok = List.filled(rects.length, false);
+    final ui.Image img;
     try {
-      final img = await _decode(path, Tuning.cropDecodeMaxPx);
+      img = await _decode(path, Tuning.cropDecodeMaxPx);
+    } on Object {
+      return ok;
+    }
+    try {
+      for (var i = 0; i < rects.length; i++) {
+        ok[i] = await _cropOne(img, rects[i], outPaths[i]);
+      }
+    } finally {
+      img.dispose();
+    }
+    return ok;
+  }
+
+  static Future<bool> _cropOne(
+    ui.Image img,
+    ui.Rect rect,
+    String outPath,
+  ) async {
+    try {
+      final src =
+          ui.Rect.fromLTRB(
+            rect.left * img.width,
+            rect.top * img.height,
+            rect.right * img.width,
+            rect.bottom * img.height,
+          ).intersect(
+            ui.Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+          );
+      final w = src.width.round();
+      final h = src.height.round();
+      if (w < 1 || h < 1) return false;
+      final recorder = ui.PictureRecorder();
+      ui.Canvas(recorder).drawImageRect(
+        img,
+        src,
+        ui.Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
+        ui.Paint(),
+      );
+      final picture = recorder.endRecording();
+      final out = await picture.toImage(w, h);
+      picture.dispose();
       try {
-        final src =
-            ui.Rect.fromLTRB(
-              rect.left * img.width,
-              rect.top * img.height,
-              rect.right * img.width,
-              rect.bottom * img.height,
-            ).intersect(
-              ui.Rect.fromLTWH(
-                0,
-                0,
-                img.width.toDouble(),
-                img.height.toDouble(),
-              ),
-            );
-        final w = src.width.round();
-        final h = src.height.round();
-        if (w < 1 || h < 1) return false;
-        final recorder = ui.PictureRecorder();
-        ui.Canvas(recorder).drawImageRect(
-          img,
-          src,
-          ui.Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
-          ui.Paint(),
-        );
-        final picture = recorder.endRecording();
-        final out = await picture.toImage(w, h);
-        picture.dispose();
-        try {
-          final png = await out.toByteData(format: ui.ImageByteFormat.png);
-          if (png == null) return false;
-          await File(outPath)
-              .writeAsBytes(png.buffer.asUint8List(), flush: true);
-          return true;
-        } finally {
-          out.dispose();
-        }
+        final png = await out.toByteData(format: ui.ImageByteFormat.png);
+        if (png == null) return false;
+        await File(outPath).writeAsBytes(png.buffer.asUint8List(), flush: true);
+        return true;
       } finally {
-        img.dispose();
+        out.dispose();
       }
     } on Object {
       return false;

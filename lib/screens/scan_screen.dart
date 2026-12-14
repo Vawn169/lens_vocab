@@ -282,6 +282,8 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       dict: state.dict,
       photos: state.photos,
       images: _services.images,
+      detector: _services.detector,
+      tempDir: _services.tempDir,
     );
     final RecognitionOutcome outcome;
     try {
@@ -325,8 +327,13 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     }
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) =>
-            ResultScreen.fromScan(scan, state.dict, blurry: r.blurry),
+        builder: (_) => ResultScreen.fromScan(
+          scan,
+          state.dict,
+          blurry: r.blurry,
+          objects: r.objects,
+          imageSize: r.imageSize,
+        ),
       ),
     );
     // Thông báo của màn kết quả (vd. "Đã lưu…") không được che nút chụp khi quay lại.

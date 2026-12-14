@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
+import 'package:google_mlkit_object_detection/google_mlkit_object_detection.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:image_picker/image_picker.dart';
@@ -20,6 +21,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../data/repository.dart';
 import 'files.dart';
 import 'image_tools.dart';
+import 'objects.dart';
 import 'recognition_tuning.dart';
 import 'reminders.dart';
 import 'speech.dart';
@@ -258,6 +260,29 @@ class MlKitLabeler implements ImageLabelerService {
   Future<void> close() => _labeler.close();
 }
 
+/// CN 37: tìm vị trí nhiều đồ vật bằng ML Kit Object Detection (mô hình cơ bản, xử lý trên máy).
+/// Theo tài liệu Google, mô hình có thể phải tải qua Google Play services; chưa có thì
+/// [detect] ném lỗi và app chạy như cũ (xem [findObjects]).
+class MlKitObjectDetector implements ObjectDetectorService {
+  ObjectDetector? _detector;
+
+  @override
+  Future<List<Rect>> detect(String imagePath) async {
+    final d = _detector ??= ObjectDetector(
+      options: ObjectDetectorOptions(
+        mode: DetectionMode.single,
+        classifyObjects: false,
+        multipleObjects: true,
+      ),
+    );
+    final objects = await d.processImage(InputImage.fromFilePath(imagePath));
+    return [for (final o in objects) o.boundingBox];
+  }
+
+  @override
+  Future<void> close() async => _detector?.close();
+}
+
 /// Chọn ảnh bằng image_picker (Android 13+ dùng Photo Picker, không cần quyền đọc bộ nhớ).
 class DeviceGallery implements GalleryService {
   final _picker = ImagePicker();
@@ -475,6 +500,7 @@ Services deviceServices() => Services(
   translator: MlKitTranslator(),
   files: DeviceBackupFiles(),
   images: const DeviceImageTools(),
+  detector: MlKitObjectDetector(),
 );
 
 /// Mở trình chọn file của Android (ACTION_OPEN_DOCUMENT) qua kênh tự viết trong MainActivity.kt.

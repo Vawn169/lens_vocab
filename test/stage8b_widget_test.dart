@@ -107,7 +107,12 @@ void main() {
       await t.tap(find.byKey(const Key('shutter')));
       await t.pumpAndSettle();
       expect(_vi(t), mockDictionary().lookup('cup').vi);
-      expect(find.byKey(const Key('tap-hint')), findsOneWidget);
+      expect(
+        find.byKey(const Key('tap-hint')),
+        findsNothing,
+        reason: 'không có dòng gợi ý',
+      );
+      expect(find.textContaining('Chạm vào'), findsNothing);
       expect(find.byKey(const Key('blur-warning')), findsOneWidget);
 
       await t.tap(find.byKey(const Key('result-image')));

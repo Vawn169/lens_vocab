@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/repository.dart';
 import 'files.dart';
 import 'image_tools.dart';
+import 'objects.dart';
 import 'reminders.dart';
 import 'speech.dart';
 import 'translation.dart';
@@ -151,6 +152,7 @@ class Services {
     required this.translator,
     required this.files,
     this.images = const DeviceImageTools(),
+    this.detector = const NoObjectDetector(),
   });
 
   final CameraService camera;
@@ -171,6 +173,9 @@ class Services {
 
   /// Đo độ nét, cắt ảnh (CN 36, 38).
   final ImageToolsService images;
+
+  /// Tìm nhiều đồ vật trong ảnh (CN 37).
+  final ObjectDetectorService detector;
 }
 
 class ServicesScope extends InheritedWidget {
