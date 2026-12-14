@@ -181,9 +181,9 @@ class ExampleCard extends StatelessWidget {
               children: [
                 Text(
                   word.example ?? '',
-                  style: const TextStyle(fontStyle: FontStyle.italic, fontWeight: FontWeight.w600, color: Brand.ink),
+                  style: TextStyle(fontStyle: FontStyle.italic, fontWeight: FontWeight.w600, color: context.ink),
                 ),
-                if (word.exampleVi != null) ...[const SizedBox(height: 4), Text(word.exampleVi!, style: const TextStyle(color: Colors.black54))],
+                if (word.exampleVi != null) ...[const SizedBox(height: 4), Text(word.exampleVi!, style: TextStyle(color: context.muted))],
               ],
             ),
           ),

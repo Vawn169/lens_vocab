@@ -54,7 +54,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Row(children: [
               const AppLogo(size: 40),
               const SizedBox(width: 10),
-              const Text('LensVocab', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Brand.ink)),
+              Text('LensVocab', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: context.ink)),
               const Spacer(),
               if (!last)
                 TextButton(
@@ -126,9 +126,9 @@ class _SlideView extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 40),
-        Text(slide.title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: Brand.ink)),
+        Text(slide.title, textAlign: TextAlign.center, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: context.ink)),
         const SizedBox(height: 12),
-        Text(slide.body, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, height: 1.45, color: Brand.ink.withValues(alpha: 0.7))),
+        Text(slide.body, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, height: 1.45, color: context.ink.withValues(alpha: 0.7))),
       ]),
     );
   }
@@ -143,10 +143,10 @@ class _FloatLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), boxShadow: [
+      decoration: BoxDecoration(color: context.cardBg, borderRadius: BorderRadius.circular(12), boxShadow: [
         BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 8, offset: const Offset(0, 3)),
       ]),
-      child: Text(text, style: const TextStyle(fontWeight: FontWeight.w700, color: Brand.ink, fontSize: 13)),
+      child: Text(text, style: TextStyle(fontWeight: FontWeight.w700, color: context.ink, fontSize: 13)),
     );
   }
 }

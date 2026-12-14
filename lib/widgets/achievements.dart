@@ -98,7 +98,7 @@ class _AchievementWatcherState extends State<AchievementWatcher> {
             child: IgnorePointer(
               child: Material(
                 key: const Key('achievement-toast'),
-                color: Brand.ink,
+                color: context.ink,
                 elevation: 6,
                 borderRadius: BorderRadius.circular(16),
                 child: Padding(

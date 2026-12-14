@@ -41,13 +41,13 @@ class HistoryScreen extends StatelessWidget {
         ],
       ),
       body: scans.isEmpty
-          ? const Center(
+          ? Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.history_rounded, size: 56, color: Colors.black26),
+                  Icon(Icons.history_rounded, size: 56, color: context.ghost),
                   SizedBox(height: 8),
-                  Text('Chưa có lần quét nào', style: TextStyle(color: Colors.black54)),
+                  Text('Chưa có lần quét nào', style: TextStyle(color: context.muted)),
                 ],
               ),
             )
@@ -89,10 +89,10 @@ class _ScanTile extends StatelessWidget {
           leading: ObjectThumb(w, imagePath: scan.imagePath, size: 48, radius: 12),
           title: Text(
             w.vi,
-            style: const TextStyle(fontWeight: FontWeight.w700, color: Brand.ink),
+            style: TextStyle(fontWeight: FontWeight.w700, color: context.ink),
           ),
           subtitle: Text([if (w.translated) w.nameIn(second) else 'chưa có bản dịch', _confText(scan), _when(scan.createdAt)].join(' · ')),
-          trailing: Icon(saved ? Icons.bookmark_added_rounded : Icons.bookmark_border_rounded, color: saved ? Brand.teal : Colors.black26),
+          trailing: Icon(saved ? Icons.bookmark_added_rounded : Icons.bookmark_border_rounded, color: saved ? Brand.teal : context.ghost),
           onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ResultScreen.fromScan(scan, state.dict))),
         ),
       ),

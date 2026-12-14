@@ -92,9 +92,9 @@ class ReviewScreen extends StatelessWidget {
                               : (due == 0
                                     ? 'Hôm nay đã ôn xong, quay lại vào ngày mai nhé!'
                                     : 'từ cần ôn hôm nay'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w600,
-                            color: Brand.ink,
+                            color: context.ink,
                           ),
                         ),
                       ),
@@ -115,9 +115,9 @@ class ReviewScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       'Trả lời đúng thì từ lên hộp sau và lâu hơn mới phải ôn lại (${Leitner.intervalDays.skip(1).join(', ')} ngày). Trả lời sai thì về hộp 1 và được hỏi lại ngay.',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: Colors.black54,
+                        color: context.muted,
                       ),
                     ),
                   ],
@@ -224,16 +224,16 @@ class _WordOfDayCard extends StatelessWidget {
                       Text(
                         w.vi,
                         key: const Key('wotd-vi'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
-                          color: Brand.ink,
+                          color: context.ink,
                         ),
                       ),
                       Text(
                         '${languageOf(lang).name}: ${w.nameIn(lang)}',
                         key: const Key('wotd-term'),
-                        style: const TextStyle(color: Colors.black54),
+                        style: TextStyle(color: context.muted),
                       ),
                     ],
                   ),
@@ -315,9 +315,9 @@ class _DailyGoalCard extends StatelessWidget {
                       child: Text(
                         '${min(done, 999)}/$goal',
                         key: const Key('daily-goal-text'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w800,
-                          color: Brand.ink,
+                          color: context.ink,
                         ),
                       ),
                     ),
@@ -337,13 +337,13 @@ class _DailyGoalCard extends StatelessWidget {
                       )
                     : Text(
                         'Mục tiêu hôm nay: $goal lượt ôn. Còn ${goal - done} lượt nữa.',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w600,
-                          color: Brand.ink,
+                          color: context.ink,
                         ),
                       ),
               ),
-              const Icon(Icons.tune_rounded, color: Colors.black38),
+              Icon(Icons.tune_rounded, color: context.faintIcon),
             ],
           ),
         ),
@@ -371,15 +371,15 @@ class _BoxCell extends StatelessWidget {
         children: [
           Text(
             '$count',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: Brand.ink,
+              color: context.ink,
             ),
           ),
           Text(
             'Hộp $box',
-            style: const TextStyle(fontSize: 11, color: Colors.black54),
+            style: TextStyle(fontSize: 11, color: context.muted),
           ),
         ],
       ),
@@ -453,13 +453,13 @@ class _HuntCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'Săn đồ vật',
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: Brand.ink,
+                      color: context.ink,
                     ),
                   ),
                 ),
@@ -480,7 +480,7 @@ class _HuntCard extends StatelessWidget {
                 h == null
                     ? 'App đưa ra $huntSize đồ vật, bạn tìm quanh nhà và chụp lại. Mỗi đồ vật chụp đúng được $huntPointsEach điểm.'
                     : 'Lượt trước: tìm được ${h.found.length}/${h.targets.length} đồ vật. Kỷ lục: ${state.bestHuntScore} điểm.',
-                style: const TextStyle(color: Colors.black54),
+                style: TextStyle(color: context.muted),
               ),
               const SizedBox(height: 12),
               FilledButton.icon(
@@ -492,7 +492,7 @@ class _HuntCard extends StatelessWidget {
             ] else ...[
               Text(
                 'Đã tìm ${h.found.length}/${h.targets.length}. Chụp ở tab Quét, đúng đồ vật là được tính điểm.',
-                style: const TextStyle(color: Colors.black54),
+                style: TextStyle(color: context.muted),
               ),
               const SizedBox(height: 8),
               for (final label in h.targets)
@@ -519,7 +519,7 @@ class _HuntCard extends StatelessWidget {
                         done
                             ? Icons.check_circle_rounded
                             : Icons.radio_button_unchecked_rounded,
-                        color: done ? Brand.teal : Colors.black26,
+                        color: done ? Brand.teal : context.ghost,
                       ),
                     );
                   },

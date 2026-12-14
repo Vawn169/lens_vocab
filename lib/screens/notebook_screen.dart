@@ -196,19 +196,19 @@ class _NotebookScreenState extends State<NotebookScreen> {
           ],
           const SizedBox(height: 12),
           if (list.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
               child: Column(
                 children: [
                   Icon(
                     Icons.menu_book_outlined,
                     size: 56,
-                    color: Colors.black26,
+                    color: context.ghost,
                   ),
                   SizedBox(height: 8),
                   Text(
                     'Chưa có từ nào',
-                    style: TextStyle(color: Colors.black54),
+                    style: TextStyle(color: context.muted),
                   ),
                 ],
               ),
@@ -281,7 +281,7 @@ class _WordCard extends StatelessWidget {
               tooltip: saved.favorite ? 'Bỏ yêu thích' : 'Yêu thích',
               icon: Icon(
                 saved.favorite ? Icons.star_rounded : Icons.star_border_rounded,
-                color: saved.favorite ? Brand.orange : Colors.black38,
+                color: saved.favorite ? Brand.orange : context.faintIcon,
               ),
               onPressed: () => state.setFavorite(w, !saved.favorite),
             ),
@@ -321,9 +321,9 @@ class _WordCard extends StatelessWidget {
                       w.vi,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w700,
-                        color: Brand.ink,
+                        color: context.ink,
                       ),
                     ),
                   ),
@@ -338,7 +338,7 @@ class _WordCard extends StatelessWidget {
                 w.nameIn(lang),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.black54),
+                style: TextStyle(color: context.muted),
               ),
             ],
           ),

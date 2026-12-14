@@ -168,9 +168,9 @@ class _Lead extends StatelessWidget {
             Expanded(
               child: Text(
                 text,
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w600,
-                  color: Brand.ink,
+                  color: context.ink,
                 ),
               ),
             ),
@@ -206,10 +206,10 @@ class _Section extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: Brand.ink,
+                    color: context.ink,
                   ),
                 ),
               ),

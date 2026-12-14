@@ -34,7 +34,7 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   const AppLogo(size: 56),
                   const SizedBox(width: 14),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -43,12 +43,12 @@ class ProfileScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
-                            color: Brand.ink,
+                            color: context.ink,
                           ),
                         ),
                         Text(
                           'Dữ liệu lưu trên điện thoại này',
-                          style: TextStyle(color: Colors.black54),
+                          style: TextStyle(color: context.muted),
                         ),
                       ],
                     ),
@@ -392,11 +392,11 @@ class _Section extends StatelessWidget {
       padding: const EdgeInsets.only(left: 4, bottom: 8),
       child: Text(
         text.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           letterSpacing: 1,
           fontWeight: FontWeight.w700,
-          color: Colors.black45,
+          color: context.faint,
         ),
       ),
     );
@@ -428,16 +428,16 @@ class _StatCard extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 value,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
-                  color: Brand.ink,
+                  color: context.ink,
                 ),
               ),
               Text(
                 label,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 12, color: Colors.black54),
+                style: TextStyle(fontSize: 12, color: context.muted),
               ),
             ],
           ),

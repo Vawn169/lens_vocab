@@ -137,7 +137,7 @@ class _SpeakScreenState extends State<SpeakScreen> {
                       const SizedBox(width: 8),
                       Text(
                         widget.word.vi,
-                        style: const TextStyle(color: Colors.black54),
+                        style: TextStyle(color: context.muted),
                       ),
                     ],
                   ),
@@ -146,18 +146,18 @@ class _SpeakScreenState extends State<SpeakScreen> {
                     term.text,
                     key: const Key('speak-target'),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.w800,
-                      color: Brand.ink,
+                      color: context.ink,
                     ),
                   ),
                   if (term.reading != null)
                     Text(
                       term.reading!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
-                        color: Colors.black54,
+                        color: context.muted,
                       ),
                     ),
                   const SizedBox(height: 12),
@@ -209,18 +209,18 @@ class _SpeakScreenState extends State<SpeakScreen> {
             },
             key: const Key('speak-status'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w600,
-              color: Brand.ink,
+              color: context.ink,
             ),
           ),
           if (!_allowOnline)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 4),
               child: Text(
                 'Nhận diện trên máy · giọng nói không gửi đi',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: Colors.black45),
+                style: TextStyle(fontSize: 12, color: context.faint),
               ),
             ),
           const SizedBox(height: 20),
@@ -298,9 +298,9 @@ class _SpeakScreenState extends State<SpeakScreen> {
         ];
       case _Phase.unavailable:
         return [
-          const _Panel(
+          _Panel(
             key: Key('stt-unavailable'),
-            color: Colors.black54,
+            color: context.muted,
             icon: Icons.voice_over_off_rounded,
             title: 'Máy không hỗ trợ nhận giọng nói',
             body: 'Cần có ứng dụng Google (hoặc dịch vụ nhận giọng nói của hãng) để luyện nói.',
@@ -383,7 +383,7 @@ class _Panel extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text(body, style: const TextStyle(color: Brand.ink, height: 1.4)),
+          Text(body, style: TextStyle(color: context.ink, height: 1.4)),
           if (actions.isNotEmpty) ...[
             const SizedBox(height: 12),
             Wrap(spacing: 12, runSpacing: 8, children: actions),

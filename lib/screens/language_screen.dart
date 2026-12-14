@@ -17,7 +17,7 @@ class LanguageScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(firstRun ? 'Chọn ngôn ngữ' : 'Ngôn ngữ học'), automaticallyImplyLeading: !firstRun),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 24), children: [
-        Text('Bạn muốn học những ngôn ngữ nào?', style: TextStyle(fontSize: 16, color: Brand.ink.withValues(alpha: 0.75))),
+        Text('Bạn muốn học những ngôn ngữ nào?', style: TextStyle(fontSize: 16, color: context.ink.withValues(alpha: 0.75))),
         const SizedBox(height: 4),
         Text('Đã chọn ${state.langs.length} · chọn ít nhất 1', style: const TextStyle(color: Brand.teal, fontWeight: FontWeight.w600)),
         const SizedBox(height: 16),
@@ -72,10 +72,10 @@ class _LangCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? lang.color.withValues(alpha: 0.10) : Colors.white,
+      color: selected ? lang.color.withValues(alpha: 0.10) : context.cardBg,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: selected ? lang.color : const Color(0xFFE3E8EF), width: selected ? 2 : 1),
+        side: BorderSide(color: selected ? lang.color : context.cardBorder, width: selected ? 2 : 1),
       ),
       child: InkWell(
         key: Key('lang-${lang.code}'),
@@ -90,7 +90,7 @@ class _LangCard extends StatelessWidget {
               Icon(selected ? Icons.check_circle_rounded : Icons.circle_outlined, color: selected ? lang.color : const Color(0xFFC5CDD8)),
             ]),
             const Spacer(),
-            Text(lang.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: Brand.ink)),
+            Text(lang.name, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: context.ink)),
           ]),
         ),
       ),

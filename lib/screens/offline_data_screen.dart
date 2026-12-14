@@ -177,11 +177,11 @@ class _OfflineDataScreenState extends State<OfflineDataScreen> {
             padding: const EdgeInsets.only(left: 4, bottom: 8),
             child: Text(
               'GÓI DỊCH · ĐÃ TẢI $downloaded/${translateLangs.length}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 letterSpacing: 1,
                 fontWeight: FontWeight.w700,
-                color: Colors.black45,
+                color: context.faint,
               ),
             ),
           ),

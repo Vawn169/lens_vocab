@@ -172,9 +172,9 @@ class _MatchScreenState extends State<MatchScreen> {
                     Text(
                       formatMatchTime(_elapsed),
                       key: const Key('match-time'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: Brand.ink,
+                        color: context.ink,
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -193,7 +193,7 @@ class _MatchScreenState extends State<MatchScreen> {
                       Text(
                         'Kỷ lục ${formatMatchTime(best)}',
                         key: const Key('match-best'),
-                        style: const TextStyle(color: Colors.black54),
+                        style: TextStyle(color: context.muted),
                       ),
                     ],
                   ],
@@ -203,7 +203,7 @@ class _MatchScreenState extends State<MatchScreen> {
                   _done
                       ? 'Xong!'
                       : 'Chạm một ảnh, rồi chạm tên ${languageOf(lang).name} đúng của nó.',
-                  style: const TextStyle(color: Colors.black54),
+                  style: TextStyle(color: context.muted),
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -243,9 +243,9 @@ class _MatchScreenState extends State<MatchScreen> {
                                 textAlign: TextAlign.center,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.w700,
-                                  color: Brand.ink,
+                                  color: context.ink,
                                 ),
                               ),
                             ),
@@ -266,9 +266,9 @@ class _MatchScreenState extends State<MatchScreen> {
                           Text(
                             'Hoàn thành trong ${formatMatchTime(_elapsed)}, sai $_mistakes lần',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.w700,
-                              color: Brand.ink,
+                              color: context.ink,
                             ),
                           ),
                           if (_newRecord)
@@ -330,13 +330,13 @@ class _Tile extends StatelessWidget {
         ? Colors.red.shade400
         : selected
         ? Brand.blue
-        : const Color(0xFFE3E8EF);
+        : context.cardBorder;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Opacity(
         opacity: matched ? 0.45 : 1,
         child: Material(
-          color: selected ? Brand.blue.withValues(alpha: 0.08) : Colors.white,
+          color: selected ? Brand.blue.withValues(alpha: 0.08) : context.cardBg,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(

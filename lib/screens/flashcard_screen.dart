@@ -108,9 +108,9 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             Text(
               'Thẻ ${_i + 1}/$total',
               key: const Key('fc-progress'),
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
-                color: Brand.ink,
+                color: context.ink,
               ),
             ),
             const SizedBox(width: 12),
@@ -171,10 +171,10 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             ],
           )
         else
-          const Text(
+          Text(
             'Nhớ tên đồ vật này chưa? Chạm vào thẻ để lật.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.black54),
+            style: TextStyle(color: context.muted),
           ),
       ],
     );
@@ -184,9 +184,9 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     height: 360,
     padding: const EdgeInsets.all(20),
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: context.cardBg,
       borderRadius: BorderRadius.circular(28),
-      border: Border.all(color: const Color(0xFFE3E8EF), width: 1.5),
+      border: Border.all(color: context.cardBorder, width: 1.5),
       boxShadow: const [
         BoxShadow(
           color: Color(0x14000000),
@@ -204,11 +204,11 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
       children: [
         ObjectThumb(s.word, imagePath: s.imagePath, size: 220, radius: 28),
         const SizedBox(height: 16),
-        const Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.touch_app_rounded, color: Colors.black38, size: 18),
-            Text(' Chạm để lật', style: TextStyle(color: Colors.black45)),
+            Icon(Icons.touch_app_rounded, color: context.faintIcon, size: 18),
+            Text(' Chạm để lật', style: TextStyle(color: context.faint)),
           ],
         ),
       ],
@@ -225,17 +225,17 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           Text(
             w.vi,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w800,
-              color: Brand.ink,
+              color: context.ink,
             ),
           ),
           if (!w.translated)
-            const Text(
+            Text(
               'chưa có bản dịch',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.black45),
+              style: TextStyle(color: context.faint),
             ),
           const Divider(height: 24),
           Expanded(
@@ -255,17 +255,17 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                               children: [
                                 Text(
                                   t.text,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w700,
-                                    color: Brand.ink,
+                                    color: context.ink,
                                   ),
                                 ),
                                 if (t.reading != null)
                                   Text(
                                     t.reading!,
-                                    style: const TextStyle(
-                                      color: Colors.black54,
+                                    style: TextStyle(
+                                      color: context.muted,
                                     ),
                                   ),
                               ],
@@ -317,17 +317,17 @@ class _Message extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
-                color: Brand.ink,
+                color: context.ink,
               ),
             ),
             const SizedBox(height: 8),
             Text(
               body,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.black54, height: 1.4),
+              style: TextStyle(color: context.muted, height: 1.4),
             ),
             if (action != null) ...[const SizedBox(height: 20), action!],
           ],

@@ -106,10 +106,10 @@ class _TextResultScreenState extends State<TextResultScreen> {
               child: SelectableText(
                 widget.text,
                 key: const Key('ocr-text'),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 17,
                   height: 1.4,
-                  color: Brand.ink,
+                  color: context.ink,
                 ),
               ),
             ),
@@ -216,9 +216,9 @@ class _TextResultScreenState extends State<TextResultScreen> {
             'Cần tải gói dịch: $names (khoảng ${missing.length * translateModelMb} MB).',
           ),
           const SizedBox(height: 4),
-          const Text(
+          Text(
             'App không tự tải. Chưa có gói thì vẫn tra được các từ có trong từ điển ở trên.',
-            style: TextStyle(color: Colors.black54),
+            style: TextStyle(color: context.muted),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
@@ -256,12 +256,12 @@ class _TextResultScreenState extends State<TextResultScreen> {
         SelectableText(
           translated,
           key: const Key('mt-result'),
-          style: const TextStyle(fontSize: 17, height: 1.4, color: Brand.ink),
+          style: TextStyle(fontSize: 17, height: 1.4, color: context.ink),
         ),
         const SizedBox(height: 8),
-        const Text(
+        Text(
           'Bản dịch máy của ML Kit, chạy trên máy, có thể chưa chính xác.',
-          style: TextStyle(fontSize: 12, color: Colors.black54),
+          style: TextStyle(fontSize: 12, color: context.muted),
         ),
       ],
     );
@@ -279,11 +279,11 @@ class _Section extends StatelessWidget {
       padding: const EdgeInsets.only(left: 4, bottom: 8, top: 8),
       child: Text(
         text.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           letterSpacing: 1,
           fontWeight: FontWeight.w700,
-          color: Colors.black45,
+          color: context.faint,
         ),
       ),
     );

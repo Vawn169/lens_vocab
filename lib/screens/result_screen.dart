@@ -490,7 +490,7 @@ class _ResultScreenState extends State<ResultScreen>
                           color: Brand.orange.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: const Row(
+                        child: Row(
                           children: [
                             Icon(
                               Icons.blur_on_rounded,
@@ -502,7 +502,7 @@ class _ResultScreenState extends State<ResultScreen>
                               child: Text(
                                 RecognitionOutcome.blurryWarning,
                                 style: TextStyle(
-                                  color: Brand.ink,
+                                  color: context.ink,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -518,10 +518,10 @@ class _ResultScreenState extends State<ResultScreen>
                           child: Text(
                             word.vi,
                             key: const Key('result-vi'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.w800,
-                              color: Brand.ink,
+                              color: context.ink,
                             ),
                           ),
                         ),
@@ -542,7 +542,7 @@ class _ResultScreenState extends State<ResultScreen>
                           ? 'Tiếng Việt · ${state.dict.topicName(word.topic)}'
                           : 'Nhãn tiếng Anh · chưa có bản dịch',
                       key: const Key('result-sub'),
-                      style: const TextStyle(color: Colors.black54),
+                      style: TextStyle(color: context.muted),
                     ),
                     const SizedBox(height: 14),
                     Card(
@@ -564,11 +564,11 @@ class _ResultScreenState extends State<ResultScreen>
                       ExampleCard(word),
                     ],
                     const SizedBox(height: 14),
-                    const Text(
+                    Text(
                       'Không đúng? Chọn tên khác',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: Brand.ink,
+                        color: context.ink,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -681,9 +681,9 @@ class _TermRow extends StatelessWidget {
       return ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
         leading: avatar,
-        title: const Text(
+        title: Text(
           'Chưa có bản dịch',
-          style: TextStyle(fontStyle: FontStyle.italic, color: Colors.black45),
+          style: TextStyle(fontStyle: FontStyle.italic, color: context.faint),
         ),
         subtitle: Text(lang.name),
       );
@@ -693,10 +693,10 @@ class _TermRow extends StatelessWidget {
       leading: avatar,
       title: Text(
         term.text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: Brand.ink,
+          color: context.ink,
         ),
       ),
       subtitle: Text([lang.name, ?term.reading].join(' · ')),
@@ -772,10 +772,10 @@ class _DictionaryPickerState extends State<_DictionaryPicker> {
           ),
           Expanded(
             child: words.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text(
                       'Không có trong từ điển',
-                      style: TextStyle(color: Colors.black54),
+                      style: TextStyle(color: context.muted),
                     ),
                   )
                 : ListView.builder(

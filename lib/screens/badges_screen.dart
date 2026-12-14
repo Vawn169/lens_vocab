@@ -21,10 +21,10 @@ class BadgesScreen extends StatelessWidget {
           Text(
             'Đã đạt $earned/${all.length} huy hiệu',
             key: const Key('badges-earned'),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: Brand.ink,
+              color: context.ink,
             ),
           ),
           const SizedBox(height: 10),
@@ -42,7 +42,7 @@ class _BadgeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = b.earned ? Brand.orange : Colors.black38;
+    final color = b.earned ? Brand.orange : context.faintIcon;
     return Card(
       key: Key('badge-${b.def.id}'),
       child: Padding(
@@ -63,12 +63,12 @@ class _BadgeTile extends StatelessWidget {
                     b.def.title,
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
-                      color: b.earned ? Brand.ink : Colors.black54,
+                      color: b.earned ? context.ink : context.muted,
                     ),
                   ),
                   Text(
                     b.def.description,
-                    style: const TextStyle(color: Colors.black54, fontSize: 13),
+                    style: TextStyle(color: context.muted, fontSize: 13),
                   ),
                   const SizedBox(height: 6),
                   LinearProgressIndicator(
@@ -91,9 +91,9 @@ class _BadgeTile extends StatelessWidget {
                 : Text(
                     '${b.progress}/${b.def.target}',
                     key: Key('badge-progress-${b.def.id}'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w700,
-                      color: Colors.black54,
+                      color: context.muted,
                     ),
                   ),
           ],

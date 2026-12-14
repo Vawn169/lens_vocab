@@ -50,7 +50,7 @@ class StatsScreen extends StatelessWidget {
                   ),
                   Text(
                     '7 ngày gần nhất · $total lượt từ (từ mới lưu hoặc đã ôn)',
-                    style: const TextStyle(color: Colors.black54),
+                    style: TextStyle(color: context.muted),
                   ),
                   const SizedBox(height: 12),
                   _DayChart(days: days),
@@ -95,10 +95,10 @@ class StatsScreen extends StatelessWidget {
                   Text(
                     acc.rate == null ? '–' : '${(acc.rate! * 100).round()}%',
                     key: const Key('accuracy'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 40,
                       fontWeight: FontWeight.w800,
-                      color: Brand.ink,
+                      color: context.ink,
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -114,7 +114,7 @@ class StatsScreen extends StatelessWidget {
                           acc.total == 0
                               ? 'Chưa có lần ôn nào. Thử đố vui hoặc thẻ lật nhé.'
                               : '${acc.correct}/${acc.total} lần đúng (đố vui, thẻ lật, luyện nói)',
-                          style: const TextStyle(color: Colors.black54),
+                          style: TextStyle(color: context.muted),
                         ),
                       ],
                     ),
@@ -135,9 +135,9 @@ class StatsScreen extends StatelessWidget {
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
+                  Text(
                     'Số từ đã ôn và tỉ lệ đúng của từng ngôn ngữ',
-                    style: TextStyle(color: Colors.black54),
+                    style: TextStyle(color: context.muted),
                   ),
                   const SizedBox(height: 12),
                   for (final l in langs) _LangRow(stat: l),
@@ -218,7 +218,7 @@ class _LangRow extends StatelessWidget {
                 rate == null
                     ? '${stat.words} từ · chưa chấm điểm'
                     : '${stat.words} từ · đúng ${(rate * 100).round()}%',
-                style: const TextStyle(color: Colors.black54),
+                style: TextStyle(color: context.muted),
               ),
             ],
           ),

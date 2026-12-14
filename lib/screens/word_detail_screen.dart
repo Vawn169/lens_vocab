@@ -51,12 +51,12 @@ class WordDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           if (!word.translated)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: 8),
               child: Text(
                 'Nhãn này chưa có bản dịch trong từ điển',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black54),
+                style: TextStyle(color: context.muted),
               ),
             ),
           if (saved != null)
@@ -139,7 +139,7 @@ class WordDetailScreen extends StatelessWidget {
                   saved.note ?? 'Chưa có. Bấm để thêm câu tự đặt hoặc mẹo nhớ.',
                   key: const Key('note-text'),
                   style: saved.note == null
-                      ? const TextStyle(color: Colors.black45)
+                      ? TextStyle(color: context.faint)
                       : null,
                 ),
                 trailing: const Icon(Icons.edit_rounded),
@@ -382,8 +382,8 @@ class _LanguagesSectionState extends State<_LanguagesSection> {
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         color: state.langs.contains(l.code)
-                            ? Brand.ink
-                            : Colors.black45,
+                            ? context.ink
+                            : context.faint,
                       ),
                     ),
                     subtitle: Text([l.name, ?t.reading].join(' · ')),

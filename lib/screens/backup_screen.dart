@@ -240,10 +240,10 @@ class _BackupScreenState extends State<BackupScreen> {
             ),
           ],
           const SizedBox(height: 20),
-          const Text(
+          Text(
             'Lưu ý: file sao lưu không được mã hóa. Ai có file cũng xem được sổ từ và ảnh của bạn, '
             'nên chỉ gửi vào nơi của riêng bạn. Gói dịch và giọng đọc không nằm trong file, cần tải lại ở máy mới.',
-            style: TextStyle(color: Colors.black54, fontSize: 13),
+            style: TextStyle(color: context.muted, fontSize: 13),
           ),
         ],
       ),

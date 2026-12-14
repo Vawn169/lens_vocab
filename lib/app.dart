@@ -20,6 +20,35 @@ abstract final class Brand {
   );
 }
 
+/// Màu chữ / nền thẻ theo chế độ sáng hoặc tối. Chế độ sáng giữ đúng màu cũ
+/// (Brand.ink, black54…); chế độ tối đổi sang màu sáng để không chìm vào nền.
+/// Chữ nằm trên nền trắng cố định (thẻ trên camera) thì vẫn dùng Brand.ink.
+extension ThemeInk on BuildContext {
+  bool get _dark => Theme.of(this).brightness == Brightness.dark;
+
+  /// Chữ chính (thay Brand.ink).
+  Color get ink => _dark ? Colors.white : Brand.ink;
+
+  /// Chữ phụ (thay Colors.black54).
+  Color get muted => _dark ? Colors.white70 : Colors.black54;
+
+  /// Chữ mờ hơn (thay Colors.black45).
+  Color get faint => _dark ? Colors.white60 : Colors.black45;
+
+  /// Icon phụ (thay Colors.black38).
+  Color get faintIcon => _dark ? Colors.white54 : Colors.black38;
+
+  /// Icon / chữ rất mờ (thay Colors.black26).
+  Color get ghost => _dark ? Colors.white38 : Colors.black26;
+
+  /// Nền thẻ (thay Colors.white cố định), cùng màu với Card.
+  Color get cardBg => _dark ? const Color(0xFF1A232D) : Colors.white;
+
+  /// Viền thẻ (thay 0xFFE3E8EF cố định).
+  Color get cardBorder =>
+      _dark ? const Color(0xFF2C3A48) : const Color(0xFFE3E8EF);
+}
+
 ThemeData buildTheme(Brightness b) {
   final scheme = ColorScheme.fromSeed(
     seedColor: Brand.teal,

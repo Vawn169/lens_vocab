@@ -224,9 +224,9 @@ class _QuizScreenState extends State<QuizScreen> {
             children: [
               Text(
                 'Câu ${_i + 1}/${qs.length}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w700,
-                  color: Brand.ink,
+                  color: context.ink,
                 ),
               ),
               const SizedBox(width: 12),
@@ -332,10 +332,10 @@ class _QuizScreenState extends State<QuizScreen> {
       ),
       key: const Key('quiz-question'),
       textAlign: TextAlign.center,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w600,
-        color: Brand.ink,
+        color: context.ink,
       ),
     ),
     const SizedBox(height: 18),
@@ -373,10 +373,10 @@ class _QuizScreenState extends State<QuizScreen> {
       ),
       key: const Key('quiz-question'),
       textAlign: TextAlign.center,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w600,
-        color: Brand.ink,
+        color: context.ink,
       ),
     ),
     const SizedBox(height: 12),
@@ -445,7 +445,7 @@ class _Option extends StatelessWidget {
         Colors.red.shade400,
         Icons.cancel_rounded,
       ),
-      _ => (Colors.white, const Color(0xFFE3E8EF), null),
+      _ => (context.cardBg, context.cardBorder, null),
     };
     return Opacity(
       opacity: state == _OptState.dim ? 0.5 : 1,
@@ -468,16 +468,16 @@ class _Option extends StatelessWidget {
                     children: [
                       Text(
                         text,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
-                          color: Brand.ink,
+                          color: context.ink,
                         ),
                       ),
                       if (reading != null)
                         Text(
                           reading!,
-                          style: const TextStyle(color: Colors.black54),
+                          style: TextStyle(color: context.muted),
                         ),
                     ],
                   ),
@@ -535,10 +535,10 @@ class _Summary extends StatelessWidget {
                   Text(
                     '$score/$total',
                     key: const Key('quiz-score'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 40,
                       fontWeight: FontWeight.w800,
-                      color: Brand.ink,
+                      color: context.ink,
                     ),
                   ),
                 ],
@@ -547,10 +547,10 @@ class _Summary extends StatelessWidget {
             const SizedBox(height: 24),
             Text(
               good ? 'Tuyệt vời!' : 'Cố lên nhé!',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
-                color: Brand.ink,
+                color: context.ink,
               ),
             ),
             const SizedBox(height: 8),
@@ -558,14 +558,14 @@ class _Summary extends StatelessWidget {
               good
                   ? 'Bạn nhớ từ rất tốt.'
                   : 'Ôn lại vài lần nữa là thuộc thôi.',
-              style: const TextStyle(color: Colors.black54),
+              style: TextStyle(color: context.muted),
             ),
             if (wrong > 0) ...[
               const SizedBox(height: 6),
-              const Text(
+              Text(
                 'Từ trả lời sai sẽ được hỏi lại sớm hơn.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black54),
+                style: TextStyle(color: context.muted),
               ),
             ],
             const SizedBox(height: 32),
@@ -617,10 +617,10 @@ class _ImageOption extends StatelessWidget {
     final border = switch (state) {
       true => Brand.teal,
       false => Colors.red.shade400,
-      null => const Color(0xFFE3E8EF),
+      null => context.cardBorder,
     };
     return Material(
-      color: Colors.white,
+      color: context.cardBg,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(color: border, width: state == null ? 1.5 : 3),
@@ -647,9 +647,9 @@ class _ImageOption extends StatelessWidget {
                   label!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    color: Brand.ink,
+                    color: context.ink,
                   ),
                 ),
             ],
