@@ -38,6 +38,11 @@ android {
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
         }
+        debug {
+            // Bản debug / test trên máy thật là một app riêng (…lens_vocab.test), để cài bản
+            // test không bao giờ đè hay gỡ app thật và dữ liệu của người dùng (sự cố 14/12/2026).
+            applicationIdSuffix = ".test"
+        }
     }
 }
 

@@ -15,7 +15,7 @@ abstract interface class ImageToolsService {
   /// Kích thước ảnh (điểm ảnh, đúng chiều như khi hiện lên màn hình); null nếu không đọc được.
   Future<ui.Size?> size(String path);
 
-  /// Cắt vùng [rect] (tọa độ 0..1 theo chiều rộng/cao ảnh) rồi ghi ra [outPath] dạng PNG.
+  /// Cắt vùng [rect] (tọa độ 0..1 theo chiều rộng/cao ảnh) rồi ghi ra [outPath] (ảnh BMP).
   /// false nếu không cắt được.
   Future<bool> crop(String path, ui.Rect rect, String outPath);
 
@@ -252,60 +252,78 @@ class DeviceImageTools implements ImageToolsService {
     List<String> outPaths,
   ) async {
     final ok = List.filled(rects.length, false);
-    final ui.Image img;
+    // Cắt trên CPU từ điểm ảnh đã giải mã. Trước đây vẽ lại từng vùng bằng GPU
+    // (PictureRecorder + toImage): trên máy thật thỉnh thoảng vùng cắt ra nội dung vùng khác
+    // (đo 15/12/2026: 2/20 lượt cắt ảnh 5 khung), làm tên đồ vật sai.
+    final Uint8List rgba;
+    final int width;
+    final int height;
     try {
-      img = await _decode(path, Tuning.cropDecodeMaxPx);
+      final img = await _decode(path, Tuning.cropDecodeMaxPx);
+      try {
+        final data = await img.toByteData();
+        if (data == null) return ok;
+        rgba = data.buffer.asUint8List();
+        width = img.width;
+        height = img.height;
+      } finally {
+        img.dispose();
+      }
     } on Object {
       return ok;
     }
-    try {
-      for (var i = 0; i < rects.length; i++) {
-        ok[i] = await _cropOne(img, rects[i], outPaths[i]);
+    for (var i = 0; i < rects.length; i++) {
+      try {
+        final bmp = cropToBmp(rgba, width, height, rects[i]);
+        if (bmp == null) continue;
+        await File(outPaths[i]).writeAsBytes(bmp, flush: true);
+        ok[i] = true;
+      } on Object {
+        ok[i] = false;
       }
-    } finally {
-      img.dispose();
     }
     return ok;
   }
+}
 
-  static Future<bool> _cropOne(
-    ui.Image img,
-    ui.Rect rect,
-    String outPath,
-  ) async {
-    try {
-      final src =
-          ui.Rect.fromLTRB(
-            rect.left * img.width,
-            rect.top * img.height,
-            rect.right * img.width,
-            rect.bottom * img.height,
-          ).intersect(
-            ui.Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
-          );
-      final w = src.width.round();
-      final h = src.height.round();
-      if (w < 1 || h < 1) return false;
-      final recorder = ui.PictureRecorder();
-      ui.Canvas(recorder).drawImageRect(
-        img,
-        src,
-        ui.Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
-        ui.Paint(),
-      );
-      final picture = recorder.endRecording();
-      final out = await picture.toImage(w, h);
-      picture.dispose();
-      try {
-        final png = await out.toByteData(format: ui.ImageByteFormat.png);
-        if (png == null) return false;
-        await File(outPath).writeAsBytes(png.buffer.asUint8List(), flush: true);
-        return true;
-      } finally {
-        out.dispose();
-      }
-    } on Object {
-      return false;
+/// Cắt vùng [rect] (tọa độ 0..1) từ ảnh RGBA [rgba] cỡ [width]×[height] rồi đóng gói thành
+/// file BMP 24 bit (không nén, không cần thư viện; ML Kit và Flutter đều đọc được).
+/// null nếu vùng cắt rỗng.
+Uint8List? cropToBmp(Uint8List rgba, int width, int height, ui.Rect rect) {
+  final src = ui.Rect.fromLTRB(
+    rect.left * width,
+    rect.top * height,
+    rect.right * width,
+    rect.bottom * height,
+  ).intersect(ui.Rect.fromLTWH(0, 0, width.toDouble(), height.toDouble()));
+  final x0 = src.left.round();
+  final y0 = src.top.round();
+  final w = src.right.round() - x0;
+  final h = src.bottom.round() - y0;
+  if (w < 1 || h < 1) return null;
+  final rowSize = (w * 3 + 3) & ~3;
+  final imageSize = rowSize * h;
+  const header = 54;
+  final out = Uint8List(header + imageSize);
+  final b = ByteData.sublistView(out);
+  out[0] = 0x42; // 'B'
+  out[1] = 0x4D; // 'M'
+  b.setUint32(2, header + imageSize, Endian.little);
+  b.setUint32(10, header, Endian.little);
+  b.setUint32(14, 40, Endian.little);
+  b.setInt32(18, w, Endian.little);
+  b.setInt32(22, h, Endian.little); // dương = hàng dưới cùng ghi trước
+  b.setUint16(26, 1, Endian.little);
+  b.setUint16(28, 24, Endian.little);
+  b.setUint32(34, imageSize, Endian.little);
+  for (var y = 0; y < h; y++) {
+    var o = header + (h - 1 - y) * rowSize;
+    var s = ((y0 + y) * width + x0) * 4;
+    for (var x = 0; x < w; x++, s += 4) {
+      out[o++] = rgba[s + 2];
+      out[o++] = rgba[s + 1];
+      out[o++] = rgba[s];
     }
   }
+  return out;
 }

@@ -84,9 +84,10 @@ class LiveScanner {
 
   Future<void> _process(CameraFrame frame, DateTime at) async {
     try {
-      final top = topCandidates(await labeler.labelFrame(frame));
+      final raw = await labeler.labelFrame(frame);
+      final top = topCandidates(raw, max: raw.length);
       if (!_running) return;
-      final best = pickBest(top, dict);
+      final best = pickMain(top, dict);
       final confident = best != null && best.confidence >= minConfidence;
       final luma = frame.luma;
       final sharpness = luma == null ? null : frameSharpness(luma);

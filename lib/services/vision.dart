@@ -67,6 +67,16 @@ abstract interface class CameraService {
   /// Bật/tắt đèn (dạng đèn pin, sáng liên tục khi ngắm).
   Future<void> setTorch(bool on);
 
+  /// Mức phóng to nhỏ nhất / lớn nhất camera đang dùng cho phép (1 = không phóng).
+  double get minZoom;
+  double get maxZoom;
+
+  /// Mức phóng to hiện tại.
+  double get zoom;
+
+  /// Phóng to / thu nhỏ; giá trị ngoài khoảng [minZoom, maxZoom] bị kẹp lại.
+  Future<void> setZoom(double level);
+
   /// Chụp ảnh, trả về đường dẫn file tạm. Phải dừng [startFrames] trước khi chụp.
   Future<String> takePicture();
 

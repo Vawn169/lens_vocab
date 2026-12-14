@@ -39,6 +39,10 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   late final Services _services = ServicesScope.of(context);
   _Cam _cam = _Cam.idle;
   bool _torch = false;
+
+  /// Mức phóng to đang dùng; [_pinchBase] là mức lúc bắt đầu chụm hai ngón.
+  double _zoom = 1;
+  double _pinchBase = 1;
   bool _busy = false;
   bool _foreground = true;
   _Mode _mode = _Mode.object;
@@ -162,6 +166,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
         setState(() {
           _cam = _Cam.ready;
           _torch = false;
+          _zoom = cam.zoom;
         });
         unawaited(_syncLive());
       } on CameraFailure catch (e) {
@@ -202,6 +207,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           setState(() {
             _cam = _Cam.ready;
             _torch = false;
+            _zoom = _services.camera.zoom;
           });
         }
       } on CameraFailure {
@@ -209,6 +215,65 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       }
     });
     _syncLive();
+  }
+
+  /// Phóng to / thu nhỏ camera (chụm hai ngón hoặc bấm nút 1×, 2×, 4×).
+  void _setZoom(double level) {
+    final cam = _services.camera;
+    if (_cam != _Cam.ready || cam.maxZoom <= cam.minZoom) return;
+    final v = level.clamp(cam.minZoom, cam.maxZoom);
+    if ((v - _zoom).abs() < 0.01) return;
+    setState(() => _zoom = v);
+    unawaited(cam.setZoom(v).catchError((Object _) {}));
+  }
+
+  /// Hàng nút phóng nhanh, kèm mức đang dùng khi không trùng nút nào.
+  Widget _zoomBar(CameraService cam) {
+    final presets = [
+      1.0,
+      2.0,
+      4.0,
+    ].where((z) => z >= cam.minZoom && z <= cam.maxZoom).toList();
+    final onPreset = presets.any((z) => (z - _zoom).abs() < 0.05);
+    String fmt(double z) =>
+        z == z.roundToDouble() ? '${z.round()}×' : '${z.toStringAsFixed(1)}×';
+    Widget pill(String text, bool on, VoidCallback? tap, Key key) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: Material(
+        color: on ? Colors.white : Colors.black.withValues(alpha: 0.4),
+        shape: const StadiumBorder(),
+        child: InkWell(
+          key: key,
+          customBorder: const StadiumBorder(),
+          onTap: tap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            child: Text(
+              text,
+              style: TextStyle(
+                color: on ? Brand.ink : Colors.white,
+                fontWeight: FontWeight.w700,
+                fontSize: 13,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return Row(
+      key: const Key('zoom-bar'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final z in presets)
+          pill(
+            fmt(z),
+            (z - _zoom).abs() < 0.05,
+            () => _setZoom(z),
+            Key('zoom-${z.round()}'),
+          ),
+        if (!onPreset) pill(fmt(_zoom), true, null, const Key('zoom-level')),
+      ],
+    );
   }
 
   Future<void> _capture() async {
@@ -392,6 +457,18 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                   ),
                 ),
               ),
+            // Chụm hai ngón trên khung camera để phóng to / thu nhỏ.
+            if (ready)
+              Positioned.fill(
+                child: GestureDetector(
+                  key: const Key('zoom-pinch'),
+                  behavior: HitTestBehavior.opaque,
+                  onScaleStart: (_) => _pinchBase = _zoom,
+                  onScaleUpdate: (d) {
+                    if (d.pointerCount >= 2) _setZoom(_pinchBase * d.scale);
+                  },
+                ),
+              ),
             SafeArea(
               child: Column(
                 children: [
@@ -482,9 +559,18 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                   ),
                   if (state.hunt case final h? when h.active)
                     _huntBanner(state, h),
-                  Expanded(child: Center(child: _viewfinder())),
+                  // Khung ngắm chỉ để nhìn: cho chạm xuyên qua để chụm hai ngón phóng to.
+                  Expanded(
+                    child: Center(
+                      child: IgnorePointer(ignoring: ready, child: _viewfinder()),
+                    ),
+                  ),
                   if (_live.running && _liveBest != null) ...[
                     _liveCard(state, _liveBest!),
+                    const SizedBox(height: 10),
+                  ],
+                  if (ready && cam.maxZoom > cam.minZoom) ...[
+                    _zoomBar(cam),
                     const SizedBox(height: 10),
                   ],
                   Container(

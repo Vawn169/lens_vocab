@@ -19,6 +19,14 @@ abstract final class Tuning {
   /// Giá trị tạm, cần chỉnh khi thử trên máy thật.
   static const minConfidence = 0.55;
 
+  /// Đồ vật phải đạt ngưỡng này mới được ưu tiên hơn con người / cảnh vật.
+  /// Đo trên điện thoại thật 15/12/2026 (16 ảnh mẫu): điện thoại đang cầm 76–91%,
+  /// còn đồ vật đoán sai trong ảnh tay cầm viên thuốc ("Fruit") chỉ 59–63%.
+  static const objectOverPeople = 0.7;
+
+  /// Hai đồ vật trong cùng khung chênh nhau dưới mức này coi là "sát nhau" (xem pickForBox).
+  static const closeObjects = 0.1;
+
   // ---- Độ nét (phương sai Laplacian trên ảnh xám 0–255) ----
 
   /// CN 36: ảnh chụp / ảnh thư viện có độ nét dưới ngưỡng này coi là mờ.

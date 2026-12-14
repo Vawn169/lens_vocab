@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -170,6 +171,18 @@ void main() {
       expect(rec.imageSize, _image);
     });
 
+    test('cả ảnh chắc chắn một đồ vật (≥70%) có khung mang tên đó → đồ vật đó lên đầu', () async {
+      final r = await run(FakeObjectDetector([_b, _a]), [
+        const [Candidate('apple', 0.85), Candidate('cup', 0.6)], // cả ảnh
+        const [Candidate('apple', 0.8)], // B: nhỏ, ở góc
+        const [Candidate('cup', 0.9)], // A: to, ở giữa
+      ]);
+      final rec = r.recognition!;
+      expect(rec.best.label, 'apple');
+      expect(rec.objects.map((o) => o.label.label), ['apple', 'cup']);
+      expect(rec.candidates.first.label, 'apple');
+    });
+
     test(
       'chỉ giữ được 1 đồ vật hoặc thư viện lỗi → chạy như cũ (gắn nhãn cả ảnh)',
       () async {
@@ -191,6 +204,28 @@ void main() {
         expect(broken.calls, 1);
       },
     );
+  });
+
+  test('cropToBmp: đúng kích thước, đúng điểm ảnh, hàng đệm 4 byte', () {
+    // Ảnh 3×2: hàng trên đỏ, hàng dưới xanh lá.
+    final rgba = Uint8List.fromList([
+      255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255, //
+      0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255,
+    ]);
+    final bmp = cropToBmp(rgba, 3, 2, const ui.Rect.fromLTRB(0, 0, 1, 1))!;
+    final b = ByteData.sublistView(bmp);
+    expect(String.fromCharCodes(bmp.sublist(0, 2)), 'BM');
+    expect(b.getInt32(18, Endian.little), 3);
+    expect(b.getInt32(22, Endian.little), 2);
+    // Mỗi hàng 9 byte + 3 byte đệm = 12; hàng dưới (xanh lá) ghi trước, thứ tự B,G,R.
+    expect(bmp.length, 54 + 24);
+    expect(bmp.sublist(54, 57), [0, 255, 0]);
+    expect(bmp.sublist(66, 69), [0, 0, 255]);
+    // Cắt 2 cột bên phải của hàng dưới.
+    final part = cropToBmp(rgba, 3, 2, const ui.Rect.fromLTRB(1 / 3, 0.5, 1, 1))!;
+    expect(ByteData.sublistView(part).getInt32(18, Endian.little), 2);
+    expect(ByteData.sublistView(part).getInt32(22, Endian.little), 1);
+    expect(cropToBmp(rgba, 3, 2, const ui.Rect.fromLTRB(2, 2, 3, 3)), isNull);
   });
 
   testWidgets(
@@ -223,6 +258,12 @@ void main() {
         expect(ok, [true, true, false]);
         expect(await tools.size(outs[0]), const ui.Size(100, 100));
         expect(await tools.size(outs[1]), const ui.Size(100, 50));
+        // Vùng cắt đúng nội dung (cắt bằng CPU, file BMP): điểm ảnh màu 0xFF3366AA.
+        final buf = await ui.ImmutableBuffer.fromFilePath(outs[1]);
+        final desc = await ui.ImageDescriptor.encoded(buf);
+        final frame = await (await desc.instantiateCodec()).getNextFrame();
+        final px = (await frame.image.toByteData())!.buffer.asUint8List();
+        expect(px.sublist(0, 4), [0x33, 0x66, 0xAA, 0xFF]);
       });
     },
   );

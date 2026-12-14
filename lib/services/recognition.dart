@@ -42,6 +42,111 @@ Candidate? pickBest(
   return top;
 }
 
+/// Chủ đề không phải đồ vật: con người, cảnh vật, hoạt động.
+const nonObjectTopics = {'people', 'scenery', 'activity'};
+
+/// Kết quả chính của cả ảnh (chụp, thư viện, quét liên tục): như [pickBest], nhưng nếu kết quả
+/// là con người / cảnh vật / hoạt động mà ảnh cũng có đồ vật trong từ điển đủ tin cậy
+/// ([Tuning.minConfidence]) thì chọn đồ vật. Ví dụ tay cầm điện thoại: "Hand" 0.97 và
+/// "Mobile phone" 0.70 thì chọn "Mobile phone".
+/// Chạm vào một vùng trên ảnh (CN 38) vẫn dùng [pickBest]: chạm vào tay thì ra "Bàn tay".
+Candidate? pickMain(List<Candidate> sorted, Dictionary dict) {
+  final best = pickBest(sorted, dict);
+  if (best == null) return null;
+  if (!isPeopleOrScene(best.label, dict)) return unconfuse(best, sorted);
+  for (final c in sorted) {
+    if (c.confidence < Tuning.objectOverPeople) break;
+    final o = dict.find(c.label);
+    if (o != null && !nonObjectTopics.contains(o.topic)) {
+      return unconfuse(c, sorted);
+    }
+  }
+  return best;
+}
+
+/// Nhãn thuộc con người / cảnh vật / hoạt động (không phải đồ vật).
+bool isPeopleOrScene(String label, Dictionary dict) {
+  final w = dict.find(label);
+  return w != null && nonObjectTopics.contains(w.topic);
+}
+
+/// Nhãn ML Kit hay nhầm (đo trên điện thoại thật 15/12/2026, 16 ảnh mẫu): bàn phím laptop
+/// ra "Musical instrument" 86–95%, còn "Computer" đứng sau 57–75%. ML Kit không có nhãn
+/// "Laptop" nên khi có cả hai, "Computer" đủ tin cậy thì chọn "Computer".
+const confusedLabels = {'musical instrument': 'computer'};
+
+/// Đổi nhãn hay nhầm sang nhãn đúng hơn nếu nhãn đó cũng có mặt và đủ tin cậy.
+Candidate unconfuse(Candidate c, List<Candidate> sorted) {
+  final alt = confusedLabels[c.label.toLowerCase()];
+  if (alt == null) return c;
+  for (final o in sorted) {
+    if (o.label.toLowerCase() == alt && o.confidence >= Tuning.minConfidence) {
+      return o;
+    }
+  }
+  return c;
+}
+
+/// Tên cho một khung đồ vật (CN 37): nhãn trong từ điển đủ tin cậy, ưu tiên đồ vật hơn
+/// con người. Khung quanh điện thoại đang cầm thường có "Hand" 94% và "Mobile phone" 78%:
+/// khung là của đồ vật nên chọn "Mobile phone". null nếu không có nhãn nào dùng được.
+///
+/// [prefer] = tên các khung khác trong cùng ảnh. Khi sau bàn tay có mấy đồ vật điểm sát nhau
+/// (chênh dưới [Tuning.closeObjects]), chọn đồ vật trùng tên khung khác. Ảnh 2 tay cầm 2 iPhone
+/// (15/12/2026): khung phải "Hand" 92%, "Paper" 78%, "Mobile phone" 74%; khung trái là
+/// "Mobile phone" → chọn "Mobile phone". (Không dùng nhãn cả ảnh: ảnh bé cầm điện thoại
+/// che mặt, cả ảnh ra "Glasses" 84% dù không có kính.)
+Candidate? pickForBox(
+  List<Candidate> sorted,
+  Dictionary dict, {
+  Set<String> prefer = const {},
+}) {
+  Candidate? first;
+  for (final c in sorted) {
+    if (c.confidence < Tuning.minConfidence) break;
+    if (dict.find(c.label) == null) continue;
+    if (!isPeopleOrScene(c.label, dict)) {
+      if (first == null) return unconfuse(c, sorted);
+      // Đồ vật đứng sau con người thì phải đủ chắc mới thay.
+      if (c.confidence < Tuning.objectOverPeople) continue;
+      for (final o in sorted) {
+        if (o.confidence < Tuning.objectOverPeople ||
+            o.confidence < c.confidence - Tuning.closeObjects) {
+          break;
+        }
+        if (dict.find(o.label) == null || isPeopleOrScene(o.label, dict)) {
+          continue;
+        }
+        if (prefer.contains(o.label.toLowerCase())) return unconfuse(o, sorted);
+      }
+      return unconfuse(c, sorted);
+    }
+    first ??= c;
+  }
+  return first;
+}
+
+
+/// Kết quả khi chạm vào một vùng (CN 38). Lấy nhãn tốt nhất của vùng, nhưng nếu nhãn đó
+/// trùng kết quả đang xem ([current]) thì lấy nhãn kế tiếp trong từ điển: đang xem "Bàn tay"
+/// mà chạm vào điện thoại (vùng cắt dính ngón tay) thì ra "Điện thoại"; chạm lại thì đổi qua lại.
+Candidate? pickTap(List<Candidate> sorted, Dictionary dict, {String? current}) {
+  final raw = pickBest(sorted, dict);
+  if (raw == null) return null;
+  final best = unconfuse(raw, sorted);
+  final cur = current?.toLowerCase();
+  if (cur == null || best.label.toLowerCase() != cur) return best;
+  // Chạm lại: chỉ đổi sang một đồ vật khác (không đổi sang "Lông mi", "Miệng"… vô nghĩa).
+  for (final c in sorted) {
+    if (c.confidence < Tuning.minConfidence) break;
+    if (c.label.toLowerCase() == cur || dict.find(c.label) == null) continue;
+    if (isPeopleOrScene(c.label, dict)) continue;
+    final next = unconfuse(c, sorted);
+    if (next.label.toLowerCase() != cur) return next;
+  }
+  return best;
+}
+
 /// Kết quả một lần nhận diện.
 class Recognition {
   const Recognition({
@@ -134,13 +239,15 @@ class Recognizer {
     final double? sharpness;
     try {
       final sharp = images?.sharpness(path);
-      sorted = topCandidates(await labeler.label(path));
+      // Giữ mọi nhãn (không chỉ 5 nhãn đầu) để tìm được đồ vật xếp sau con người / cảnh vật.
+      final raw = await labeler.label(path);
+      sorted = topCandidates(raw, max: raw.length);
       sharpness = await sharp;
     } catch (_) {
       if (path != sourcePath) await store?.delete(path);
       rethrow;
     }
-    final best = pickBest(sorted, dict);
+    final best = pickMain(sorted, dict);
     final verdict = judgePhoto(best, sharpness);
     tuningLog(
       () =>
@@ -148,7 +255,33 @@ class Recognizer {
     );
     final multi = await _objects(path);
     if (multi != null) {
-      final first = multi.objects.first.label;
+      // Kết quả chính: đồ vật cả ảnh tin nhất nếu cũng có khung mang tên đó; không thì
+      // đồ vật nổi bật nhất, ưu tiên đồ vật hơn con người (khung bàn tay to hơn điện thoại).
+      bool isObject(FoundObject o) =>
+          !isPeopleOrScene(o.label.label, dict) &&
+          o.label.confidence >= Tuning.objectOverPeople;
+      final whole = best != null &&
+              !isPeopleOrScene(best.label, dict) &&
+              best.confidence >= Tuning.objectOverPeople
+          ? multi.objects
+                .where(
+                  (o) =>
+                      o.label.label.toLowerCase() == best.label.toLowerCase(),
+                )
+                // Nhiều khung cùng tên thì lấy khung chắc nhất.
+                .fold<FoundObject?>(
+                  null,
+                  (m, o) =>
+                      m == null || o.label.confidence > m.label.confidence
+                      ? o
+                      : m,
+                )
+          : null;
+      final main = whole ??
+          multi.objects.where(isObject).firstOrNull ??
+          multi.objects.first;
+      final objects = [main, ...multi.objects.where((o) => o != main)];
+      final first = main.label;
       final blurry = sharpness != null && sharpness < Tuning.sharpPhoto;
       final seen = <String>{};
       return RecognitionOutcome(
@@ -156,12 +289,12 @@ class Recognizer {
         Recognition(
           best: first,
           candidates: [
-            for (final c in [for (final o in multi.objects) o.label, ...sorted])
+            for (final c in [for (final o in objects) o.label, ...sorted])
               if (seen.add(c.label.toLowerCase())) c,
           ].take(maxCandidates).toList(),
           imagePath: path,
           blurry: blurry,
-          objects: multi.objects,
+          objects: objects,
           imageSize: multi.size,
         ),
       );
@@ -174,7 +307,10 @@ class Recognizer {
       verdict,
       Recognition(
         best: best,
-        candidates: [best, ...sorted.where((c) => c != best)],
+        candidates: [
+          best,
+          ...sorted.where((c) => c != best),
+        ].take(maxCandidates).toList(),
         imagePath: path,
         blurry: verdict == PhotoVerdict.okBlurry,
       ),

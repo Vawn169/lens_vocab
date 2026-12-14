@@ -88,6 +88,44 @@ class DeviceCamera implements CameraService {
       throw CameraFailure(_kindOf(e.code), e.description);
     }
     _controller = c;
+    _zoom = 1;
+    try {
+      _minZoom = await c.getMinZoomLevel();
+      // Phóng số quá 8 lần thì ảnh vỡ, nhận diện kém nên giới hạn lại.
+      _maxZoom = (await c.getMaxZoomLevel()).clamp(_minZoom, maxZoomCap);
+      _zoom = 1.0.clamp(_minZoom, _maxZoom);
+    } on CameraException {
+      _minZoom = _maxZoom = _zoom = 1;
+    }
+  }
+
+  /// Mức phóng to tối đa app cho dùng.
+  static const maxZoomCap = 8.0;
+
+  double _minZoom = 1;
+  double _maxZoom = 1;
+  double _zoom = 1;
+
+  @override
+  double get minZoom => _minZoom;
+
+  @override
+  double get maxZoom => _maxZoom;
+
+  @override
+  double get zoom => _zoom;
+
+  @override
+  Future<void> setZoom(double level) async {
+    final c = _controller;
+    if (c == null || !c.value.isInitialized) return;
+    final v = level.clamp(_minZoom, _maxZoom);
+    _zoom = v;
+    try {
+      await c.setZoomLevel(v);
+    } on CameraException catch (e) {
+      debugPrint('Không phóng to được: ${e.description}');
+    }
   }
 
   static CameraFailureKind _kindOf(String code) => switch (code) {

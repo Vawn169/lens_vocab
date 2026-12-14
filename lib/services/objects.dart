@@ -122,22 +122,32 @@ Future<List<FoundObject>> findObjects({
     final dir = await tempDir();
     final stamp = DateTime.now().microsecondsSinceEpoch;
     for (var i = 0; i < boxes.length; i++) {
-      crops.add('${dir.path}${Platform.pathSeparator}object_${stamp}_$i.png');
+      crops.add('${dir.path}${Platform.pathSeparator}object_${stamp}_$i.bmp');
     }
     final ok = await images.cropAll(path, [
       for (final b in boxes) padBox(b),
     ], crops);
+    final tops = <List<Candidate>?>[];
     for (var i = 0; i < boxes.length; i++) {
-      if (!ok[i]) continue;
-      final top = topCandidates(await labeler.label(crops[i]));
-      Candidate? keep;
-      for (final c in top) {
-        if (c.confidence < Tuning.minConfidence) break;
-        if (dict.find(c.label) != null) {
-          keep = c;
-          break;
-        }
+      if (!ok[i]) {
+        tops.add(null);
+        continue;
       }
+      final raw = await labeler.label(crops[i]);
+      tops.add(topCandidates(raw, max: raw.length));
+    }
+    // Lượt 1: tên riêng từng khung. Lượt 2: đồ vật sát điểm nhau thì theo tên khung khác.
+    final firstPass = [
+      for (final top in tops) top == null ? null : pickForBox(top, dict),
+    ];
+    for (var i = 0; i < boxes.length; i++) {
+      final top = tops[i];
+      if (top == null) continue;
+      final prefer = {
+        for (var j = 0; j < boxes.length; j++)
+          if (j != i && firstPass[j] != null) firstPass[j]!.label.toLowerCase(),
+      };
+      final keep = pickForBox(top, dict, prefer: prefer);
       tuningLog(
         () =>
             '[8c-vat] khung=${boxes[i]} top=${top.map((c) => '${c.label}:${c.confidence.toStringAsFixed(2)}').join(',')} giu=${keep?.label}',

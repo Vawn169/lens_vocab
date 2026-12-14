@@ -189,7 +189,10 @@ class _ResultScreenState extends State<ResultScreen>
               widget.objects,
               Offset(at.dx / size.width, at.dy / size.height),
             );
-      if (i != null) {
+      // Bấm lại đúng khung đang xem (ví dụ khung tay cầm điện thoại) thì nhận diện chỗ bấm,
+      // để bấm vào bàn tay ra "Bàn tay", bấm lại ra "Điện thoại".
+      if (i != null &&
+          widget.objects[i].label.label.toLowerCase() != _word.id.toLowerCase()) {
         _selectObject(i);
         return;
       }
@@ -206,7 +209,7 @@ class _ResultScreenState extends State<ResultScreen>
       if (size != null && rect != null) {
         final dir = await services.tempDir();
         cropPath =
-            '${dir.path}${Platform.pathSeparator}tap_crop_${DateTime.now().microsecondsSinceEpoch}.png';
+            '${dir.path}${Platform.pathSeparator}tap_crop_${DateTime.now().microsecondsSinceEpoch}.bmp';
         final norm = Rect.fromLTRB(
           rect.left / size.width,
           rect.top / size.height,
@@ -214,8 +217,9 @@ class _ResultScreenState extends State<ResultScreen>
           rect.bottom / size.height,
         );
         if (await services.images.crop(path, norm, cropPath)) {
-          top = topCandidates(await services.labeler.label(cropPath));
-          final best = pickBest(top, dict);
+          final raw = await services.labeler.label(cropPath);
+          top = topCandidates(raw, max: raw.length);
+          final best = pickTap(top, dict, current: _word.id);
           if (best != null && judgePhoto(best, null) == PhotoVerdict.ok) {
             found = best;
           }
@@ -243,15 +247,23 @@ class _ResultScreenState extends State<ResultScreen>
       _snack('Không nhận ra đồ vật ở đây');
       return;
     }
-    final keep = {for (final c in top) c.label.toLowerCase()};
+    // Giữ lại kết quả đang xem và kết quả chính lúc chụp ngay sau nhãn vừa chạm,
+    // để chạm vào tay rồi vẫn bấm quay lại "Điện thoại" được.
+    bool same(Candidate c, String label) =>
+        c.label.toLowerCase() == label.toLowerCase();
+    final current = _candidates.where((c) => same(c, _word.id)).firstOrNull;
+    final original = widget.candidates.firstOrNull;
+    final seen = <String>{};
     setState(() {
       _blurry = false;
       _selected = null;
       _candidates = [
         best,
-        ...top.where((c) => c != best),
-        ..._candidates.where((c) => !keep.contains(c.label.toLowerCase())),
-      ].take(maxCandidates).toList();
+        ?current,
+        ?original,
+        ...top,
+        ..._candidates,
+      ].where((c) => seen.add(c.label.toLowerCase())).take(maxCandidates).toList();
     });
     _choose(dict.lookup(best.label));
   }

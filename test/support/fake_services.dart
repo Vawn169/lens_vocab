@@ -37,6 +37,7 @@ class FakeCamera implements CameraService {
     if (_ready) stops++;
     _ready = false;
     torch = false;
+    zoomLevel = 1;
   }
 
   @override
@@ -55,10 +56,28 @@ class FakeCamera implements CameraService {
   Future<void> switchCamera() async {
     front = !front;
     torch = false;
+    zoomLevel = 1;
   }
 
   @override
   Future<void> setTorch(bool on) async => torch = on;
+
+  /// Mức phóng tối đa của camera giả (1 = camera không phóng được).
+  double maxZoomLevel = 8;
+  double zoomLevel = 1;
+
+  @override
+  double get minZoom => 1;
+
+  @override
+  double get maxZoom => maxZoomLevel;
+
+  @override
+  double get zoom => zoomLevel;
+
+  @override
+  Future<void> setZoom(double level) async =>
+      zoomLevel = level.clamp(minZoom, maxZoom);
 
   @override
   Future<String> takePicture() async {
