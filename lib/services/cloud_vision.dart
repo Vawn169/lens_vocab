@@ -343,7 +343,9 @@ class GeminiLabeler implements CloudLabelerService {
   GeminiLabeler({this.timeout = const Duration(seconds: 12)});
 
   /// Quá thời gian này (tính cả 2 lượt) thì bỏ, dùng kết quả offline (mạng yếu không làm app
-  /// đứng). Tạo từ mới cần 2 lượt nên để 12 giây.
+  /// đứng). Tạo từ mới cần 2 lượt nên để 12 giây. Từng thử giới hạn riêng lượt 1 là 8 giây
+  /// (17/12) nhưng Gemini lúc đó trả lời mất 6–8,5 giây nên bị bỏ oan; đã bỏ giới hạn đó.
+  /// Trường hợp có sóng mà hết data đã có [online] chặn sớm (≤ 2,5 giây).
   final Duration timeout;
 
   /// Lượt 1: xem ảnh, gọi tên (câu trả lời ngắn).
@@ -417,7 +419,7 @@ class GeminiLabeler implements CloudLabelerService {
               InlineDataPart(mime, bytes),
             ]),
           ])
-          .timeout(_firstTurnLeft(watch));
+          .timeout(timeout - watch.elapsed);
       _log('luot1', watch, res);
       final g = parseCloudGuess(res.text);
       if (g == null) return null;
@@ -443,15 +445,6 @@ class GeminiLabeler implements CloudLabelerService {
       debugPrint('[gemini] ${watch.elapsedMilliseconds}ms loi: $e');
       return null;
     }
-  }
-
-  /// Lượt 1 (gọi tên đồ vật) chỉ được chờ tối đa [firstTurn]; mạng chập chờn thì sớm chuyển
-  /// sang nhận diện trên máy. Phần còn lại của [timeout] để dành cho lượt 2 (soạn từ mới).
-  static const firstTurn = Duration(seconds: 8);
-
-  Duration _firstTurnLeft(Stopwatch watch) {
-    final left = timeout - watch.elapsed;
-    return left < firstTurn ? left : firstTurn;
   }
 
   static void _log(String step, Stopwatch w, GenerateContentResponse r) {

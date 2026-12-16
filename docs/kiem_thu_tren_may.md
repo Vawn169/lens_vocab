@@ -588,7 +588,7 @@ Các mục có **[Văn chọn]**: Claude chọn cách ít rủi ro nhất, khôn
   - File: `spell_screen.dart`.
 - **A2 (chờ 12 giây):**
   - `online()` không chỉ tra DNS nữa, mà gửi một yêu cầu HEAD tới máy chủ Gemini, tối đa 2,5 giây. Có sóng mà hết data thì sẽ rớt ở bước này.
-  - Lượt 1 của Gemini chờ tối đa 8 giây (trước là cả 12 giây).
+  - ~~Lượt 1 của Gemini chờ tối đa 8 giây~~. **Đã bỏ lúc 01:4x ngày 17/12**, về lại 12 giây cho cả 2 lượt như trước. Lý do: log trên máy 01:36–01:40 cho thấy Gemini trả lời mất 6,2–8,5 giây. Lần 01:36 bị cắt ở 8 giây nên app ra "Bát đĩa" 66% (nhận diện trên máy) thay vì kết quả Gemini.
   - Không thêm thư viện, dùng `HttpClient` có sẵn của Dart.
   - File: `cloud_vision.dart`.
   - **Chưa thử lại** với 5G hết data.
