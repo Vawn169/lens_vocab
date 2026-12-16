@@ -27,7 +27,7 @@ void main() {
   ) async {
     final s = await makeState(onboarded: true);
     s.setAutoSpeak(false);
-    await pumpApp(
+    await pumpScan(
       t,
       s,
       services: fakeServices(images: FakeImageTools(sharp: 5)),
@@ -46,7 +46,7 @@ void main() {
   testWidgets('CN 36: ảnh nét thì không có cảnh báo mờ', (t) async {
     final s = await makeState(onboarded: true);
     s.setAutoSpeak(false);
-    await pumpApp(t, s);
+    await pumpScan(t, s);
     await t.tap(find.byKey(const Key('shutter')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('result-vi')), findsOneWidget);
@@ -58,7 +58,7 @@ void main() {
     (t) async {
       final s = await makeState(onboarded: true);
       final images = FakeImageTools(sharp: 5);
-      await pumpApp(
+      await pumpScan(
         t,
         s,
         services: fakeServices(
@@ -99,7 +99,7 @@ void main() {
       final images = FakeImageTools(sharp: 5);
       final labeler =
           FakeLabeler(); // lần 1: cup (ảnh chụp), lần 2: apple (vùng chạm)
-      await pumpApp(
+      await pumpScan(
         t,
         s,
         services: fakeServices(images: images, labeler: labeler),
@@ -163,7 +163,7 @@ void main() {
         const [Candidate('cup', 0.94)],
         const [Candidate('apple', 0.3)],
       ]);
-      await pumpApp(t, s, services: fakeServices(labeler: labeler));
+      await pumpScan(t, s, services: fakeServices(labeler: labeler));
       await t.tap(find.byKey(const Key('shutter')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('result-image')));

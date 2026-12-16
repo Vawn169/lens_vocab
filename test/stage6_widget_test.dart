@@ -33,7 +33,7 @@ void main() {
       ]);
       final s = await makeState(onboarded: true);
       s.setAutoSpeak(false);
-      await pumpApp(
+      await pumpScan(
         t,
         s,
         services: fakeServices(camera: cam, labeler: labeler),
@@ -77,9 +77,12 @@ void main() {
       expect(cam.streaming, isTrue, reason: 'quay lại thì quét tiếp');
       expect(cam.frameStarts, 2);
 
-      await _openTab(t, 'Sổ từ');
+      // Quay về Trang chủ thì tắt camera, bấm Chụp lại thì chạy tiếp.
+      await t.tap(find.byKey(const Key('scan-back')));
+      await t.pumpAndSettle();
       expect(cam.streaming, isFalse);
-      await _openTab(t, 'Quét');
+      await t.tap(find.byKey(const Key('nav-capture')));
+      await t.pumpAndSettle();
       expect(cam.streaming, isTrue);
 
       await t.tap(find.byKey(const Key('live-toggle')));
@@ -98,7 +101,7 @@ void main() {
       final s = await makeState(onboarded: true);
       s.setLiveScan(true);
       final cam = FakeCamera();
-      await pumpApp(
+      await pumpScan(
         t,
         s,
         services: fakeServices(
@@ -117,12 +120,14 @@ void main() {
         reason: 'chế độ đọc chữ không quét liên tục',
       );
       expect(
-        find.text('Đưa chữ (nhãn, bao bì) vào khung rồi bấm chụp'),
+        find.text('Đưa dòng chữ vào trong khung rồi bấm chụp'),
         findsOneWidget,
       );
       await t.tap(find.byKey(const Key('shutter')));
       await t.pumpAndSettle();
-      expect(reader.paths, ['/fake/cam_1.jpg']);
+      // Chỉ đọc phần ảnh trong khung đọc chữ (file cắt tạm), không đọc cả ảnh.
+      expect(reader.paths, hasLength(1));
+      expect(reader.paths.single, contains('text_crop_'));
       expect(find.text('Chữ trên ảnh'), findsOneWidget);
       expect(find.byKey(const Key('ocr-text')), findsOneWidget);
       expect(s.scans, isEmpty, reason: 'đọc chữ không lưu ảnh hay lịch sử');
@@ -180,21 +185,19 @@ void main() {
     'CN 7: ảnh không có chữ thì nhắc chụp lại; ảnh thư viện cũng đọc được',
     (t) async {
       final reader = FakeTextReader('   ');
-      await pumpApp(
+      await pumpScan(
         t,
         await makeState(onboarded: true),
         services: fakeServices(text: reader),
       );
       await t.tap(find.byKey(const Key('mode-text')));
       await t.pumpAndSettle();
-      final liveBtn = t.widget<IconButton>(
-        find.byKey(const Key('live-toggle')),
-      );
       expect(
-        liveBtn.onPressed,
-        isNull,
-        reason: 'đọc chữ thì khóa nút quét liên tục',
+        find.byKey(const Key('live-toggle')),
+        findsNothing,
+        reason: 'đọc chữ thì ẩn nút quét liên tục',
       );
+      expect(find.byKey(const Key('text-frame')), findsOneWidget);
       await t.tap(find.byKey(const Key('shutter')));
       await t.pumpAndSettle();
       expect(find.textContaining('Chưa thấy chữ nào'), findsOneWidget);
@@ -305,7 +308,7 @@ void main() {
       expect(find.byType(StatsScreen), findsOneWidget);
       expect(t.widget<Text>(find.byKey(const Key('accuracy'))).data, '67%');
       expect(
-        find.text('2/3 lần đúng (đố vui, thẻ lật, luyện nói)'),
+        find.text('2/3 lần đúng (mọi kiểu ôn, trừ săn đồ vật và Đúng hay Sai)'),
         findsOneWidget,
       );
       expect(

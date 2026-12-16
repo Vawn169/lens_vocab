@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repository.dart';
+import 'cloud_vision.dart';
 import 'files.dart';
 import 'image_tools.dart';
 import 'objects.dart';
@@ -163,6 +164,7 @@ class Services {
     required this.files,
     this.images = const DeviceImageTools(),
     this.detector = const NoObjectDetector(),
+    this.cloud,
   });
 
   final CameraService camera;
@@ -186,6 +188,9 @@ class Services {
 
   /// Tìm nhiều đồ vật trong ảnh (CN 37).
   final ObjectDetectorService detector;
+
+  /// AI trực tuyến (Gemini); null = chưa cấu hình, chỉ nhận diện offline.
+  final CloudLabelerService? cloud;
 }
 
 class ServicesScope extends InheritedWidget {

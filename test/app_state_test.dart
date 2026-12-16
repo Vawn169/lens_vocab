@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lens_vocab/data/photo_store.dart';
+import 'package:lens_vocab/data/language.dart';
 import 'package:lens_vocab/data/repository.dart';
+import 'package:lens_vocab/data/word.dart';
 import 'package:lens_vocab/data/sqlite_repository.dart';
 import 'package:lens_vocab/state/app_state.dart';
 import 'package:material_ui/material_ui.dart';
@@ -230,5 +232,30 @@ void main() {
     expect(parseTime('20:30'), const TimeOfDay(hour: 20, minute: 30));
     expect(parseTime('25:00'), isNull);
     expect(parseTime(null), isNull);
+  });
+
+  test('từ Gemini tạo: thêm vào từ điển, mở lại app vẫn còn, lưu vào sổ được', () async {
+    final s1 = await launch();
+    const w = Word(
+      id: 'Zipper',
+      emoji: '🤐',
+      vi: 'Khóa kéo',
+      terms: {'en': Term('zipper', '/ˈzɪpər/'), 'ja': Term('ファスナー', 'fasunā')},
+      example: 'Close the zipper.',
+      exampleVi: 'Kéo khóa lại.',
+      onlineOnly: true,
+      aiMade: true,
+    );
+    s1.addAiWord(w);
+    expect(s1.dict.find('zipper')?.vi, 'Khóa kéo');
+    s1.addAiWord(w); // thêm lần nữa không sao
+    await s1.flush();
+
+    final s2 = await launch();
+    final back = s2.dict.find('Zipper')!;
+    expect(back.vi, 'Khóa kéo');
+    expect(back.aiMade, isTrue);
+    expect(back.terms['ja']!.reading, 'fasunā');
+    expect(s2.dict.lookup('Zipper').translated, isTrue);
   });
 }

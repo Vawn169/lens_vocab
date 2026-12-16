@@ -25,8 +25,9 @@ class TextResultScreen extends StatefulWidget {
 class _TextResultScreenState extends State<TextResultScreen> {
   late final TranslatorService _translator = ServicesScope.of(context)
       .translator;
-  String _from = 'en';
-  String _to = 'vi';
+  /// Chữ Việt thì tự chọn nguồn tiếng Việt, dịch sang tiếng Anh.
+  late String _from = looksVietnamese(widget.text) ? 'vi' : 'en';
+  late String _to = _from == 'vi' ? 'en' : 'vi';
 
   /// Gói dịch còn thiếu; null = đang kiểm tra.
   List<String>? _missing;
@@ -91,8 +92,11 @@ class _TextResultScreenState extends State<TextResultScreen> {
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
-    final targets = ['vi', ...state.langs.where((c) => c != _from)];
-    if (!targets.contains(_to)) _to = 'vi';
+    final targets = [
+      if (_from != 'vi') 'vi',
+      ...state.langs.where((c) => c != _from),
+    ];
+    if (!targets.contains(_to)) _to = targets.first;
     final hits = dictionaryMatches(widget.text, state.dict, _from);
 
     return Scaffold(
@@ -171,7 +175,7 @@ class _TextResultScreenState extends State<TextResultScreen> {
   }
 
   Widget _hitTile(AppState state, Word w) {
-    final src = w.terms[_from]?.text ?? w.id;
+    final src = _from == 'vi' ? w.vi : (w.terms[_from]?.text ?? w.id);
     final dst = _to == 'vi' ? w.vi : w.nameIn(_to);
     final reading = _to == 'vi' ? null : w.terms[_to]?.reading;
     final saved = state.isSaved(w);

@@ -11,6 +11,10 @@ abstract final class Tuning {
   /// Giá trị tạm, cần chỉnh khi thử trên máy thật.
   static const labelerThreshold = 0.3;
 
+  /// Ngưỡng của mô hình Lite4 (1000 nhãn ImageNet). Thấp hơn vì điểm chia cho nhiều nhãn gần
+  /// nhau ("ballpoint" / "fountain pen") rồi mới cộng lại theo từ (xem mergeLabels).
+  static const objectModelThreshold = 0.1;
+
   /// Nhãn chưa có trong từ điển: ưu tiên nhãn có trong từ điển nếu đạt ít nhất tỉ lệ này
   /// so với nhãn cao nhất. Giá trị tạm, cần chỉnh khi thử trên máy thật.
   static const preferDictionaryRatio = 0.8;

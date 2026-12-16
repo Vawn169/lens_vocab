@@ -391,3 +391,252 @@ Thư viện mới: `google_mlkit_object_detection` 1.0.3 (bạn đã duyệt). C
 7. [ ] **Ảnh chỉ có 1 đồ vật:** chạy như trước (gắn nhãn cả ảnh, không viền).
 8. [ ] **Mở lại từ Lịch sử:** không có viền, vì vị trí các đồ vật không được lưu. Chạm ảnh vẫn nhận diện được vùng quanh chỗ chạm.
 9. [ ] **Quyền riêng tư:** có mục "Mô hình tìm đồ vật" trong phần "Khi nào app cần mạng".
+
+## Kiểm thử trên máy thật, 16–17/12/2026 (bản release)
+
+Máy: Samsung SM-A346E, Android, chế độ tối, máy đang tắt "phản hồi rung khi chạm".
+Bản cài: release, versionCode 2001, cài đè lúc 2026-12-16 23:19:49. firstInstallTime vẫn là 2026-12-14 23:40:42, dữ liệu không mất.
+Thời gian thử: 16/12 23:25 → 17/12 00:06. Văn cầm máy thao tác. Claude chỉ đọc log và chụp màn hình qua adb, không chạm vào máy.
+Bản release không in log `[8b-anh]`, `[8c-vat]` (chỉ có ở bản debug), nên không có số liệu nhận diện chi tiết.
+
+Ký hiệu: ✅ đạt · ⚠️ chạy được nhưng chưa ổn · ❌ lỗi · ⬜ chưa thử. "Văn xác nhận" là mục Claude không tự xem được qua ảnh màn hình.
+
+### Tóm tắt lỗi và chỗ chưa ổn (chưa sửa, chờ Văn quyết)
+
+1. ❌ **Gõ từ: bàn phím che nút "Kiểm tra".** Phải đóng bàn phím mới bấm được (Văn xác nhận).
+2. ⚠️ **Mạng có sóng nhưng không vào được internet:** app vẫn gọi Gemini, chờ đủ 12 giây (`TimeoutException`) rồi mới chuyển sang nhận diện offline. Gặp 4 lần trong buổi thử. Khi bật chế độ máy bay thì app bỏ qua Gemini ngay (4–10 ms), chạy đúng.
+3. ⚠️ **Nhận diện offline sai nhiều mà độ chính xác vẫn cao.** Tối 16/12 chụp offline 7 lần, đúng 2 (chuột 66%, giày 82%). Sai 5:
+   - hũ thủy tinh → "Bánh xe" 70%
+   - chùm chìa khóa → "Bánh xe" 72%
+   - khối Rubik → "Bức tường" 86% và 87% (chụp 2 lần)
+   - ly giữ nhiệt → "Bát đĩa" 80%
+
+   Kết quả sai vẫn mở ô trong Album. Ví dụ ô "Điện thoại di động" đang dùng ảnh chụp laptop.
+
+   Màn kết quả không cho biết đang dùng Gemini hay offline.
+4. ⚠️ **Nhánh Gemini chưa chạy thành công lần nào trong buổi thử.** Lần 1 (23:26, có wifi) Gemini báo "overloaded". Các lần sau đều hết giờ sau 12 giây. Chưa rõ do wifi lúc đó không vào được internet hay do Gemini chậm.
+5. ⚠️ **Đọc chữ không chọn được tiếng Việt làm ngôn ngữ nguồn.** Ô "Chữ trên ảnh là" mặc định Tiếng Anh. Chụp chữ Việt thì phần dịch ra chuỗi vô nghĩa (dính chữ, sai dấu, có cả emoji ❤️) mà không có cảnh báo nào.
+6. ⚠️ **Đúng hay Sai: bấm bừa vẫn được kỷ lục.** Văn bấm bừa 121 câu (đúng 59, sai 62), được 59 điểm và "Kỷ lục mới!". Câu sai không bị trừ điểm. 121 câu này cũng làm biểu đồ Thống kê ngày 16/12 vọt lên 111 lượt.
+7. ⚠️ **Rung:** app có gọi rung (log hệ thống ghi 5 lần ở Đố vui, 2 lần ở Gõ từ). Nhưng máy đang tắt "phản hồi rung khi chạm" nên Android bỏ qua (`IGNORED_FOR_SETTINGS`). Người dùng tắt cài đặt này sẽ không thấy rung. Chưa thử khi bật cài đặt.
+8. ⚠️ **Thống kê ghi "Ghép cặp 0 lần"** dù Văn xác nhận đã nối đủ 5 cặp ở mục 10. Đọc code thấy `match_screen.dart` có gọi `recordReview(... mode: ReviewMode.match)` và `countsByMode` đếm mọi lượt. Chưa tìm ra nguyên nhân. Cần chơi lại 1 lượt Ghép cặp rồi xem Thống kê.
+9. Điểm nhỏ:
+   - "Mục tiêu hôm nay" hiện số vượt mục tiêu: 19/10, rồi 15/10; vòng ở tab Ôn tập là 151/10.
+   - Gõ từ: trả lời đúng rồi mà dòng gợi ý vẫn là `keyboar_`, chưa điền chữ cuối.
+   - Bấm giữ ở trang Nguồn ảnh hiện hai thông báo chồng nhau: "Đã chép đường dẫn ảnh gốc" của app và "Đã sao chép." của Android.
+   - Nhãn "Tỉ lệ trả lời đúng" vẫn ghi "(đố vui, thẻ lật, luyện nói)", chưa nhắc các kiểu mới.
+   - Màn kết quả Đúng hay Sai để trống nửa trên.
+   - Album: tên dài bị cắt ("Màn hình máy tí…").
+   - Album, chủ đề Nội thất: hai ô dùng ảnh trông giống hệt nhau.
+
+### Kết quả từng mục
+
+1. ✅ **Mở app:**
+   - Log `[khoi-dong] nap xong 151ms`. Hai lần mở lại sau đó: 321 ms và 286 ms. `[gemini] lam nong xong` 1,6–2,7 giây.
+   - Không có crash.
+   - ⬜ Hiệu ứng màn chờ (logo, lời chào 7 thứ tiếng): Văn chưa xác nhận, Claude không chụp kịp.
+2. **Trang chủ:**
+   - ✅ Thẻ "Thử thách hôm nay" có 3 nhiệm vụ, mỗi nhiệm vụ có thanh tiến độ.
+   - ✅ "Từ của ngày" có ảnh thật: Nhạc công, rồi Thác nước sau 0 giờ.
+   - ⚠️ Nút tắt Album nằm ở hàng nút nhanh bên dưới, không nằm trong thẻ thử thách. Cần Văn xem lại thiết kế muốn đặt ở đâu.
+   - ✅ Qua 0 giờ ngày 17/12, mục tiêu về 0/10 và thử thách về 0/3 với nhiệm vụ mới (Luyện nói 3 từ). Sau khi ôn, chuỗi ngày tăng từ 3 lên 4.
+3. **Chụp đồ vật:**
+   - ✅ Màn kết quả đủ 7 thứ tiếng, có phiên âm, nút nghe, nút mic, Chụp lại, Lưu vào sổ.
+   - ✅ Nút X quay về đúng màn trước (Văn xác nhận).
+   - ✅ Chế độ máy bay: chuyển sang offline ngay.
+   - ⚠️ Có sóng mà không có internet: chờ 12 giây (lỗi 2).
+   - ⚠️ Nhận diện offline sai nhiều (lỗi 3).
+   - ⬜ Gemini trả kết quả thành công: chưa thử được (lỗi 4).
+4. **Đọc chữ:**
+   - ✅ Là màn camera riêng (Văn xác nhận).
+   - ✅ Chỉ đọc chữ trong khung: log `[doc-chu] trong khung: 447 ky tu` / `274 ky tu`, dòng cuối bị cắt đúng mép khung.
+   - ✅ Chữ tiếng Anh dịch sang tiếng Việt đọc hiểu được. Có vài chỗ sai do bộ dịch trên máy: "MET" dịch thành "đã gặp", OCR đọc "immigratior" nên dịch thành "bất động sản". App có ghi chú "Bản dịch máy… có thể chưa chính xác".
+   - ⚠️ Chữ Việt thì không dịch được (lỗi 5).
+   - Phần "Từ có trong từ điển" báo không có từ nào cho đoạn tiếng Anh có "test", "world". Chưa kiểm tra từ điển offline gồm những từ nào.
+5. ✅ **Đố vui:**
+   - Có ảnh thật.
+   - Mỗi lượt chỉ một ngôn ngữ.
+   - Có pháo giấy khi đúng hết (Văn xác nhận).
+   - ⚠️ Rung (lỗi 7).
+6. **Gõ từ:**
+   - ✅ Có ảnh thật và gợi ý chữ cái.
+   - ✅ Gõ đúng hiện "Chính xác!". Gõ sai phản hồi rõ (Văn xác nhận).
+   - ❌ Bàn phím che nút "Kiểm tra" (lỗi 1).
+   - Văn chỉ làm tới câu 2/8, chưa xem màn kết quả cuối.
+7. ✅ **Xếp chữ cái:**
+   - Chạm chữ để xếp: "Mái nhà" xếp thành `r o o f`.
+   - Xóa chữ cuối chạy đúng. Từ có dấu cách xử lý ổn (Văn xác nhận).
+8. **Đúng hay Sai:**
+   - ✅ Có chọn ngôn ngữ, đếm ngược 60 giây.
+   - ✅ Có điểm, đúng/sai, chuỗi đúng dài nhất, "Kỷ lục mới!", pháo giấy khi phá kỷ lục.
+   - ⚠️ Bấm bừa vẫn được kỷ lục (lỗi 6).
+9. ✅ **Bài tập câu** (điền từ, nghe, ghép câu có ảnh gợi ý): Văn xác nhận đã thử trước đó và ổn. Claude không xem được qua ảnh màn hình.
+10. ✅ **Ghép cặp, Thẻ lật, Săn đồ vật:** Văn xác nhận cả ba chạy ổn. Log không có lỗi. Lưu ý lỗi 8 về Thống kê.
+11. ✅ **Album:**
+    - "Đã sưu tập 27/275 đồ vật" có thanh tiến độ, kèm "Đủ một chủ đề: 0/13".
+    - Mỗi chủ đề có thanh tiến độ và số đếm.
+    - Ô chưa có màu xám, có ổ khóa và tên "???".
+    - Nút "Chụp" ở ô khóa mở camera (đã chụp giày từ đây).
+    - Bấm chủ đề mở đủ 20 ô ("Đồ điện tử · 7/20"). Bấm ô đã có mở chi tiết từ (Văn xác nhận).
+    - Giày vừa lưu xuất hiện ngay trong Album.
+12. **Pháo giấy kèm lời chúc:**
+    - ✅ Khi đạt mục tiêu ôn ngày 17/12, pháo giấy và lời chúc hiện 1 lần, lượt sau không hiện lại (Văn xác nhận). Trang chủ ghi 15/10 lượt.
+    - ⬜ Khi hoàn thành thử thách: chưa thử. Thử thách 17/12 vẫn 0/3.
+13. **Cá nhân:**
+    - ✅ Trang "Nguồn ảnh" có lời giới thiệu (Wikimedia Commons, các loại giấy phép). Mỗi dòng có ảnh nhỏ, tên Việt/Anh, tác giả, giấy phép.
+    - ✅ Bấm giữ thì chép link: hiện "Đã chép đường dẫn ảnh gốc".
+    - ⬜ Chưa kiểm tra danh sách có đủ 275 dòng, chưa dán thử link đã chép.
+    - ✅ Thống kê có thêm Gõ từ (3 lần), Xếp chữ cái (2 lần), Đúng hay Sai (121 lần).
+    - ⚠️ Ghép cặp 0 lần (lỗi 8).
+14. **Chế độ tối:**
+    - ✅ Cả buổi thử ở chế độ tối. Các màn mới (Đúng hay Sai, Gõ từ, Xếp chữ cái, Album, Nguồn ảnh, Thống kê) dễ đọc, không lỗi màu.
+    - ⬜ Chế độ sáng: chưa thử.
+
+### Chưa thử
+
+- [ ] Hiệu ứng màn chờ (mục 1).
+- [ ] Gemini trả kết quả thành công khi có internet thật (mục 3).
+- [ ] Pháo giấy khi hoàn thành cả 3 nhiệm vụ thử thách (mục 12).
+- [ ] Nguồn ảnh đủ 275 dòng; link chép ra đúng (mục 13).
+- [ ] Rung khi bật "phản hồi rung khi chạm" trong cài đặt máy.
+- [ ] Chơi lại 1 lượt Ghép cặp rồi xem Thống kê (lỗi 8).
+- [ ] Chế độ sáng.
+
+### Danh sách cần sửa (gộp từ buổi thử 16–17/12, để sửa một lần)
+
+Claude đã đọc code để tìm đúng chỗ, **chưa sửa gì**. Cách sửa ghi bên dưới chỉ là gợi ý, Văn chọn trước khi làm. Các mục xếp theo mức độ, mỗi mục ghi file cần đụng tới. Mục nào cần Văn quyết thì có ghi chú **[Văn chọn]**.
+
+#### A. Lỗi, nên sửa
+
+1. [x] **Gõ từ: bàn phím che nút "Kiểm tra".** _(đã sửa 17/12, chưa thử lại trên máy)_
+   - Chỗ: `lib/screens/spell_screen.dart`, `_typingBody` (dòng ~200–258). Màn là một `ListView`. Hàng nút "Gợi ý thêm" / "Kiểm tra" nằm dưới ô nhập nên bị bàn phím che.
+   - Đã có sẵn: bấm Enter/Xong trên bàn phím là nộp bài (`onSubmitted: (_) => submit()`). Nhưng người dùng không biết.
+   - Gợi ý: đặt hàng nút ngay trên ô nhập, hoặc cho `scrollPadding` của `TextField` đủ lớn để nút hiện ra khi bàn phím mở.
+   - Thử lại trên máy: mở Gõ từ, bàn phím bật lên, phải thấy nút "Kiểm tra".
+2. [x] **Có sóng nhưng không vào được internet thì phải chờ 12 giây.** _(đã sửa 17/12 theo (b) + giới hạn lượt 1, chưa thử lại trên máy)_
+   - Chỗ: `lib/services/cloud_vision.dart`, hàm `online()` (dòng ~457). Hàm này chỉ tra DNS tên máy chủ Gemini (`InternetAddress.lookup`, tối đa 2 giây). Khi máy có sóng 5G nhưng hết data, DNS vẫn trả lời được, nên app tưởng có mạng và chờ Gemini hết `timeout = 12 giây` (dòng 343).
+   - Gợi ý **[Văn chọn]**:
+     - (a) Giảm timeout, ví dụ 6–8 giây.
+     - (b) Thay tra DNS bằng một yêu cầu HTTPS nhỏ, có timeout ~2 giây.
+     - (c) Trong lúc chờ, hiện chữ "Đang hỏi Gemini… / Chuyển sang nhận diện trên máy" để người dùng biết.
+3. [ ] **Thống kê ghi "Ghép cặp 0 lần" dù đã chơi xong một lượt.** _(17/12: chưa tái hiện được, xem mục "Đã sửa")_
+   - Code thì có ghi: `lib/screens/match_screen.dart` dòng ~116 gọi `recordReview(... mode: ReviewMode.match)`. `lib/data/stats.dart` `countsByMode` đếm mọi lượt. `lib/data/sqlite_repository.dart` lưu và đọc `mode` theo tên.
+   - **Chưa tìm ra nguyên nhân.** Trước khi sửa, cần chơi lại 1 lượt Ghép cặp rồi xem Thống kê. Nếu vẫn 0 thì đọc dữ liệu bảng `reviews` trong máy (bản debug) để xem có dòng `mode = match` không.
+
+#### B. Chưa ổn, nên sửa
+
+4. [x] **Đúng hay Sai: bấm bừa vẫn được kỷ lục.** _(đã sửa 17/12 theo (a) + (c), chưa thử lại trên máy)_
+   - Chỗ: `lib/screens/speed_screen.dart` dòng ~111–130. `_score++` khi đúng, `_wrong++` khi sai, và kỷ lục lấy `_score`.
+   - Gợi ý **[Văn chọn]**:
+     - (a) Điểm = đúng − sai, không âm.
+     - (b) Sai thì khóa nút khoảng 0,5–1 giây.
+     - (c) Giữ cách tính điểm, nhưng câu sai không được tính vào mục tiêu ngày.
+   - Lưu ý: 121 câu bấm bừa đã được tính vào mục tiêu ngày và biểu đồ Thống kê.
+5. [x] **Nhận diện offline sai mà độ chính xác vẫn cao (70–87%).** _(đã sửa 17/12 theo (b) + (c); chưa chỉnh ngưỡng)_ Ra "Bánh xe" 2 lần, "Bức tường" 2 lần.
+   - Chỗ: ngưỡng ở `lib/services/recognition_tuning.dart` (bảng ngưỡng tạm ở mục 8b phía trên).
+   - Gợi ý **[Văn chọn]**:
+     - (a) Kết quả offline có độ tin cậy thấp thì hiện kiểu "Có thể là…" kèm 2–3 lựa chọn.
+     - (b) Ghi nhỏ "Nhận diện trên máy" trên màn kết quả để người dùng biết không phải Gemini.
+     - (c) Chỉ mở ô Album khi người dùng bấm "Lưu vào sổ", không mở khi chỉ chụp. Hiện tại `collectedIds()` trong `lib/state/app_state.dart` mở ô cho mọi lượt chụp nhận ra được, kể cả nhận sai.
+   - Muốn chỉnh ngưỡng thì cần bản debug để có log `[8b-anh]`. Đây là việc riêng, không gộp vào lần sửa này.
+6. [x] **Đọc chữ: chụp chữ Việt thì dịch ra chữ rác, không có cảnh báo.** _(đã sửa 17/12 theo (a) + tự nhận chữ Việt, chưa thử lại trên máy)_
+   - Chỗ: `lib/services/translation.dart` dòng 15 `ocrSourceLangs = ['en', 'fr', 'de', 'es']`. `lib/screens/text_result_screen.dart` dòng 28 mặc định `_from = 'en'`.
+   - Gợi ý **[Văn chọn]**:
+     - (a) Thêm `'vi'` vào danh sách nguồn. ML Kit nhận được chữ Latin có dấu, và có gói dịch vi.
+     - (b) Thấy nhiều ký tự có dấu tiếng Việt thì hiện "Chữ này có vẻ là tiếng Việt" và ẩn phần dịch.
+7. [ ] **Rung chỉ chạy khi máy bật "phản hồi rung khi chạm".** _(17/12: tạm giữ (a), không đổi code, chờ Văn quyết)_
+   - Chỗ: `lib/widgets/celebrate.dart` dòng 9–15. `hapticAnswer` dùng `HapticFeedback.lightImpact/heavyImpact`. Android bỏ qua lệnh này khi người dùng tắt phản hồi chạm (log `IGNORED_FOR_SETTINGS`).
+   - Gợi ý **[Văn chọn]**:
+     - (a) Giữ nguyên, vì tôn trọng cài đặt của người dùng, và ghi điều này vào báo cáo.
+     - (b) Dùng gói rung riêng. Gói này là **thư viện mới, cần Văn duyệt**.
+
+#### C. Điểm nhỏ, sửa cùng lúc cho gọn
+
+8. [x] **Mục tiêu hiện số vượt** _(đã sửa 17/12)_ ("19/10 lượt", "15/10", vòng "151/10").
+   - Chỗ: `lib/screens/home_screen.dart` dòng 73, và vòng mục tiêu ở tab Ôn tập (`lib/screens/review_screen.dart`).
+   - Gợi ý: khi đạt thì hiện "10/10 ✓" hoặc "Đã đạt (15 lượt)".
+9. [x] **Gõ từ: trả lời đúng rồi mà gợi ý vẫn là `keyboar_`.** _(đã sửa 17/12)_
+   - Chỗ: `lib/screens/spell_screen.dart` dòng ~203 `spellHint(answer, _hints)`.
+   - Gợi ý: khi `done` thì hiện đủ chữ, ví dụ `spellHint(answer, letterCount(answer))`.
+10. [x] **Nhãn "Tỉ lệ trả lời đúng" ghi "(đố vui, thẻ lật, luyện nói)".** _(đã sửa 17/12)_
+    - Thực tế `accuracyOf` tính mọi kiểu trừ Săn đồ vật (`_graded` ở `lib/data/stats.dart` dòng 55).
+    - Chỗ sửa nhãn: `lib/screens/stats_screen.dart` dòng 116, và chú thích ở `lib/data/stats.dart` dòng 57, `lib/data/repository.dart` dòng 90.
+    - Gợi ý: đổi thành "(mọi kiểu ôn, trừ săn đồ vật)".
+11. [x] **Nguồn ảnh: hai thông báo chồng nhau khi chép link.** _(đã sửa 17/12)_
+    - Chỗ: `lib/screens/photo_credits_screen.dart` dòng 99.
+    - Gợi ý: chỉ hiện SnackBar khi Android dưới 13, vì từ Android 13 hệ thống tự báo "Đã sao chép.".
+12. [x] **Màn kết quả Đúng hay Sai trống nửa trên.** _(đã sửa 17/12)_
+    - Chỗ: `lib/screens/speed_screen.dart` dòng ~315–340.
+    - Gợi ý: căn giữa theo chiều dọc, hoặc thêm điểm kỷ lục cũ để so sánh.
+13. [x] **Album: tên dài bị cắt** _(đã sửa 17/12)_ ("Màn hình máy tí…").
+    - Chỗ: `lib/screens/album_screen.dart` dòng ~175 (`maxLines: 1`).
+    - Gợi ý: cho 2 dòng, hoặc chữ nhỏ hơn.
+14. [x] **Album, chủ đề Nội thất: hai ô dùng ảnh trông giống hệt nhau** (ảnh phòng học). _(17/12: không phải lỗi ảnh gói sẵn, xem mục "Đã sửa")_
+    - Chưa kiểm tra hai ô đó là từ nào. Cần mở trang Nguồn ảnh để xem hai từ đó có dùng chung một file ảnh không.
+
+#### D. Không phải lỗi, cần Văn quyết
+
+15. [ ] **Nút tắt Album** nằm ở hàng nút nhanh của Trang chủ, không nằm trong thẻ "Thử thách hôm nay". Văn muốn giữ chỗ hiện tại hay đưa vào thẻ?
+
+#### Đã sửa ngày 17/12/2026 (Claude, theo yêu cầu "sửa lại các lỗi")
+
+Các mục có **[Văn chọn]**: Claude chọn cách ít rủi ro nhất, không thêm thư viện. Văn muốn cách khác thì báo để đổi.
+
+- **A1 (bàn phím che nút):**
+  - Thêm nút gửi ngay trong ô nhập, luôn nằm trên bàn phím.
+  - `scrollPadding` 120 để bàn phím mở thì màn cuộn lên cho thấy hàng nút.
+  - Nộp bài xong thì tự đóng bàn phím.
+  - File: `spell_screen.dart`.
+- **A2 (chờ 12 giây):**
+  - `online()` không chỉ tra DNS nữa, mà gửi một yêu cầu HEAD tới máy chủ Gemini, tối đa 2,5 giây. Có sóng mà hết data thì sẽ rớt ở bước này.
+  - Lượt 1 của Gemini chờ tối đa 8 giây (trước là cả 12 giây).
+  - Không thêm thư viện, dùng `HttpClient` có sẵn của Dart.
+  - File: `cloud_vision.dart`.
+  - **Chưa thử lại** với 5G hết data.
+- **A3 (Ghép cặp 0 lần):**
+  - Thêm test chơi trọn 1 lượt Ghép cặp: Thống kê đếm đủ 5 lần. Code ghi và đếm đúng.
+  - **Chưa tìm ra vì sao trên máy ghi 0.** Có thể lượt đó chưa nối xong, hoặc đã chơi ở lần mở app khác.
+  - Cần thử lại trên máy: chơi 1 lượt rồi mở Thống kê ngay.
+- **B4 (Đúng hay Sai):**
+  - Điểm = đúng − sai, không âm.
+  - Kỷ lục dùng khóa mới `speed_best_v2`, nên kỷ lục cũ 59 điểm (cách tính cũ) không còn hiện.
+  - Lượt Đúng hay Sai vẫn đếm trong "Theo kiểu ôn", nhưng không tính vào:
+    - mục tiêu ngày;
+    - nhiệm vụ thử thách;
+    - biểu đồ số từ học mỗi ngày;
+    - số từ theo ngôn ngữ;
+    - tỉ lệ trả lời đúng.
+  - 121 câu đã chơi tối 16/12 vẫn nằm trong dữ liệu, nhưng giờ không còn được cộng vào các con số trên.
+- **B5 (nhận diện offline):**
+  - Màn kết quả có nhãn "Nhận diện trên máy" khi không dùng Gemini.
+  - Album chỉ mở ô khi đã **lưu vào sổ**, không mở khi chỉ chụp. Các ô từng mở do chụp mà chưa lưu sẽ khóa lại.
+  - **Chưa chỉnh ngưỡng nhận diện.** Việc này cần bản debug và log `[8b-anh]`.
+- **B6 (chữ Việt):**
+  - Thêm Tiếng Việt vào "Chữ trên ảnh là".
+  - App tự nhận chữ Việt (có từ 2 chữ cái riêng của tiếng Việt như ă, đ, ơ, ư, ạ, ế…) thì chọn nguồn Tiếng Việt, dịch sang Tiếng Anh.
+  - Phần "Từ có trong từ điển" tra được theo tên Việt.
+  - Gói dịch tiếng Việt phải đã tải.
+- **B7 (rung):** không đổi code. Hiện app tôn trọng cài đặt rung của máy. Muốn rung cả khi máy tắt thì cần thư viện mới, phải được Văn duyệt.
+- **C8:** Trang chủ ghi "Đã đạt ✓" khi đạt mục tiêu. Vòng ở tab Ôn tập dừng ở 10/10 và ghi thêm "Đã ôn N lượt".
+- **C9:** trả lời xong thì dòng gợi ý hiện đủ chữ.
+- **C10:** nhãn tỉ lệ đúng đổi thành "(mọi kiểu ôn, trừ săn đồ vật và Đúng hay Sai)".
+- **C11:**
+  - Từ Android 13 trở lên, app không hiện thông báo riêng nữa (máy đã tự báo "Đã sao chép.").
+  - Android cũ hơn vẫn hiện thông báo của app.
+  - Thêm lệnh `sdkInt` vào kênh `lens_vocab/system` trong `MainActivity.kt`.
+- **C12:** màn kết quả Đúng hay Sai có vòng điểm lớn ở giữa.
+- **C13:** tên trong Album hiện tối đa 2 dòng, ô cao hơn một chút.
+- **C14:**
+  - Đã so 275 ảnh gói sẵn: không có hai từ nào dùng chung file hay chung nguồn.
+  - Hai ô giống nhau nhiều khả năng là **ảnh Văn tự chụp**: một tấm có nhiều đồ vật, lưu cả hai từ. Ô trong Album ưu tiên ảnh người dùng chụp.
+  - Không sửa.
+- **D15:** giữ nguyên chỗ nút Album, chờ Văn quyết.
+
+Kiểm tra: `fl.cmd analyze` không có lỗi. `fl.cmd test` qua 294/294, gồm 11 test mới trong `test/fixes_1712_test.dart` và vài test cũ cập nhật theo cách tính mới.
+
+**Chưa build, chưa cài, chưa thử lại trên máy.**
+
+#### Sau khi sửa
+
+- Chạy `cmd.exe /c 'D:\DevMobile\fl.cmd analyze'` và `cmd.exe /c 'D:\DevMobile\fl.cmd test'` từ thư mục app. Ghi lại đúng kết quả.
+- Build release. Trước và sau khi cài phải kiểm tra versionCode và firstInstallTime (2026-12-14 23:40:42), cài đè bằng `adb install -r`. Không cài bản debug đè lên app thật.
+- Thử lại trên máy: A1, A2 (bật 5G hết data), A3, B4, B6, cùng các mục còn "Chưa thử" ở trên.

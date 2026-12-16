@@ -8,6 +8,7 @@ import '../services/pronunciation.dart';
 import '../services/speech.dart';
 import '../services/vision.dart';
 import '../state/app_state.dart';
+import '../widgets/celebrate.dart';
 import '../widgets/common.dart';
 
 enum _Phase {
@@ -78,6 +79,7 @@ class _SpeakScreenState extends State<SpeakScreen> {
       return;
     }
     final result = judgePronunciation(_term.text, widget.lang, r.heard);
+    hapticAnswer(result.verdict == Verdict.correct);
     setState(() {
       _result = result;
       _phase = _Phase.result;

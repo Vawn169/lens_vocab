@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lens_vocab/data/dictionary.dart';
 import 'package:lens_vocab/data/language.dart';
+import 'package:lens_vocab/data/word.dart';
+import 'package:lens_vocab/services/imagenet_map.dart';
 
 void main() {
   final source = File('assets/data/tu_dien.json').readAsStringSync();
@@ -13,15 +15,51 @@ void main() {
       if (l.isNotEmpty && !l.startsWith('#')) l.split('\t')[1].trim(),
   };
 
-  test('tu_dien.json có 200 nhãn (100 ban đầu + 100 thêm ở Giai đoạn 8b), khóa đều là nhãn thật của ML Kit', () {
+  test('tu_dien.json có 275 nhãn; khóa nhận diện được offline, hoặc ghi rõ chỉ nhận khi có mạng', () {
     expect(mlkitLabels.length, 430);
-    expect(dict.length, 200);
+    expect(dict.length, 275);
+    final fromLite4 = imagenetToDictionary.values.toSet();
+    var online = 0;
     for (final w in dict.words) {
+      final offline = mlkitLabels.contains(w.id) || fromLite4.contains(w.id);
+      if (w.onlineOnly) online++;
       expect(
-        mlkitLabels,
-        contains(w.id),
-        reason: '${w.id} không có trong label map của ML Kit',
+        offline != w.onlineOnly,
+        isTrue,
+        reason: offline
+            ? '${w.id} nhận diện offline được, không cần "online"'
+            : '${w.id} không có trong ML Kit lẫn Lite4 nên phải có "online": true',
       );
+      expect(w.aiMade, isFalse, reason: 'từ "ai" chỉ do Gemini tạo trên máy');
+    }
+    expect(online, 20);
+  });
+
+  test('Word.toJson đọc lại ra đúng từ đó', () {
+    for (final w in dict.words) {
+      final back = Word.fromJson(w.id, jsonDecode(jsonEncode(w.toJson())) as Map<String, dynamic>);
+      expect(back.toJson(), w.toJson(), reason: w.id);
+    }
+  });
+
+  test('Dictionary.add: thêm từ mới, không ghi đè từ có sẵn', () {
+    final d = Dictionary.fromJsonString(source);
+    expect(d.add(const Word(id: 'cup', emoji: 'x', vi: 'x', terms: {})), isFalse);
+    expect(d.find('cup')!.vi, isNot('x'));
+    expect(d.add(const Word(id: 'Zipper', emoji: '🤐', vi: 'Khóa kéo', terms: {}, aiMade: true)), isTrue);
+    expect(d.find('zipper')!.vi, 'Khóa kéo');
+    expect(d.length, 276);
+  });
+
+  test('bảng ghép Lite4: nhãn có thật trong mô hình, từ có trong từ điển', () {
+    final imagenet = [
+      for (final l in File('test/fixtures/imagenet_labels.txt').readAsLinesSync())
+        if (l.trim().isNotEmpty && !l.startsWith('#')) l.trim(),
+    ];
+    expect(imagenet.length, 1000);
+    for (final e in imagenetToDictionary.entries) {
+      expect(imagenet, contains(e.key), reason: e.key);
+      expect(dict.find(e.value), isNotNull, reason: e.value);
     }
   });
 

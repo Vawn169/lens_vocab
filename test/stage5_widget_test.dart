@@ -259,19 +259,17 @@ void main() {
       );
       expect(s.streakDays, greaterThanOrEqualTo(1));
 
-      await t.tap(find.byKey(const Key('open-quiz')));
-      await t.pumpAndSettle();
+      await _tapVisible(t, const Key('open-quiz'));
       expect(find.text('Đố vui'), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('open-flashcards')));
-      await t.pumpAndSettle();
+      await _tapVisible(t, const Key('open-flashcards'));
       expect(find.text('Thẻ lật'), findsWidgets);
     },
   );
 
   testWidgets(
-    'CN 22: săn đồ vật: bắt đầu, sang tab Quét, chụp đúng thì được điểm; ảnh thư viện không tính',
+    'CN 22: săn đồ vật: bắt đầu, mở màn chụp, chụp đúng thì được điểm; ảnh thư viện không tính',
     (t) async {
       final s = await makeState(onboarded: true);
       s.setAutoSpeak(false);
@@ -295,7 +293,7 @@ void main() {
       expect(
         find.byKey(const Key('hunt-banner')),
         findsOneWidget,
-        reason: 'đã sang tab Quét',
+        reason: 'đã mở màn chụp',
       );
       expect(find.textContaining('Săn đồ vật 0/5'), findsOneWidget);
 
@@ -325,6 +323,8 @@ void main() {
       await t.pumpAndSettle();
       expect(find.textContaining('Săn đồ vật 1/5'), findsOneWidget);
 
+      await t.tap(find.byKey(const Key('scan-back')));
+      await t.pumpAndSettle();
       await _openTab(t, 'Ôn tập');
       expect(
         t.widget<Text>(find.byKey(const Key('hunt-score'))).data,
@@ -333,7 +333,8 @@ void main() {
       await _tapVisible(t, const Key('hunt-end'));
       expect(s.hunt!.active, isFalse);
       expect(find.textContaining('Lượt trước: tìm được 1/5'), findsOneWidget);
-      await _openTab(t, 'Quét');
+      await t.tap(find.byKey(const Key('nav-capture')));
+      await t.pumpAndSettle();
       expect(find.byKey(const Key('hunt-banner')), findsNothing);
     },
   );
@@ -416,7 +417,7 @@ void main() {
     (t) async {
       final s = await makeState(onboarded: true);
       s.setAutoSpeak(false);
-      await pumpApp(
+      await pumpScan(
         t,
         s,
         services: fakeServices(

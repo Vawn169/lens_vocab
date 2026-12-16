@@ -8,6 +8,10 @@ import 'support/helpers.dart';
 import 'support/mock_data.dart';
 
 Future<void> _openResult(WidgetTester t) async {
+  if (find.byKey(const Key('shutter')).evaluate().isEmpty) {
+    await t.tap(find.byKey(const Key('nav-capture')));
+    await t.pumpAndSettle();
+  }
   await t.tap(find.byKey(const Key('shutter')));
   await t.pumpAndSettle();
 }

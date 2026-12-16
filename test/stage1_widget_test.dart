@@ -9,7 +9,7 @@ void main() {
     'CN 16: chụp → có trong lịch sử → vuốt xóa 1 mục → xóa hết có hỏi',
     (t) async {
       final s = await makeState(onboarded: true);
-      await pumpApp(t, s);
+      await pumpScan(t, s);
       for (var i = 0; i < 2; i++) {
         await t.tap(find.byKey(const Key('shutter')));
         await t.pumpAndSettle();
@@ -112,7 +112,7 @@ void main() {
     'nhãn chưa có trong từ điển: vẫn hiện tên tiếng Anh, ghi "chưa có bản dịch"',
     (t) async {
       final s = await makeState(onboarded: true);
-      await pumpApp(t, s);
+      await pumpScan(t, s);
       s.recordScan('Volcano', 0.7);
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('open-history')));

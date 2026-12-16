@@ -35,3 +35,10 @@ Future<void> pumpApp(WidgetTester t, AppState s, {Services? services}) async {
   await t.pumpWidget(LensVocabApp(state: s, services: services ?? fakeServices()));
   await t.pumpAndSettle();
 }
+
+/// Mở app rồi bấm nút Chụp giữa thanh dưới (mở app vào Trang chủ, không bật camera ngay).
+Future<void> pumpScan(WidgetTester t, AppState s, {Services? services}) async {
+  await pumpApp(t, s, services: services);
+  await t.tap(find.byKey(const Key('nav-capture')));
+  await t.pumpAndSettle();
+}

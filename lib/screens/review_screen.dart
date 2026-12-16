@@ -6,18 +6,23 @@ import '../app.dart';
 import '../data/daily.dart';
 import '../data/language.dart';
 import '../data/review.dart';
+import '../data/sentence_drill.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import '../widgets/motion.dart';
 import 'flashcard_screen.dart';
 import 'match_screen.dart';
 import 'quiz_screen.dart';
+import 'sentence_screen.dart';
+import 'speed_screen.dart';
+import 'spell_screen.dart';
 
 /// Tab Ôn tập: từ của ngày (CN 25), mục tiêu hằng ngày (CN 29), số từ đến hạn (CN 20),
 /// đố vui gồm cả câu nghe (CN 18 + 30), thẻ lật (CN 19), ghép cặp (CN 31), săn đồ vật (CN 22).
 class ReviewScreen extends StatelessWidget {
   const ReviewScreen({super.key, this.onHunt, this.seed});
 
-  /// Chuyển sang tab Quét để đi săn đồ vật.
+  /// Mở màn chụp để đi săn đồ vật.
   final VoidCallback? onHunt;
 
   /// Cho test cố định đồ vật cần săn.
@@ -64,7 +69,7 @@ class ReviewScreen extends StatelessWidget {
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-        children: [
+        children: staggered([
           const _WordOfDayCard(),
           const _DailyGoalCard(),
           Card(
@@ -125,13 +130,15 @@ class ReviewScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const _Section('BÀI TẬP THEO CÂU'),
+          _SentenceCard(open: open),
+          const _Section('LUYỆN TỪ'),
           _ModeTile(
             key: const Key('open-quiz'),
             icon: Icons.quiz_rounded,
             color: Brand.blue,
             title: 'Đố vui',
-            subtitle: 'Nhìn ảnh chọn tên, nghe chọn ảnh, hoặc trộn cả hai',
+            subtitle: 'Nhìn ảnh chọn tên hoặc nghe chọn ảnh, theo từng ngôn ngữ',
             onTap: () => open(const QuizScreen()),
           ),
           _ModeTile(
@@ -152,9 +159,145 @@ class ReviewScreen extends StatelessWidget {
                 : 'Nối ảnh với tên · kỷ lục ${formatMatchTime(state.bestMatchTime!)}',
             onTap: () => open(const MatchScreen()),
           ),
-          const SizedBox(height: 8),
+          _ModeTile(
+            key: const Key('open-typing'),
+            icon: Icons.keyboard_rounded,
+            color: Brand.teal,
+            title: 'Gõ từ',
+            subtitle: 'Nhìn ảnh, gõ tên tiếng Anh; có gợi ý chữ cái',
+            onTap: () => open(const SpellScreen(kind: SpellKind.typing)),
+          ),
+          _ModeTile(
+            key: const Key('open-scramble'),
+            icon: Icons.abc_rounded,
+            color: Brand.blue,
+            title: 'Xếp chữ cái',
+            subtitle: 'Chạm các chữ cái bị xáo trộn theo đúng thứ tự',
+            onTap: () => open(const SpellScreen(kind: SpellKind.scramble)),
+          ),
+          _ModeTile(
+            key: const Key('open-speed'),
+            icon: Icons.timer_rounded,
+            color: Brand.orange,
+            title: 'Đúng hay Sai',
+            subtitle: state.bestSpeed == null
+                ? 'Ảnh và tên có khớp không? 60 giây, càng nhiều càng tốt'
+                : 'Ảnh và tên có khớp không? · kỷ lục ${state.bestSpeed} điểm',
+            onTap: () => open(const SpeedScreen()),
+          ),
+          const _Section('SĂN ĐỒ VẬT'),
           _HuntCard(onHunt: onHunt, seed: seed),
-        ],
+        ]),
+      ),
+    );
+  }
+}
+
+/// Tiêu đề nhỏ chia nhóm trong tab Ôn tập.
+class _Section extends StatelessWidget {
+  const _Section(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 18, 4, 6),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 13,
+          letterSpacing: 1,
+          fontWeight: FontWeight.w800,
+          color: context.muted,
+        ),
+      ),
+    );
+  }
+}
+
+/// Bài tập theo câu tiếng Anh: 3 dạng, bấm từng dạng hoặc trộn cả ba.
+class _SentenceCard extends StatelessWidget {
+  const _SentenceCard({required this.open});
+
+  final void Function(Widget page) open;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget kind(Key key, IconData icon, String label, SentenceKind k) =>
+        Expanded(
+          child: PressScale(
+            child: Material(
+              color: Brand.teal.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(14),
+              child: InkWell(
+                key: key,
+                borderRadius: BorderRadius.circular(14),
+                onTap: () => open(SentenceScreen(kind: k)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  child: Column(
+                    children: [
+                      Icon(icon, color: Brand.teal, size: 28),
+                      const SizedBox(height: 6),
+                      Text(
+                        label,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: context.ink,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Học từ trong câu tiếng Anh, từ đến hạn ôn được hỏi trước.',
+              style: TextStyle(color: context.muted),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                kind(
+                  const Key('open-cloze'),
+                  Icons.edit_note_rounded,
+                  'Điền từ',
+                  SentenceKind.cloze,
+                ),
+                const SizedBox(width: 8),
+                kind(
+                  const Key('open-listen-sentence'),
+                  Icons.hearing_rounded,
+                  'Nghe câu',
+                  SentenceKind.listen,
+                ),
+                const SizedBox(width: 8),
+                kind(
+                  const Key('open-order'),
+                  Icons.view_week_rounded,
+                  'Ghép câu',
+                  SentenceKind.order,
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            FilledButton.icon(
+              key: const Key('open-sentence'),
+              onPressed: () => open(const SentenceScreen()),
+              icon: const Icon(Icons.shuffle_rounded),
+              label: const Text('Trộn cả ba dạng'),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -313,7 +456,8 @@ class _DailyGoalCard extends StatelessWidget {
                     ),
                     Center(
                       child: Text(
-                        '${min(done, 999)}/$goal',
+                        // Không hiện số vượt mục tiêu như "151/10" (thử máy 16/12).
+                        '${min(done, goal)}/$goal',
                         key: const Key('daily-goal-text'),
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
@@ -327,10 +471,11 @@ class _DailyGoalCard extends StatelessWidget {
               const SizedBox(width: 14),
               Expanded(
                 child: reached
-                    ? const Text(
-                        'Tuyệt vời! Bạn đã đạt mục tiêu hôm nay 🎉',
-                        key: Key('goal-reached'),
-                        style: TextStyle(
+                    ? Text(
+                        'Tuyệt vời! Bạn đã đạt mục tiêu hôm nay 🎉'
+                        '${done > goal ? ' Đã ôn $done lượt.' : ''}',
+                        key: const Key('goal-reached'),
+                        style: const TextStyle(
                           fontWeight: FontWeight.w700,
                           color: Brand.orange,
                         ),

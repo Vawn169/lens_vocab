@@ -55,3 +55,7 @@ local.properties
 .env
 .env.*
 .vscode/
+
+# Cau hinh Firebase (Gemini) dung luc build: --dart-define-from-file=firebase.json
+firebase.json
+google-services.json

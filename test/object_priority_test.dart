@@ -65,7 +65,7 @@ void main() {
     expect(rec.best.label, 'Mobile phone');
     expect(rec.candidates.first.label, 'Mobile phone');
     expect(rec.candidates.map((c) => c.label), contains('Hand'));
-    expect(rec.candidates.length, lessThanOrEqualTo(maxCandidates));
+    expect(rec.candidates.length, lessThanOrEqualTo(maxSuggestions));
   });
 
   realPhoneData();
@@ -137,6 +137,28 @@ void realPhoneData() {
       ], dict)!.label,
       'Musical instrument',
     );
+  });
+
+  test('Tay cầm điện thoại nghiêng: "Điện thoại" 41% vẫn có trong danh sách chọn tên khác', () {
+    const sorted = [
+      Candidate('Hand', 0.92),
+      Candidate('Nail', 0.54),
+      Candidate('Musical instrument', 0.51),
+      Candidate('Flesh', 0.47),
+      Candidate('Goggles', 0.46),
+      Candidate('Tableware', 0.46),
+      Candidate('Cutlery', 0.46),
+      Candidate('Eyelash', 0.44),
+      Candidate('Windshield', 0.43),
+      Candidate('Mobile phone', 0.41),
+    ];
+    expect(pickMain(sorted, dict)!.label, 'Hand');
+    final list = suggestions(sorted.first, sorted, dict).map((c) => c.label);
+    expect(list.first, 'Hand');
+    expect(list, contains('Mobile phone'));
+    // Nhãn không có trong từ điển ("Nail", "Flesh") không chiếm chỗ của đồ vật.
+    expect(list, isNot(contains('Nail')));
+    expect(list.length, maxSuggestions);
   });
 
   test('Chạm (ảnh 05): đang xem Bàn tay, chạm vào điện thoại thì ra Điện thoại', () {

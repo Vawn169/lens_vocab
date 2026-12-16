@@ -8,6 +8,7 @@ import '../app.dart';
 import '../data/language.dart';
 import '../data/repository.dart';
 import '../data/review.dart';
+import '../data/text_frame.dart';
 import '../services/live_scan.dart';
 import '../services/recognition.dart';
 import '../services/vision.dart';
@@ -23,13 +24,19 @@ enum _Cam { idle, loading, ready, denied, unavailable, error }
 /// Chụp để nhận diện đồ vật (CN 1–5) hay đọc chữ trên đồ vật (CN 7).
 enum _Mode { object, text }
 
-/// Màn quét (màn chính): xem trước camera trong khung ngắm, chụp hoặc chọn ảnh thư viện,
-/// nhận diện trên máy bằng ML Kit rồi mở màn kết quả.
-class ScanScreen extends StatefulWidget {
-  const ScanScreen({super.key, this.active = true});
+/// Việc làm ngay khi mở màn chụp từ Trang chủ.
+enum ScanStart { camera, gallery, text }
 
-  /// false khi đang ở tab khác: tắt camera cho đỡ tốn pin và RAM.
+/// Màn chụp (mở toàn màn hình từ nút Chụp giữa thanh dưới, Văn chốt 16/12/2026): xem trước
+/// camera trong khung ngắm, chụp hoặc chọn ảnh thư viện, nhận diện rồi mở màn kết quả.
+class ScanScreen extends StatefulWidget {
+  const ScanScreen({super.key, this.active = true, this.start = ScanStart.camera});
+
+  /// false khi bị che: tắt camera cho đỡ tốn pin và RAM.
   final bool active;
+
+  /// [ScanStart.text] = mở sẵn chế độ Đọc chữ; [ScanStart.gallery] = mở thư viện ảnh ngay.
+  final ScanStart start;
 
   @override
   State<ScanScreen> createState() => _ScanScreenState();
@@ -44,8 +51,19 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   double _zoom = 1;
   double _pinchBase = 1;
   bool _busy = false;
+
+  /// Đang nhận diện đồ vật: hiện ảnh vừa chụp đứng yên (thay cho camera) kèm vạch quét.
+  /// [_pendingPhoto] = byte của ảnh đó (null nếu không đọc được: chỉ hiện nền tối).
+  bool _recognizing = false;
+  Uint8List? _pendingPhoto;
   bool _foreground = true;
-  _Mode _mode = _Mode.object;
+  late _Mode _mode = widget.start == ScanStart.text ? _Mode.text : _Mode.object;
+
+  /// Khung đọc chữ trên màn hình, để chỉ đọc phần ảnh nằm trong khung.
+  final _textFrame = GlobalKey();
+
+  /// Mở từ lối tắt Đọc chữ: camera chỉ để đọc chữ (không có nút chuyển sang Đồ vật).
+  bool get _textOnly => widget.start == ScanStart.text;
 
   /// CN 6: quét liên tục và kết quả mới nhất (null = khung hình chưa nhận ra gì).
   /// Tạo khi cần (lúc màn còn gắn trên cây widget); đóng màn thì chỉ dùng [_liveObj].
@@ -107,7 +125,10 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _syncCamera());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _syncCamera();
+      if (widget.start == ScanStart.gallery) _pickFromGallery();
+    });
   }
 
   @override
@@ -191,6 +212,17 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       } on Object {
         if (mounted) _snack('Không bật được đèn flash');
       }
+    });
+  }
+
+  void _turnTorchOff() {
+    _enqueue(() async {
+      try {
+        await _services.camera.setTorch(false);
+      } on Object catch (e) {
+        debugPrint('Tắt đèn flash lỗi: $e');
+      }
+      if (mounted) setState(() => _torch = false);
     });
   }
 
@@ -283,8 +315,10 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       // Camera không chụp được khi đang gửi khung hình cho quét liên tục.
       await _syncLive();
       final path = await _services.camera.takePicture();
+      // Đèn flash chỉ dùng lúc chụp: chụp xong tự tắt (Văn báo 16/12/2026 đèn vẫn sáng).
+      if (_torch) _turnTorchOff();
       _mode == _Mode.text
-          ? await _readText(path, temp: true)
+          ? await _readText(path, temp: true, frame: _frameOnScreen())
           : await _recognize(path, temp: true);
     } on CameraFailure {
       _snack('Không chụp được ảnh, thử lại nhé');
@@ -317,11 +351,43 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     }
   }
 
-  /// CN 7: đọc chữ trong ảnh rồi mở màn dịch. Ảnh tạm của camera bị xóa ngay, không lưu lại.
-  Future<void> _readText(String path, {required bool temp}) async {
-    final String text;
+  /// Vị trí khung đọc chữ và kích thước màn hình lúc bấm chụp.
+  (Size, Rect)? _frameOnScreen() {
+    final box = _textFrame.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return null;
+    final at = box.localToGlobal(Offset.zero);
+    return (MediaQuery.sizeOf(context), at & box.size);
+  }
+
+  /// Cắt phần ảnh trong khung đọc chữ ra file tạm; null nếu không cắt được (đọc cả ảnh).
+  Future<String?> _cropToFrame(String path, (Size, Rect) frame) async {
     try {
-      text = (await _services.text.read(path)).trim();
+      final size = await _services.images.size(path);
+      final rect = size == null ? null : textCropRect(frame.$1, frame.$2, size);
+      if (rect == null) return null;
+      final dir = await _services.tempDir();
+      final out =
+          '${dir.path}${Platform.pathSeparator}text_crop_${DateTime.now().microsecondsSinceEpoch}.bmp';
+      return await _services.images.crop(path, rect, out) ? out : null;
+    } on Object catch (e) {
+      debugPrint('Cắt khung đọc chữ lỗi: $e');
+      return null;
+    }
+  }
+
+  /// CN 7: đọc chữ trong ảnh rồi mở màn dịch. Ảnh tạm của camera bị xóa ngay, không lưu lại.
+  /// [frame] = khung trên màn chụp: chỉ đọc chữ trong khung (ảnh thư viện thì đọc cả ảnh).
+  Future<void> _readText(
+    String path, {
+    required bool temp,
+    (Size, Rect)? frame,
+  }) async {
+    final String text;
+    String? crop;
+    try {
+      crop = frame == null ? null : await _cropToFrame(path, frame);
+      text = cleanReadText((await _services.text.read(crop ?? path)).trim());
+      debugPrint('[doc-chu] ${crop == null ? 'ca anh' : 'trong khung'}: ${text.length} ky tu');
     } on Object catch (e) {
       debugPrint('Đọc chữ lỗi: $e');
       _snack('Đọc chữ bị lỗi, thử lại nhé');
@@ -329,6 +395,9 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     } finally {
       if (temp) {
         unawaited(File(path).delete().then((_) {}, onError: (Object _) {}));
+      }
+      if (crop != null) {
+        unawaited(File(crop).delete().then((_) {}, onError: (Object _) {}));
       }
     }
     if (!mounted) return;
@@ -342,6 +411,17 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
 
   Future<void> _recognize(String path, {required bool temp}) async {
     final state = AppScope.read(context);
+    // Đọc ngay (đồng bộ, ~vài ms): ảnh tạm bị xóa sau khi chép vào kho ảnh.
+    Uint8List? bytes;
+    try {
+      bytes = File(path).readAsBytesSync();
+    } on FileSystemException {
+      bytes = null;
+    }
+    setState(() {
+      _recognizing = true;
+      _pendingPhoto = bytes;
+    });
     final recognizer = Recognizer(
       labeler: _services.labeler,
       dict: state.dict,
@@ -349,6 +429,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       images: _services.images,
       detector: _services.detector,
       tempDir: _services.tempDir,
+      cloud: _services.cloud,
     );
     final RecognitionOutcome outcome;
     try {
@@ -357,6 +438,13 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       debugPrint('Nhận diện lỗi: $e');
       _snack('Nhận diện bị lỗi, thử lại nhé');
       return;
+    } finally {
+      if (mounted) {
+        setState(() {
+          _recognizing = false;
+          _pendingPhoto = null;
+        });
+      }
     }
     if (!mounted) return;
     final r = outcome.recognition;
@@ -365,6 +453,8 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       _snack(outcome.message ?? RecognitionOutcome.noResultMessage);
       return;
     }
+    // Từ mới Gemini tạo phải vào từ điển trước khi lưu lượt quét / mở màn kết quả.
+    if (r.newWord case final w?) state.addAiWord(w);
     final scan = state.recordScan(
       r.best.label,
       r.best.confidence,
@@ -398,6 +488,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           blurry: r.blurry,
           objects: r.objects,
           imageSize: r.imageSize,
+          cloud: r.cloud,
         ),
       ),
     );
@@ -417,7 +508,10 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     final state = AppScope.of(context);
     final cam = _services.camera;
     final ready = _cam == _Cam.ready;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
+    // Màn chụp mở thành màn riêng (không còn nằm trong khung tab) nên cần Scaffold riêng.
+    return Scaffold(
+      backgroundColor: const Color(0xFF111A23),
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Container(
         decoration: const BoxDecoration(
@@ -436,6 +530,8 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                   child: cam.buildPreview(),
                 ),
               ),
+            if (_recognizing)
+              Positioned.fill(child: RecognizingPhoto(photo: _pendingPhoto)),
             // Lớp tối nhẹ phía trên và dưới cho dễ đọc chữ trên nền camera.
             if (ready)
               const Positioned.fill(
@@ -474,9 +570,34 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                 children: [
                   // Thanh trên: ngôn ngữ đang chọn + đèn flash + đổi camera
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
+                    padding: const EdgeInsets.fromLTRB(4, 8, 8, 0),
                     child: Row(
                       children: [
+                        if (Navigator.of(context).canPop())
+                          IconButton(
+                            key: const Key('scan-back'),
+                            tooltip: 'Quay lại',
+                            onPressed: () => Navigator.of(context).maybePop(),
+                            icon: const Icon(
+                              Icons.arrow_back_rounded,
+                              color: Colors.white,
+                            ),
+                          )
+                        else
+                          const SizedBox(width: 12),
+                        if (_mode == _Mode.text)
+                          const Expanded(
+                            child: Text(
+                              'Đọc chữ',
+                              key: Key('text-title'),
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          )
+                        else
                         Expanded(
                           child: InkWell(
                             key: const Key('scan-langs'),
@@ -511,6 +632,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                             ),
                           ),
                         ),
+                        if (_mode == _Mode.object)
                         IconButton(
                           key: const Key('live-toggle'),
                           tooltip: state.liveScan
@@ -557,7 +679,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                       ],
                     ),
                   ),
-                  if (state.hunt case final h? when h.active)
+                  if (state.hunt case final h? when h.active && _mode == _Mode.object)
                     _huntBanner(state, h),
                   // Khung ngắm chỉ để nhìn: cho chạm xuyên qua để chụm hai ngón phóng to.
                   Expanded(
@@ -590,7 +712,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                           : !ready
                           ? 'Hoặc chọn ảnh có sẵn trong thư viện'
                           : _mode == _Mode.text
-                          ? 'Đưa chữ (nhãn, bao bì) vào khung rồi bấm chụp'
+                          ? 'Đưa dòng chữ vào trong khung rồi bấm chụp'
                           : _live.running
                           ? (_liveBest == null
                                 ? 'Đang quét… rê camera tới đồ vật'
@@ -600,8 +722,10 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  _modeSwitch(),
-                  const SizedBox(height: 12),
+                  if (!_textOnly) ...[
+                    _modeSwitch(),
+                    const SizedBox(height: 12),
+                  ],
                   // Hàng nút chụp
                   Padding(
                     padding: const EdgeInsets.fromLTRB(32, 0, 32, 24),
@@ -667,6 +791,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           ],
         ),
       ),
+    ),
     );
   }
 
@@ -783,6 +908,20 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
 
   /// Khung ngắm khi camera chạy; thông báo + hướng dẫn khi không mở được.
   Widget _viewfinder() {
+    if (_mode == _Mode.text && _cam == _Cam.ready) {
+      // Khung chữ nhật dẹt cho dòng chữ; chỉ chữ trong khung được đọc.
+      return LayoutBuilder(
+        builder: (context, c) => SizedBox(
+          key: _textFrame,
+          width: (c.maxWidth * 0.88).clamp(200.0, 420.0),
+          height: 180,
+          child: const CustomPaint(
+            key: Key('text-frame'),
+            painter: ScanFramePainter(stroke: 4, arm: 30),
+          ),
+        ),
+      );
+    }
     switch (_cam) {
       case _Cam.ready:
         return const SizedBox(
@@ -961,6 +1100,95 @@ class _RoundButton extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(color: Colors.white70, fontSize: 12),
+        ),
+      ],
+    );
+  }
+}
+
+/// Màn chờ khi nhận diện: ảnh vừa chụp đứng yên, tối đi một chút, vạch quét chạy lên xuống và
+/// dòng "Đang nhận diện…" ở giữa.
+class RecognizingPhoto extends StatefulWidget {
+  const RecognizingPhoto({super.key, this.photo});
+
+  /// Ảnh vừa chụp; null thì chỉ hiện nền tối.
+  final Uint8List? photo;
+
+  @override
+  State<RecognizingPhoto> createState() => _RecognizingPhotoState();
+}
+
+class _RecognizingPhotoState extends State<RecognizingPhoto>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _scan = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _scan.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final photo = widget.photo;
+    return Stack(
+      key: const Key('recognizing-photo'),
+      fit: StackFit.expand,
+      children: [
+        const ColoredBox(color: Color(0xFF111A23)),
+        if (photo != null)
+          Image.memory(
+            photo,
+            fit: BoxFit.cover,
+            cacheWidth: 1080,
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          ),
+        const ColoredBox(color: Color(0x59000000)),
+        // Vạch quét: dải sáng chạy từ trên xuống rồi ngược lại.
+        AnimatedBuilder(
+          animation: _scan,
+          builder: (context, _) => Align(
+            alignment: Alignment(0, -0.85 + 1.7 * Curves.easeInOut.transform(_scan.value)),
+            child: Container(
+              height: 3,
+              margin: const EdgeInsets.symmetric(horizontal: 24),
+              decoration: BoxDecoration(
+                color: const Color(0xFF7FD1FF),
+                borderRadius: BorderRadius.circular(2),
+                boxShadow: const [
+                  BoxShadow(color: Color(0xAA7FD1FF), blurRadius: 18, spreadRadius: 4),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Center(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            decoration: BoxDecoration(
+              color: const Color(0xCC111A23),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.auto_awesome_rounded, color: Color(0xFF7FD1FF), size: 20),
+                SizedBox(width: 10),
+                Text(
+                  'Đang nhận diện…',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ],
     );

@@ -189,6 +189,10 @@ void main() {
           ReviewMode.hunt: 1,
           ReviewMode.listen: 0,
           ReviewMode.match: 0,
+          ReviewMode.sentence: 0,
+          ReviewMode.typing: 0,
+          ReviewMode.scramble: 0,
+          ReviewMode.speed: 0,
         });
       },
     );

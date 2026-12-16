@@ -7,7 +7,9 @@ import '../data/language.dart';
 import '../data/repository.dart';
 import '../data/word.dart';
 import '../state/app_state.dart';
+import '../widgets/celebrate.dart';
 import '../widgets/common.dart';
+import '../widgets/motion.dart';
 
 const quizLength = 5;
 
@@ -70,6 +72,10 @@ class _QuizScreenState extends State<QuizScreen> {
   late List<String>? _only = widget.only;
   late QuizKind _kind = widget.kind;
 
+  /// Ngôn ngữ của cả lượt (Văn góp ý 16/12/2026: không trộn nhiều ngôn ngữ trong một lượt).
+  /// null = ngôn ngữ học đầu tiên.
+  String? _lang;
+
   /// Câu đã tự đọc (câu nghe), để chỉ đọc 1 lần mỗi câu.
   int _spokenFor = -1;
   List<_Question>? _qs;
@@ -83,20 +89,31 @@ class _QuizScreenState extends State<QuizScreen> {
   /// Từ trả lời sai trong lượt này, theo thứ tự.
   final _wrong = <String>[];
 
+  String _langOf(AppState state) {
+    final l = _lang;
+    return l != null && state.langs.contains(l) ? l : state.langs.first;
+  }
+
   List<_Question> _make(AppState state) {
+    final lang = _langOf(state);
     final all = [
       for (final w in state.dict.words)
-        if (w.translated) w,
+        if (w.translated && w.terms.containsKey(lang)) w,
     ];
     final List<Word> words;
     if (_only case final only?) {
-      words = [for (final l in only) state.dict.lookup(l)];
+      words = [
+        for (final l in only)
+          if (state.dict.lookup(l).terms.containsKey(lang)) state.dict.lookup(l),
+      ];
     } else {
       // Chỉ hỏi từ đã có bản dịch: từ đến hạn trước, rồi các từ khác theo thứ tự nên ôn.
       final picked = <String, Word>{};
       for (final s in [...state.dueWords(), ...state.wordsByPriority()]) {
         if (picked.length >= quizLength) break;
-        if (s.word.translated) picked.putIfAbsent(s.word.id, () => s.word);
+        if (s.word.translated && s.word.terms.containsKey(lang)) {
+          picked.putIfAbsent(s.word.id, () => s.word);
+        }
       }
       // Sổ ít từ (hoặc trống): thêm từ trong từ điển cho đủ câu.
       final extra = all.where((w) => !picked.containsKey(w.id)).toList()
@@ -106,8 +123,6 @@ class _QuizScreenState extends State<QuizScreen> {
     }
     final qs = <_Question>[];
     for (final w in words) {
-      final langs = state.langs.where(w.terms.containsKey).toList();
-      final lang = langs.isEmpty ? 'en' : langs[_rng.nextInt(langs.length)];
       final others =
           all.where((x) => x.id != w.id && x.terms.containsKey(lang)).toList()
             ..shuffle(_rng);
@@ -132,6 +147,7 @@ class _QuizScreenState extends State<QuizScreen> {
       _picked = o;
       if (ok) _score++;
     });
+    hapticAnswer(ok);
     if (!ok && !_wrong.contains(q.word.id)) _wrong.add(q.word.id);
     state.recordReview(
       q.word,
@@ -241,7 +257,29 @@ class _QuizScreenState extends State<QuizScreen> {
               ),
             ],
           ),
-          // Chọn dạng câu hỏi: chỉ ở câu 1 khi chưa trả lời (đổi thì làm lượt mới).
+          // Chọn ngôn ngữ và dạng câu hỏi: chỉ ở câu 1 khi chưa trả lời (đổi thì làm lượt mới).
+          if (_i == 0 && _picked == null && _only == null && state.langs.length > 1) ...[
+            const SizedBox(height: 12),
+            Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final c in state.langs)
+                    Padding(
+                      padding: EdgeInsets.zero,
+                      child: ChoiceChip(
+                        key: Key('quiz-lang-$c'),
+                        label: Text(languageOf(c).name),
+                        selected: c == _langOf(state),
+                        onSelected: (_) {
+                          _restart();
+                          setState(() => _lang = c);
+                        },
+                      ),
+                    ),
+                ],
+            ),
+          ],
           if (_i == 0 && _picked == null && _only == null) ...[
             const SizedBox(height: 12),
             SegmentedButton<QuizKind>(
@@ -293,6 +331,9 @@ class _QuizScreenState extends State<QuizScreen> {
                     _only == null &&
                     qs.length >= quizLength) {
                   state.recordQuizResult(_score, qs.length);
+                }
+                if (_i == qs.length - 1 && _score == qs.length) {
+                  celebrate(context, 'Đúng hết $_score/${qs.length}! 🎉');
                 }
                 setState(() {
                   _i++;
@@ -400,7 +441,9 @@ class _QuizScreenState extends State<QuizScreen> {
           _ImageOption(
             key: Key('opt-${o.id}'),
             word: o,
-            imagePath: state.savedOf(o)?.imagePath,
+            // Chỉ dùng hình minh họa: trộn ảnh tự chụp với icon trông lạ và lộ đáp án
+            // (Văn góp ý 16/12/2026).
+            imagePath: null,
             // Sau khi chọn thì hiện tên để học luôn.
             label: _picked == null ? null : o.nameIn(q.lang),
             state: _picked == null
@@ -447,7 +490,13 @@ class _Option extends StatelessWidget {
       ),
       _ => (context.cardBg, context.cardBorder, null),
     };
-    return Opacity(
+    // Đúng thì nảy lên, sai thì rung ngang.
+    return Pop(
+      active: state == _OptState.correct,
+      child: Shake(
+      active: state == _OptState.wrong,
+      child: AnimatedOpacity(
+      duration: const Duration(milliseconds: 250),
       opacity: state == _OptState.dim ? 0.5 : 1,
       child: Material(
         color: bg,
@@ -488,6 +537,8 @@ class _Option extends StatelessWidget {
           ),
         ),
       ),
+    ),
+    ),
     );
   }
 }
@@ -619,7 +670,11 @@ class _ImageOption extends StatelessWidget {
       false => Colors.red.shade400,
       null => context.cardBorder,
     };
-    return Material(
+    return Pop(
+      active: state == true,
+      child: Shake(
+      active: state == false,
+      child: Material(
       color: context.cardBg,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
@@ -656,6 +711,8 @@ class _ImageOption extends StatelessWidget {
           ),
         ),
       ),
+    ),
+    ),
     );
   }
 }

@@ -30,7 +30,7 @@ List<DayStat> wordsPerDay({
     add(w.createdAt, w.label);
   }
   for (final r in reviews) {
-    add(r.createdAt, r.label);
+    if (r.mode.countsAsStudy) add(r.createdAt, r.label);
   }
   return [
     for (var i = days - 1; i >= 0; i--)
@@ -51,10 +51,10 @@ class Accuracy {
   double? get rate => total == 0 ? null : correct / total;
 }
 
-/// Săn đồ vật luôn ghi là đúng nên không tính vào tỉ lệ đúng.
-bool _graded(ReviewRecord r) => r.mode != ReviewMode.hunt;
+/// Săn đồ vật luôn ghi là đúng, Đúng hay Sai đoán bừa cũng đúng một nửa: không tính vào tỉ lệ đúng.
+bool _graded(ReviewRecord r) => r.mode != ReviewMode.hunt && r.mode.countsAsStudy;
 
-/// Tỉ lệ trả lời đúng (đố vui, thẻ lật, luyện nói).
+/// Tỉ lệ trả lời đúng (mọi kiểu ôn, trừ săn đồ vật và Đúng hay Sai).
 Accuracy accuracyOf(Iterable<ReviewRecord> reviews) {
   var c = 0, t = 0;
   for (final r in reviews.where(_graded)) {
@@ -70,7 +70,7 @@ class LangStat {
 
   final String lang;
 
-  /// Số từ khác nhau đã ôn bằng ngôn ngữ này (kể cả săn đồ vật).
+  /// Số từ khác nhau đã ôn bằng ngôn ngữ này (kể cả săn đồ vật, trừ trò Đúng hay Sai).
   final int words;
   final Accuracy accuracy;
 }
@@ -82,7 +82,7 @@ List<LangStat> statsByLanguage(
 ) {
   final byLang = <String, List<ReviewRecord>>{};
   for (final r in reviews) {
-    byLang.putIfAbsent(r.lang, () => []).add(r);
+    if (r.mode.countsAsStudy) byLang.putIfAbsent(r.lang, () => []).add(r);
   }
   final order = [...langs, ...byLang.keys.where((k) => !langs.contains(k))];
   return [

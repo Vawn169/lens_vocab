@@ -8,7 +8,7 @@ import 'word.dart';
 /// Đọc từ `assets/data/tu_dien.json`.
 class Dictionary {
   Dictionary(Map<String, Word> words, {Map<String, String>? topics})
-      : _words = words,
+      : _words = {...words},
         _lower = {for (final k in words.keys) k.toLowerCase(): k},
         topics = topics ?? const {};
 
@@ -39,6 +39,15 @@ class Dictionary {
   Word? find(String label) {
     final k = _lower[label.trim().toLowerCase()];
     return k == null ? null : _words[k];
+  }
+
+  /// Thêm từ mới (từ do Gemini tạo). Không ghi đè từ đã có; trả về false nếu đã có.
+  bool add(Word w) {
+    final k = w.id.trim().toLowerCase();
+    if (k.isEmpty || _lower.containsKey(k)) return false;
+    _words[w.id] = w;
+    _lower[k] = w.id;
+    return true;
   }
 
   /// Luôn trả về một [Word]: nhãn lạ thì chỉ có tên tiếng Anh ([Word.translated] = false).

@@ -18,6 +18,10 @@ import '../widgets/common.dart';
 import '../widgets/object_boxes.dart';
 import 'speak_screen.dart';
 
+/// Ghi chú cho từ Gemini tạo (không có sẵn trong từ điển của app).
+const aiWordNote =
+    'Từ mới do AI trực tuyến tạo, bản dịch chưa được kiểm chứng';
+
 /// Kết quả nhận diện: tên đồ vật bằng tiếng Việt và các ngôn ngữ đã chọn (kèm phiên âm),
 /// câu ví dụ, và chọn lại tên khi máy đoán sai.
 class ResultScreen extends StatefulWidget {
@@ -31,6 +35,7 @@ class ResultScreen extends StatefulWidget {
     this.blurry = false,
     this.objects = const [],
     this.imageSize,
+    this.cloud = false,
   });
 
   /// Mở từ một lần quét (màn Quét hoặc Lịch sử).
@@ -41,6 +46,7 @@ class ResultScreen extends StatefulWidget {
     bool blurry = false,
     List<FoundObject> objects = const [],
     Size? imageSize,
+    bool cloud = false,
   }) => ResultScreen(
     key: key,
     word: dict.lookup(scan.label),
@@ -51,6 +57,7 @@ class ResultScreen extends StatefulWidget {
     blurry: blurry,
     objects: objects,
     imageSize: imageSize,
+    cloud: cloud,
   );
 
   final Word word;
@@ -76,6 +83,9 @@ class ResultScreen extends StatefulWidget {
   /// Kích thước ảnh, để vẽ viền đồ vật đúng chỗ.
   final Size? imageSize;
 
+  /// Kết quả ban đầu do AI trực tuyến (Gemini) chọn → hiện nhãn "AI trực tuyến".
+  final bool cloud;
+
   @override
   State<ResultScreen> createState() => _ResultScreenState();
 }
@@ -93,6 +103,16 @@ class _ResultScreenState extends State<ResultScreen>
 
   /// CN 36: cảnh báo ảnh mờ chỉ áp dụng cho kết quả ban đầu của cả ảnh.
   late bool _blurry = widget.blurry;
+
+  /// Các từ do Gemini nhận ra trên màn này (lúc chụp và khi chạm vào ảnh). Nhãn
+  /// "AI trực tuyến" chỉ hiện khi đang xem một trong các từ đó. Lấy từ lúc mở màn rồi giữ cố
+  /// định: chọn lại tên thì lượt quét đổi nhãn và màn này có thể được dựng lại với
+  /// [ResultScreen.word] mới (lỗi 16/12/2026: chạm vào tay ra "Túi xách" mà vẫn gắn nhãn).
+  late final Set<String> _cloudIds = {
+    if (widget.cloud) widget.word.id.toLowerCase(),
+  };
+
+  bool get _cloud => _cloudIds.contains(_word.id.toLowerCase());
 
   /// CN 37: đồ vật đang chọn (chỉ số trong [ResultScreen.objects]); null = không chọn đồ vật nào.
   late int? _selected = _hasObjects ? 0 : null;
@@ -216,7 +236,22 @@ class _ResultScreenState extends State<ResultScreen>
           rect.right / size.width,
           rect.bottom / size.height,
         );
-        if (await services.images.crop(path, norm, cropPath)) {
+        final cloud = services.cloud;
+        final cropped = await services.images.crop(path, norm, cropPath);
+        // Có mạng: chỉ hỏi Gemini vùng được chạm (Văn chốt 16/12/2026: có mạng dùng Gemini,
+        // mất mạng mới dùng nhận diện offline, không trộn hai bên).
+        final answer = cropped && cloud != null
+            ? await cloud.identify(cropPath, dict, region: true)
+            : null;
+        if (answer != null) {
+          if (answer.newWord case final w?) {
+            if (mounted) AppScope.read(context).addAiWord(w);
+          }
+          found = answer.candidate;
+          top = [answer.candidate];
+          _cloudIds.add(answer.candidate.label.toLowerCase());
+          tuningLog(() => '[8b-cham] gemini=${answer.candidate.label}');
+        } else if (cropped) {
           final raw = await services.labeler.label(cropPath);
           top = topCandidates(raw, max: raw.length);
           final best = pickTap(top, dict, current: _word.id);
@@ -434,7 +469,83 @@ class _ResultScreenState extends State<ResultScreen>
                               backgroundColor: Colors.black26,
                             ),
                           ),
-                          const Spacer(),
+                          // Màn hẹp: thu nhỏ hai nhãn cho vừa thay vì tràn (lỗi 16/12/2026).
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.centerRight,
+                              // Chỉ cao bằng hai nhãn: không giãn xuống che ảnh (chạm vào ảnh).
+                              heightFactor: 1,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                          if (_cloud && _confidence != null) ...[
+                            Container(
+                              key: const Key('result-cloud'),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Brand.blue,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.cloud_done_rounded,
+                                    color: Colors.white,
+                                    size: 16,
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    'AI trực tuyến',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          // Nhận diện bằng mô hình trên máy (không có mạng hoặc Gemini không trả
+                          // lời): ghi rõ để người dùng biết kết quả có thể kém hơn (thử máy 16/12).
+                          if (!_cloud && _confidence != null) ...[
+                            Container(
+                              key: const Key('result-offline'),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.black54,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.smartphone_rounded,
+                                    color: Colors.white,
+                                    size: 16,
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    'Nhận diện trên máy',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
                           Container(
                             key: const Key('result-confidence'),
                             padding: const EdgeInsets.symmetric(
@@ -454,6 +565,11 @@ class _ResultScreenState extends State<ResultScreen>
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -491,6 +607,39 @@ class _ResultScreenState extends State<ResultScreen>
                       ),
                     ),
                     const SizedBox(height: 14),
+                    if (_word.aiMade) ...[
+                      Container(
+                        key: const Key('ai-word-note'),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Brand.blue.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.auto_awesome_rounded,
+                              color: Brand.blue,
+                              size: 20,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                aiWordNote,
+                                style: TextStyle(
+                                  color: context.ink,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
                     if (_blurry) ...[
                       Container(
                         key: const Key('blur-warning'),

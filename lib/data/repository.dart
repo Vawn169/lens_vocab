@@ -85,9 +85,25 @@ class ScanRecord {
 
 /// Kiểu ôn tập, ghi trong cột `mode` của bảng `reviews`.
 /// `listen`: đố nghe (CN 30). `match`: ghép cặp (CN 31).
-enum ReviewMode { quiz, flashcard, speak, hunt, listen, match }
+enum ReviewMode {
+  quiz,
+  flashcard,
+  speak,
+  hunt,
+  listen,
+  match,
+  sentence,
+  typing,
+  scramble,
+  speed;
 
-/// Một lần trả lời khi ôn tập (đố vui, thẻ lật, luyện nói, săn đồ vật, đố nghe, ghép cặp).
+  /// Lượt chơi Đúng hay Sai là trò chơi đoán nhanh (bấm bừa cũng đúng ~50%): chỉ đếm trong
+  /// "Theo kiểu ôn", không tính vào mục tiêu ngày, thử thách, số từ học mỗi ngày và tỉ lệ đúng
+  /// (thử máy 16/12: bấm bừa 121 câu làm mục tiêu và biểu đồ vọt lên).
+  bool get countsAsStudy => this != speed;
+}
+
+/// Một lần trả lời khi ôn tập (mọi kiểu trong [ReviewMode]).
 class ReviewRecord {
   const ReviewRecord({
     required this.label,

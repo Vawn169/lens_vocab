@@ -48,7 +48,7 @@ void main() {
         const [Candidate('apple', 0.8)], // vùng B
         const [Candidate('cup', 0.9)], // vùng A
       ]);
-      await pumpApp(
+      await pumpScan(
         t,
         s,
         services: fakeServices(
@@ -134,7 +134,7 @@ void main() {
       s.setAutoSpeak(false);
       final detector = FakeObjectDetector([_a, _b])
         ..error = Exception('Waiting for the model to be downloaded');
-      await pumpApp(t, s, services: fakeServices(detector: detector));
+      await pumpScan(t, s, services: fakeServices(detector: detector));
       await t.tap(find.byKey(const Key('shutter')));
       await t.pumpAndSettle();
       expect(detector.calls, 1);
@@ -150,7 +150,7 @@ void main() {
       final s = await makeState(onboarded: true);
       s.setAutoSpeak(false);
       final detector = FakeObjectDetector([_a, _b])..hang = true;
-      await pumpApp(t, s, services: fakeServices(detector: detector));
+      await pumpScan(t, s, services: fakeServices(detector: detector));
       await t.tap(find.byKey(const Key('shutter')));
       await t.pump();
       await t.pump(Tuning.detectTimeout);

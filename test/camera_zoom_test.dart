@@ -25,7 +25,7 @@ void main() {
   testWidgets('Phóng to: nút 1×/2×/4× và chụm hai ngón, đổi camera thì về 1×',
       (t) async {
     final cam = FakeCamera();
-    await pumpApp(
+    await pumpScan(
       t,
       await makeState(onboarded: true),
       services: fakeServices(camera: cam),
@@ -63,7 +63,7 @@ void main() {
 
   testWidgets('Camera không phóng được thì không hiện nút phóng to', (t) async {
     final cam = FakeCamera()..maxZoomLevel = 1;
-    await pumpApp(
+    await pumpScan(
       t,
       await makeState(onboarded: true),
       services: fakeServices(camera: cam),
@@ -73,7 +73,7 @@ void main() {
 
   testWidgets('Camera chỉ phóng tới 3× thì chỉ có nút 1× và 2×', (t) async {
     final cam = FakeCamera()..maxZoomLevel = 3;
-    await pumpApp(
+    await pumpScan(
       t,
       await makeState(onboarded: true),
       services: fakeServices(camera: cam),

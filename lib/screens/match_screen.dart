@@ -8,6 +8,7 @@ import '../data/language.dart';
 import '../data/repository.dart';
 import '../data/word.dart';
 import '../state/app_state.dart';
+import '../widgets/celebrate.dart';
 import '../widgets/common.dart';
 
 const matchPairs = 5;
@@ -111,6 +112,7 @@ class _MatchScreenState extends State<MatchScreen> {
     }
     final word = _images.firstWhere((x) => x.id == sel);
     final ok = sel == w.id;
+    hapticAnswer(ok);
     state.recordReview(
       word,
       lang: _lang!,

@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import '../data/dictionary.dart';
 import '../data/photo_store.dart';
 import '../data/repository.dart';
+import '../data/word.dart';
+import 'cloud_vision.dart';
 import 'image_tools.dart';
 import 'objects.dart';
 import 'recognition_tuning.dart';
@@ -64,6 +66,32 @@ Candidate? pickMain(List<Candidate> sorted, Dictionary dict) {
   return best;
 }
 
+/// Danh sách "Chọn tên khác": [best] rồi tới đồ vật có trong từ điển (kể cả chưa đủ tin cậy),
+/// sau cùng là các nhãn còn lại. Ảnh tay cầm điện thoại nghiêng (15/12/2026): ML Kit ra
+/// "Hand" 92%, "Mobile phone" chỉ 41% (đứng thứ 10, sau "Nail", "Flesh"…) nên trước đây
+/// không có ô "Điện thoại" để chọn.
+List<Candidate> suggestions(
+  Candidate best,
+  List<Candidate> sorted,
+  Dictionary dict,
+) {
+  bool inDict(Candidate c) => dict.find(c.label) != null;
+  bool isObject(Candidate c) => inDict(c) && !isPeopleOrScene(c.label, dict);
+  final seen = {best.label.toLowerCase()};
+  return [
+    best,
+    for (final c in [
+      ...sorted.where(isObject),
+      ...sorted.where(inDict),
+      ...sorted,
+    ])
+      if (seen.add(c.label.toLowerCase())) c,
+  ].take(maxSuggestions).toList();
+}
+
+/// Số ô tối đa trong "Chọn tên khác" khi ảnh có một kết quả (kể cả kết quả chính).
+const maxSuggestions = 6;
+
 /// Nhãn thuộc con người / cảnh vật / hoạt động (không phải đồ vật).
 bool isPeopleOrScene(String label, Dictionary dict) {
   final w = dict.find(label);
@@ -72,16 +100,27 @@ bool isPeopleOrScene(String label, Dictionary dict) {
 
 /// Nhãn ML Kit hay nhầm (đo trên điện thoại thật 15/12/2026, 16 ảnh mẫu): bàn phím laptop
 /// ra "Musical instrument" 86–95%, còn "Computer" đứng sau 57–75%. ML Kit không có nhãn
-/// "Laptop" nên khi có cả hai, "Computer" đủ tin cậy thì chọn "Computer".
-const confusedLabels = {'musical instrument': 'computer'};
+/// "Laptop" nên khi có cả hai, "Computer" đủ tin cậy thì chọn "Computer". Từ 15/12/2026 có
+/// thêm "Laptop" (từ mô hình Lite4): có thì ưu tiên "Laptop".
+///
+/// Nhãn chung chung của ML Kit gốc ("Tableware", "Fruit") cũng đổi sang đồ vật cụ thể của
+/// Lite4 nếu có: ảnh chai nước ra "Tableware" 80%, "Bottle" 57% → chọn "Bottle".
+const confusedLabels = {
+  'musical instrument': ['laptop', 'keyboard', 'computer'],
+  'tableware': ['bottle', 'cup', 'plate', 'bowl', 'spoon', 'teapot'],
+  'fruit': ['banana', 'orange', 'lemon', 'pineapple', 'strawberry', 'apple'],
+};
 
 /// Đổi nhãn hay nhầm sang nhãn đúng hơn nếu nhãn đó cũng có mặt và đủ tin cậy.
 Candidate unconfuse(Candidate c, List<Candidate> sorted) {
-  final alt = confusedLabels[c.label.toLowerCase()];
-  if (alt == null) return c;
-  for (final o in sorted) {
-    if (o.label.toLowerCase() == alt && o.confidence >= Tuning.minConfidence) {
-      return o;
+  final alts = confusedLabels[c.label.toLowerCase()];
+  if (alts == null) return c;
+  for (final alt in alts) {
+    for (final o in sorted) {
+      if (o.label.toLowerCase() == alt &&
+          o.confidence >= Tuning.minConfidence) {
+        return o;
+      }
     }
   }
   return c;
@@ -156,6 +195,8 @@ class Recognition {
     this.blurry = false,
     this.objects = const [],
     this.imageSize,
+    this.cloud = false,
+    this.newWord,
   });
 
   final Candidate best;
@@ -174,6 +215,13 @@ class Recognition {
 
   /// Kích thước ảnh, để vẽ viền đồ vật đúng chỗ; null khi không có [objects].
   final ui.Size? imageSize;
+
+  /// [best] do AI trực tuyến (Gemini) chọn; false = nhận diện offline trên máy.
+  final bool cloud;
+
+  /// Từ mới Gemini tạo cho [best] (chưa có trong từ điển): phải thêm vào từ điển
+  /// (AppState.addAiWord) trước khi lưu lượt quét và mở màn kết quả.
+  final Word? newWord;
 }
 
 /// Kết luận của một lần nhận diện ảnh: [recognition] chỉ có khi [verdict] có kết quả.
@@ -205,6 +253,7 @@ class Recognizer {
     this.images,
     this.detector,
     this.tempDir,
+    this.cloud,
   });
 
   final ImageLabelerService labeler;
@@ -220,6 +269,11 @@ class Recognizer {
   /// Thư mục tạm để ghi các vùng cắt.
   final Future<Directory> Function()? tempDir;
 
+  /// AI trực tuyến; null = chỉ nhận diện offline. Chia rõ hai chế độ (Văn chốt 16/12/2026):
+  /// có mạng thì chỉ dùng Gemini (không chạy nhận diện offline, không trộn kết quả); mất mạng,
+  /// Gemini lỗi / quá giờ / không chắc thì mới chạy nhận diện offline (ML Kit + Lite4).
+  final CloudLabelerService? cloud;
+
   /// [sourceIsTemp] = ảnh tạm của camera: chép xong thì xóa bản tạm.
   /// Không có kết quả (mờ quá / không đủ tin cậy) thì ảnh cũng bị xóa.
   Future<RecognitionOutcome> recognize(
@@ -234,6 +288,20 @@ class Recognizer {
       } on FileSystemException {
         // Bỏ qua: file tạm có thể đã bị hệ thống dọn.
       }
+    }
+    final c = cloud;
+    if (c != null) {
+      final sharp = images?.sharpness(path);
+      final answer = await c.identify(path, dict);
+      if (answer != null) {
+        final sharpness = await sharp;
+        tuningLog(
+          () =>
+              '[gemini] chon=${answer.candidate.label} moi=${answer.newWord != null}',
+        );
+        return _cloudOutcome(answer.candidate, path, sharpness, answer.newWord);
+      }
+      tuningLog(() => '[gemini] khong co ket qua -> nhan dien offline');
     }
     final List<Candidate> sorted;
     final double? sharpness;
@@ -257,9 +325,14 @@ class Recognizer {
     if (multi != null) {
       // Kết quả chính: đồ vật cả ảnh tin nhất nếu cũng có khung mang tên đó; không thì
       // đồ vật nổi bật nhất, ưu tiên đồ vật hơn con người (khung bàn tay to hơn điện thoại).
+      // Có khung là con người (bàn tay…) thì đồ vật phải đủ chắc mới được lên đầu.
+      final hasPeople = multi.objects.any(
+        (o) => isPeopleOrScene(o.label.label, dict),
+      );
       bool isObject(FoundObject o) =>
           !isPeopleOrScene(o.label.label, dict) &&
-          o.label.confidence >= Tuning.objectOverPeople;
+          o.label.confidence >=
+              (hasPeople ? Tuning.objectOverPeople : Tuning.minConfidence);
       final whole = best != null &&
               !isPeopleOrScene(best.label, dict) &&
               best.confidence >= Tuning.objectOverPeople
@@ -307,12 +380,30 @@ class Recognizer {
       verdict,
       Recognition(
         best: best,
-        candidates: [
-          best,
-          ...sorted.where((c) => c != best),
-        ].take(maxCandidates).toList(),
+        candidates: suggestions(best, sorted, dict),
         imagePath: path,
         blurry: verdict == PhotoVerdict.okBlurry,
+      ),
+    );
+  }
+
+  /// Kết quả khi Gemini trả lời được: chỉ tên Gemini, không kèm nhãn hay khung offline.
+  RecognitionOutcome _cloudOutcome(
+    Candidate hit,
+    String path,
+    double? sharpness,
+    Word? newWord,
+  ) {
+    final blurry = sharpness != null && sharpness < Tuning.sharpPhoto;
+    return RecognitionOutcome(
+      blurry ? PhotoVerdict.okBlurry : PhotoVerdict.ok,
+      Recognition(
+        best: hit,
+        candidates: [hit],
+        imagePath: path,
+        blurry: blurry,
+        cloud: true,
+        newWord: newWord,
       ),
     );
   }

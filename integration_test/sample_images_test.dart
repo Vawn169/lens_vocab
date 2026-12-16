@@ -47,6 +47,7 @@ void main() {
 
       const tools = DeviceImageTools();
       final labeler = MlKitLabeler();
+      final baseOnly = MlKitLabeler(objectModel: null);
       final detector = MlKitObjectDetector();
       final tmp = await getTemporaryDirectory();
 
@@ -62,11 +63,23 @@ void main() {
           detector: detector,
           tempDir: getTemporaryDirectory,
         );
+        // Thời gian khi chỉ có ML Kit gốc (không Lite4), để so sánh.
+        final sw0 = Stopwatch()..start();
+        await Recognizer(
+          labeler: baseOnly,
+          dict: dict,
+          images: tools,
+          detector: detector,
+          tempDir: getTemporaryDirectory,
+        ).recognize(f.path);
+        sw0.stop();
+        final sw = Stopwatch()..start();
         final out = await r.recognize(f.path);
+        sw.stop();
         final rec = out.recognition;
         log(
           '$name | KET QUA CHINH: ${rec == null ? out.verdict.name : '${rec.best.label} (${dict.lookup(rec.best.label).vi}) ${pct(rec.best.confidence)}'}'
-          ' | vien_xanh=${rec?.objects.length ?? 0}',
+          ' | vien_xanh=${rec?.objects.length ?? 0} | ${sw.elapsedMilliseconds} ms (chi ML Kit goc: ${sw0.elapsedMilliseconds} ms)',
         );
 
         final size = await tools.size(f.path);

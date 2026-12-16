@@ -8,6 +8,7 @@ import 'package:lens_vocab/services/objects.dart';
 import 'package:lens_vocab/services/reminders.dart';
 import 'package:lens_vocab/services/speech.dart';
 import 'package:lens_vocab/services/translation.dart';
+import 'package:lens_vocab/services/cloud_vision.dart';
 import 'package:lens_vocab/services/vision.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -380,6 +381,7 @@ Services fakeServices({
   FakeBackupFiles? files,
   FakeImageTools? images,
   ObjectDetectorService? detector,
+  CloudLabelerService? cloud,
 }) => Services(
   camera: camera ?? FakeCamera(),
   labeler: labeler ?? FakeLabeler(),
@@ -395,6 +397,7 @@ Services fakeServices({
   files: files ?? FakeBackupFiles(),
   images: images ?? FakeImageTools(),
   detector: detector ?? FakeObjectDetector(),
+  cloud: cloud,
 );
 
 /// Object Detection giả: trả [boxes] (điểm ảnh); [error] khác null thì ném lỗi

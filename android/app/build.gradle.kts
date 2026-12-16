@@ -32,6 +32,11 @@ android {
         versionName = flutter.versionName
     }
 
+    // Mô hình .tflite (assets/ml) không nén, theo hướng dẫn google_mlkit_image_labeling.
+    androidResources {
+        noCompress += "tflite"
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

@@ -5,6 +5,7 @@ import 'screens/onboarding_screen.dart';
 import 'services/vision.dart';
 import 'state/app_state.dart';
 import 'widgets/achievements.dart';
+import 'widgets/motion.dart';
 
 /// Màu thương hiệu, khớp với icon.
 abstract final class Brand {
@@ -100,6 +101,13 @@ ThemeData buildTheme(Brightness b) {
       ),
     ),
     snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+    // Mở màn mới: trượt từ phải sang và hiện dần (dễ thấy hơn kiểu mặc định).
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: SlideFadePageTransitionsBuilder(),
+        TargetPlatform.iOS: SlideFadePageTransitionsBuilder(),
+      },
+    ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: light ? Colors.white : const Color(0xFF1A232D),
       indicatorColor: Brand.teal.withValues(alpha: 0.18),

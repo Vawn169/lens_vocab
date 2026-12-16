@@ -39,7 +39,7 @@ void main() {
           Candidate('Mouth', 0.55),
         ],
       ]);
-      await pumpApp(
+      await pumpScan(
         t,
         s,
         services: fakeServices(

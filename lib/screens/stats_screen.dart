@@ -113,7 +113,7 @@ class StatsScreen extends StatelessWidget {
                         Text(
                           acc.total == 0
                               ? 'Chưa có lần ôn nào. Thử đố vui hoặc thẻ lật nhé.'
-                              : '${acc.correct}/${acc.total} lần đúng (đố vui, thẻ lật, luyện nói)',
+                              : '${acc.correct}/${acc.total} lần đúng (mọi kiểu ôn, trừ săn đồ vật và Đúng hay Sai)',
                           style: TextStyle(color: context.muted),
                         ),
                       ],
@@ -165,6 +165,10 @@ class StatsScreen extends StatelessWidget {
                       Icons.hearing_rounded,
                     ),
                     (ReviewMode.match, 'Ghép cặp', Icons.extension_rounded),
+                    (ReviewMode.sentence, 'Bài tập câu', Icons.short_text_rounded),
+                    (ReviewMode.typing, 'Gõ từ', Icons.keyboard_rounded),
+                    (ReviewMode.scramble, 'Xếp chữ cái', Icons.abc_rounded),
+                    (ReviewMode.speed, 'Đúng hay Sai', Icons.timer_rounded),
                     (
                       ReviewMode.hunt,
                       'Săn đồ vật (đồ tìm được)',

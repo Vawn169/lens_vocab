@@ -10,6 +10,7 @@ import 'backup_screen.dart';
 import 'badges_screen.dart';
 import 'language_screen.dart';
 import 'offline_data_screen.dart';
+import 'photo_credits_screen.dart';
 import 'privacy_screen.dart';
 import 'review_screen.dart';
 import 'stats_screen.dart';
@@ -210,6 +211,19 @@ class ProfileScreen extends StatelessWidget {
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const PrivacyScreen()),
+                  ),
+                ),
+                const Divider(height: 1, indent: 56),
+                ListTile(
+                  key: const Key('open-photo-credits'),
+                  leading: const Icon(Icons.photo_library_outlined),
+                  title: const Text('Nguồn ảnh'),
+                  subtitle: const Text('Tác giả và giấy phép của ảnh minh họa'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const PhotoCreditsScreen(),
+                    ),
                   ),
                 ),
                 const Divider(height: 1, indent: 56),

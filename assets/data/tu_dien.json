@@ -1,6 +1,6 @@
 {
- "_note": "Ban dich, phien am va cau vi du do AI soan, CHUA duoc kiem chung. Nhom can kiem tra lai. Dot 2 (Giai doan 8b) them 100 nhan (chu de Con nguoi, Canh vat, Hoat dong va do vat thuong gap), cung CHUA kiem chung.",
- "version": 1,
+ "_note": "Ban dich, phien am va cau vi du do AI soan, CHUA duoc kiem chung. Nhom can kiem tra lai. Dot 2 (Giai doan 8b) them 100 nhan (chu de Con nguoi, Canh vat, Hoat dong va do vat thuong gap), cung CHUA kiem chung. Dot 3 (15/12/2026, mo hinh EfficientNet-Lite4) them 35 tu cho do vat ML Kit goc khong co, cung CHUA kiem chung. Dot 4 (16/12/2026) them 40 do dung hang ngay; tu co \"online\": true chi nhan dien duoc khi co mang (Gemini). CHUA kiem chung.",
+ "version": 2,
  "topics": {
   "kitchen": "Nhà bếp",
   "food": "Đồ ăn",
@@ -7582,6 +7582,3011 @@
     "en": "My bedroom is small but cozy.",
     "vi": "Phòng ngủ của tôi nhỏ nhưng ấm cúng."
    }
+  },
+  "Pen": {
+   "vi": "Cây bút",
+   "emoji": "🖊️",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "pen",
+     "r": "/pen/"
+    },
+    "ja": {
+     "t": "ペン",
+     "r": "pen"
+    },
+    "ko": {
+     "t": "펜",
+     "r": "pen"
+    },
+    "zh": {
+     "t": "笔",
+     "r": "bǐ"
+    },
+    "fr": {
+     "t": "le stylo"
+    },
+    "de": {
+     "t": "der Stift"
+    },
+    "es": {
+     "t": "el bolígrafo"
+    }
+   },
+   "example": {
+    "en": "I write my name with a pen.",
+    "vi": "Tôi viết tên mình bằng bút."
+   },
+   "similar": [
+    "Pencil case",
+    "Paper"
+   ]
+  },
+  "Pencil case": {
+   "vi": "Hộp bút",
+   "emoji": "✏️",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "pencil case",
+     "r": "/ˈpen.səl keɪs/"
+    },
+    "ja": {
+     "t": "筆箱",
+     "r": "fudebako"
+    },
+    "ko": {
+     "t": "필통",
+     "r": "piltong"
+    },
+    "zh": {
+     "t": "笔袋",
+     "r": "bǐdài"
+    },
+    "fr": {
+     "t": "la trousse"
+    },
+    "de": {
+     "t": "das Federmäppchen"
+    },
+    "es": {
+     "t": "el estuche"
+    }
+   },
+   "example": {
+    "en": "My pencil case is full of pens.",
+    "vi": "Hộp bút của tôi đầy bút."
+   },
+   "similar": [
+    "Pen",
+    "Eraser"
+   ]
+  },
+  "Pencil sharpener": {
+   "vi": "Gọt bút chì",
+   "emoji": "✏️",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "pencil sharpener",
+     "r": "/ˈpen.səl ˌʃɑː.pən.ər/"
+    },
+    "ja": {
+     "t": "鉛筆削り",
+     "r": "enpitsu kezuri"
+    },
+    "ko": {
+     "t": "연필깎이",
+     "r": "yeonpilkkakki"
+    },
+    "zh": {
+     "t": "卷笔刀",
+     "r": "juǎnbǐdāo"
+    },
+    "fr": {
+     "t": "le taille-crayon"
+    },
+    "de": {
+     "t": "der Anspitzer"
+    },
+    "es": {
+     "t": "el sacapuntas"
+    }
+   },
+   "example": {
+    "en": "I need a pencil sharpener.",
+    "vi": "Tôi cần một cái gọt bút chì."
+   },
+   "similar": [
+    "Pencil case",
+    "Eraser"
+   ]
+  },
+  "Eraser": {
+   "vi": "Cục tẩy",
+   "emoji": "🧽",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "eraser",
+     "r": "/ɪˈreɪ.zər/"
+    },
+    "ja": {
+     "t": "消しゴム",
+     "r": "keshigomu"
+    },
+    "ko": {
+     "t": "지우개",
+     "r": "jiugae"
+    },
+    "zh": {
+     "t": "橡皮",
+     "r": "xiàngpí"
+    },
+    "fr": {
+     "t": "la gomme"
+    },
+    "de": {
+     "t": "der Radiergummi"
+    },
+    "es": {
+     "t": "la goma de borrar"
+    }
+   },
+   "example": {
+    "en": "Can I borrow your eraser?",
+    "vi": "Mình mượn cục tẩy của bạn được không?"
+   },
+   "similar": [
+    "Pencil case",
+    "Ruler"
+   ]
+  },
+  "Ruler": {
+   "vi": "Thước kẻ",
+   "emoji": "📏",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "ruler",
+     "r": "/ˈruː.lər/"
+    },
+    "ja": {
+     "t": "定規",
+     "r": "jōgi"
+    },
+    "ko": {
+     "t": "자",
+     "r": "ja"
+    },
+    "zh": {
+     "t": "尺子",
+     "r": "chǐzi"
+    },
+    "fr": {
+     "t": "la règle"
+    },
+    "de": {
+     "t": "das Lineal"
+    },
+    "es": {
+     "t": "la regla"
+    }
+   },
+   "example": {
+    "en": "Draw a straight line with a ruler.",
+    "vi": "Hãy kẻ đường thẳng bằng thước."
+   },
+   "similar": [
+    "Pencil case",
+    "Eraser"
+   ]
+  },
+  "Book": {
+   "vi": "Quyển sách",
+   "emoji": "📕",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "book",
+     "r": "/bʊk/"
+    },
+    "ja": {
+     "t": "本",
+     "r": "hon"
+    },
+    "ko": {
+     "t": "책",
+     "r": "chaek"
+    },
+    "zh": {
+     "t": "书",
+     "r": "shū"
+    },
+    "fr": {
+     "t": "le livre"
+    },
+    "de": {
+     "t": "das Buch"
+    },
+    "es": {
+     "t": "el libro"
+    }
+   },
+   "example": {
+    "en": "I am reading a good book.",
+    "vi": "Tôi đang đọc một quyển sách hay."
+   },
+   "similar": [
+    "Comics",
+    "Newspaper"
+   ]
+  },
+  "Envelope": {
+   "vi": "Phong bì",
+   "emoji": "✉️",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "envelope",
+     "r": "/ˈen.və.ləʊp/"
+    },
+    "ja": {
+     "t": "封筒",
+     "r": "fūtō"
+    },
+    "ko": {
+     "t": "봉투",
+     "r": "bongtu"
+    },
+    "zh": {
+     "t": "信封",
+     "r": "xìnfēng"
+    },
+    "fr": {
+     "t": "l'enveloppe"
+    },
+    "de": {
+     "t": "der Briefumschlag"
+    },
+    "es": {
+     "t": "el sobre"
+    }
+   },
+   "example": {
+    "en": "Put the letter in the envelope.",
+    "vi": "Hãy cho lá thư vào phong bì."
+   },
+   "similar": [
+    "Paper",
+    "Receipt"
+   ]
+  },
+  "Backpack": {
+   "vi": "Ba lô",
+   "emoji": "🎒",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "backpack",
+     "r": "/ˈbæk.pæk/"
+    },
+    "ja": {
+     "t": "リュックサック",
+     "r": "ryukkusakku"
+    },
+    "ko": {
+     "t": "배낭",
+     "r": "baenang"
+    },
+    "zh": {
+     "t": "背包",
+     "r": "bēibāo"
+    },
+    "fr": {
+     "t": "le sac à dos"
+    },
+    "de": {
+     "t": "der Rucksack"
+    },
+    "es": {
+     "t": "la mochila"
+    }
+   },
+   "example": {
+    "en": "I carry my books in a backpack.",
+    "vi": "Tôi đựng sách trong ba lô."
+   },
+   "similar": [
+    "Bag",
+    "Handbag"
+   ]
+  },
+  "Wallet": {
+   "vi": "Cái ví",
+   "emoji": "👛",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "wallet",
+     "r": "/ˈwɒl.ɪt/"
+    },
+    "ja": {
+     "t": "財布",
+     "r": "saifu"
+    },
+    "ko": {
+     "t": "지갑",
+     "r": "jigap"
+    },
+    "zh": {
+     "t": "钱包",
+     "r": "qiánbāo"
+    },
+    "fr": {
+     "t": "le portefeuille"
+    },
+    "de": {
+     "t": "die Geldbörse"
+    },
+    "es": {
+     "t": "la cartera"
+    }
+   },
+   "example": {
+    "en": "My money is in my wallet.",
+    "vi": "Tiền của tôi ở trong ví."
+   },
+   "similar": [
+    "Money",
+    "Handbag"
+   ]
+  },
+  "Laptop": {
+   "vi": "Máy tính xách tay",
+   "emoji": "💻",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "laptop",
+     "r": "/ˈlæp.tɒp/"
+    },
+    "ja": {
+     "t": "ノートパソコン",
+     "r": "nōto pasokon"
+    },
+    "ko": {
+     "t": "노트북",
+     "r": "noteubuk"
+    },
+    "zh": {
+     "t": "笔记本电脑",
+     "r": "bǐjìběn diànnǎo"
+    },
+    "fr": {
+     "t": "l'ordinateur portable"
+    },
+    "de": {
+     "t": "der Laptop"
+    },
+    "es": {
+     "t": "el portátil"
+    }
+   },
+   "example": {
+    "en": "I do my homework on a laptop.",
+    "vi": "Tôi làm bài tập trên máy tính xách tay."
+   },
+   "similar": [
+    "Computer",
+    "Keyboard"
+   ]
+  },
+  "Keyboard": {
+   "vi": "Bàn phím",
+   "emoji": "⌨️",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "keyboard",
+     "r": "/ˈkiː.bɔːd/"
+    },
+    "ja": {
+     "t": "キーボード",
+     "r": "kībōdo"
+    },
+    "ko": {
+     "t": "키보드",
+     "r": "kibodeu"
+    },
+    "zh": {
+     "t": "键盘",
+     "r": "jiànpán"
+    },
+    "fr": {
+     "t": "le clavier"
+    },
+    "de": {
+     "t": "die Tastatur"
+    },
+    "es": {
+     "t": "el teclado"
+    }
+   },
+   "example": {
+    "en": "I type fast on this keyboard.",
+    "vi": "Tôi gõ nhanh trên bàn phím này."
+   },
+   "similar": [
+    "Computer mouse",
+    "Laptop"
+   ]
+  },
+  "Computer mouse": {
+   "vi": "Chuột máy tính",
+   "emoji": "🖱️",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "mouse",
+     "r": "/maʊs/"
+    },
+    "ja": {
+     "t": "マウス",
+     "r": "mausu"
+    },
+    "ko": {
+     "t": "마우스",
+     "r": "mauseu"
+    },
+    "zh": {
+     "t": "鼠标",
+     "r": "shǔbiāo"
+    },
+    "fr": {
+     "t": "la souris"
+    },
+    "de": {
+     "t": "die Maus"
+    },
+    "es": {
+     "t": "el ratón"
+    }
+   },
+   "example": {
+    "en": "Click the button with the mouse.",
+    "vi": "Hãy bấm nút bằng chuột."
+   },
+   "similar": [
+    "Keyboard",
+    "Computer"
+   ]
+  },
+  "Monitor": {
+   "vi": "Màn hình máy tính",
+   "emoji": "🖥️",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "monitor",
+     "r": "/ˈmɒn.ɪ.tər/"
+    },
+    "ja": {
+     "t": "モニター",
+     "r": "monitā"
+    },
+    "ko": {
+     "t": "모니터",
+     "r": "moniteo"
+    },
+    "zh": {
+     "t": "显示器",
+     "r": "xiǎnshìqì"
+    },
+    "fr": {
+     "t": "l'écran"
+    },
+    "de": {
+     "t": "der Bildschirm"
+    },
+    "es": {
+     "t": "el monitor"
+    }
+   },
+   "example": {
+    "en": "The monitor is too bright.",
+    "vi": "Màn hình máy tính sáng quá."
+   },
+   "similar": [
+    "Computer",
+    "Television"
+   ]
+  },
+  "Remote control": {
+   "vi": "Điều khiển từ xa",
+   "emoji": "🎛️",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "remote control",
+     "r": "/rɪˌməʊt kənˈtrəʊl/"
+    },
+    "ja": {
+     "t": "リモコン",
+     "r": "rimokon"
+    },
+    "ko": {
+     "t": "리모컨",
+     "r": "rimokeon"
+    },
+    "zh": {
+     "t": "遥控器",
+     "r": "yáokòngqì"
+    },
+    "fr": {
+     "t": "la télécommande"
+    },
+    "de": {
+     "t": "die Fernbedienung"
+    },
+    "es": {
+     "t": "el mando a distancia"
+    }
+   },
+   "example": {
+    "en": "Where is the TV remote control?",
+    "vi": "Cái điều khiển ti vi đâu rồi?"
+   },
+   "similar": [
+    "Television"
+   ]
+  },
+  "Watch": {
+   "vi": "Đồng hồ đeo tay",
+   "emoji": "⌚",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "watch",
+     "r": "/wɒtʃ/"
+    },
+    "ja": {
+     "t": "腕時計",
+     "r": "udedokei"
+    },
+    "ko": {
+     "t": "손목시계",
+     "r": "sonmoksigye"
+    },
+    "zh": {
+     "t": "手表",
+     "r": "shǒubiǎo"
+    },
+    "fr": {
+     "t": "la montre"
+    },
+    "de": {
+     "t": "die Armbanduhr"
+    },
+    "es": {
+     "t": "el reloj de pulsera"
+    }
+   },
+   "example": {
+    "en": "My watch says it is nine o'clock.",
+    "vi": "Đồng hồ của tôi chỉ chín giờ."
+   },
+   "similar": [
+    "Clock",
+    "Bracelet"
+   ]
+  },
+  "Electric fan": {
+   "vi": "Quạt điện",
+   "emoji": "🌀",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "electric fan",
+     "r": "/iˌlek.trɪk ˈfæn/"
+    },
+    "ja": {
+     "t": "扇風機",
+     "r": "senpūki"
+    },
+    "ko": {
+     "t": "선풍기",
+     "r": "seonpunggi"
+    },
+    "zh": {
+     "t": "电风扇",
+     "r": "diànfēngshàn"
+    },
+    "fr": {
+     "t": "le ventilateur"
+    },
+    "de": {
+     "t": "der Ventilator"
+    },
+    "es": {
+     "t": "el ventilador"
+    }
+   },
+   "example": {
+    "en": "Turn on the fan, it is hot.",
+    "vi": "Bật quạt lên đi, nóng quá."
+   },
+   "similar": [
+    "Lampshade"
+   ]
+  },
+  "Desk lamp": {
+   "vi": "Đèn bàn",
+   "emoji": "💡",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "desk lamp",
+     "r": "/ˈdesk læmp/"
+    },
+    "ja": {
+     "t": "電気スタンド",
+     "r": "denki sutando"
+    },
+    "ko": {
+     "t": "스탠드",
+     "r": "seutaendeu"
+    },
+    "zh": {
+     "t": "台灯",
+     "r": "táidēng"
+    },
+    "fr": {
+     "t": "la lampe de bureau"
+    },
+    "de": {
+     "t": "die Schreibtischlampe"
+    },
+    "es": {
+     "t": "la lámpara de escritorio"
+    }
+   },
+   "example": {
+    "en": "I study under the desk lamp.",
+    "vi": "Tôi học dưới ánh đèn bàn."
+   },
+   "similar": [
+    "Lampshade",
+    "Desk"
+   ]
+  },
+  "Loudspeaker": {
+   "vi": "Loa",
+   "emoji": "🔊",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "loudspeaker",
+     "r": "/ˌlaʊdˈspiː.kər/"
+    },
+    "ja": {
+     "t": "スピーカー",
+     "r": "supīkā"
+    },
+    "ko": {
+     "t": "스피커",
+     "r": "seupikeo"
+    },
+    "zh": {
+     "t": "音箱",
+     "r": "yīnxiāng"
+    },
+    "fr": {
+     "t": "le haut-parleur"
+    },
+    "de": {
+     "t": "der Lautsprecher"
+    },
+    "es": {
+     "t": "el altavoz"
+    }
+   },
+   "example": {
+    "en": "The music comes from the loudspeaker.",
+    "vi": "Tiếng nhạc phát ra từ loa."
+   },
+   "similar": [
+    "Subwoofer",
+    "Television"
+   ]
+  },
+  "Refrigerator": {
+   "vi": "Tủ lạnh",
+   "emoji": "🧊",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "refrigerator",
+     "r": "/rɪˈfrɪdʒ.ər.eɪ.tər/"
+    },
+    "ja": {
+     "t": "冷蔵庫",
+     "r": "reizōko"
+    },
+    "ko": {
+     "t": "냉장고",
+     "r": "naengjanggo"
+    },
+    "zh": {
+     "t": "冰箱",
+     "r": "bīngxiāng"
+    },
+    "fr": {
+     "t": "le réfrigérateur"
+    },
+    "de": {
+     "t": "der Kühlschrank"
+    },
+    "es": {
+     "t": "el frigorífico"
+    }
+   },
+   "example": {
+    "en": "Put the milk in the refrigerator.",
+    "vi": "Hãy cất sữa vào tủ lạnh."
+   },
+   "similar": [
+    "Microwave",
+    "Countertop"
+   ]
+  },
+  "Microwave": {
+   "vi": "Lò vi sóng",
+   "emoji": "📦",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "microwave",
+     "r": "/ˈmaɪ.krə.weɪv/"
+    },
+    "ja": {
+     "t": "電子レンジ",
+     "r": "denshi renji"
+    },
+    "ko": {
+     "t": "전자레인지",
+     "r": "jeonjareinji"
+    },
+    "zh": {
+     "t": "微波炉",
+     "r": "wēibōlú"
+    },
+    "fr": {
+     "t": "le micro-ondes"
+    },
+    "de": {
+     "t": "die Mikrowelle"
+    },
+    "es": {
+     "t": "el microondas"
+    }
+   },
+   "example": {
+    "en": "Heat the rice in the microwave.",
+    "vi": "Hâm cơm bằng lò vi sóng."
+   },
+   "similar": [
+    "Refrigerator",
+    "Toaster"
+   ]
+  },
+  "Toaster": {
+   "vi": "Máy nướng bánh mì",
+   "emoji": "🍞",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "toaster",
+     "r": "/ˈtəʊ.stər/"
+    },
+    "ja": {
+     "t": "トースター",
+     "r": "tōsutā"
+    },
+    "ko": {
+     "t": "토스터",
+     "r": "toseuteo"
+    },
+    "zh": {
+     "t": "烤面包机",
+     "r": "kǎo miànbāo jī"
+    },
+    "fr": {
+     "t": "le grille-pain"
+    },
+    "de": {
+     "t": "der Toaster"
+    },
+    "es": {
+     "t": "la tostadora"
+    }
+   },
+   "example": {
+    "en": "The toaster makes crispy bread.",
+    "vi": "Máy nướng làm bánh mì giòn."
+   },
+   "similar": [
+    "Bread",
+    "Microwave"
+   ]
+  },
+  "Bottle": {
+   "vi": "Cái chai",
+   "emoji": "🧴",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "bottle",
+     "r": "/ˈbɒt.əl/"
+    },
+    "ja": {
+     "t": "ボトル",
+     "r": "botoru"
+    },
+    "ko": {
+     "t": "병",
+     "r": "byeong"
+    },
+    "zh": {
+     "t": "瓶子",
+     "r": "píngzi"
+    },
+    "fr": {
+     "t": "la bouteille"
+    },
+    "de": {
+     "t": "die Flasche"
+    },
+    "es": {
+     "t": "la botella"
+    }
+   },
+   "example": {
+    "en": "I bring a bottle of water to school.",
+    "vi": "Tôi mang một chai nước đến trường."
+   },
+   "similar": [
+    "Cup",
+    "Juice"
+   ]
+  },
+  "Teapot": {
+   "vi": "Ấm trà",
+   "emoji": "🫖",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "teapot",
+     "r": "/ˈtiː.pɒt/"
+    },
+    "ja": {
+     "t": "ティーポット",
+     "r": "tīpotto"
+    },
+    "ko": {
+     "t": "찻주전자",
+     "r": "chatjujeonja"
+    },
+    "zh": {
+     "t": "茶壶",
+     "r": "cháhú"
+    },
+    "fr": {
+     "t": "la théière"
+    },
+    "de": {
+     "t": "die Teekanne"
+    },
+    "es": {
+     "t": "la tetera"
+    }
+   },
+   "example": {
+    "en": "Grandma makes tea in a teapot.",
+    "vi": "Bà pha trà trong ấm."
+   },
+   "similar": [
+    "Cup",
+    "Porcelain"
+   ]
+  },
+  "Plate": {
+   "vi": "Cái đĩa",
+   "emoji": "🍽️",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "plate",
+     "r": "/pleɪt/"
+    },
+    "ja": {
+     "t": "皿",
+     "r": "sara"
+    },
+    "ko": {
+     "t": "접시",
+     "r": "jeopsi"
+    },
+    "zh": {
+     "t": "盘子",
+     "r": "pánzi"
+    },
+    "fr": {
+     "t": "l'assiette"
+    },
+    "de": {
+     "t": "der Teller"
+    },
+    "es": {
+     "t": "el plato"
+    }
+   },
+   "example": {
+    "en": "Put the cake on a plate.",
+    "vi": "Hãy đặt bánh lên đĩa."
+   },
+   "similar": [
+    "Bowl",
+    "Tableware"
+   ]
+  },
+  "Bowl": {
+   "vi": "Cái bát",
+   "emoji": "🥣",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "bowl",
+     "r": "/bəʊl/"
+    },
+    "ja": {
+     "t": "お椀",
+     "r": "owan"
+    },
+    "ko": {
+     "t": "그릇",
+     "r": "geureut"
+    },
+    "zh": {
+     "t": "碗",
+     "r": "wǎn"
+    },
+    "fr": {
+     "t": "le bol"
+    },
+    "de": {
+     "t": "die Schüssel"
+    },
+    "es": {
+     "t": "el cuenco"
+    }
+   },
+   "example": {
+    "en": "I eat noodles from a bowl.",
+    "vi": "Tôi ăn mì bằng bát."
+   },
+   "similar": [
+    "Plate",
+    "Tableware"
+   ]
+  },
+  "Spoon": {
+   "vi": "Cái thìa",
+   "emoji": "🥄",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "spoon",
+     "r": "/spuːn/"
+    },
+    "ja": {
+     "t": "スプーン",
+     "r": "supūn"
+    },
+    "ko": {
+     "t": "숟가락",
+     "r": "sutgarak"
+    },
+    "zh": {
+     "t": "勺子",
+     "r": "sháozi"
+    },
+    "fr": {
+     "t": "la cuillère"
+    },
+    "de": {
+     "t": "der Löffel"
+    },
+    "es": {
+     "t": "la cuchara"
+    }
+   },
+   "example": {
+    "en": "Eat the soup with a spoon.",
+    "vi": "Hãy ăn canh bằng thìa."
+   },
+   "similar": [
+    "Cutlery",
+    "Bowl"
+   ]
+  },
+  "Banana": {
+   "vi": "Quả chuối",
+   "emoji": "🍌",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "banana",
+     "r": "/bəˈnɑː.nə/"
+    },
+    "ja": {
+     "t": "バナナ",
+     "r": "banana"
+    },
+    "ko": {
+     "t": "바나나",
+     "r": "banana"
+    },
+    "zh": {
+     "t": "香蕉",
+     "r": "xiāngjiāo"
+    },
+    "fr": {
+     "t": "la banane"
+    },
+    "de": {
+     "t": "die Banane"
+    },
+    "es": {
+     "t": "el plátano"
+    }
+   },
+   "example": {
+    "en": "Monkeys love bananas.",
+    "vi": "Khỉ rất thích chuối."
+   },
+   "similar": [
+    "Fruit",
+    "Orange"
+   ]
+  },
+  "Orange": {
+   "vi": "Quả cam",
+   "emoji": "🍊",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "orange",
+     "r": "/ˈɒr.ɪndʒ/"
+    },
+    "ja": {
+     "t": "オレンジ",
+     "r": "orenji"
+    },
+    "ko": {
+     "t": "오렌지",
+     "r": "orenji"
+    },
+    "zh": {
+     "t": "橙子",
+     "r": "chéngzi"
+    },
+    "fr": {
+     "t": "l'orange"
+    },
+    "de": {
+     "t": "die Orange"
+    },
+    "es": {
+     "t": "la naranja"
+    }
+   },
+   "example": {
+    "en": "I drink orange juice every day.",
+    "vi": "Ngày nào tôi cũng uống nước cam."
+   },
+   "similar": [
+    "Fruit",
+    "Lemon"
+   ]
+  },
+  "Lemon": {
+   "vi": "Quả chanh",
+   "emoji": "🍋",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "lemon",
+     "r": "/ˈlem.ən/"
+    },
+    "ja": {
+     "t": "レモン",
+     "r": "remon"
+    },
+    "ko": {
+     "t": "레몬",
+     "r": "remon"
+    },
+    "zh": {
+     "t": "柠檬",
+     "r": "níngméng"
+    },
+    "fr": {
+     "t": "le citron"
+    },
+    "de": {
+     "t": "die Zitrone"
+    },
+    "es": {
+     "t": "el limón"
+    }
+   },
+   "example": {
+    "en": "This lemon is very sour.",
+    "vi": "Quả chanh này rất chua."
+   },
+   "similar": [
+    "Fruit",
+    "Orange"
+   ]
+  },
+  "Pineapple": {
+   "vi": "Quả dứa",
+   "emoji": "🍍",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "pineapple",
+     "r": "/ˈpaɪnˌæp.əl/"
+    },
+    "ja": {
+     "t": "パイナップル",
+     "r": "painappuru"
+    },
+    "ko": {
+     "t": "파인애플",
+     "r": "painaepeul"
+    },
+    "zh": {
+     "t": "菠萝",
+     "r": "bōluó"
+    },
+    "fr": {
+     "t": "l'ananas"
+    },
+    "de": {
+     "t": "die Ananas"
+    },
+    "es": {
+     "t": "la piña"
+    }
+   },
+   "example": {
+    "en": "The pineapple is sweet and juicy.",
+    "vi": "Quả dứa ngọt và mọng nước."
+   },
+   "similar": [
+    "Fruit",
+    "Banana"
+   ]
+  },
+  "Strawberry": {
+   "vi": "Quả dâu tây",
+   "emoji": "🍓",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "strawberry",
+     "r": "/ˈstrɔː.bər.i/"
+    },
+    "ja": {
+     "t": "いちご",
+     "r": "ichigo"
+    },
+    "ko": {
+     "t": "딸기",
+     "r": "ttalgi"
+    },
+    "zh": {
+     "t": "草莓",
+     "r": "cǎoméi"
+    },
+    "fr": {
+     "t": "la fraise"
+    },
+    "de": {
+     "t": "die Erdbeere"
+    },
+    "es": {
+     "t": "la fresa"
+    }
+   },
+   "example": {
+    "en": "I like strawberry cake.",
+    "vi": "Tôi thích bánh dâu tây."
+   },
+   "similar": [
+    "Fruit",
+    "Cake"
+   ]
+  },
+  "Apple": {
+   "vi": "Quả táo",
+   "emoji": "🍎",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "apple",
+     "r": "/ˈæp.əl/"
+    },
+    "ja": {
+     "t": "りんご",
+     "r": "ringo"
+    },
+    "ko": {
+     "t": "사과",
+     "r": "sagwa"
+    },
+    "zh": {
+     "t": "苹果",
+     "r": "píngguǒ"
+    },
+    "fr": {
+     "t": "la pomme"
+    },
+    "de": {
+     "t": "der Apfel"
+    },
+    "es": {
+     "t": "la manzana"
+    }
+   },
+   "example": {
+    "en": "An apple a day keeps the doctor away.",
+    "vi": "Mỗi ngày một quả táo, không cần gặp bác sĩ."
+   },
+   "similar": [
+    "Fruit",
+    "Orange"
+   ]
+  },
+  "Broccoli": {
+   "vi": "Bông cải xanh",
+   "emoji": "🥦",
+   "topic": "food",
+   "terms": {
+    "en": {
+     "t": "broccoli",
+     "r": "/ˈbrɒk.əl.i/"
+    },
+    "ja": {
+     "t": "ブロッコリー",
+     "r": "burokkorī"
+    },
+    "ko": {
+     "t": "브로콜리",
+     "r": "beurokolli"
+    },
+    "zh": {
+     "t": "西兰花",
+     "r": "xīlánhuā"
+    },
+    "fr": {
+     "t": "le brocoli"
+    },
+    "de": {
+     "t": "der Brokkoli"
+    },
+    "es": {
+     "t": "el brócoli"
+    }
+   },
+   "example": {
+    "en": "Broccoli is a healthy vegetable.",
+    "vi": "Bông cải xanh là rau tốt cho sức khỏe."
+   },
+   "similar": [
+    "Vegetable"
+   ]
+  },
+  "Blanket": {
+   "vi": "Cái chăn",
+   "emoji": "🛏️",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "blanket",
+     "r": "/ˈblæŋ.kɪt/"
+    },
+    "ja": {
+     "t": "毛布",
+     "r": "mōfu"
+    },
+    "ko": {
+     "t": "담요",
+     "r": "damyo"
+    },
+    "zh": {
+     "t": "毯子",
+     "r": "tǎnzi"
+    },
+    "fr": {
+     "t": "la couverture"
+    },
+    "de": {
+     "t": "die Decke"
+    },
+    "es": {
+     "t": "la manta"
+    }
+   },
+   "example": {
+    "en": "I sleep under a warm blanket.",
+    "vi": "Tôi ngủ dưới tấm chăn ấm."
+   },
+   "similar": [
+    "Pillow",
+    "Cushion"
+   ]
+  },
+  "Sandal": {
+   "vi": "Dép xăng-đan",
+   "emoji": "🩴",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "sandal",
+     "r": "/ˈsæn.dəl/"
+    },
+    "ja": {
+     "t": "サンダル",
+     "r": "sandaru"
+    },
+    "ko": {
+     "t": "샌들",
+     "r": "saendeul"
+    },
+    "zh": {
+     "t": "凉鞋",
+     "r": "liángxié"
+    },
+    "fr": {
+     "t": "la sandale"
+    },
+    "de": {
+     "t": "die Sandale"
+    },
+    "es": {
+     "t": "la sandalia"
+    }
+   },
+   "example": {
+    "en": "I wear sandals in summer.",
+    "vi": "Mùa hè tôi đi dép xăng-đan."
+   },
+   "similar": [
+    "Shoe",
+    "Sneakers"
+   ]
+  },
+  "Bandage": {
+   "vi": "Băng cá nhân",
+   "emoji": "🩹",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "bandage",
+     "r": "/ˈbændɪdʒ/"
+    },
+    "ja": {
+     "t": "絆創膏",
+     "r": "bansōkō"
+    },
+    "ko": {
+     "t": "반창고",
+     "r": "banchanggo"
+    },
+    "zh": {
+     "t": "创可贴",
+     "r": "chuàngkětiē"
+    },
+    "fr": {
+     "t": "le pansement"
+    },
+    "de": {
+     "t": "das Pflaster"
+    },
+    "es": {
+     "t": "la tirita"
+    }
+   },
+   "example": {
+    "en": "Put a bandage on the cut.",
+    "vi": "Dán băng cá nhân lên vết đứt."
+   },
+   "similar": [
+    "Hand"
+   ]
+  },
+  "Battery": {
+   "vi": "Cục pin",
+   "emoji": "🔋",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "battery",
+     "r": "/ˈbætəri/"
+    },
+    "ja": {
+     "t": "電池",
+     "r": "denchi"
+    },
+    "ko": {
+     "t": "건전지",
+     "r": "geonjeonji"
+    },
+    "zh": {
+     "t": "电池",
+     "r": "diànchí"
+    },
+    "fr": {
+     "t": "la pile"
+    },
+    "de": {
+     "t": "die Batterie"
+    },
+    "es": {
+     "t": "la pila"
+    }
+   },
+   "example": {
+    "en": "The remote needs a new battery.",
+    "vi": "Điều khiển cần pin mới."
+   },
+   "similar": [
+    "Charger",
+    "Remote control"
+   ],
+   "online": true
+  },
+  "Binoculars": {
+   "vi": "Ống nhòm",
+   "emoji": "🔭",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "binoculars",
+     "r": "/bɪˈnɒkjələrz/"
+    },
+    "ja": {
+     "t": "双眼鏡",
+     "r": "sōgankyō"
+    },
+    "ko": {
+     "t": "쌍안경",
+     "r": "ssang-angyeong"
+    },
+    "zh": {
+     "t": "双筒望远镜",
+     "r": "shuāngtǒng wàngyuǎnjìng"
+    },
+    "fr": {
+     "t": "les jumelles"
+    },
+    "de": {
+     "t": "das Fernglas"
+    },
+    "es": {
+     "t": "los prismáticos"
+    }
+   },
+   "example": {
+    "en": "We watch birds with binoculars.",
+    "vi": "Chúng tôi ngắm chim bằng ống nhòm."
+   },
+   "similar": [
+    "Glasses"
+   ]
+  },
+  "Broom": {
+   "vi": "Cái chổi",
+   "emoji": "🧹",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "broom",
+     "r": "/bruːm/"
+    },
+    "ja": {
+     "t": "ほうき",
+     "r": "hōki"
+    },
+    "ko": {
+     "t": "빗자루",
+     "r": "bitjaru"
+    },
+    "zh": {
+     "t": "扫帚",
+     "r": "sàozhou"
+    },
+    "fr": {
+     "t": "le balai"
+    },
+    "de": {
+     "t": "der Besen"
+    },
+    "es": {
+     "t": "la escoba"
+    }
+   },
+   "example": {
+    "en": "Please sweep the floor with the broom.",
+    "vi": "Hãy quét nhà bằng cái chổi."
+   },
+   "similar": [
+    "Bucket"
+   ]
+  },
+  "Bucket": {
+   "vi": "Cái xô",
+   "emoji": "🪣",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "bucket",
+     "r": "/ˈbʌkɪt/"
+    },
+    "ja": {
+     "t": "バケツ",
+     "r": "baketsu"
+    },
+    "ko": {
+     "t": "양동이",
+     "r": "yangdongi"
+    },
+    "zh": {
+     "t": "水桶",
+     "r": "shuǐtǒng"
+    },
+    "fr": {
+     "t": "le seau"
+    },
+    "de": {
+     "t": "der Eimer"
+    },
+    "es": {
+     "t": "el cubo"
+    }
+   },
+   "example": {
+    "en": "Fill the bucket with water.",
+    "vi": "Đổ đầy nước vào xô."
+   },
+   "similar": [
+    "Broom"
+   ]
+  },
+  "Calculator": {
+   "vi": "Máy tính bỏ túi",
+   "emoji": "🧮",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "calculator",
+     "r": "/ˈkælkjəleɪtər/"
+    },
+    "ja": {
+     "t": "電卓",
+     "r": "dentaku"
+    },
+    "ko": {
+     "t": "계산기",
+     "r": "gyesangi"
+    },
+    "zh": {
+     "t": "计算器",
+     "r": "jìsuànqì"
+    },
+    "fr": {
+     "t": "la calculatrice"
+    },
+    "de": {
+     "t": "der Taschenrechner"
+    },
+    "es": {
+     "t": "la calculadora"
+    }
+   },
+   "example": {
+    "en": "Check your answer with a calculator.",
+    "vi": "Kiểm tra đáp án bằng máy tính bỏ túi."
+   },
+   "similar": [
+    "Computer",
+    "Mobile phone"
+   ],
+   "online": true
+  },
+  "Candle": {
+   "vi": "Cây nến",
+   "emoji": "🕯️",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "candle",
+     "r": "/ˈkændl/"
+    },
+    "ja": {
+     "t": "ろうそく",
+     "r": "rōsoku"
+    },
+    "ko": {
+     "t": "양초",
+     "r": "yangcho"
+    },
+    "zh": {
+     "t": "蜡烛",
+     "r": "làzhú"
+    },
+    "fr": {
+     "t": "la bougie"
+    },
+    "de": {
+     "t": "die Kerze"
+    },
+    "es": {
+     "t": "la vela"
+    }
+   },
+   "example": {
+    "en": "She lit a candle on the cake.",
+    "vi": "Cô ấy thắp một cây nến trên bánh."
+   },
+   "similar": [
+    "Lighter",
+    "Fire",
+    "Cake"
+   ]
+  },
+  "Charger": {
+   "vi": "Cục sạc",
+   "emoji": "🔌",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "charger",
+     "r": "/ˈtʃɑːrdʒər/"
+    },
+    "ja": {
+     "t": "充電器",
+     "r": "jūdenki"
+    },
+    "ko": {
+     "t": "충전기",
+     "r": "chungjeongi"
+    },
+    "zh": {
+     "t": "充电器",
+     "r": "chōngdiànqì"
+    },
+    "fr": {
+     "t": "le chargeur"
+    },
+    "de": {
+     "t": "das Ladegerät"
+    },
+    "es": {
+     "t": "el cargador"
+    }
+   },
+   "example": {
+    "en": "Can I borrow your phone charger?",
+    "vi": "Cho tôi mượn cục sạc điện thoại được không?"
+   },
+   "similar": [
+    "Battery",
+    "Mobile phone"
+   ],
+   "online": true
+  },
+  "Chopsticks": {
+   "vi": "Đôi đũa",
+   "emoji": "🥢",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "chopsticks",
+     "r": "/ˈtʃɒpstɪks/"
+    },
+    "ja": {
+     "t": "箸",
+     "r": "hashi"
+    },
+    "ko": {
+     "t": "젓가락",
+     "r": "jeotgarak"
+    },
+    "zh": {
+     "t": "筷子",
+     "r": "kuàizi"
+    },
+    "fr": {
+     "t": "les baguettes"
+    },
+    "de": {
+     "t": "die Essstäbchen"
+    },
+    "es": {
+     "t": "los palillos"
+    }
+   },
+   "example": {
+    "en": "We eat noodles with chopsticks.",
+    "vi": "Chúng tôi ăn mì bằng đũa."
+   },
+   "similar": [
+    "Spoon",
+    "Bowl"
+   ],
+   "online": true
+  },
+  "Comb": {
+   "vi": "Cái lược",
+   "emoji": "🪮",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "comb",
+     "r": "/koʊm/"
+    },
+    "ja": {
+     "t": "くし",
+     "r": "kushi"
+    },
+    "ko": {
+     "t": "빗",
+     "r": "bit"
+    },
+    "zh": {
+     "t": "梳子",
+     "r": "shūzi"
+    },
+    "fr": {
+     "t": "le peigne"
+    },
+    "de": {
+     "t": "der Kamm"
+    },
+    "es": {
+     "t": "el peine"
+    }
+   },
+   "example": {
+    "en": "She combs her hair with a comb.",
+    "vi": "Cô ấy chải tóc bằng lược."
+   },
+   "similar": [
+    "Hair",
+    "Mirror"
+   ],
+   "online": true
+  },
+  "Face mask": {
+   "vi": "Khẩu trang",
+   "emoji": "😷",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "face mask",
+     "r": "/ˈfeɪs ˌmæsk/"
+    },
+    "ja": {
+     "t": "マスク",
+     "r": "masuku"
+    },
+    "ko": {
+     "t": "마스크",
+     "r": "maseukeu"
+    },
+    "zh": {
+     "t": "口罩",
+     "r": "kǒuzhào"
+    },
+    "fr": {
+     "t": "le masque"
+    },
+    "de": {
+     "t": "die Maske"
+    },
+    "es": {
+     "t": "la mascarilla"
+    }
+   },
+   "example": {
+    "en": "Wear a face mask when you are sick.",
+    "vi": "Hãy đeo khẩu trang khi bị ốm."
+   },
+   "similar": [
+    "Scarf"
+   ],
+   "online": true
+  },
+  "Frying pan": {
+   "vi": "Cái chảo",
+   "emoji": "🍳",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "frying pan",
+     "r": "/ˈfraɪɪŋ pæn/"
+    },
+    "ja": {
+     "t": "フライパン",
+     "r": "furaipan"
+    },
+    "ko": {
+     "t": "프라이팬",
+     "r": "peuraipaen"
+    },
+    "zh": {
+     "t": "平底锅",
+     "r": "píngdǐguō"
+    },
+    "fr": {
+     "t": "la poêle"
+    },
+    "de": {
+     "t": "die Bratpfanne"
+    },
+    "es": {
+     "t": "la sartén"
+    }
+   },
+   "example": {
+    "en": "Fry the egg in a frying pan.",
+    "vi": "Chiên trứng trong chảo."
+   },
+   "similar": [
+    "Cookware and bakeware",
+    "Plate"
+   ]
+  },
+  "Glass": {
+   "vi": "Cái ly (cốc thủy tinh)",
+   "emoji": "🥛",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "glass",
+     "r": "/ɡlæs/"
+    },
+    "ja": {
+     "t": "コップ",
+     "r": "koppu"
+    },
+    "ko": {
+     "t": "유리잔",
+     "r": "yurijan"
+    },
+    "zh": {
+     "t": "玻璃杯",
+     "r": "bōlibēi"
+    },
+    "fr": {
+     "t": "le verre"
+    },
+    "de": {
+     "t": "das Glas"
+    },
+    "es": {
+     "t": "el vaso"
+    }
+   },
+   "example": {
+    "en": "Pour water into the glass.",
+    "vi": "Rót nước vào ly."
+   },
+   "similar": [
+    "Cup",
+    "Bottle"
+   ],
+   "online": true
+  },
+  "Hair dryer": {
+   "vi": "Máy sấy tóc",
+   "emoji": "💨",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "hair dryer",
+     "r": "/ˈher ˌdraɪər/"
+    },
+    "ja": {
+     "t": "ドライヤー",
+     "r": "doraiyā"
+    },
+    "ko": {
+     "t": "드라이기",
+     "r": "deuraigi"
+    },
+    "zh": {
+     "t": "吹风机",
+     "r": "chuīfēngjī"
+    },
+    "fr": {
+     "t": "le sèche-cheveux"
+    },
+    "de": {
+     "t": "der Föhn"
+    },
+    "es": {
+     "t": "el secador de pelo"
+    }
+   },
+   "example": {
+    "en": "Dry your hair with a hair dryer.",
+    "vi": "Sấy tóc bằng máy sấy."
+   },
+   "similar": [
+    "Comb",
+    "Electric fan"
+   ],
+   "online": true
+  },
+  "Hammer": {
+   "vi": "Cái búa",
+   "emoji": "🔨",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "hammer",
+     "r": "/ˈhæmər/"
+    },
+    "ja": {
+     "t": "ハンマー",
+     "r": "hanmā"
+    },
+    "ko": {
+     "t": "망치",
+     "r": "mangchi"
+    },
+    "zh": {
+     "t": "锤子",
+     "r": "chuízi"
+    },
+    "fr": {
+     "t": "le marteau"
+    },
+    "de": {
+     "t": "der Hammer"
+    },
+    "es": {
+     "t": "el martillo"
+    }
+   },
+   "example": {
+    "en": "He hits the nail with a hammer.",
+    "vi": "Anh ấy đóng đinh bằng búa."
+   },
+   "similar": [
+    "Screwdriver"
+   ]
+  },
+  "Hanger": {
+   "vi": "Móc áo",
+   "emoji": "🪝",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "hanger",
+     "r": "/ˈhæŋər/"
+    },
+    "ja": {
+     "t": "ハンガー",
+     "r": "hangā"
+    },
+    "ko": {
+     "t": "옷걸이",
+     "r": "otgeori"
+    },
+    "zh": {
+     "t": "衣架",
+     "r": "yījià"
+    },
+    "fr": {
+     "t": "le cintre"
+    },
+    "de": {
+     "t": "der Kleiderbügel"
+    },
+    "es": {
+     "t": "la percha"
+    }
+   },
+   "example": {
+    "en": "Hang your shirt on a hanger.",
+    "vi": "Treo áo lên móc."
+   },
+   "similar": [
+    "Jacket"
+   ],
+   "online": true
+  },
+  "Headphones": {
+   "vi": "Tai nghe",
+   "emoji": "🎧",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "headphones",
+     "r": "/ˈhedfoʊnz/"
+    },
+    "ja": {
+     "t": "ヘッドホン",
+     "r": "heddohon"
+    },
+    "ko": {
+     "t": "헤드폰",
+     "r": "hedeupon"
+    },
+    "zh": {
+     "t": "耳机",
+     "r": "ěrjī"
+    },
+    "fr": {
+     "t": "le casque"
+    },
+    "de": {
+     "t": "die Kopfhörer"
+    },
+    "es": {
+     "t": "los auriculares"
+    }
+   },
+   "example": {
+    "en": "I listen to music with headphones.",
+    "vi": "Tôi nghe nhạc bằng tai nghe."
+   },
+   "similar": [
+    "Loudspeaker",
+    "Mobile phone"
+   ],
+   "online": true
+  },
+  "Iron": {
+   "vi": "Bàn là (bàn ủi)",
+   "emoji": "👕",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "iron",
+     "r": "/ˈaɪərn/"
+    },
+    "ja": {
+     "t": "アイロン",
+     "r": "airon"
+    },
+    "ko": {
+     "t": "다리미",
+     "r": "darimi"
+    },
+    "zh": {
+     "t": "熨斗",
+     "r": "yùndǒu"
+    },
+    "fr": {
+     "t": "le fer à repasser"
+    },
+    "de": {
+     "t": "das Bügeleisen"
+    },
+    "es": {
+     "t": "la plancha"
+    }
+   },
+   "example": {
+    "en": "I use an iron to smooth my shirt.",
+    "vi": "Tôi dùng bàn là để là phẳng áo sơ mi."
+   },
+   "similar": [
+    "Hair dryer"
+   ]
+  },
+  "Key": {
+   "vi": "Chìa khóa",
+   "emoji": "🔑",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "key",
+     "r": "/kiː/"
+    },
+    "ja": {
+     "t": "鍵",
+     "r": "kagi"
+    },
+    "ko": {
+     "t": "열쇠",
+     "r": "yeolsoe"
+    },
+    "zh": {
+     "t": "钥匙",
+     "r": "yàoshi"
+    },
+    "fr": {
+     "t": "la clé"
+    },
+    "de": {
+     "t": "der Schlüssel"
+    },
+    "es": {
+     "t": "la llave"
+    }
+   },
+   "example": {
+    "en": "I lost my house key.",
+    "vi": "Tôi làm mất chìa khóa nhà."
+   },
+   "similar": [
+    "Padlock"
+   ],
+   "online": true
+  },
+  "Knife": {
+   "vi": "Con dao",
+   "emoji": "🔪",
+   "topic": "kitchen",
+   "terms": {
+    "en": {
+     "t": "knife",
+     "r": "/naɪf/"
+    },
+    "ja": {
+     "t": "包丁",
+     "r": "hōchō"
+    },
+    "ko": {
+     "t": "칼",
+     "r": "kal"
+    },
+    "zh": {
+     "t": "刀",
+     "r": "dāo"
+    },
+    "fr": {
+     "t": "le couteau"
+    },
+    "de": {
+     "t": "das Messer"
+    },
+    "es": {
+     "t": "el cuchillo"
+    }
+   },
+   "example": {
+    "en": "Cut the bread with a knife.",
+    "vi": "Cắt bánh mì bằng dao."
+   },
+   "similar": [
+    "Cutlery",
+    "Spoon",
+    "Scissors"
+   ]
+  },
+  "Light bulb": {
+   "vi": "Bóng đèn",
+   "emoji": "💡",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "light bulb",
+     "r": "/ˈlaɪt bʌlb/"
+    },
+    "ja": {
+     "t": "電球",
+     "r": "denkyū"
+    },
+    "ko": {
+     "t": "전구",
+     "r": "jeongu"
+    },
+    "zh": {
+     "t": "灯泡",
+     "r": "dēngpào"
+    },
+    "fr": {
+     "t": "l'ampoule"
+    },
+    "de": {
+     "t": "die Glühbirne"
+    },
+    "es": {
+     "t": "la bombilla"
+    }
+   },
+   "example": {
+    "en": "The light bulb is broken.",
+    "vi": "Bóng đèn bị hỏng rồi."
+   },
+   "similar": [
+    "Desk lamp",
+    "Lampshade"
+   ],
+   "online": true
+  },
+  "Lighter": {
+   "vi": "Cái bật lửa",
+   "emoji": "🔥",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "lighter",
+     "r": "/ˈlaɪtər/"
+    },
+    "ja": {
+     "t": "ライター",
+     "r": "raitā"
+    },
+    "ko": {
+     "t": "라이터",
+     "r": "raiteo"
+    },
+    "zh": {
+     "t": "打火机",
+     "r": "dǎhuǒjī"
+    },
+    "fr": {
+     "t": "le briquet"
+    },
+    "de": {
+     "t": "das Feuerzeug"
+    },
+    "es": {
+     "t": "el encendedor"
+    }
+   },
+   "example": {
+    "en": "Keep the lighter away from children.",
+    "vi": "Hãy để bật lửa xa tầm tay trẻ em."
+   },
+   "similar": [
+    "Candle",
+    "Fire"
+   ]
+  },
+  "Lipstick": {
+   "vi": "Son môi",
+   "emoji": "💄",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "lipstick",
+     "r": "/ˈlɪpstɪk/"
+    },
+    "ja": {
+     "t": "口紅",
+     "r": "kuchibeni"
+    },
+    "ko": {
+     "t": "립스틱",
+     "r": "ripseutik"
+    },
+    "zh": {
+     "t": "口红",
+     "r": "kǒuhóng"
+    },
+    "fr": {
+     "t": "le rouge à lèvres"
+    },
+    "de": {
+     "t": "der Lippenstift"
+    },
+    "es": {
+     "t": "el pintalabios"
+    }
+   },
+   "example": {
+    "en": "She puts on red lipstick.",
+    "vi": "Cô ấy tô son đỏ."
+   },
+   "similar": [
+    "Perfume",
+    "Mouth"
+   ]
+  },
+  "Microphone": {
+   "vi": "Cái micro",
+   "emoji": "🎤",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "microphone",
+     "r": "/ˈmaɪkrəfoʊn/"
+    },
+    "ja": {
+     "t": "マイク",
+     "r": "maiku"
+    },
+    "ko": {
+     "t": "마이크",
+     "r": "maikeu"
+    },
+    "zh": {
+     "t": "麦克风",
+     "r": "màikèfēng"
+    },
+    "fr": {
+     "t": "le microphone"
+    },
+    "de": {
+     "t": "das Mikrofon"
+    },
+    "es": {
+     "t": "el micrófono"
+    }
+   },
+   "example": {
+    "en": "The singer holds a microphone.",
+    "vi": "Ca sĩ cầm micro."
+   },
+   "similar": [
+    "Loudspeaker",
+    "Singer"
+   ]
+  },
+  "Mirror": {
+   "vi": "Cái gương",
+   "emoji": "🪞",
+   "topic": "furniture",
+   "terms": {
+    "en": {
+     "t": "mirror",
+     "r": "/ˈmɪrər/"
+    },
+    "ja": {
+     "t": "鏡",
+     "r": "kagami"
+    },
+    "ko": {
+     "t": "거울",
+     "r": "geoul"
+    },
+    "zh": {
+     "t": "镜子",
+     "r": "jìngzi"
+    },
+    "fr": {
+     "t": "le miroir"
+    },
+    "de": {
+     "t": "der Spiegel"
+    },
+    "es": {
+     "t": "el espejo"
+    }
+   },
+   "example": {
+    "en": "She looks in the mirror.",
+    "vi": "Cô ấy soi gương."
+   },
+   "similar": [
+    "Comb"
+   ],
+   "online": true
+  },
+  "Notebook": {
+   "vi": "Quyển vở",
+   "emoji": "📓",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "notebook",
+     "r": "/ˈnoʊtbʊk/"
+    },
+    "ja": {
+     "t": "ノート",
+     "r": "nōto"
+    },
+    "ko": {
+     "t": "공책",
+     "r": "gongchaek"
+    },
+    "zh": {
+     "t": "笔记本",
+     "r": "bǐjìběn"
+    },
+    "fr": {
+     "t": "le cahier"
+    },
+    "de": {
+     "t": "das Heft"
+    },
+    "es": {
+     "t": "el cuaderno"
+    }
+   },
+   "example": {
+    "en": "Write the new words in your notebook.",
+    "vi": "Hãy viết từ mới vào vở."
+   },
+   "similar": [
+    "Book",
+    "Pen",
+    "Pencil"
+   ],
+   "online": true
+  },
+  "Padlock": {
+   "vi": "Ổ khóa",
+   "emoji": "🔒",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "padlock",
+     "r": "/ˈpædlɒk/"
+    },
+    "ja": {
+     "t": "南京錠",
+     "r": "nankinjō"
+    },
+    "ko": {
+     "t": "자물쇠",
+     "r": "jamulsoe"
+    },
+    "zh": {
+     "t": "挂锁",
+     "r": "guàsuǒ"
+    },
+    "fr": {
+     "t": "le cadenas"
+    },
+    "de": {
+     "t": "das Vorhängeschloss"
+    },
+    "es": {
+     "t": "el candado"
+    }
+   },
+   "example": {
+    "en": "I lock my bike with a padlock.",
+    "vi": "Tôi khóa xe đạp bằng ổ khóa."
+   },
+   "similar": [
+    "Key"
+   ]
+  },
+  "Pencil": {
+   "vi": "Bút chì",
+   "emoji": "✏️",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "pencil",
+     "r": "/ˈpensl/"
+    },
+    "ja": {
+     "t": "鉛筆",
+     "r": "enpitsu"
+    },
+    "ko": {
+     "t": "연필",
+     "r": "yeonpil"
+    },
+    "zh": {
+     "t": "铅笔",
+     "r": "qiānbǐ"
+    },
+    "fr": {
+     "t": "le crayon"
+    },
+    "de": {
+     "t": "der Bleistift"
+    },
+    "es": {
+     "t": "el lápiz"
+    }
+   },
+   "example": {
+    "en": "Draw a line with a pencil.",
+    "vi": "Vẽ một đường bằng bút chì."
+   },
+   "similar": [
+    "Pen",
+    "Eraser",
+    "Pencil sharpener"
+   ],
+   "online": true
+  },
+  "Perfume": {
+   "vi": "Nước hoa",
+   "emoji": "🌸",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "perfume",
+     "r": "/ˈpɜːrfjuːm/"
+    },
+    "ja": {
+     "t": "香水",
+     "r": "kōsui"
+    },
+    "ko": {
+     "t": "향수",
+     "r": "hyangsu"
+    },
+    "zh": {
+     "t": "香水",
+     "r": "xiāngshuǐ"
+    },
+    "fr": {
+     "t": "le parfum"
+    },
+    "de": {
+     "t": "das Parfüm"
+    },
+    "es": {
+     "t": "el perfume"
+    }
+   },
+   "example": {
+    "en": "This perfume smells like roses.",
+    "vi": "Nước hoa này có mùi hoa hồng."
+   },
+   "similar": [
+    "Lipstick",
+    "Bottle"
+   ]
+  },
+  "Printer": {
+   "vi": "Máy in",
+   "emoji": "🖨️",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "printer",
+     "r": "/ˈprɪntər/"
+    },
+    "ja": {
+     "t": "プリンター",
+     "r": "purintā"
+    },
+    "ko": {
+     "t": "프린터",
+     "r": "peurinteo"
+    },
+    "zh": {
+     "t": "打印机",
+     "r": "dǎyìnjī"
+    },
+    "fr": {
+     "t": "l'imprimante"
+    },
+    "de": {
+     "t": "der Drucker"
+    },
+    "es": {
+     "t": "la impresora"
+    }
+   },
+   "example": {
+    "en": "The printer is out of paper.",
+    "vi": "Máy in hết giấy rồi."
+   },
+   "similar": [
+    "Computer",
+    "Paper"
+   ]
+  },
+  "Radio": {
+   "vi": "Cái đài (radio)",
+   "emoji": "📻",
+   "topic": "electronics",
+   "terms": {
+    "en": {
+     "t": "radio",
+     "r": "/ˈreɪdioʊ/"
+    },
+    "ja": {
+     "t": "ラジオ",
+     "r": "rajio"
+    },
+    "ko": {
+     "t": "라디오",
+     "r": "radio"
+    },
+    "zh": {
+     "t": "收音机",
+     "r": "shōuyīnjī"
+    },
+    "fr": {
+     "t": "la radio"
+    },
+    "de": {
+     "t": "das Radio"
+    },
+    "es": {
+     "t": "la radio"
+    }
+   },
+   "example": {
+    "en": "My grandfather listens to the radio.",
+    "vi": "Ông tôi nghe đài."
+   },
+   "similar": [
+    "Loudspeaker"
+   ]
+  },
+  "Scissors": {
+   "vi": "Cái kéo",
+   "emoji": "✂️",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "scissors",
+     "r": "/ˈsɪzərz/"
+    },
+    "ja": {
+     "t": "はさみ",
+     "r": "hasami"
+    },
+    "ko": {
+     "t": "가위",
+     "r": "gawi"
+    },
+    "zh": {
+     "t": "剪刀",
+     "r": "jiǎndāo"
+    },
+    "fr": {
+     "t": "les ciseaux"
+    },
+    "de": {
+     "t": "die Schere"
+    },
+    "es": {
+     "t": "las tijeras"
+    }
+   },
+   "example": {
+    "en": "Cut the paper with scissors.",
+    "vi": "Cắt giấy bằng kéo."
+   },
+   "similar": [
+    "Knife",
+    "Paper"
+   ],
+   "online": true
+  },
+  "Screwdriver": {
+   "vi": "Tua vít",
+   "emoji": "🪛",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "screwdriver",
+     "r": "/ˈskruːdraɪvər/"
+    },
+    "ja": {
+     "t": "ドライバー",
+     "r": "doraibā"
+    },
+    "ko": {
+     "t": "드라이버",
+     "r": "deuraibeo"
+    },
+    "zh": {
+     "t": "螺丝刀",
+     "r": "luósīdāo"
+    },
+    "fr": {
+     "t": "le tournevis"
+    },
+    "de": {
+     "t": "der Schraubenzieher"
+    },
+    "es": {
+     "t": "el destornillador"
+    }
+   },
+   "example": {
+    "en": "Tighten the screw with a screwdriver.",
+    "vi": "Vặn chặt con vít bằng tua vít."
+   },
+   "similar": [
+    "Hammer"
+   ]
+  },
+  "Soap": {
+   "vi": "Xà phòng",
+   "emoji": "🧼",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "soap",
+     "r": "/soʊp/"
+    },
+    "ja": {
+     "t": "石けん",
+     "r": "sekken"
+    },
+    "ko": {
+     "t": "비누",
+     "r": "binu"
+    },
+    "zh": {
+     "t": "肥皂",
+     "r": "féizào"
+    },
+    "fr": {
+     "t": "le savon"
+    },
+    "de": {
+     "t": "die Seife"
+    },
+    "es": {
+     "t": "el jabón"
+    }
+   },
+   "example": {
+    "en": "Wash your hands with soap.",
+    "vi": "Rửa tay bằng xà phòng."
+   },
+   "similar": [
+    "Towel",
+    "Sink"
+   ],
+   "online": true
+  },
+  "Sock": {
+   "vi": "Chiếc tất (vớ)",
+   "emoji": "🧦",
+   "topic": "clothing",
+   "terms": {
+    "en": {
+     "t": "sock",
+     "r": "/sɒk/"
+    },
+    "ja": {
+     "t": "靴下",
+     "r": "kutsushita"
+    },
+    "ko": {
+     "t": "양말",
+     "r": "yangmal"
+    },
+    "zh": {
+     "t": "袜子",
+     "r": "wàzi"
+    },
+    "fr": {
+     "t": "la chaussette"
+    },
+    "de": {
+     "t": "die Socke"
+    },
+    "es": {
+     "t": "el calcetín"
+    }
+   },
+   "example": {
+    "en": "I can't find my other sock.",
+    "vi": "Tôi không tìm thấy chiếc tất còn lại."
+   },
+   "similar": [
+    "Shoe",
+    "Sneakers"
+   ]
+  },
+  "Stapler": {
+   "vi": "Cái dập ghim",
+   "emoji": "📎",
+   "topic": "study",
+   "terms": {
+    "en": {
+     "t": "stapler",
+     "r": "/ˈsteɪplər/"
+    },
+    "ja": {
+     "t": "ホッチキス",
+     "r": "hotchikisu"
+    },
+    "ko": {
+     "t": "스테이플러",
+     "r": "seuteipeulleo"
+    },
+    "zh": {
+     "t": "订书机",
+     "r": "dìngshūjī"
+    },
+    "fr": {
+     "t": "l'agrafeuse"
+    },
+    "de": {
+     "t": "der Hefter"
+    },
+    "es": {
+     "t": "la grapadora"
+    }
+   },
+   "example": {
+    "en": "Use the stapler to join the pages.",
+    "vi": "Dùng dập ghim để kẹp các trang lại."
+   },
+   "similar": [
+    "Paper"
+   ],
+   "online": true
+  },
+  "Toilet paper": {
+   "vi": "Giấy vệ sinh",
+   "emoji": "🧻",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "toilet paper",
+     "r": "/ˈtɔɪlət ˌpeɪpər/"
+    },
+    "ja": {
+     "t": "トイレットペーパー",
+     "r": "toirettopēpā"
+    },
+    "ko": {
+     "t": "휴지",
+     "r": "hyuji"
+    },
+    "zh": {
+     "t": "卫生纸",
+     "r": "wèishēngzhǐ"
+    },
+    "fr": {
+     "t": "le papier toilette"
+    },
+    "de": {
+     "t": "das Toilettenpapier"
+    },
+    "es": {
+     "t": "el papel higiénico"
+    }
+   },
+   "example": {
+    "en": "We need to buy more toilet paper.",
+    "vi": "Chúng ta cần mua thêm giấy vệ sinh."
+   },
+   "similar": [
+    "Towel",
+    "Paper"
+   ]
+  },
+  "Toothbrush": {
+   "vi": "Bàn chải đánh răng",
+   "emoji": "🪥",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "toothbrush",
+     "r": "/ˈtuːθbrʌʃ/"
+    },
+    "ja": {
+     "t": "歯ブラシ",
+     "r": "haburashi"
+    },
+    "ko": {
+     "t": "칫솔",
+     "r": "chitsol"
+    },
+    "zh": {
+     "t": "牙刷",
+     "r": "yáshuā"
+    },
+    "fr": {
+     "t": "la brosse à dents"
+    },
+    "de": {
+     "t": "die Zahnbürste"
+    },
+    "es": {
+     "t": "el cepillo de dientes"
+    }
+   },
+   "example": {
+    "en": "I brush my teeth with a toothbrush.",
+    "vi": "Tôi đánh răng bằng bàn chải."
+   },
+   "similar": [
+    "Toothpaste"
+   ],
+   "online": true
+  },
+  "Toothpaste": {
+   "vi": "Kem đánh răng",
+   "emoji": "🦷",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "toothpaste",
+     "r": "/ˈtuːθpeɪst/"
+    },
+    "ja": {
+     "t": "歯磨き粉",
+     "r": "hamigakiko"
+    },
+    "ko": {
+     "t": "치약",
+     "r": "chiyak"
+    },
+    "zh": {
+     "t": "牙膏",
+     "r": "yágāo"
+    },
+    "fr": {
+     "t": "le dentifrice"
+    },
+    "de": {
+     "t": "die Zahnpasta"
+    },
+    "es": {
+     "t": "la pasta de dientes"
+    }
+   },
+   "example": {
+    "en": "Put a little toothpaste on the brush.",
+    "vi": "Cho một chút kem đánh răng lên bàn chải."
+   },
+   "similar": [
+    "Toothbrush"
+   ],
+   "online": true
+  },
+  "Towel": {
+   "vi": "Khăn tắm",
+   "emoji": "🛁",
+   "topic": "other",
+   "terms": {
+    "en": {
+     "t": "towel",
+     "r": "/ˈtaʊəl/"
+    },
+    "ja": {
+     "t": "タオル",
+     "r": "taoru"
+    },
+    "ko": {
+     "t": "수건",
+     "r": "sugeon"
+    },
+    "zh": {
+     "t": "毛巾",
+     "r": "máojīn"
+    },
+    "fr": {
+     "t": "la serviette"
+    },
+    "de": {
+     "t": "das Handtuch"
+    },
+    "es": {
+     "t": "la toalla"
+    }
+   },
+   "example": {
+    "en": "Dry your hands with a towel.",
+    "vi": "Lau khô tay bằng khăn."
+   },
+   "similar": [
+    "Soap",
+    "Toilet paper"
+   ]
   }
  }
 }

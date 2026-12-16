@@ -12,6 +12,8 @@ class Word {
     this.exampleVi,
     this.alternatives = const [],
     this.translated = true,
+    this.onlineOnly = false,
+    this.aiMade = false,
   });
 
   /// Nhãn không có trong từ điển: chỉ có tên tiếng Anh.
@@ -38,8 +40,26 @@ class Word {
       example: ex?['en'] as String?,
       exampleVi: ex?['vi'] as String?,
       alternatives: [for (final s in (j['similar'] as List? ?? const [])) s as String],
+      onlineOnly: j['online'] == true,
+      aiMade: j['ai'] == true,
     );
   }
+
+  /// Cùng định dạng với `tu_dien.json` (đọc lại bằng [Word.fromJson]).
+  Map<String, Object?> toJson() => {
+    'vi': vi,
+    'emoji': emoji,
+    'topic': topic,
+    'terms': {
+      for (final e in terms.entries)
+        e.key: {'t': e.value.text, 'r': ?e.value.reading},
+    },
+    if (example != null || exampleVi != null)
+      'example': {'en': ?example, 'vi': ?exampleVi},
+    'similar': alternatives,
+    if (onlineOnly) 'online': true,
+    if (aiMade) 'ai': true,
+  };
 
   /// Nhãn ML Kit (tiếng Anh).
   String get label => id;
@@ -59,6 +79,12 @@ class Word {
 
   /// false nếu nhãn chưa có trong từ điển.
   final bool translated;
+
+  /// Máy không tự nhận diện được (không có trong ML Kit lẫn Lite4): chỉ nhận ra khi có mạng.
+  final bool onlineOnly;
+
+  /// Từ do AI trực tuyến (Gemini) tạo khi gặp đồ vật chưa có trong từ điển; bản dịch chưa kiểm chứng.
+  final bool aiMade;
 
   /// Tên trong [lang], hoặc tên tiếng Anh nếu chưa có bản dịch.
   String nameIn(String lang) => terms[lang]?.text ?? terms['en']?.text ?? id;

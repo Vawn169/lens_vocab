@@ -11,8 +11,19 @@ const vietnamese = Language('vi', 'Tiếng Việt', 'VI', Color(0xFF2B8A3E));
 Language anyLanguageOf(String code) =>
     code == 'vi' ? vietnamese : languageOf(code);
 
-/// Ngôn ngữ của chữ trên ảnh mà app đọc được (bộ đọc chữ Latin của ML Kit).
-const ocrSourceLangs = ['en', 'fr', 'de', 'es'];
+/// Ngôn ngữ của chữ trên ảnh mà app đọc được (bộ đọc chữ Latin của ML Kit đọc được cả chữ
+/// Việt có dấu). Thêm 'vi' ngày 17/12/2026: thử máy 16/12 chụp chữ Việt mà chỉ chọn được nguồn
+/// tiếng Anh, bản dịch ra chữ vô nghĩa.
+const ocrSourceLangs = ['en', 'vi', 'fr', 'de', 'es'];
+
+/// Chữ cái chỉ tiếng Việt mới có (không có trong tiếng Pháp, Đức, Tây Ban Nha).
+final _vietnameseOnly = RegExp(
+  '[ăđơưạảãằắẳẵặầấẩẫậẹẻẽềếểễệỉĩịọỏồốổỗộờớởỡợụủũừứửữựỳỷỹỵ]',
+  caseSensitive: false,
+);
+
+/// Đoán chữ đọc được là tiếng Việt: có ít nhất 2 chữ cái riêng của tiếng Việt.
+bool looksVietnamese(String text) => _vietnameseOnly.allMatches(text).length >= 2;
 
 /// Các gói dịch có thể tải: tiếng Việt trước, rồi 7 ngôn ngữ học.
 final translateLangs = ['vi', for (final l in languages) l.code];
@@ -94,6 +105,8 @@ List<Word> dictionaryMatches(String text, Dictionary dict, String source) {
     final keys = {
       if (w.terms[source] case final t?) _stripArticle(_norm(t.text)),
       if (source == 'en') _norm(w.id),
+      // Tên Việt nằm ở [Word.vi]; bỏ chữ "cái" đứng đầu (ví dụ "Cái ghế" → "ghế").
+      if (source == 'vi') ...{_norm(w.vi), _norm(w.vi).replaceFirst(RegExp(r'^cái '), '')},
     }..removeWhere((k) => k.length < 2);
     var at = -1;
     for (final k in keys) {

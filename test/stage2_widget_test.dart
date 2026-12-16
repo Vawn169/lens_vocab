@@ -31,7 +31,7 @@ void main() {
       final cam = FakeCamera();
       final labeler = FakeLabeler();
       final s = await makeState(onboarded: true);
-      await pumpApp(
+      await pumpScan(
         t,
         s,
         services: fakeServices(camera: cam, labeler: labeler),
@@ -57,7 +57,7 @@ void main() {
     final gallery = FakeGallery(null);
     final labeler = FakeLabeler();
     final s = await makeState(onboarded: true);
-    await pumpApp(
+    await pumpScan(
       t,
       s,
       services: fakeServices(gallery: gallery, labeler: labeler),
@@ -80,7 +80,7 @@ void main() {
     'CN 4: hiện các kết quả khác kèm %, chọn lại tên, tìm trong từ điển',
     (t) async {
       final s = await makeState(onboarded: true);
-      await pumpApp(t, s);
+      await pumpScan(t, s);
       await t.tap(find.byKey(const Key('shutter')));
       await t.pumpAndSettle();
 
@@ -123,7 +123,7 @@ void main() {
 
   testWidgets('CN 4 + 16: lịch sử hiện % của tên đã chọn lại', (t) async {
     final s = await makeState(onboarded: true);
-    await pumpApp(t, s);
+    await pumpScan(t, s);
     await t.tap(find.byKey(const Key('shutter')));
     await t.pumpAndSettle();
     await t.scrollUntilVisible(
@@ -145,7 +145,7 @@ void main() {
     t,
   ) async {
     final s = await makeState(onboarded: true);
-    await pumpApp(
+    await pumpScan(
       t,
       s,
       services: fakeServices(labeler: FakeLabeler([const []])),
@@ -160,7 +160,7 @@ void main() {
 
   testWidgets('CN 5: bật/tắt đèn flash, đổi camera trước/sau', (t) async {
     final cam = FakeCamera();
-    await pumpApp(
+    await pumpScan(
       t,
       await makeState(onboarded: true),
       services: fakeServices(camera: cam),
@@ -172,6 +172,17 @@ void main() {
     await t.tap(find.byKey(const Key('torch')));
     await t.pumpAndSettle();
     expect(cam.torch, isFalse);
+
+    // Chụp khi đang bật đèn: chụp xong đèn tự tắt.
+    await t.tap(find.byKey(const Key('torch')));
+    await t.pumpAndSettle();
+    expect(cam.torch, isTrue);
+    await t.tap(find.byKey(const Key('shutter')));
+    await t.pumpAndSettle();
+    expect(cam.torch, isFalse, reason: 'chụp xong phải tắt đèn flash');
+    await t.tap(find.byTooltip('Đóng'));
+    await t.pumpAndSettle();
+    expect(find.byTooltip('Bật đèn flash'), findsOneWidget);
 
     await t.tap(find.byKey(const Key('switch-camera')));
     await t.pumpAndSettle();
@@ -189,7 +200,7 @@ void main() {
   testWidgets('CN 5: máy chỉ có 1 camera thì nút đổi camera bị khóa', (
     t,
   ) async {
-    await pumpApp(
+    await pumpScan(
       t,
       await makeState(onboarded: true),
       services: fakeServices(camera: FakeCamera(cameras: 1)),
@@ -207,7 +218,7 @@ void main() {
         failure: const CameraFailure(CameraFailureKind.denied),
       );
       final settings = FakeSettings();
-      await pumpApp(
+      await pumpScan(
         t,
         await makeState(onboarded: true),
         services: fakeServices(camera: cam, settings: settings),
@@ -237,7 +248,7 @@ void main() {
     final cam = FakeCamera(
       failure: const CameraFailure(CameraFailureKind.denied),
     );
-    await pumpApp(
+    await pumpScan(
       t,
       await makeState(onboarded: true),
       services: fakeServices(camera: cam),
@@ -261,7 +272,7 @@ void main() {
       failure: const CameraFailure(CameraFailureKind.unavailable),
     );
     final s = await makeState(onboarded: true);
-    await pumpApp(t, s, services: fakeServices(camera: cam));
+    await pumpScan(t, s, services: fakeServices(camera: cam));
     expect(find.byKey(const Key('camera-unavailable')), findsOneWidget);
     await t.tap(find.byKey(const Key('pick-gallery')));
     await t.pumpAndSettle();
@@ -269,7 +280,7 @@ void main() {
   });
 
   testWidgets(
-    'camera tắt khi sang tab khác hoặc app ra nền, mở lại khi quay về',
+    'camera chỉ bật ở màn chụp, tắt khi quay về hoặc app ra nền, mở lại khi quay lại',
     (t) async {
       final cam = FakeCamera();
       await pumpApp(
@@ -277,11 +288,14 @@ void main() {
         await makeState(onboarded: true),
         services: fakeServices(camera: cam),
       );
+      expect(cam.isReady, isFalse, reason: 'mở app vào Trang chủ, chưa bật camera');
+      await t.tap(find.byKey(const Key('nav-capture')));
+      await t.pumpAndSettle();
       expect(cam.isReady, isTrue);
-      await t.tap(find.text('Sổ từ'));
+      await t.tap(find.byKey(const Key('scan-back')));
       await t.pumpAndSettle();
       expect(cam.isReady, isFalse);
-      await t.tap(find.text('Quét'));
+      await t.tap(find.byKey(const Key('nav-capture')));
       await t.pumpAndSettle();
       expect(cam.isReady, isTrue);
 
@@ -303,7 +317,7 @@ void main() {
     (t) async {
       final s = await makeState(onboarded: true);
       s.toggleLang('fr');
-      await pumpApp(t, s);
+      await pumpScan(t, s);
       await t.tap(find.byKey(const Key('shutter')));
       await t.pumpAndSettle();
       expect(find.text('cup'), findsOneWidget);
@@ -333,7 +347,7 @@ void main() {
     'chụp lại từ đã có: giữ ảnh cũ, bấm Lưu nhiều lần chỉ tính 1, có nút dùng ảnh mới',
     (t) async {
       final s = await makeState(onboarded: true);
-      await pumpApp(
+      await pumpScan(
         t,
         s,
         services: fakeServices(

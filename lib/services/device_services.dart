@@ -19,8 +19,10 @@ import 'package:speech_to_text/speech_to_text.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../data/repository.dart';
+import 'cloud_vision.dart';
 import 'files.dart';
 import 'image_tools.dart';
+import 'imagenet_map.dart';
 import 'objects.dart';
 import 'recognition_tuning.dart';
 import 'reminders.dart';
@@ -271,31 +273,88 @@ class DeviceCamera implements CameraService {
   }
 }
 
-/// Nhận diện bằng ML Kit Image Labeling (mô hình gốc, có sẵn trong app, chạy offline).
+/// Nhận diện bằng ML Kit Image Labeling, chạy offline, gồm hai mô hình:
+/// - mô hình gốc của ML Kit (432 nhãn: người, cảnh vật, đồ vật chung);
+/// - EfficientNet-Lite4 (assets/ml, 1000 nhãn ImageNet, Apache 2.0) cho đồ vật ML Kit gốc
+///   không có (bút, chai, laptop…), đổi sang khóa từ điển bằng [mergeLabels].
+/// Lite4 lỗi (không chép/mở được mô hình) thì chỉ dùng mô hình gốc như trước.
 class MlKitLabeler implements ImageLabelerService {
-  MlKitLabeler({double threshold = Tuning.labelerThreshold})
-    : _labeler = ImageLabeler(
-        options: ImageLabelerOptions(confidenceThreshold: threshold),
-      );
+  MlKitLabeler({
+    double threshold = Tuning.labelerThreshold,
+    this.objectModel = objectModelAsset,
+  }) : _labeler = ImageLabeler(
+         options: ImageLabelerOptions(confidenceThreshold: threshold),
+       );
+
+  static const objectModelAsset = 'assets/ml/efficientnet_lite4.tflite';
+
+  /// Đường dẫn asset của mô hình đồ vật; null = không dùng (chỉ mô hình gốc).
+  final String? objectModel;
 
   final ImageLabeler _labeler;
+  Future<ImageLabeler?>? _objects;
 
-  @override
-  Future<List<Candidate>> label(String imagePath) async {
-    final labels = await _labeler.processImage(
-      InputImage.fromFilePath(imagePath),
-    );
-    return [for (final l in labels) Candidate(l.label, l.confidence)];
+  Future<ImageLabeler?> _objectLabeler() => _objects ??= _openObjects();
+
+  Future<ImageLabeler?> _openObjects() async {
+    final asset = objectModel;
+    if (asset == null) return null;
+    try {
+      // ML Kit cần đường dẫn file thật: chép asset ra thư mục app (chỉ lần đầu / khi đổi).
+      final data = await rootBundle.load(asset);
+      final dir = await getApplicationSupportDirectory();
+      final file = File('${dir.path}/${asset.split('/').last}');
+      if (!file.existsSync() || file.lengthSync() != data.lengthInBytes) {
+        await file.writeAsBytes(
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+          flush: true,
+        );
+      }
+      return ImageLabeler(
+        options: LocalLabelerOptions(
+          modelPath: file.path,
+          confidenceThreshold: Tuning.objectModelThreshold,
+          maxCount: 10,
+        ),
+      );
+    } on Object catch (e) {
+      debugPrint('Không mở được mô hình đồ vật: $e');
+      return null;
+    }
+  }
+
+  Future<List<Candidate>> _run(InputImage input) async {
+    final base = [
+      for (final l in await _labeler.processImage(input))
+        Candidate(l.label, l.confidence),
+    ];
+    final objects = await _objectLabeler();
+    if (objects == null) return base;
+    try {
+      final extra = [
+        for (final l in await objects.processImage(input))
+          Candidate(l.label, l.confidence),
+      ];
+      return mergeLabels(base, extra);
+    } on Object catch (e) {
+      debugPrint('Mô hình đồ vật lỗi: $e');
+      return base;
+    }
   }
 
   @override
-  Future<List<Candidate>> labelFrame(CameraFrame frame) async {
-    final labels = await _labeler.processImage(frame.data as InputImage);
-    return [for (final l in labels) Candidate(l.label, l.confidence)];
-  }
+  Future<List<Candidate>> label(String imagePath) =>
+      _run(InputImage.fromFilePath(imagePath));
 
   @override
-  Future<void> close() => _labeler.close();
+  Future<List<Candidate>> labelFrame(CameraFrame frame) =>
+      _run(frame.data as InputImage);
+
+  @override
+  Future<void> close() async {
+    await _labeler.close();
+    await (await _objects)?.close();
+  }
 }
 
 /// CN 37: tìm vị trí nhiều đồ vật bằng ML Kit Object Detection (mô hình cơ bản, xử lý trên máy).
@@ -524,7 +583,7 @@ SttFailure sttFailureOf(String code, {required bool onDevice}) =>
       _ => SttFailure.error,
     };
 
-Services deviceServices() => Services(
+Services deviceServices({CloudLabelerService? cloud}) => Services(
   camera: DeviceCamera(),
   labeler: MlKitLabeler(),
   gallery: DeviceGallery(),
@@ -539,6 +598,7 @@ Services deviceServices() => Services(
   files: DeviceBackupFiles(),
   images: const DeviceImageTools(),
   detector: MlKitObjectDetector(),
+  cloud: cloud,
 );
 
 /// Mở trình chọn file của Android (ACTION_OPEN_DOCUMENT) qua kênh tự viết trong MainActivity.kt.

@@ -51,6 +51,8 @@ class MainActivity : FlutterActivity() {
                     startActivity(intent)
                     result.success(null)
                 }
+                // Phiên bản Android (API level), ví dụ để biết máy có tự báo "Đã sao chép" không (13+).
+                "sdkInt" -> result.success(Build.VERSION.SDK_INT)
                 // Mở cài đặt giọng đọc (Text-to-Speech) để tải giọng ja/ko/zh… còn thiếu.
                 "openTtsSettings" -> {
                     val tries = listOf(

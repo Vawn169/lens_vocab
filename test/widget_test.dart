@@ -29,7 +29,7 @@ void main() {
     expect(s.langs, ['en', 'fr']);
   });
 
-  testWidgets('lần đầu: giới thiệu → chọn ngôn ngữ → vào màn quét', (t) async {
+  testWidgets('lần đầu: giới thiệu → chọn ngôn ngữ → vào Trang chủ, bấm Chụp mới mở camera', (t) async {
     await _pump(t, await makeState());
     expect(find.text('Chụp đồ vật'), findsOneWidget);
     for (var i = 0; i < 3; i++) {
@@ -42,6 +42,10 @@ void main() {
     expect(find.text('Đã chọn 4 · chọn ít nhất 1'), findsOneWidget);
     await t.tap(find.byKey(const Key('lang-continue')));
     await t.pumpAndSettle();
+    expect(find.byKey(const Key('home-capture')), findsOneWidget);
+    expect(find.byKey(const Key('shutter')), findsNothing);
+    await t.tap(find.byKey(const Key('nav-capture')));
+    await t.pumpAndSettle();
     expect(find.byKey(const Key('shutter')), findsOneWidget);
     expect(find.text('FR'), findsOneWidget);
   });
@@ -49,6 +53,8 @@ void main() {
   testWidgets('chụp → kết quả nhiều thứ tiếng → lưu vào sổ', (t) async {
     final s = await makeState(onboarded: true);
     await _pump(t, s);
+    await t.tap(find.byKey(const Key('nav-capture')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('shutter')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('result-vi')), findsOneWidget);

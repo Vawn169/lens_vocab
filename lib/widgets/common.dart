@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../data/language.dart';
+import '../data/photos.dart';
 import '../data/word.dart';
 import '../services/speech.dart';
 import '../services/vision.dart';
 
-/// Ô vuông bo góc chứa hình đồ vật: ảnh người dùng chụp nếu có, không thì emoji.
+/// Ô vuông bo góc chứa hình đồ vật: ảnh người dùng chụp nếu có, không thì ảnh thật
+/// gói sẵn trong app (assets/photos), cuối cùng mới tới emoji.
 class ObjectThumb extends StatelessWidget {
   const ObjectThumb(this.word, {super.key, this.imagePath, this.size = 64, this.radius = 16});
 
@@ -29,11 +31,28 @@ class ObjectThumb extends StatelessWidget {
           height: size,
           fit: BoxFit.cover,
           cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
-          errorBuilder: (_, _, _) => _emoji(),
+          errorBuilder: (_, _, _) => _bundled(context),
         ),
       );
     }
-    return _emoji();
+    return _bundled(context);
+  }
+
+  Widget _bundled(BuildContext context) {
+    final asset = bundledPhoto(word.id);
+    if (asset == null) return _emoji();
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: Image.asset(
+        asset,
+        key: Key('photo-${word.id}'),
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
+        errorBuilder: (_, _, _) => _emoji(),
+      ),
+    );
   }
 
   Widget _emoji() {

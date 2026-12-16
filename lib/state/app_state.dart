@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 
 import '../data/backup.dart';
 import '../data/badges.dart';
+import '../data/challenge.dart';
 import '../data/daily.dart';
 import '../data/dictionary.dart';
 import '../data/language.dart';
@@ -34,6 +35,9 @@ class SavedWord {
 
 /// Khóa trong bảng `settings`.
 abstract final class SettingKeys {
+  /// Từ do Gemini tạo: khóa `ai_word:<tên tiếng Anh>`, giá trị là JSON của từ
+  /// (cùng định dạng tu_dien.json). Lưu chung bảng cài đặt nên sao lưu / khôi phục theo luôn.
+  static const aiWordPrefix = 'ai_word:';
   static const onboarded = 'onboarded';
   static const langs = 'langs';
   static const darkMode = 'dark_mode';
@@ -53,6 +57,16 @@ abstract final class SettingKeys {
 
   /// CN 31: thời gian ghép cặp nhanh nhất (mili giây).
   static const matchBest = 'match_best_ms';
+
+  /// Điểm cao nhất của lượt Đúng/Sai tốc độ (đúng − sai trong 60 giây). Đổi tên khóa từ
+  /// 'speed_best' (17/12) vì cách tính điểm cũ không trừ câu sai, kỷ lục cũ không so được.
+  static const speedBest = 'speed_best_v2';
+
+  /// Ngày (yyyy-MM-dd) đã chúc mừng hoàn thành thử thách hằng ngày.
+  static const challengeDone = 'challenge_done';
+
+  /// Ngày (yyyy-MM-dd) đã chúc mừng đạt mục tiêu ôn tập.
+  static const goalDone = 'goal_done';
 }
 
 /// Trạng thái chung của app. Đọc từ [Repository] khi mở app; mọi thay đổi
@@ -86,6 +100,8 @@ class AppState extends ChangeNotifier {
   int _dailyGoal = defaultDailyGoal;
   Map<String, String> _wotd = {};
   Set<String> _badgesSeen = {};
+  String? _challengeDone;
+  String? _goalDone;
   int _perfectQuizzes = 0;
   List<SavedWord> _saved = [];
   List<ScanRecord> _scans = [];
@@ -136,13 +152,28 @@ class AppState extends ChangeNotifier {
     _perfectQuizzes = int.tryParse(s[SettingKeys.perfectQuizzes] ?? '') ?? 0;
     final best = int.tryParse(s[SettingKeys.matchBest] ?? '');
     _bestMatch = best == null ? null : Duration(milliseconds: best);
+    _bestSpeed = int.tryParse(s[SettingKeys.speedBest] ?? '');
     try {
       _wotd = (jsonDecode(s[SettingKeys.wordOfDay] ?? '{}') as Map)
           .cast<String, String>();
     } on Object {
       _wotd = {};
     }
+    _challengeDone = s[SettingKeys.challengeDone];
+    _goalDone = s[SettingKeys.goalDone];
     final seen = s[SettingKeys.badgesSeen];
+    // Từ Gemini tạo phải có trong từ điển trước khi đọc sổ từ / lịch sử.
+    for (final e in s.entries) {
+      if (!e.key.startsWith(SettingKeys.aiWordPrefix)) continue;
+      try {
+        final id = e.key.substring(SettingKeys.aiWordPrefix.length);
+        dict.add(
+          Word.fromJson(id, jsonDecode(e.value) as Map<String, dynamic>),
+        );
+      } on Object catch (err) {
+        debugPrint('Bỏ từ AI lỗi ${e.key}: $err');
+      }
+    }
     _saved = [
       for (final r in await repo.loadWords())
         SavedWord(dict.lookup(r.label), r),
@@ -426,6 +457,7 @@ class AppState extends ChangeNotifier {
     _badgesSeen = {};
     _perfectQuizzes = 0;
     _bestMatch = null;
+    _bestSpeed = null;
     _saved = [];
     _scans = [];
     _reviews = [];
@@ -560,6 +592,17 @@ class AppState extends ChangeNotifier {
     _persistHunt(h);
   }
 
+  /// Thêm từ Gemini vừa tạo vào từ điển và lưu lại (mở app lần sau vẫn còn).
+  /// Từ đã có trong từ điển thì bỏ qua.
+  void addAiWord(Word w) {
+    if (!dict.add(w)) return;
+    final json = jsonEncode(w.toJson());
+    _persist(
+      () => repo.setSetting('${SettingKeys.aiWordPrefix}${w.id}', json),
+    );
+    notifyListeners();
+  }
+
   void _persistHunt(HuntRecord h) {
     // Chép lúc lệnh chạy (sau các lệnh xếp trước) để lần ghi đầu đã gán id.
     _persist(() async => h.id = await repo.saveHunt(h.copy()));
@@ -586,10 +629,37 @@ class AppState extends ChangeNotifier {
     _persist(() => repo.setSetting(SettingKeys.dailyGoal, '$goal'));
   }
 
-  /// Số lượt ôn hôm nay (mọi kiểu ôn).
+  // ---- Thử thách hằng ngày và chúc mừng ----
+
+  /// 3 nhiệm vụ hôm nay kèm tiến độ.
+  List<ChallengeTask> challengeToday() => challengeTasks(
+    now: _clock(),
+    scans: _scans,
+    reviews: _reviews,
+    savedAt: [for (final s in _saved) s.savedAt],
+  );
+
+  /// Lời chúc mừng chưa báo (hoàn thành thử thách / đạt mục tiêu ôn hôm nay), rồi đánh dấu
+  /// đã báo để mỗi ngày chỉ chúc một lần. null nếu không có gì mới.
+  String? takeCelebration() {
+    final today = dayKey(_clock());
+    if (_challengeDone != today && challengeToday().every((t) => t.complete)) {
+      _challengeDone = today;
+      _persist(() => repo.setSetting(SettingKeys.challengeDone, today));
+      return 'Hoàn thành thử thách hôm nay! 🎉';
+    }
+    if (_goalDone != today && reviewsToday() >= _dailyGoal) {
+      _goalDone = today;
+      _persist(() => repo.setSetting(SettingKeys.goalDone, today));
+      return 'Đạt mục tiêu ôn tập hôm nay! 🔥';
+    }
+    return null;
+  }
+
+  /// Số lượt ôn hôm nay (mọi kiểu ôn, trừ trò Đúng hay Sai).
   int reviewsToday() {
     final today = dayKey(_clock());
-    return _reviews.where((r) => dayKey(r.createdAt) == today).length;
+    return _reviews.where((r) => r.mode.countsAsStudy && dayKey(r.createdAt) == today).length;
   }
 
   // ---- Từ của ngày (CN 25) ----
@@ -713,6 +783,25 @@ class AppState extends ChangeNotifier {
     return [...picked.values, ...extra.take(n - picked.length)]..shuffle(rng);
   }
 
+  /// Điểm cao nhất lượt Đúng/Sai tốc độ, null nếu chưa chơi.
+  int? get bestSpeed => _bestSpeed;
+  int? _bestSpeed;
+
+  /// Ghi điểm một lượt Đúng/Sai. Trả về true nếu là kỷ lục mới (điểm 0 không tính).
+  bool recordSpeedScore(int score) {
+    final best = _bestSpeed;
+    if (score <= 0 || (best != null && score <= best)) return false;
+    _bestSpeed = score;
+    notifyListeners();
+    _persist(() => repo.setSetting(SettingKeys.speedBest, '$score'));
+    return true;
+  }
+
+  /// Mã các đồ vật đã sưu tập cho album (B2): chỉ những từ đã lưu vào sổ. Trước đây tính cả
+  /// mọi lần chụp nhận ra, nhưng thử máy 16/12 cho thấy nhận diện sai (ví dụ laptop thành
+  /// "Điện thoại di động") cũng mở ô; lưu vào sổ nghĩa là người dùng đã xác nhận.
+  Set<String> collectedIds() => {for (final s in _saved) s.word.id};
+
   /// Thời gian ghép cặp nhanh nhất, null nếu chưa chơi xong lượt nào.
   Duration? get bestMatchTime => _bestMatch;
   Duration? _bestMatch;
@@ -826,6 +915,7 @@ class AppState extends ChangeNotifier {
     }
     await store?.replaceWithStaging();
     _bestMatch = null;
+    _bestSpeed = null;
     await _load();
     notifyListeners();
   }

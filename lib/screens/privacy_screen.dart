@@ -16,8 +16,9 @@ class PrivacyScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         children: const [
           _Lead(
-            'LensVocab không có tài khoản, không có máy chủ riêng và không gửi ảnh của bạn đi đâu. '
-            'Nhận diện đồ vật và đọc chữ chạy ngay trên điện thoại.',
+            'LensVocab không có tài khoản và không có máy chủ riêng. Nhận diện đồ vật và đọc chữ '
+            'chạy ngay trên điện thoại. Riêng khi có mạng, ảnh bạn chụp hoặc chọn để nhận diện '
+            'được gửi tới AI Gemini của Google để nhận diện chính xác hơn (xem mục "Khi nào app cần mạng").',
           ),
           _Section(
             icon: Icons.verified_user_rounded,
@@ -55,7 +56,7 @@ class PrivacyScreen extends StatelessWidget {
               ),
               (
                 'Giữ máy thức (WAKE_LOCK) và nhận tin Google (c2dm RECEIVE)',
-                'Do thư viện firebase-iid đi kèm ML Kit nhận diện đồ vật thêm vào. App không dùng Firebase và không gửi tin nhắn đẩy.',
+                'Do thư viện firebase-iid đi kèm ML Kit nhận diện đồ vật thêm vào. App không gửi tin nhắn đẩy. App chỉ dùng Firebase để gọi AI Gemini (mục "Khi nào app cần mạng").',
               ),
               (
                 'Ghi / đọc bộ nhớ ngoài',
@@ -101,6 +102,10 @@ class PrivacyScreen extends StatelessWidget {
             icon: Icons.wifi_rounded,
             title: 'Khi nào app cần mạng',
             items: [
+              (
+                'Nhận diện bằng AI trực tuyến (Gemini)',
+                'Khi có mạng, mỗi ảnh bạn chụp hoặc chọn để nhận diện, và vùng ảnh quanh chỗ bạn chạm trên màn kết quả, được gửi qua Firebase tới AI Gemini của Google; khi đó app chỉ dùng Gemini, không nhận diện trên máy. Gemini trả về tên; đồ vật chưa có trong từ điển thì Gemini tạo thêm từ mới (tên và bản dịch, lưu trong máy cùng sổ từ, ghi rõ "do AI tạo, chưa kiểm chứng"). Kết quả có nhãn "AI trực tuyến". Mất mạng, mạng chậm (quá 12 giây) hoặc hết lượt thì app tự nhận diện trên máy, không gửi gì đi. Quét liên tục luôn chạy trên máy. Ở gói miễn phí, Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm của họ.',
+              ),
               (
                 'Tải gói dịch',
                 'Chỉ khi bạn bấm tải trong "Dữ liệu ngoại tuyến" (khoảng 30 MB mỗi ngôn ngữ, nên dùng Wi-Fi). Dịch xong thì chạy trên máy.',

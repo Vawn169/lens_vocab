@@ -1,0 +1,10 @@
+{
+  "_huong_dan": "Chep file nay thanh firebase.json (khong dua len GitHub), dien gia tri tu Firebase console > Project settings > Your apps (Android). Build: flutter build apk --release --split-per-abi --dart-define-from-file=firebase.json",
+  "FIREBASE_API_KEY": "",
+  "FIREBASE_APP_ID": "",
+  "FIREBASE_SENDER_ID": "",
+  "FIREBASE_PROJECT_ID": "",
+  "GEMINI_MODEL": "gemini-3.5-flash-lite",
+  "FIREBASE_APP_CHECK": "debug",
+  "FIREBASE_APPCHECK_DEBUG_TOKEN": ""
+}
