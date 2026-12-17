@@ -12,6 +12,7 @@ import 'language_screen.dart';
 import 'offline_data_screen.dart';
 import 'photo_credits_screen.dart';
 import 'privacy_screen.dart';
+import 'product_info_screen.dart';
 import 'review_screen.dart';
 import 'stats_screen.dart';
 
@@ -207,7 +208,9 @@ class ProfileScreen extends StatelessWidget {
                   key: const Key('open-privacy'),
                   leading: const Icon(Icons.privacy_tip_outlined),
                   title: const Text('Quyền riêng tư'),
-                  subtitle: const Text('Ảnh chụp chỉ xử lý trên máy'),
+                  subtitle: const Text(
+                    'Ảnh nào được gửi đi, dữ liệu lưu ở đâu',
+                  ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const PrivacyScreen()),
@@ -228,21 +231,15 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const Divider(height: 1, indent: 56),
                 ListTile(
+                  key: const Key('open-product-info'),
                   leading: const Icon(Icons.info_outline_rounded),
-                  title: const Text('Giới thiệu'),
-                  subtitle: const Text(
-                    'LensVocab 1.0.0 · đồ án môn Lập trình di động',
-                  ),
-                  onTap: () => showAboutDialog(
-                    context: context,
-                    applicationName: 'LensVocab',
-                    applicationVersion: '1.0.0',
-                    applicationIcon: const AppLogo(size: 48),
-                    children: const [
-                      Text(
-                        'Học từ vựng nhiều thứ tiếng qua nhận diện đồ vật bằng camera.',
-                      ),
-                    ],
+                  title: const Text('Thông tin sản phẩm'),
+                  subtitle: const Text('AI trong app, báo cáo nội dung sai'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const ProductInfoScreen(),
+                    ),
                   ),
                 ),
               ],

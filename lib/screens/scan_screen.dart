@@ -125,9 +125,17 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (widget.start != ScanStart.gallery) {
+        _syncCamera();
+        return;
+      }
+      // Mở từ nút "Chọn ảnh": chưa bật camera (và chưa xin quyền camera) cho tới khi chọn ảnh
+      // xong và rời màn kết quả (thử máy ảo 17/12: chỉ chọn ảnh mà vẫn bị hỏi quyền camera).
+      await _pickFromGallery();
+      if (!mounted) return;
+      _holdCamera = false;
       _syncCamera();
-      if (widget.start == ScanStart.gallery) _pickFromGallery();
     });
   }
 
@@ -158,7 +166,10 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  bool get _wanted => mounted && widget.active && _foreground;
+  /// Đang chọn ảnh lúc mở từ nút "Chọn ảnh": tạm chưa bật camera.
+  late bool _holdCamera = widget.start == ScanStart.gallery;
+
+  bool get _wanted => mounted && widget.active && _foreground && !_holdCamera;
 
   void _syncCamera() {
     if (!mounted) return;

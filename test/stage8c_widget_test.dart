@@ -44,7 +44,7 @@ void main() {
       s.setAutoSpeak(false);
       final images = FakeImageTools();
       final labeler = FakeLabeler([
-        const [Candidate('book', 0.5)], // cả ảnh: không đủ tin cậy
+        const [Candidate('book', 0.4)], // cả ảnh: không đủ tin cậy
         const [Candidate('apple', 0.8)], // vùng B
         const [Candidate('cup', 0.9)], // vùng A
       ]);

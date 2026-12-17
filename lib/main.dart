@@ -51,7 +51,7 @@ Future<(AppState, Services)> _load(void Function(String) step) async {
   final photos = await PhotoStore.open();
   final state = await AppState.load(repo: repo, dict: dict, photos: photos);
   step('Đang chuẩn bị camera và AI…');
-  final services = deviceServices(cloud: await cloud);
+  final services = deviceServices(dict: dict, cloud: await cloud);
   // Hẹn lại nhắc học mỗi lần mở app (phòng khi lịch bị hệ thống xóa, hoặc đổi múi giờ).
   final reminder = state.reminder;
   if (reminder != null) {

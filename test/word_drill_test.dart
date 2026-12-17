@@ -194,7 +194,8 @@ void main() {
       final isTrue = shown == w.nameIn('ja');
       await t.tap(find.byKey(Key((isTrue == right) ? 'speed-true' : 'speed-false')));
       await t.pump();
-      await t.pump(const Duration(milliseconds: 250));
+      // Sai thì nút bị khóa một lúc, chờ hết khóa rồi mới trả lời tiếp.
+      await t.pump(right ? const Duration(milliseconds: 250) : const Duration(milliseconds: 800));
     }
 
     await answer(right: true);

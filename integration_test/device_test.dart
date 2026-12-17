@@ -34,12 +34,12 @@ String fmt(Iterable<Candidate> cs) =>
 
 /// Nhận diện một ảnh như app thật (chụp xong): ML Kit, độ nét, nhiều đồ vật, ưu tiên đồ vật.
 Future<void> describe(String path, Dictionary dict, String name) async {
-  final all = await MlKitLabeler(threshold: 0.1).label(path);
+  final all = await MlKitLabeler(dict: dict, threshold: 0.1).label(path);
   final sorted = topCandidates(all, max: all.length);
   log('$name | ML Kit (>=10%): ${fmt(sorted)}');
   final sharp = await const DeviceImageTools().sharpness(path);
   final r = Recognizer(
-    labeler: MlKitLabeler(),
+    labeler: MlKitLabeler(dict: dict),
     dict: dict,
     images: const DeviceImageTools(),
     detector: MlKitObjectDetector(),
@@ -132,7 +132,7 @@ void main() {
     final state = await t.runAsync(
       () => AppState.load(repo: repo, dict: dict),
     );
-    await t.pumpWidget(LensVocabApp(state: state!, services: deviceServices()));
+    await t.pumpWidget(LensVocabApp(state: state!, services: deviceServices(dict: dict)));
     Future<void> wait(int ms) async {
       await t.runAsync(() => Future<void>.delayed(Duration(milliseconds: ms)));
       await t.pump();

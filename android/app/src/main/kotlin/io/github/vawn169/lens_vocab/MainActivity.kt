@@ -51,6 +51,19 @@ class MainActivity : FlutterActivity() {
                     startActivity(intent)
                     result.success(null)
                 }
+                // Soạn email báo cáo (Thông tin sản phẩm); chỉ app email mới nhận kiểu mailto.
+                "composeEmail" -> {
+                    val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+                        .putExtra(Intent.EXTRA_EMAIL, arrayOf(call.argument<String>("to") ?: ""))
+                        .putExtra(Intent.EXTRA_SUBJECT, call.argument<String>("subject"))
+                        .putExtra(Intent.EXTRA_TEXT, call.argument<String>("body"))
+                    try {
+                        startActivity(intent)
+                        result.success(true)
+                    } catch (_: ActivityNotFoundException) {
+                        result.success(false)
+                    }
+                }
                 // Phiên bản Android (API level), ví dụ để biết máy có tự báo "Đã sao chép" không (13+).
                 "sdkInt" -> result.success(Build.VERSION.SDK_INT)
                 // Mở cài đặt giọng đọc (Text-to-Speech) để tải giọng ja/ko/zh… còn thiếu.

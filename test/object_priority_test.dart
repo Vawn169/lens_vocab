@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lens_vocab/data/dictionary.dart';
 import 'package:lens_vocab/data/repository.dart';
+import 'package:lens_vocab/services/imagenet_map.dart';
 import 'package:lens_vocab/services/recognition.dart';
 
 import 'support/fake_services.dart';
@@ -18,6 +19,10 @@ const _handWithPhone = [
   Candidate('Selfie', 0.61),
 ];
 
+/// Điểm thô của ML Kit gốc (đo trên máy thật) → thang điểm app dùng để so (17/12/2026).
+List<Candidate> scaled(Dictionary dict, List<Candidate> raw) =>
+    topCandidates(mergeLabels(raw, const [], dict), max: raw.length);
+
 void main() {
   final dict = Dictionary.fromJsonString(
     File('assets/data/tu_dien.json').readAsStringSync(),
@@ -29,24 +34,32 @@ void main() {
     expect(nonObjectTopics, isNot(contains(dict.find('Mobile phone')!.topic)));
   });
 
-  test('Kết quả chính ưu tiên đồ vật đủ tin cậy (≥70%) dù xếp sau các nhãn về tay', () {
-    expect(pickMain(_handWithPhone, dict)!.label, 'Mobile phone');
-  });
+  test(
+    'Kết quả chính ưu tiên đồ vật đủ tin cậy (≥70%) dù xếp sau các nhãn về tay',
+    () {
+      expect(pickMain(_handWithPhone, dict)!.label, 'Mobile phone');
+    },
+  );
 
   test('Đồ vật chưa đủ chắc (dưới 70%) thì vẫn giữ con người (ảnh tay cầm thuốc ra "Trái cây" 63%)', () {
     expect(
-      pickMain(const [
-        Candidate('Hand', 0.97),
-        Candidate('Mobile phone', 0.63),
-      ], dict)!.label,
+      pickMain(
+        scaled(dict, const [
+          Candidate('Hand', 0.97),
+          Candidate('Mobile phone', 0.63),
+        ]),
+        dict,
+      )!.label,
       'Hand',
     );
   });
 
   test('Ảnh chỉ có con người / cảnh vật thì giữ nguyên', () {
     expect(
-      pickMain(const [Candidate('Crowd', 0.9), Candidate('Sky', 0.8)], dict)!
-          .label,
+      pickMain(const [
+        Candidate('Crowd', 0.9),
+        Candidate('Sky', 0.8),
+      ], dict)!.label,
       'Crowd',
     );
   });
@@ -96,7 +109,10 @@ void realPhoneData() {
       Candidate('Mobile phone', 0.74),
       Candidate('Nail', 0.62),
     ];
-    expect(pickForBox(box, dict, prefer: {'mobile phone'})!.label, 'Mobile phone');
+    expect(
+      pickForBox(box, dict, prefer: {'mobile phone'})!.label,
+      'Mobile phone',
+    );
     // Không khung nào khác là điện thoại thì giữ thứ tự cũ.
     expect(pickForBox(box, dict)!.label, 'Paper');
   });
@@ -140,7 +156,7 @@ void realPhoneData() {
   });
 
   test('Tay cầm điện thoại nghiêng: "Điện thoại" 41% vẫn có trong danh sách chọn tên khác', () {
-    const sorted = [
+    final sorted = scaled(dict, const [
       Candidate('Hand', 0.92),
       Candidate('Nail', 0.54),
       Candidate('Musical instrument', 0.51),
@@ -151,7 +167,7 @@ void realPhoneData() {
       Candidate('Eyelash', 0.44),
       Candidate('Windshield', 0.43),
       Candidate('Mobile phone', 0.41),
-    ];
+    ]);
     expect(pickMain(sorted, dict)!.label, 'Hand');
     final list = suggestions(sorted.first, sorted, dict).map((c) => c.label);
     expect(list.first, 'Hand');
@@ -161,23 +177,30 @@ void realPhoneData() {
     expect(list.length, maxSuggestions);
   });
 
-  test('Chạm (ảnh 05): đang xem Bàn tay, chạm vào điện thoại thì ra Điện thoại', () {
-    const crop = [
-      Candidate('Hand', 0.94),
-      Candidate('Mobile phone', 0.78),
-      Candidate('Nail', 0.71),
-    ];
-    expect(pickTap(crop, dict, current: 'Hand')!.label, 'Mobile phone');
-    // Đang xem Điện thoại, chạm vào tay thì ra Bàn tay; chạm lại thì đổi qua lại.
-    expect(pickTap(crop, dict, current: 'Mobile phone')!.label, 'Hand');
-    // Vùng chỉ có bàn tay: chạm mấy lần vẫn là Bàn tay, không nhảy sang "Lông mi", "Miệng".
-    expect(
-      pickTap(const [
-        Candidate('Hand', 0.97),
-        Candidate('Eyelash', 0.82),
-        Candidate('Mouth', 0.80),
-      ], dict, current: 'Hand')!.label,
-      'Hand',
-    );
-  });
+  test(
+    'Chạm (ảnh 05): đang xem Bàn tay, chạm vào điện thoại thì ra Điện thoại',
+    () {
+      const crop = [
+        Candidate('Hand', 0.94),
+        Candidate('Mobile phone', 0.78),
+        Candidate('Nail', 0.71),
+      ];
+      expect(pickTap(crop, dict, current: 'Hand')!.label, 'Mobile phone');
+      // Đang xem Điện thoại, chạm vào tay thì ra Bàn tay; chạm lại thì đổi qua lại.
+      expect(pickTap(crop, dict, current: 'Mobile phone')!.label, 'Hand');
+      // Vùng chỉ có bàn tay: chạm mấy lần vẫn là Bàn tay, không nhảy sang "Lông mi", "Miệng".
+      expect(
+        pickTap(
+          const [
+            Candidate('Hand', 0.97),
+            Candidate('Eyelash', 0.82),
+            Candidate('Mouth', 0.80),
+          ],
+          dict,
+          current: 'Hand',
+        )!.label,
+        'Hand',
+      );
+    },
+  );
 }

@@ -1,13 +1,15 @@
 import 'dart:math' as math;
 
+import '../data/dictionary.dart';
 import '../data/repository.dart';
+import 'recognition_tuning.dart';
 
 /// Ghép nhãn của mô hình EfficientNet-Lite4 (1000 nhãn ImageNet, xem
 /// test/fixtures/imagenet_labels.txt) sang khóa trong từ điển.
 ///
 /// ML Kit gốc (432 nhãn) không có bút, chai nước, laptop, bàn phím, chuột, chuối, cam…
-/// nên app chạy thêm Lite4 (Văn duyệt 15/12/2026). Chỉ nhãn có trong bảng này mới được
-/// dùng; các nhãn ImageNet khác (ví dụ 120 giống chó) bỏ qua vì ML Kit gốc đã nhận được.
+/// nên app chạy thêm Lite4 (Văn duyệt 15/12/2026). Chỉ nhãn có trong bảng này hoặc trong
+/// [moreImagenetLabels] mới được dùng.
 /// Nhiều nhãn ImageNet cùng một từ thì cộng điểm lại (ví dụ "ballpoint" + "fountain pen").
 const imagenetToDictionary = <String, String>{
   // Đồ dùng học tập / văn phòng
@@ -131,27 +133,427 @@ const imagenetToDictionary = <String, String>{
   'school bus': 'Bus',
 };
 
+/// Phần ghép thêm (17/12/2026), xếp theo từ trong từ điển → các nhãn ImageNet cùng nghĩa.
+/// Trước đó app bỏ phí nhiều nhãn Lite4 nhận đúng ("balloon" 98%, "swing" 96%, "tractor"…).
+/// Không ghép "crane" (vừa là con sếu vừa là cần cẩu) và "pill bottle" (xem test).
+const moreImagenetLabels = <String, List<String>>{
+  'Dog': [
+    'Chihuahua',
+    'Japanese spaniel',
+    'Maltese dog',
+    'Pekinese',
+    'Shih-Tzu',
+    'Blenheim spaniel',
+    'papillon',
+    'toy terrier',
+    'Rhodesian ridgeback',
+    'Afghan hound',
+    'basset',
+    'beagle',
+    'bloodhound',
+    'bluetick',
+    'black-and-tan coonhound',
+    'Walker hound',
+    'English foxhound',
+    'redbone',
+    'borzoi',
+    'Irish wolfhound',
+    'Italian greyhound',
+    'whippet',
+    'Ibizan hound',
+    'Norwegian elkhound',
+    'otterhound',
+    'Saluki',
+    'Scottish deerhound',
+    'Weimaraner',
+    'Staffordshire bullterrier',
+    'American Staffordshire terrier',
+    'Bedlington terrier',
+    'Border terrier',
+    'Kerry blue terrier',
+    'Irish terrier',
+    'Norfolk terrier',
+    'Norwich terrier',
+    'Yorkshire terrier',
+    'wire-haired fox terrier',
+    'Lakeland terrier',
+    'Sealyham terrier',
+    'Airedale',
+    'cairn',
+    'Australian terrier',
+    'Dandie Dinmont',
+    'Boston bull',
+    'miniature schnauzer',
+    'giant schnauzer',
+    'standard schnauzer',
+    'Scotch terrier',
+    'Tibetan terrier',
+    'silky terrier',
+    'soft-coated wheaten terrier',
+    'West Highland white terrier',
+    'Lhasa',
+    'flat-coated retriever',
+    'curly-coated retriever',
+    'golden retriever',
+    'Labrador retriever',
+    'Chesapeake Bay retriever',
+    'German short-haired pointer',
+    'vizsla',
+    'English setter',
+    'Irish setter',
+    'Gordon setter',
+    'Brittany spaniel',
+    'clumber',
+    'English springer',
+    'Welsh springer spaniel',
+    'cocker spaniel',
+    'Sussex spaniel',
+    'Irish water spaniel',
+    'kuvasz',
+    'schipperke',
+    'groenendael',
+    'malinois',
+    'briard',
+    'kelpie',
+    'komondor',
+    'Old English sheepdog',
+    'Shetland sheepdog',
+    'collie',
+    'Border collie',
+    'Bouvier des Flandres',
+    'Rottweiler',
+    'German shepherd',
+    'Doberman',
+    'miniature pinscher',
+    'Greater Swiss Mountain dog',
+    'Bernese mountain dog',
+    'Appenzeller',
+    'EntleBucher',
+    'boxer',
+    'bull mastiff',
+    'Tibetan mastiff',
+    'French bulldog',
+    'Great Dane',
+    'Saint Bernard',
+    'Eskimo dog',
+    'malamute',
+    'Siberian husky',
+    'dalmatian',
+    'affenpinscher',
+    'basenji',
+    'pug',
+    'Leonberg',
+    'Newfoundland',
+    'Great Pyrenees',
+    'Samoyed',
+    'Pomeranian',
+    'chow',
+    'keeshond',
+    'Brabancon griffon',
+    'Pembroke',
+    'Cardigan',
+    'toy poodle',
+    'miniature poodle',
+    'standard poodle',
+    'Mexican hairless',
+  ],
+  'Cat': ['tabby', 'tiger cat', 'Persian cat', 'Siamese cat', 'Egyptian cat'],
+  'Bird': [
+    'cock',
+    'hen',
+    'ostrich',
+    'brambling',
+    'goldfinch',
+    'house finch',
+    'junco',
+    'indigo bunting',
+    'robin',
+    'bulbul',
+    'jay',
+    'magpie',
+    'chickadee',
+    'water ouzel',
+    'kite',
+    'bald eagle',
+    'vulture',
+    'great grey owl',
+    'black grouse',
+    'ptarmigan',
+    'ruffed grouse',
+    'prairie chicken',
+    'peacock',
+    'quail',
+    'partridge',
+    'African grey',
+    'macaw',
+    'sulphur-crested cockatoo',
+    'lorikeet',
+    'coucal',
+    'bee eater',
+    'hornbill',
+    'hummingbird',
+    'jacamar',
+    'toucan',
+    'red-breasted merganser',
+    'goose',
+    'black swan',
+    'white stork',
+    'black stork',
+    'spoonbill',
+    'flamingo',
+    'little blue heron',
+    'American egret',
+    'bittern',
+    'limpkin',
+    'European gallinule',
+    'American coot',
+    'bustard',
+    'ruddy turnstone',
+    'red-backed sandpiper',
+    'redshank',
+    'dowitcher',
+    'oystercatcher',
+    'pelican',
+    'albatross',
+  ],
+  'Duck': ['drake'],
+  'Penguin': ['king penguin'],
+  'Turtle': [
+    'loggerhead',
+    'leatherback turtle',
+    'mud turtle',
+    'terrapin',
+    'box turtle',
+  ],
+  'Crocodile': ['African crocodile', 'American alligator'],
+  'Bear': ['brown bear', 'American black bear', 'ice bear', 'sloth bear'],
+  'Seal': ['sea lion'],
+  'Horse': ['sorrel'],
+  'Cattle': ['ox'],
+  'Insect': [
+    'tiger beetle',
+    'ladybug',
+    'ground beetle',
+    'long-horned beetle',
+    'leaf beetle',
+    'dung beetle',
+    'rhinoceros beetle',
+    'weevil',
+    'fly',
+    'bee',
+    'ant',
+    'grasshopper',
+    'cricket',
+    'walking stick',
+    'cockroach',
+    'mantis',
+    'cicada',
+    'leafhopper',
+    'lacewing',
+    'dragonfly',
+    'damselfly',
+  ],
+  'Butterfly': [
+    'admiral',
+    'ringlet',
+    'monarch',
+    'cabbage butterfly',
+    'sulphur butterfly',
+    'lycaenid',
+  ],
+  'Flower': ['daisy', "yellow lady's slipper"],
+  'Shell': ['conch'],
+  'Airplane': ['airliner', 'warplane', 'wing'],
+  'Balloon': ['balloon'],
+  'Boat': ['speedboat', 'lifeboat', 'gondola', 'fireboat', 'liner'],
+  'Sailboat': ['catamaran', 'trimaran', 'yawl', 'schooner'],
+  'Canoe': ['canoe'],
+  'Bicycle': ['bicycle-built-for-two'],
+  'Bus': ['trolleybus', 'minibus'],
+  'Car': [
+    'sports car',
+    'convertible',
+    'cab',
+    'beach wagon',
+    'limousine',
+    'jeep',
+    'racer',
+    'Model T',
+  ],
+  'Van': ['minivan', 'police van', 'moving van'],
+  'Train': [
+    'bullet train',
+    'passenger car',
+    'electric locomotive',
+    'steam locomotive',
+    'streetcar',
+    'freight car',
+  ],
+  'Motorcycle': ['motor scooter'],
+  'Tractor': ['tractor'],
+  'Rocket': ['missile', 'projectile'],
+  'Tire': ['car wheel'],
+  'Bench': ['park bench'],
+  'Cabinetry': ['china cabinet', 'medicine chest'],
+  'Drawer': ['chiffonier'],
+  'Chair': ['throne'],
+  'Flowerpot': ['pot'],
+  'Curtain': ['theater curtain', 'window shade'],
+  'Shelf': ['library'],
+  'Stairs': ['bannister'],
+  'Swing': ['swing'],
+  'Roof': ['tile roof'],
+  'Bathroom': ['bathtub', 'tub'],
+  'Glass': ['goblet', 'beer glass'],
+  'Wine': ['red wine'],
+  'Porcelain': ['vase'],
+  'Bread': ['French loaf', 'bagel'],
+  'Pie': ['potpie'],
+  'Menu': ['menu'],
+  'Vegetable': [
+    'head cabbage',
+    'cauliflower',
+    'zucchini',
+    'cucumber',
+    'artichoke',
+    'bell pepper',
+    'spaghetti squash',
+    'acorn squash',
+    'butternut squash',
+    'cardoon',
+  ],
+  'Fruit': ['fig', 'jackfruit', 'custard apple', 'pomegranate'],
+  'Piano': ['grand piano', 'upright'],
+  'Musical instrument': [
+    'accordion',
+    'acoustic guitar',
+    'electric guitar',
+    'banjo',
+    'bassoon',
+    'cello',
+    'cornet',
+    'drum',
+    'flute',
+    'French horn',
+    'harmonica',
+    'harp',
+    'marimba',
+    'oboe',
+    'ocarina',
+    'organ',
+    'panpipe',
+    'sax',
+    'trombone',
+    'violin',
+    'steel drum',
+    'maraca',
+    'gong',
+  ],
+  'Hair dryer': ['hand blower'],
+  'Necklace': ['necklace'],
+  'Hat': ['bonnet', 'bearskin'],
+  'Cap': ['bathing cap', 'shower cap'],
+  'Shoe': ['Loafer', 'clog', 'cowboy boot', 'shoe shop'],
+  'Scarf': ['stole'],
+  'Jacket': ['suit', 'cardigan', 'trench coat', 'sweatshirt', 'fur coat'],
+  'Dress': ['gown', 'hoopskirt', 'overskirt'],
+  'Tie': ['bow tie', 'bolo tie'],
+  'Swimwear': ['bikini', 'maillot', 'swimming trunks'],
+  'Mortarboard': ['mortarboard', 'academic gown'],
+  'Helmet': ['football helmet'],
+  'Goggles': ['snorkel', 'ski mask'],
+  'Handbag': ['mailbag'],
+  'Watch': ['stopwatch'],
+  'Notebook': ['binder'],
+  'Face mask': ['gasmask'],
+  'Printer': ['photocopier'],
+  'Cookware and bakeware': ['caldron', 'Dutch oven', 'Crock Pot'],
+  'Beach': ['seashore', 'sandbar'],
+  'Mountain': ['alp', 'valley', 'volcano'],
+  'Cliff': ['cliff', 'promontory'],
+  'Lake': ['lakeside'],
+  'Castle': ['castle', 'palace'],
+  'Church': ['church', 'bell cote'],
+  'Temple': ['monastery', 'stupa'],
+  'Lighthouse': ['beacon'],
+  'Tower': ['water tower', 'obelisk'],
+  'Bridge': ['suspension bridge', 'steel arch bridge', 'viaduct'],
+  'Camping': ['mountain tent'],
+  'Soccer': ['soccer ball'],
+  'Skiing': ['ski'],
+  'Concert': ['stage'],
+  'Field': ['hay'],
+  'Groom': ['groom'],
+};
+
+/// Nhãn ImageNet → khóa từ điển, gộp cả hai bảng trên.
+final Map<String, String> _imagenetKeys = {
+  for (final e in moreImagenetLabels.entries)
+    for (final label in e.value) label: e.key,
+  ...imagenetToDictionary,
+};
+
+/// Nhãn chung chung của ML Kit gốc: hay được điểm rất cao dù trong ảnh là một đồ vật cụ thể
+/// (quả bóng bay ra "Toy" 95%), nên bị hạ điểm nhiều hơn ([Tuning.baseGenericWeight]).
+const genericBaseLabels = {
+  'toy',
+  'tableware',
+  'fruit',
+  'vegetable',
+  'plant',
+  'musical instrument',
+  'bag',
+  'shoe', //
+  'insect',
+  'pet',
+  'jewellery',
+  'meal',
+  'petal',
+  'cookware and bakeware',
+  'porcelain',
+  'paper', 'building', 'person',
+};
+
 /// Gộp nhãn ML Kit gốc ([base]) với nhãn ImageNet của Lite4 ([imagenet]).
-/// Nhãn ImageNet được đổi sang khóa từ điển (cộng điểm các nhãn cùng từ, tối đa 1);
-/// nhãn không có trong [imagenetToDictionary] bị bỏ. Cùng một khóa thì lấy điểm cao hơn.
-/// Kết quả chưa sắp xếp (gọi topCandidates để sắp).
-List<Candidate> mergeLabels(List<Candidate> base, List<Candidate> imagenet) {
+///
+/// Điểm của hai mô hình khác thang: ML Kit gốc hay cho 80–95% cả khi sai, còn Lite4 trên 80%
+/// thì đúng khoảng 87%. Vì vậy điểm ML Kit gốc được nhân với [Tuning.baseWeight] (nhãn chung
+/// chung hoặc không có trong từ điển thì nhân số nhỏ hơn) trước khi so. Hai mô hình cùng ra một
+/// từ thì cộng thêm điểm. Số liệu: tool/offline_benchmark.dart, docs/kiem_thu_tren_may.md.
+///
+/// Nhãn ImageNet được đổi sang khóa từ điển (cộng điểm các nhãn cùng từ, tối đa 1), nhãn không
+/// có trong bảng ghép bị bỏ. Kết quả chưa sắp xếp (gọi topCandidates để sắp).
+List<Candidate> mergeLabels(
+  List<Candidate> base,
+  List<Candidate> imagenet,
+  Dictionary dict,
+) {
   final mapped = <String, double>{};
   for (final c in imagenet) {
-    final key = imagenetToDictionary[c.label];
+    final key = _imagenetKeys[c.label];
     if (key == null) continue;
     mapped[key] = math.min(1.0, (mapped[key] ?? 0) + c.confidence);
   }
   final out = <String, Candidate>{};
   for (final c in base) {
-    out[c.label.toLowerCase()] = c;
+    final k = c.label.toLowerCase();
+    final weight = dict.find(c.label) == null
+        ? Tuning.baseUnknownWeight
+        : genericBaseLabels.contains(k)
+        ? Tuning.baseGenericWeight
+        : Tuning.baseWeight;
+    out[k] = Candidate(c.label, c.confidence * weight);
   }
   for (final e in mapped.entries) {
     final k = e.key.toLowerCase();
     final old = out[k];
-    if (old == null || e.value > old.confidence) {
-      out[k] = Candidate(old?.label ?? e.key, e.value);
-    }
+    final both = old == null
+        ? 0.0
+        : Tuning.bothModelsBonus * math.min(old.confidence, e.value);
+    out[k] = Candidate(
+      old?.label ?? e.key,
+      math.min(1.0, math.max(old?.confidence ?? 0, e.value) + both),
+    );
   }
   return out.values.toList();
 }

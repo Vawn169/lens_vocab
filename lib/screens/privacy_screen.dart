@@ -26,7 +26,7 @@ class PrivacyScreen extends StatelessWidget {
             items: [
               (
                 'Camera',
-                'Chụp và quét đồ vật, đọc chữ trong ảnh. Xin khi tab Quét bật camera lần đầu. Từ chối thì vẫn chọn ảnh có sẵn được.',
+                'Chụp và quét đồ vật, đọc chữ trong ảnh. Xin khi bạn mở màn chụp lần đầu. Từ chối thì vẫn chọn ảnh có sẵn được.',
               ),
               (
                 'Micro (ghi âm)',
@@ -52,7 +52,7 @@ class PrivacyScreen extends StatelessWidget {
               ),
               (
                 'Truy cập mạng (INTERNET, ACCESS_NETWORK_STATE)',
-                'Do thư viện dịch và nhận diện của Google ML Kit thêm vào: dùng để tải gói dịch khi bạn bấm tải.',
+                'Dùng để gửi ảnh nhận diện tới AI Gemini khi có mạng và tải gói dịch khi bạn bấm tải. Chi tiết ở mục "Khi nào app cần mạng".',
               ),
               (
                 'Giữ máy thức (WAKE_LOCK) và nhận tin Google (c2dm RECEIVE)',
@@ -104,7 +104,7 @@ class PrivacyScreen extends StatelessWidget {
             items: [
               (
                 'Nhận diện bằng AI trực tuyến (Gemini)',
-                'Khi có mạng, mỗi ảnh bạn chụp hoặc chọn để nhận diện, và vùng ảnh quanh chỗ bạn chạm trên màn kết quả, được gửi qua Firebase tới AI Gemini của Google; khi đó app chỉ dùng Gemini, không nhận diện trên máy. Gemini trả về tên; đồ vật chưa có trong từ điển thì Gemini tạo thêm từ mới (tên và bản dịch, lưu trong máy cùng sổ từ, ghi rõ "do AI tạo, chưa kiểm chứng"). Kết quả có nhãn "AI trực tuyến". Mất mạng, mạng chậm (quá 12 giây) hoặc hết lượt thì app tự nhận diện trên máy, không gửi gì đi. Quét liên tục luôn chạy trên máy. Ở gói miễn phí, Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm của họ.',
+                'Khi có mạng, mỗi ảnh bạn chụp hoặc chọn để nhận diện, và vùng ảnh quanh chỗ bạn chạm trên màn kết quả, được gửi qua Firebase tới AI Gemini của Google; khi đó app chỉ dùng Gemini, không nhận diện trên máy. Gemini trả về tên; đồ vật chưa có trong từ điển thì Gemini tạo thêm từ mới (tên và bản dịch, lưu trong máy cùng sổ từ, ghi rõ "do AI tạo, chưa kiểm chứng"). Kết quả có nhãn "AI trực tuyến". Mất mạng thì app nhận diện trên máy, không gửi ảnh đi. Mạng chậm (quá 12 giây) hoặc hết lượt thì app cũng chuyển sang nhận diện trên máy, nhưng ảnh có thể đã được gửi. Quét liên tục luôn chạy trên máy. Ở gói miễn phí, Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm của họ.',
               ),
               (
                 'Tải gói dịch',
@@ -124,7 +124,7 @@ class PrivacyScreen extends StatelessWidget {
               ),
               (
                 'Thư viện của Google',
-                'ML Kit và Google Play services có thể tự gửi thông tin chẩn đoán (ví dụ số lần dùng, lỗi) về Google. Mục này chưa được kiểm tra trên máy thật. Ảnh không nằm trong đó.',
+                'ML Kit và Google Play services tự gửi số liệu kỹ thuật về Google: đời máy, phiên bản Android và app, mã lần cài đặt, tốc độ xử lý, số lần dùng, lỗi. Theo tài liệu của Google, ảnh và kết quả nhận diện của ML Kit không nằm trong đó. Firebase App Check còn gửi thông tin xác thực app và thiết bị để chặn việc dùng trái phép.',
               ),
             ],
           ),

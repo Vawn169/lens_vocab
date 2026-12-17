@@ -18,6 +18,7 @@ import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../data/dictionary.dart';
 import '../data/repository.dart';
 import 'cloud_vision.dart';
 import 'files.dart';
@@ -280,6 +281,7 @@ class DeviceCamera implements CameraService {
 /// Lite4 lỗi (không chép/mở được mô hình) thì chỉ dùng mô hình gốc như trước.
 class MlKitLabeler implements ImageLabelerService {
   MlKitLabeler({
+    required this.dict,
     double threshold = Tuning.labelerThreshold,
     this.objectModel = objectModelAsset,
   }) : _labeler = ImageLabeler(
@@ -287,6 +289,9 @@ class MlKitLabeler implements ImageLabelerService {
        );
 
   static const objectModelAsset = 'assets/ml/efficientnet_lite4.tflite';
+
+  /// Từ điển, để hạ điểm nhãn không có bản dịch khi gộp (xem [mergeLabels]).
+  final Dictionary dict;
 
   /// Đường dẫn asset của mô hình đồ vật; null = không dùng (chỉ mô hình gốc).
   final String? objectModel;
@@ -329,16 +334,16 @@ class MlKitLabeler implements ImageLabelerService {
         Candidate(l.label, l.confidence),
     ];
     final objects = await _objectLabeler();
-    if (objects == null) return base;
+    if (objects == null) return mergeLabels(base, const [], dict);
     try {
       final extra = [
         for (final l in await objects.processImage(input))
           Candidate(l.label, l.confidence),
       ];
-      return mergeLabels(base, extra);
+      return mergeLabels(base, extra, dict);
     } on Object catch (e) {
       debugPrint('Mô hình đồ vật lỗi: $e');
-      return base;
+      return mergeLabels(base, const [], dict);
     }
   }
 
@@ -416,6 +421,21 @@ class DeviceSettings implements SystemSettingsService {
   Future<void> openNotificationSettings() async {
     if (!Platform.isAndroid) return;
     await _channel.invokeMethod<void>('openNotificationSettings');
+  }
+
+  @override
+  Future<bool> composeEmail({
+    required String to,
+    required String subject,
+    required String body,
+  }) async {
+    if (!Platform.isAndroid) return false;
+    return await _channel.invokeMethod<bool>('composeEmail', {
+          'to': to,
+          'subject': subject,
+          'body': body,
+        }) ??
+        false;
   }
 }
 
@@ -583,9 +603,12 @@ SttFailure sttFailureOf(String code, {required bool onDevice}) =>
       _ => SttFailure.error,
     };
 
-Services deviceServices({CloudLabelerService? cloud}) => Services(
+Services deviceServices({
+  required Dictionary dict,
+  CloudLabelerService? cloud,
+}) => Services(
   camera: DeviceCamera(),
-  labeler: MlKitLabeler(),
+  labeler: MlKitLabeler(dict: dict),
   gallery: DeviceGallery(),
   settings: DeviceSettings(),
   tts: DeviceTts(),

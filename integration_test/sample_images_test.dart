@@ -15,6 +15,7 @@ import 'package:lens_vocab/services/device_services.dart';
 import 'package:lens_vocab/services/image_tools.dart';
 import 'package:lens_vocab/services/objects.dart';
 import 'package:lens_vocab/services/recognition.dart';
+import 'package:lens_vocab/services/recognition_tuning.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -37,23 +38,28 @@ void main() {
       final ext = await getApplicationSupportDirectory();
       final dir = Directory(p.join(ext.path, 'samples'));
       final files = dir.existsSync()
-          ? (dir.listSync().whereType<File>().where(
-              (f) => f.path.toLowerCase().endsWith('.jpg'),
-            ).toList()
-            ..sort((a, b) => a.path.compareTo(b.path)))
+          ? (dir
+                .listSync()
+                .whereType<File>()
+                .where((f) => f.path.toLowerCase().endsWith('.jpg'))
+                .toList()
+              ..sort((a, b) => a.path.compareTo(b.path)))
           : <File>[];
       log('Anh mau: ${files.length} (${dir.path})');
       expect(files, isNotEmpty);
 
       const tools = DeviceImageTools();
-      final labeler = MlKitLabeler();
-      final baseOnly = MlKitLabeler(objectModel: null);
+      final labeler = MlKitLabeler(dict: dict);
+      final baseOnly = MlKitLabeler(dict: dict, objectModel: null);
       final detector = MlKitObjectDetector();
       final tmp = await getTemporaryDirectory();
 
       for (final f in files) {
         final name = p.basename(f.path);
-        final all = await MlKitLabeler(threshold: 0.1).label(f.path);
+        final all = await MlKitLabeler(
+          dict: dict,
+          threshold: 0.1,
+        ).label(f.path);
         log('$name | ML Kit: ${fmt(topCandidates(all, max: all.length), 10)}');
 
         final r = Recognizer(
@@ -139,7 +145,7 @@ void main() {
               // Như app: chạm lần 1 khi đang xem kết quả chính, rồi chạm lại lần 2.
               String show(Candidate? c) => c == null
                   ? 'khong'
-                  : c.confidence < 0.55
+                  : c.confidence < Tuning.minConfidence
                   ? 'khong nhan ra'
                   : dict.lookup(c.label).vi;
               final first = pickTap(top, dict, current: rec?.best.label);

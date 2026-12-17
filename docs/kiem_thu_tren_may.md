@@ -278,7 +278,7 @@ Mọi ngưỡng nằm trong một file: `lib/services/recognition_tuning.dart` (
 
 | Hằng số | Giá trị tạm | Dùng để |
 |---|---|---|
-| `minConfidence` | 0.55 | Từ mức này trở lên là "đủ tin cậy": ảnh chụp có kết quả, khung hình quét liên tục được tính phiếu |
+| `minConfidence` | 0.45 (trước 17/12 là 0.55, thang điểm cũ) | Từ mức này trở lên là "đủ tin cậy": ảnh chụp có kết quả, khung hình quét liên tục được tính phiếu |
 | `labelerThreshold` | 0.3 | ML Kit bỏ các nhãn dưới mức này (giá trị cũ, chỉ chuyển vào file này) |
 | `preferDictionaryRatio` | 0.8 | Ưu tiên nhãn có trong từ điển nếu đạt 80% độ tin cậy của nhãn cao nhất (giá trị cũ) |
 | `sharpPhoto` | 80 | Ảnh chụp / ảnh thư viện có độ nét dưới mức này là "mờ" |
@@ -524,7 +524,7 @@ Claude đã đọc code để tìm đúng chỗ, **chưa sửa gì**. Cách sử
 
 #### B. Chưa ổn, nên sửa
 
-4. [x] **Đúng hay Sai: bấm bừa vẫn được kỷ lục.** _(đã sửa 17/12 theo (a) + (c), chưa thử lại trên máy)_
+4. [x] **Đúng hay Sai: bấm bừa vẫn được kỷ lục.** _(đã sửa 17/12 theo (a) + (b) + (c), chưa thử lại trên máy)_
    - Chỗ: `lib/screens/speed_screen.dart` dòng ~111–130. `_score++` khi đúng, `_wrong++` khi sai, và kỷ lục lấy `_score`.
    - Gợi ý **[Văn chọn]**:
      - (a) Điểm = đúng − sai, không âm.
@@ -543,7 +543,7 @@ Claude đã đọc code để tìm đúng chỗ, **chưa sửa gì**. Cách sử
    - Gợi ý **[Văn chọn]**:
      - (a) Thêm `'vi'` vào danh sách nguồn. ML Kit nhận được chữ Latin có dấu, và có gói dịch vi.
      - (b) Thấy nhiều ký tự có dấu tiếng Việt thì hiện "Chữ này có vẻ là tiếng Việt" và ẩn phần dịch.
-7. [ ] **Rung chỉ chạy khi máy bật "phản hồi rung khi chạm".** _(17/12: tạm giữ (a), không đổi code, chờ Văn quyết)_
+7. [x] **Rung chỉ chạy khi máy bật "phản hồi rung khi chạm".** _(17/12: Văn chọn (a), giữ như hiện tại, không thêm thư viện)_
    - Chỗ: `lib/widgets/celebrate.dart` dòng 9–15. `hapticAnswer` dùng `HapticFeedback.lightImpact/heavyImpact`. Android bỏ qua lệnh này khi người dùng tắt phản hồi chạm (log `IGNORED_FOR_SETTINGS`).
    - Gợi ý **[Văn chọn]**:
      - (a) Giữ nguyên, vì tôn trọng cài đặt của người dùng, và ghi điều này vào báo cáo.
@@ -575,7 +575,7 @@ Claude đã đọc code để tìm đúng chỗ, **chưa sửa gì**. Cách sử
 
 #### D. Không phải lỗi, cần Văn quyết
 
-15. [ ] **Nút tắt Album** nằm ở hàng nút nhanh của Trang chủ, không nằm trong thẻ "Thử thách hôm nay". Văn muốn giữ chỗ hiện tại hay đưa vào thẻ?
+15. [x] **Nút tắt Album** nằm ở hàng nút nhanh của Trang chủ, không nằm trong thẻ "Thử thách hôm nay". Văn muốn giữ chỗ hiện tại hay đưa vào thẻ? _(17/12: Văn chọn giữ nguyên)_
 
 #### Đã sửa ngày 17/12/2026 (Claude, theo yêu cầu "sửa lại các lỗi")
 
@@ -615,7 +615,7 @@ Các mục có **[Văn chọn]**: Claude chọn cách ít rủi ro nhất, khôn
   - App tự nhận chữ Việt (có từ 2 chữ cái riêng của tiếng Việt như ă, đ, ơ, ư, ạ, ế…) thì chọn nguồn Tiếng Việt, dịch sang Tiếng Anh.
   - Phần "Từ có trong từ điển" tra được theo tên Việt.
   - Gói dịch tiếng Việt phải đã tải.
-- **B7 (rung):** không đổi code. Hiện app tôn trọng cài đặt rung của máy. Muốn rung cả khi máy tắt thì cần thư viện mới, phải được Văn duyệt.
+- **B7 (rung):** Văn chọn giữ như hiện tại (17/12): app tôn trọng cài đặt rung của máy, không thêm thư viện, không đổi code.
 - **C8:** Trang chủ ghi "Đã đạt ✓" khi đạt mục tiêu. Vòng ở tab Ôn tập dừng ở 10/10 và ghi thêm "Đã ôn N lượt".
 - **C9:** trả lời xong thì dòng gợi ý hiện đủ chữ.
 - **C10:** nhãn tỉ lệ đúng đổi thành "(mọi kiểu ôn, trừ săn đồ vật và Đúng hay Sai)".
@@ -629,9 +629,11 @@ Các mục có **[Văn chọn]**: Claude chọn cách ít rủi ro nhất, khôn
   - Đã so 275 ảnh gói sẵn: không có hai từ nào dùng chung file hay chung nguồn.
   - Hai ô giống nhau nhiều khả năng là **ảnh Văn tự chụp**: một tấm có nhiều đồ vật, lưu cả hai từ. Ô trong Album ưu tiên ảnh người dùng chụp.
   - Không sửa.
-- **D15:** giữ nguyên chỗ nút Album, chờ Văn quyết.
+- **D15:** Văn chọn giữ nguyên chỗ nút Album (17/12), không đổi code.
 
-Kiểm tra: `fl.cmd analyze` không có lỗi. `fl.cmd test` qua 294/294, gồm 11 test mới trong `test/fixes_1712_test.dart` và vài test cũ cập nhật theo cách tính mới.
+**Bổ sung tối 17/12 (Văn chọn B4 = "cả hai"):** Đúng hay Sai trả lời sai thì **khóa 2 nút 0,7 giây** (`speed_screen.dart`, `wrongLock`). Lời hướng dẫn trước khi chơi ghi thêm "phải chờ một chút mới bấm tiếp được". Thêm 1 test khóa nút; sửa 2 test cũ cho chờ hết khóa sau câu sai. Sau bổ sung: `fl.cmd analyze` không có lỗi, `fl.cmd test` qua **295/295**.
+
+Kiểm tra (lần sửa đêm 17/12): `fl.cmd analyze` không có lỗi. `fl.cmd test` qua 294/294, gồm 11 test mới trong `test/fixes_1712_test.dart` và vài test cũ cập nhật theo cách tính mới.
 
 **Chưa build, chưa cài, chưa thử lại trên máy.**
 
@@ -640,3 +642,81 @@ Kiểm tra: `fl.cmd analyze` không có lỗi. `fl.cmd test` qua 294/294, gồm 
 - Chạy `cmd.exe /c 'D:\DevMobile\fl.cmd analyze'` và `cmd.exe /c 'D:\DevMobile\fl.cmd test'` từ thư mục app. Ghi lại đúng kết quả.
 - Build release. Trước và sau khi cài phải kiểm tra versionCode và firstInstallTime (2026-12-14 23:40:42), cài đè bằng `adb install -r`. Không cài bản debug đè lên app thật.
 - Thử lại trên máy: A1, A2 (bật 5G hết data), A3, B4, B6, cùng các mục còn "Chưa thử" ở trên.
+
+## Thử lại trên máy ảo, 17/12/2026 tối (Claude tự thao tác)
+
+- **Máy:** máy ảo `datvexe_thu` (Android 37, x86_64). Cài `app-x86_64-release.apk` build lúc 19:03, có đủ các sửa lỗi 17/12. Không đụng vào điện thoại thật.
+- **Ảnh test:** 10 ảnh tải từ Wikimedia Commons: cốc, chìa khóa, Rubik, giày, chuột, ly, hũ thủy tinh, 2 biển chữ Việt, 1 biển cấm hút thuốc tiếng Anh. Đã xóa khỏi máy ảo sau khi thử.
+- **Mạng:** máy ảo **không vào được internet thật**. Ping được, nhưng không phân giải được tên miền Gemini và cổng 443 không mở. Vì vậy mọi lần nhận diện đều là nhận diện trên máy.
+- **Log:** máy ảo này không hiện log `[gemini]`, nên mọi thời gian dưới đây đo bằng màn hình.
+
+| Mục | Kết quả |
+|---|---|
+| A1 Gõ từ, bàn phím | **Ổn.** Bàn phím mở thì ô nhập, nút gửi trong ô và hàng nút "Gợi ý thêm / Kiểm tra" vẫn nằm trên bàn phím. Nộp bằng nút gửi trong ô được. |
+| C9 Gợi ý | **Ổn.** Trả lời đúng xong thì gợi ý hiện đủ "s h e l f". |
+| A3 Ghép cặp | **Ổn.** Chơi một lượt (5 cặp, 9,0 giây, sai 0) rồi mở Thống kê: "Ghép cặp 5 lần". Lỗi "0 lần" trên điện thoại vẫn chưa tái hiện được. |
+| B4 Đúng hay Sai | **Ổn.** Bấm bừa nút Đúng 485 lần trong 60 giây. App chỉ nhận 128 câu (Đúng 58, Sai 70) vì khóa nút sau câu sai. Ra 0 điểm, không báo kỷ lục. |
+| C12 Màn kết quả | **Ổn.** Vòng điểm lớn ở giữa màn. |
+| C10 Nhãn tỉ lệ đúng | **Ổn.** "(mọi kiểu ôn, trừ săn đồ vật …)". |
+| B5 Nhãn | **Ổn.** Cả 7 lần nhận diện đều có nhãn "Nhận diện trên máy". |
+| A2 Mạng | **Chỉ thử được một phần.** Máy ảo không có mạng thật, kết quả ra sau 3,7–5,3 giây, không phải chờ 12 giây. Trường hợp "tra DNS được nhưng không vào được HTTPS" (5G hết data) chưa tái hiện được. |
+| B6 Đọc chữ Việt | **Ổn.** Biển "Toàn dân tích cực tham gia phòng cháy, chữa cháy rừng": app tự chọn nguồn Tiếng Việt, dịch sang Tiếng Anh. Đọc dấu gần đúng ("KIM LẦM" thay vì "KIỂM LÂM", "DÂNTÍCH" dính chữ). Biển tiếng Anh (có lẫn tiếng xứ Wales) vẫn chọn Tiếng Anh → Tiếng Việt. Chưa dịch được cả đoạn vì máy ảo chưa có gói dịch tiếng Việt và không tải được. |
+
+**Nhận diện trên máy với ảnh Wikimedia (đúng 3/7):**
+
+| Ảnh | Kết quả | Đúng? |
+|---|---|---|
+| Chuột máy tính | Chuột máy tính 93% | Đúng |
+| Giày | Chiếc giày 88% | Đúng |
+| Rubik | Đồ chơi 85% (gợi ý khác: Lego 66%) | Gần đúng. Trên điện thoại từng ra "Bức tường" |
+| Chùm chìa khóa | Quần bò 68% (gợi ý khác: Áo khoác 63%, Côn trùng 62%) | Sai |
+| Ly thủy tinh | Bát đĩa 78% | Sai (gần) |
+| Hũ thủy tinh | Bát đĩa 86% | Sai (gần) |
+
+- Ngưỡng nhận diện vẫn chưa chỉnh: ảnh sai vẫn có độ chính xác 68–86%.
+- Chìa khóa vẫn là đồ vật khó nhất (trên điện thoại ra "Bánh xe").
+- Ly và hũ đều về "Bát đĩa".
+
+**Ghi nhận thêm:**
+- Nút "Chọn ảnh" ở Trang chủ mở màn chụp trước, nên lần đầu app xin quyền **camera**, rồi mới mở trình chọn ảnh. Người chỉ muốn chọn ảnh có ảnh vẫn bị hỏi quyền camera. **Đã sửa tối 17/12:** mở từ "Chọn ảnh" thì app chưa bật camera cho tới khi chọn ảnh xong và rời màn kết quả (hoặc hủy chọn). Mở màn chụp bình thường vẫn bật camera ngay. File: `scan_screen.dart`. Thêm `test/gallery_no_camera_test.dart` (2 test). `fl.cmd analyze`: không có lỗi. `fl.cmd test`: qua **297/297**. Chưa build lại, chưa thử trên máy.
+
+**Chưa thử trên máy ảo:** Album chỉ mở ô khi đã lưu (B5), Mục tiêu "Đã đạt ✓" (C8), nguồn ảnh Android 13 (C11), Gemini khi có mạng thật, rung (B7).
+
+## Đo nhận diện offline, 17/12/2026 (máy ảo)
+
+### Vì sao offline hay sai
+1. App dùng 2 mô hình (ML Kit gốc và EfficientNet-Lite4) nhưng so thẳng điểm của chúng. ML Kit gốc hay chắc quá mức với nhãn chung chung, nên "Toy" 95% lấn át kết quả đúng.
+2. Nhiều nhãn của Lite4 chưa được nối với từ điển nên bị bỏ phí.
+
+### Đã sửa
+- `lib/services/imagenet_map.dart`: nối thêm nhãn Lite4 với từ điển (111 → 499 nhãn). `mergeLabels` hạ điểm ML Kit gốc và cộng điểm khi 2 mô hình cùng ra một từ.
+- `lib/services/recognition_tuning.dart`: thêm `baseWeight` 0.7, `baseGenericWeight` 0.5, `baseUnknownWeight` 0.5, `bothModelsBonus` 0.5. Đổi theo thang điểm mới: `minConfidence` 0.55 → 0.45, `objectOverPeople` 0.7 → 0.49, `closeObjects` 0.1 → 0.07.
+
+### Kết quả
+
+| Bộ ảnh | | Đúng | Sai | Không trả lời | Đúng khi báo từ 80% |
+|---|---|---|---|---|---|
+| 275 ảnh có sẵn trong app | Cũ | 115 (42%) | 157 | 3 | 106/211 |
+| | Mới | 150 (55%) | 101 | 24 | 106/130 |
+| 354 ảnh Wikimedia | Cũ | 71 | 268 | 15 | 61/206 |
+| | Mới | 85 | 183 | 86 | 50/97 |
+
+Đọc bảng này cần nhớ:
+- 275 ảnh trong app đã được dùng để chỉnh số, nên kết quả có phần lạc quan.
+- 354 ảnh Wikimedia không dùng để chỉnh số, nhưng nhiều ảnh không thật sự chụp đồ vật ghi trong tên. Chỉ dùng để so cũ với mới, không coi là tỉ lệ đúng thật.
+- Có 9 ảnh ở mỗi bộ trước đúng, nay không còn đúng.
+- Phép đo chỉ tính kết quả của cả ảnh, chưa gồm phần tìm nhiều đồ vật (CN 37).
+- **Chưa đo lại trên điện thoại thật**, kể cả 16 ảnh mẫu chụp ngày 15/12.
+
+### Giới hạn còn lại
+Khoảng 20 từ trong từ điển chưa có đường ra khi offline lúc bắt đầu đo. Sau khi nối thêm nhãn, vẫn còn các từ như: pin, máy tính bỏ túi, sạc, đũa, lược, chìa khóa, bóng đèn, gương, bút chì, kéo, xà phòng, dập ghim, bàn chải và kem đánh răng, tai nghe, móc áo. Chỉnh ngưỡng không giải quyết được; cần Gemini hoặc mô hình khác.
+
+### Cách đo lại
+1. Build `tool/offline_benchmark.dart` (lệnh ghi ở đầu file), cài lên máy ảo rồi mở app. Đây là bản `.test`, không đụng app thật.
+2. Lấy `files/offline_benchmark.json` bằng lệnh `adb` ghi ở đầu file. File chứa điểm thô của từng mô hình, nên thử công thức khác mà không phải build lại.
+
+### Cần thử trên máy thật
+1. Bật chế độ máy bay, chụp khoảng 10 đồ vật quen thuộc, ghi đúng hay sai và % hiện ra.
+2. Tay cầm điện thoại: phải ra "Điện thoại", không ra "Bàn tay".
+3. Chụp đồ vật trong danh sách giới hạn ở trên (kéo, chìa khóa): chấp nhận "không nhận ra", ghi lại nếu app báo sai với % cao.
+4. Cá nhân → "Thông tin sản phẩm" → "Báo cáo nội dung sai": khi đã điền email, app email phải mở với nội dung có sẵn.

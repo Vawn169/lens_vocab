@@ -119,7 +119,7 @@ void main() {
       );
       // Như người dùng mở app rồi mới bấm chụp: chờ vài giây trước ảnh đầu tiên.
       await Future<void>.delayed(const Duration(seconds: 5));
-      final labeler = MlKitLabeler();
+      final labeler = MlKitLabeler(dict: dict);
       var ok = 0, none = 0, graded = 0, correct = 0;
       final times = <int>[];
       for (final f in files) {

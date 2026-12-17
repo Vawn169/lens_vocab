@@ -126,6 +126,13 @@ abstract interface class SystemSettingsService {
 
   /// Trang cài đặt thông báo của app (để bật lại thông báo đã bị chặn).
   Future<void> openNotificationSettings();
+
+  /// Mở app email với nội dung soạn sẵn (người dùng tự bấm gửi); false nếu máy không có app email.
+  Future<bool> composeEmail({
+    required String to,
+    required String subject,
+    required String body,
+  });
 }
 
 enum ShareOutcome {

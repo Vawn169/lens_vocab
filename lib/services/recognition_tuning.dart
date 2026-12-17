@@ -15,21 +15,38 @@ abstract final class Tuning {
   /// nhau ("ballpoint" / "fountain pen") rồi mới cộng lại theo từ (xem mergeLabels).
   static const objectModelThreshold = 0.1;
 
+  // Các số dưới đây đo trên 275 ảnh có sẵn trong app (máy ảo, 17/12/2026), xem
+  // tool/offline_benchmark.dart và mục "Đo nhận diện offline" trong docs/kiem_thu_tren_may.md.
+
+  /// Nhân điểm ML Kit gốc trước khi so với Lite4 (ML Kit gốc hay chắc quá mức).
+  static const baseWeight = 0.7;
+
+  /// Như trên, cho nhãn chung chung ("Toy", "Tableware"…, xem genericBaseLabels).
+  static const baseGenericWeight = 0.5;
+
+  /// Như trên, cho nhãn không có trong từ điển ("Food", "Metal"…).
+  static const baseUnknownWeight = 0.5;
+
+  /// Hai mô hình cùng ra một từ: cộng thêm tỉ lệ này của điểm thấp hơn.
+  static const bothModelsBonus = 0.5;
+
   /// Nhãn chưa có trong từ điển: ưu tiên nhãn có trong từ điển nếu đạt ít nhất tỉ lệ này
   /// so với nhãn cao nhất. Giá trị tạm, cần chỉnh khi thử trên máy thật.
   static const preferDictionaryRatio = 0.8;
 
   /// CN 36: từ ngưỡng này trở lên coi là "đủ tin cậy" để hiện kết quả.
-  /// Giá trị tạm, cần chỉnh khi thử trên máy thật.
-  static const minConfidence = 0.55;
+  /// Theo thang điểm mới của mergeLabels (trước 17/12/2026 là 0.55 theo thang cũ).
+  static const minConfidence = 0.45;
 
   /// Đồ vật phải đạt ngưỡng này mới được ưu tiên hơn con người / cảnh vật.
   /// Đo trên điện thoại thật 15/12/2026 (16 ảnh mẫu): điện thoại đang cầm 76–91%,
-  /// còn đồ vật đoán sai trong ảnh tay cầm viên thuốc ("Fruit") chỉ 59–63%.
-  static const objectOverPeople = 0.7;
+  /// còn đồ vật đoán sai trong ảnh tay cầm viên thuốc ("Fruit") chỉ 59–63% (điểm thô).
+  /// 0.49 = 0.7 của thang cũ × [baseWeight]. Chưa đo lại trên 16 ảnh đó.
+  static const objectOverPeople = 0.49;
 
   /// Hai đồ vật trong cùng khung chênh nhau dưới mức này coi là "sát nhau" (xem pickForBox).
-  static const closeObjects = 0.1;
+  /// 0.07 = 0.1 của thang cũ × [baseWeight].
+  static const closeObjects = 0.07;
 
   // ---- Độ nét (phương sai Laplacian trên ảnh xám 0–255) ----
 

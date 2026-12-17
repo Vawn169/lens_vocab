@@ -35,6 +35,9 @@ enum _Phase { ready, playing, over }
 class _SpeedScreenState extends State<SpeedScreen> {
   static const _tick = Duration(milliseconds: 100);
 
+  /// Thời gian khóa nút sau một câu sai.
+  static const wrongLock = Duration(milliseconds: 700);
+
   late Random _rng = Random(widget.seed);
   String? _lang;
   _Phase _phase = _Phase.ready;
@@ -54,6 +57,11 @@ class _SpeedScreenState extends State<SpeedScreen> {
 
   /// Thẻ vừa trả lời: đúng hay sai (để nháy màu).
   bool? _flash;
+
+  /// Trả lời sai thì khóa 2 nút tới nhịp này (Văn chọn 17/12: trừ điểm và khóa nút, để bấm bừa
+  /// không có lợi).
+  int _lockedUntil = 0;
+  bool get _locked => _ticks < _lockedUntil;
 
   int get _totalTicks => widget.round.inMilliseconds ~/ _tick.inMilliseconds;
   int get _secondsLeft => ((_totalTicks - _ticks) * _tick.inMilliseconds / 1000).ceil();
@@ -85,6 +93,7 @@ class _SpeedScreenState extends State<SpeedScreen> {
       _cardNo = 0;
       _newRecord = false;
       _flash = null;
+      _lockedUntil = 0;
       _card = _nextCard(lang);
     });
     _timer?.cancel();
@@ -104,7 +113,7 @@ class _SpeedScreenState extends State<SpeedScreen> {
 
   void _answer(AppState state, bool saysTrue) {
     final card = _card;
-    if (card == null || _phase != _Phase.playing) return;
+    if (card == null || _phase != _Phase.playing || _locked) return;
     final ok = saysTrue == card.isTrue;
     final lang = _lang ?? state.langs.first;
     hapticAnswer(ok);
@@ -118,6 +127,7 @@ class _SpeedScreenState extends State<SpeedScreen> {
       } else {
         _wrong++;
         _streak = 0;
+        _lockedUntil = _ticks + wrongLock.inMilliseconds ~/ _tick.inMilliseconds;
       }
       _card = _nextCard(lang);
     });
@@ -156,7 +166,7 @@ class _SpeedScreenState extends State<SpeedScreen> {
         const SizedBox(height: 12),
         Text(
           'Trong ${widget.round.inSeconds} giây, xem ảnh và tên rồi bấm Đúng hoặc Sai. '
-          'Đúng được 1 điểm, sai bị trừ 1 điểm.',
+          'Đúng được 1 điểm, sai bị trừ 1 điểm và phải chờ một chút mới bấm tiếp được.',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 16, color: context.ink),
         ),
@@ -281,7 +291,7 @@ class _SpeedScreenState extends State<SpeedScreen> {
                       backgroundColor: Brand.orange,
                       minimumSize: const Size.fromHeight(64),
                     ),
-                    onPressed: () => _answer(state, false),
+                    onPressed: _locked ? null : () => _answer(state, false),
                     icon: const Icon(Icons.close_rounded, size: 28),
                     label: const Text('Sai', style: TextStyle(fontSize: 20)),
                   ),
@@ -296,7 +306,7 @@ class _SpeedScreenState extends State<SpeedScreen> {
                       backgroundColor: Brand.teal,
                       minimumSize: const Size.fromHeight(64),
                     ),
-                    onPressed: () => _answer(state, true),
+                    onPressed: _locked ? null : () => _answer(state, true),
                     icon: const Icon(Icons.check_rounded, size: 28),
                     label: const Text('Đúng', style: TextStyle(fontSize: 20)),
                   ),

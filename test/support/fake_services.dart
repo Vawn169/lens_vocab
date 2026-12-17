@@ -241,6 +241,20 @@ class FakeSettings implements SystemSettingsService {
   int ttsOpens = 0;
   int notifOpens = 0;
 
+  /// Email đã soạn: (người nhận, nội dung). [hasEmailApp] = false: máy không có app email.
+  final emails = <(String, String)>[];
+  bool hasEmailApp = true;
+
+  @override
+  Future<bool> composeEmail({
+    required String to,
+    required String subject,
+    required String body,
+  }) async {
+    if (hasEmailApp) emails.add((to, body));
+    return hasEmailApp;
+  }
+
   @override
   Future<void> openNotificationSettings() async => notifOpens++;
 

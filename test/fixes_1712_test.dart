@@ -87,7 +87,7 @@ void main() {
         final isTrue = shown == w.nameIn(s.langs.first);
         await t.tap(find.byKey(Key((isTrue == right) ? 'speed-true' : 'speed-false')));
         await t.pump();
-        await t.pump(const Duration(milliseconds: 250));
+        await t.pump(right ? const Duration(milliseconds: 250) : const Duration(milliseconds: 800));
       }
 
       await answer(right: true);
@@ -98,6 +98,35 @@ void main() {
       await t.pump();
       expect(find.text('Hết giờ! 0 điểm'), findsOneWidget);
       expect(s.bestSpeed, isNull);
+    });
+
+    testWidgets('trả lời sai thì khóa nút khoảng 0,7 giây, bấm trong lúc khóa không tính', (t) async {
+      final s = await open(t, const SpeedScreen(seed: 5, round: Duration(seconds: 10)));
+      await t.tap(find.byKey(const Key('speed-start')));
+      await t.pump();
+      Key wrongKey() {
+        final w = t.widget<ObjectThumb>(find.byKey(const Key('speed-photo'))).word;
+        final shown = t.widget<Text>(find.byKey(const Key('speed-name'))).data!;
+        return Key(shown == w.nameIn(s.langs.first) ? 'speed-false' : 'speed-true');
+      }
+
+      final before = s.reviews.length;
+      await t.tap(find.byKey(wrongKey()));
+      await t.pump();
+      expect(s.reviews.length, before + 1);
+      // Đang khóa: nút tắt, bấm không ghi thêm câu trả lời.
+      expect(t.widget<FilledButton>(find.byKey(const Key('speed-true'))).onPressed, isNull);
+      await t.tap(find.byKey(const Key('speed-true')), warnIfMissed: false);
+      await t.pump(const Duration(milliseconds: 300));
+      expect(s.reviews.length, before + 1);
+      // Hết khóa thì bấm lại được.
+      await t.pump(const Duration(milliseconds: 600));
+      expect(t.widget<FilledButton>(find.byKey(const Key('speed-true'))).onPressed, isNotNull);
+      await t.tap(find.byKey(const Key('speed-true')));
+      await t.pump();
+      expect(s.reviews.length, before + 2);
+      await t.pump(const Duration(seconds: 10));
+      await t.pump();
     });
 
     test('lượt Đúng hay Sai không tính vào mục tiêu ngày, biểu đồ, tỉ lệ đúng, thử thách', () async {
