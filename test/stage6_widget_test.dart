@@ -274,7 +274,14 @@ void main() {
   testWidgets(
     'CN 23: thống kê 7 ngày, tỉ lệ đúng, theo ngôn ngữ, mở từ màn Cá nhân',
     (t) async {
-      final now = DateTime(2026, 12, 11, 20);
+      // Màn Thống kê mở từ tab Cá nhân lấy ngày thật của máy, nên dữ liệu phải ở hôm nay
+      // (trước dùng ngày cố định 11/12/2026, sang 18/12 thì rơi ra ngoài 7 ngày và test lỗi).
+      final today = DateTime.now();
+      final now = DateTime(today.year, today.month, today.day, 12);
+      const weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+      final wd = weekdays[now.weekday - 1];
+      final dm =
+          '${now.day.toString().padLeft(2, '0')}/${now.month.toString().padLeft(2, '0')}';
       final s = await makeState(onboarded: true, seed: true, now: now);
       s.recordReview(
         wordById('apple'),
@@ -334,9 +341,9 @@ void main() {
       );
 
       // Hôm nay: plant, book (lưu trong ngày) + apple, chair, cup (ôn) = 5 từ.
-      expect(find.bySemanticsLabel(RegExp(r'T6 11/12: 5 từ')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('$wd $dm: 5 từ')), findsOneWidget);
       await _tapVisible(t, find.byKey(const Key('day-table')));
-      expect(find.text('T6, 11/12'), findsOneWidget);
+      expect(find.text('$wd, $dm'), findsOneWidget);
       expect(find.text('5 từ'), findsOneWidget);
       await t.scrollUntilVisible(
         find.byKey(const Key('mode-hunt')),

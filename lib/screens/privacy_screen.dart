@@ -17,7 +17,7 @@ class PrivacyScreen extends StatelessWidget {
         children: const [
           _Lead(
             'LensVocab không có tài khoản và không có máy chủ riêng. Nhận diện đồ vật và đọc chữ '
-            'chạy ngay trên điện thoại. Riêng khi có mạng, ảnh bạn chụp hoặc chọn để nhận diện '
+            'chạy ngay trên điện thoại. Riêng khi có mạng và bạn đã đồng ý, ảnh chụp hoặc chọn để nhận diện '
             'được gửi tới AI Gemini của Google để nhận diện chính xác hơn (xem mục "Khi nào app cần mạng").',
           ),
           _Section(
@@ -52,7 +52,7 @@ class PrivacyScreen extends StatelessWidget {
               ),
               (
                 'Truy cập mạng (INTERNET, ACCESS_NETWORK_STATE)',
-                'Dùng để gửi ảnh nhận diện tới AI Gemini khi có mạng và tải gói dịch khi bạn bấm tải. Chi tiết ở mục "Khi nào app cần mạng".',
+                'Dùng để gửi ảnh nhận diện tới AI Gemini khi có mạng và bạn đã đồng ý, và tải gói dịch khi bạn bấm tải. Chi tiết ở mục "Khi nào app cần mạng".',
               ),
               (
                 'Giữ máy thức (WAKE_LOCK) và nhận tin Google (c2dm RECEIVE)',
@@ -104,7 +104,7 @@ class PrivacyScreen extends StatelessWidget {
             items: [
               (
                 'Nhận diện bằng AI trực tuyến (Gemini)',
-                'Khi có mạng, mỗi ảnh bạn chụp hoặc chọn để nhận diện, và vùng ảnh quanh chỗ bạn chạm trên màn kết quả, được gửi qua Firebase tới AI Gemini của Google; khi đó app chỉ dùng Gemini, không nhận diện trên máy. Gemini trả về tên; đồ vật chưa có trong từ điển thì Gemini tạo thêm từ mới (tên và bản dịch, lưu trong máy cùng sổ từ, ghi rõ "do AI tạo, chưa kiểm chứng"). Kết quả có nhãn "AI trực tuyến". Mất mạng thì app nhận diện trên máy, không gửi ảnh đi. Mạng chậm (quá 12 giây) hoặc hết lượt thì app cũng chuyển sang nhận diện trên máy, nhưng ảnh có thể đã được gửi. Quét liên tục luôn chạy trên máy. Ở gói miễn phí, Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm của họ.',
+                'App hỏi bạn trước khi gửi ảnh lần đầu. Nếu bạn đồng ý, khi có mạng, mỗi ảnh bạn chụp hoặc chọn để nhận diện, và vùng ảnh quanh chỗ bạn chạm trên màn kết quả, được gửi qua Firebase tới AI Gemini của Google; khi đó app chỉ dùng Gemini, không nhận diện trên máy. Gemini trả về tên; đồ vật chưa có trong từ điển thì Gemini tạo thêm từ mới (tên và bản dịch, lưu trong máy cùng sổ từ, ghi rõ "do AI tạo, chưa kiểm chứng"). Kết quả có nhãn "AI trực tuyến". Mất mạng thì app nhận diện trên máy, không gửi ảnh đi. Mạng chậm (quá 12 giây) hoặc hết lượt thì app cũng chuyển sang nhận diện trên máy, nhưng ảnh có thể đã được gửi. Quét liên tục luôn chạy trên máy. Ở gói miễn phí, Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm của họ, và người của Google có thể đọc dữ liệu gửi lên. Không nên chụp mặt người hoặc giấy tờ cá nhân. Bạn có thể tắt bất cứ lúc nào ở Cá nhân → "AI trực tuyến (Gemini)"; khi tắt, app chỉ nhận diện trên máy.',
               ),
               (
                 'Tải gói dịch',

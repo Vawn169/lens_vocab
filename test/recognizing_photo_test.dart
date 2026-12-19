@@ -74,6 +74,7 @@ void main() {
     t,
   ) async {
     final s = await makeState(onboarded: true);
+    s.setCloudConsent(true);
     await pumpScan(
       t,
       s,
@@ -93,6 +94,7 @@ void main() {
     t,
   ) async {
     final s = await makeState(onboarded: true);
+    s.setCloudConsent(true);
     s.setAutoSpeak(false);
     final labeler = FakeLabeler();
     final cloud = _Cloud(

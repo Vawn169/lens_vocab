@@ -1,7 +1,20 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Khóa tải lên CH Play: chỉ dùng khi build AAB (flutter build appbundle). APK cài tay vẫn ký
+// khóa debug như trước, vì đổi chữ ký thì không cài đè được lên app đang có dữ liệu.
+// android/key.properties do tao_khoa_chplay.cmd tạo, nằm trong .gitignore.
+val uploadKeyFile = rootProject.file("key.properties")
+val buildingBundle = gradle.startParameter.taskNames.any {
+    it.contains("bundle", ignoreCase = true) && it.contains("release", ignoreCase = true)
+}
+if (buildingBundle && !uploadKeyFile.exists()) {
+    throw GradleException("Chua co android/key.properties. Chay D:\\DevMobile\\tao_khoa_chplay.cmd truoc.")
 }
 
 android {
@@ -37,11 +50,21 @@ android {
         noCompress += "tflite"
     }
 
+    signingConfigs {
+        if (buildingBundle) {
+            create("upload") {
+                val key = Properties().apply { uploadKeyFile.inputStream().use { load(it) } }
+                storeFile = file(key.getProperty("storeFile"))
+                storePassword = key.getProperty("storePassword")
+                keyAlias = key.getProperty("keyAlias")
+                keyPassword = key.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (buildingBundle) "upload" else "debug")
         }
         debug {
             // Bản debug / test trên máy thật là một app riêng (…lens_vocab.test), để cài bản

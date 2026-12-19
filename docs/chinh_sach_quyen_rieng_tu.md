@@ -20,7 +20,7 @@
 ### 1. Tóm tắt
 - LensVocab **không có tài khoản người dùng và không có máy chủ riêng**. Nhà phát triển không nhận, không lưu và không xem dữ liệu của bạn.
 - Dữ liệu học (sổ từ, lịch sử, ảnh, kết quả ôn tập) **chỉ lưu trên điện thoại của bạn**.
-- Khi có mạng, **ảnh bạn chụp hoặc chọn để nhận diện được gửi tới AI Gemini của Google** (qua Firebase) để nhận diện chính xác hơn. Khi mất mạng, ảnh được nhận diện ngay trên máy và không được gửi đi.
+- Khi có mạng và **bạn đã đồng ý**, **ảnh bạn chụp hoặc chọn để nhận diện được gửi tới AI Gemini của Google** (qua Firebase) để nhận diện chính xác hơn. Khi mất mạng hoặc bạn không đồng ý, ảnh được nhận diện ngay trên máy và không được gửi đi.
 - App **không có quảng cáo**, không bán dữ liệu, không dùng dữ liệu để theo dõi bạn.
 
 ### 2. Quyền ứng dụng xin
@@ -46,11 +46,13 @@ Chọn ảnh có sẵn dùng **trình chọn ảnh của Android**, nên app ch�
 
 ### 4. Dữ liệu gửi ra ngoài
 **a) Nhận diện bằng AI trực tuyến (Google Gemini qua Firebase AI Logic)**
-- Khi có mạng, mỗi ảnh bạn chụp hoặc chọn để nhận diện được gửi tới Gemini, kèm một câu lệnh văn bản. Nếu bạn chạm vào một vùng trên màn kết quả, vùng ảnh quanh chỗ chạm cũng được gửi.
+- App hỏi bạn trước khi gửi ảnh lần đầu. Bạn chọn "Chỉ dùng trên máy" thì app không gửi ảnh nào. **Bạn có thể tắt hoặc bật lại bất cứ lúc nào** ở Cá nhân → "AI trực tuyến (Gemini)".
+- Tính năng này dành cho người **từ 18 tuổi trở lên**, theo điều khoản Gemini API.
+- Nếu bạn đã đồng ý, khi có mạng, mỗi ảnh bạn chụp hoặc chọn để nhận diện được gửi tới Gemini, kèm một câu lệnh văn bản. Nếu bạn chạm vào một vùng trên màn kết quả, vùng ảnh quanh chỗ chạm cũng được gửi.
 - Gemini trả về tên đồ vật, và có thể tạo từ mới. Từ mới được ghi rõ "do AI tạo, chưa kiểm chứng".
 - Kết quả trực tuyến có nhãn "AI trực tuyến". Khi mất mạng, app nhận diện trên máy và không gửi ảnh đi. Khi mạng chậm hoặc hết lượt, app cũng chuyển sang nhận diện trên máy, nhưng ảnh có thể đã được gửi.
-- App không gửi kèm tên, email hay danh bạ của bạn. Ảnh chỉ chứa những gì nằm trong khung hình, nên **bạn hạn chế chụp người, giấy tờ hoặc thông tin cá nhân**.
-- Dữ liệu này do Google xử lý theo chính sách của Google: [Chính sách quyền riêng tư của Google](https://policies.google.com/privacy) và [điều khoản Gemini API](https://ai.google.dev/gemini-api/terms). Với gói miễn phí của Gemini API, **Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm của họ**.
+- App không gửi kèm tên, email hay danh bạ của bạn. Ảnh chỉ chứa những gì nằm trong khung hình, nên **bạn không nên chụp mặt người, giấy tờ hoặc thông tin cá nhân**.
+- Dữ liệu này do Google xử lý theo chính sách của Google: [Chính sách quyền riêng tư của Google](https://policies.google.com/privacy) và [điều khoản Gemini API](https://ai.google.dev/gemini-api/terms). Với gói miễn phí của Gemini API, **Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm của họ, và người của Google có thể đọc dữ liệu đó**.
 
 **b) Firebase App Check**
 - Để chặn việc dùng trái phép, app dùng Firebase App Check (Play Integrity). Dịch vụ này gửi thông tin xác thực thiết bị và ứng dụng tới Google. Thông tin đó không chứa ảnh hay dữ liệu học của bạn.
@@ -68,8 +70,8 @@ Chọn ảnh có sẵn dùng **trình chọn ảnh của Android**, nên app ch�
 ### 5. Chia sẻ và bán dữ liệu
 Nhà phát triển **không thu thập, không bán và không chia sẻ** dữ liệu cá nhân của bạn với bên thứ ba. Ngoại lệ duy nhất là các dịch vụ của Google ở mục 4, chỉ hoạt động khi bạn dùng tính năng tương ứng.
 
-### 6. Trẻ em
-LensVocab dành cho người dùng **từ 13 tuổi trở lên** và không hướng tới trẻ em dưới 13 tuổi. Nếu trẻ dưới 13 tuổi dùng app, phụ huynh nên tắt mạng khi trẻ dùng, để ảnh không được gửi tới Gemini.
+### 6. Độ tuổi
+LensVocab dành cho người dùng **từ 18 tuổi trở lên** và không hướng tới trẻ em hay người dưới 18 tuổi.
 
 ### 7. Xóa dữ liệu và quyền của bạn
 - Xóa từng từ trong Chi tiết từ, hoặc vuốt để xóa từng lượt trong Lịch sử quét.
@@ -91,7 +93,7 @@ Mọi câu hỏi về quyền riêng tư, xin gửi về: vannguyen989308380@gma
 ### 1. Summary
 - LensVocab has **no user accounts and no server of its own**. The developer does not receive, store or view your data.
 - Your learning data (word book, history, photos, review results) is **stored only on your phone**.
-- When you are online, **photos you take or pick for recognition are sent to Google's Gemini AI** (via Firebase) for more accurate recognition. Offline, recognition runs on the device and no photo is sent.
+- When you are online and **have agreed to it**, **photos you take or pick for recognition are sent to Google's Gemini AI** (via Firebase) for more accurate recognition. When you are offline or have not agreed, recognition runs on the device and no photo is sent.
 - No ads, no sale of data, no tracking.
 
 ### 2. Permissions
@@ -110,11 +112,13 @@ Mọi câu hỏi về quyền riêng tư, xin gửi về: vannguyen989308380@gma
 
 ### 4. Data sent off the device
 **a) Online AI recognition (Google Gemini via Firebase AI Logic)**
-- When online, each photo you take or pick for recognition (and the area around the spot you tap on the result screen) is sent to Gemini with a text prompt.
+- The app asks you before sending the first photo. If you choose on-device only, no photo is sent. **You can turn this off or on at any time** in Profile → "AI trực tuyến (Gemini)" (online AI).
+- This feature is for users **aged 18 and over**, as required by the Gemini API terms.
+- If you have agreed, when online, each photo you take or pick for recognition (and the area around the spot you tap on the result screen) is sent to Gemini with a text prompt.
 - Gemini returns the object name and may create a new word, marked "AI-generated, unverified".
 - Online results carry an "online AI" label. When offline, recognition runs on the device and no photo is sent. If the connection is slow or the quota runs out, the app also falls back to the device, but the photo may already have been sent.
-- No name, email or contacts are attached. A photo contains whatever is in the frame, so **please avoid photographing people, documents or personal information**.
-- Google processes this data under its own terms: [Google Privacy Policy](https://policies.google.com/privacy) and [Gemini API Terms](https://ai.google.dev/gemini-api/terms). **On the free tier of the Gemini API, Google may use submitted data to improve its products.**
+- No name, email or contacts are attached. A photo contains whatever is in the frame, so **please do not photograph people's faces, identity documents or personal information**.
+- Google processes this data under its own terms: [Google Privacy Policy](https://policies.google.com/privacy) and [Gemini API Terms](https://ai.google.dev/gemini-api/terms). **On the free tier of the Gemini API, Google may use submitted data to improve its products, and human reviewers may read it.**
 
 **b) Firebase App Check:** device and app attestation data is sent to Google (Play Integrity) to prevent abuse. It contains no photos or learning data.
 
@@ -127,8 +131,8 @@ Mọi câu hỏi về quyền riêng tư, xin gửi về: vannguyen989308380@gma
 ### 5. Sharing and sale
 The developer does **not collect, sell or share** your personal data with third parties. The only exception is the Google services in section 4, used only when you use the related feature.
 
-### 6. Children
-LensVocab is intended for users **aged 13 and over** and is not directed at children under 13.
+### 6. Age
+LensVocab is intended for users **aged 18 and over** and is not directed at children or anyone under 18.
 
 ### 7. Deleting data and your choices
 - Delete single words in Word details, or swipe to delete scan history entries.
@@ -151,7 +155,7 @@ vannguyen989308380@gmail.com
 > 3. **Nhãn "AI trực tuyến"** trên màn kết quả: lấy theo nội dung màn Quyền riêng tư trong app. Trong buổi thử 16/12, Claude không thấy nhãn này vì lần nào Gemini cũng lỗi.
 > 4. **Số liệu kỹ thuật của ML Kit:** đã đối chiếu với tài liệu của Google ngày 17/12/2026 (ML Kit xử lý ảnh trên máy, chỉ gửi số liệu kỹ thuật). Phải khai trong Data safety: thông tin chẩn đoán, hoạt động trong app, mã thiết bị hoặc mã khác.
 > 5. **Mục An toàn dữ liệu (Data safety) trên Play Console phải khớp với chính sách này.** Gợi ý khai:
->    - Có thu thập "Ảnh" (Photos). Mục đích: chức năng của ứng dụng. Xử lý tạm thời (ephemeral) nếu đúng như vậy. Không chia sẻ cho bên thứ ba vì mục đích khác. Mã hóa khi truyền.
->    - Âm thanh: chỉ khai nếu bật nhận giọng nói trực tuyến.
+>    - Có thu thập "Ảnh" (Photos), chọn "không bắt buộc" vì người dùng tắt được. Mục đích: chức năng của ứng dụng. KHÔNG chọn "xử lý tạm thời" (ephemeral): ở gói miễn phí Google có thể giữ và dùng dữ liệu. Nên khai cả "chia sẻ" cho an toàn, vì Google có thể dùng ảnh cho mục đích của họ. Mã hóa khi truyền.
+>    - Âm thanh: app có chế độ nhận giọng nói trực tuyến khi người dùng cho phép, nên khai, chọn "không bắt buộc".
 >    - Cách khai cụ thể Văn đối chiếu với hướng dẫn của Google khi điền.
-> 6. **Độ tuổi (cần sửa trước khi đăng):** chính sách đang ghi 13+, nhưng điều khoản Gemini API yêu cầu người dùng từ 18 tuổi. Giữ Gemini thì nên đổi thành 18+ ở mục 6 (cả 2 thứ tiếng) và ở phần "Đối tượng mục tiêu" (Target audience) trong Play Console.
+> 6. **Độ tuổi:** chính sách ghi 18+ theo điều khoản Gemini API. **Khi đăng CH Play, đặt nhóm tuổi người dùng ("Đối tượng mục tiêu") là 18+.** Đã đọc điều khoản Gemini API bản hiệu lực 23/03/2026 (đọc ngày 17/12/2026): người dùng API từ 18 tuổi; không dùng trong app hướng tới hoặc dễ có người dưới 18 tuổi dùng. App học từ vựng vẫn có rủi ro ở ý thứ hai dù đã ghi 18+.

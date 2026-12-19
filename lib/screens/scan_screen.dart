@@ -13,6 +13,7 @@ import '../services/live_scan.dart';
 import '../services/recognition.dart';
 import '../services/vision.dart';
 import '../state/app_state.dart';
+import '../widgets/cloud_consent.dart';
 import '../widgets/common.dart';
 import 'history_screen.dart';
 import 'language_screen.dart';
@@ -429,6 +430,13 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     } on FileSystemException {
       bytes = null;
     }
+    final cloud = await cloudWithConsent(context);
+    if (!mounted) {
+      if (temp) {
+        unawaited(File(path).delete().then((_) {}, onError: (Object _) {}));
+      }
+      return;
+    }
     setState(() {
       _recognizing = true;
       _pendingPhoto = bytes;
@@ -440,7 +448,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       images: _services.images,
       detector: _services.detector,
       tempDir: _services.tempDir,
-      cloud: _services.cloud,
+      cloud: cloud,
     );
     final RecognitionOutcome outcome;
     try {

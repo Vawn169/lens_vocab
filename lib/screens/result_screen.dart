@@ -14,6 +14,7 @@ import '../services/recognition.dart';
 import '../services/recognition_tuning.dart';
 import '../services/vision.dart';
 import '../state/app_state.dart';
+import '../widgets/cloud_consent.dart';
 import '../widgets/common.dart';
 import '../widgets/object_boxes.dart';
 import 'speak_screen.dart';
@@ -219,6 +220,8 @@ class _ResultScreenState extends State<ResultScreen>
     }
     final services = ServicesScope.of(context);
     final dict = AppScope.read(context).dict;
+    final cloud = await cloudWithConsent(context);
+    if (!mounted || _tapAt != null) return;
     setState(() => _tapAt = tap);
     Candidate? found;
     List<Candidate> top = const [];
@@ -236,7 +239,6 @@ class _ResultScreenState extends State<ResultScreen>
           rect.right / size.width,
           rect.bottom / size.height,
         );
-        final cloud = services.cloud;
         final cropped = await services.images.crop(path, norm, cropPath);
         // Có mạng: chỉ hỏi Gemini vùng được chạm (Văn chốt 16/12/2026: có mạng dùng Gemini,
         // mất mạng mới dùng nhận diện offline, không trộn hai bên).

@@ -74,10 +74,11 @@ class ProductInfoScreen extends StatelessWidget {
             icon: Icons.auto_awesome_rounded,
             title: 'App dùng AI thế nào',
             text:
-                'Khi có mạng, ảnh bạn chụp hoặc chọn để nhận diện được gửi tới AI Gemini của '
+                'Khi có mạng và bạn đã đồng ý, ảnh bạn chụp hoặc chọn được gửi tới AI Gemini của '
                 'Google. Kết quả này có nhãn "AI trực tuyến". Gặp đồ vật chưa có trong từ điển, '
                 'Gemini tạo từ mới và app ghi rõ là do AI tạo.\n\n'
-                'Khi không có mạng, app nhận diện ngay trên điện thoại và không gửi ảnh đi.',
+                'Khi không có mạng hoặc bạn tắt AI trực tuyến trong tab Cá nhân, app nhận diện '
+                'ngay trên điện thoại và không gửi ảnh đi.',
           ),
           const _InfoCard(
             icon: Icons.error_outline_rounded,
@@ -105,6 +106,14 @@ class ProductInfoScreen extends StatelessWidget {
             ),
             icon: const Icon(Icons.description_outlined),
             label: const Text('Giấy phép phần mềm'),
+          ),
+          const SizedBox(height: 16),
+          // Điều khoản Gemini API: người dùng từ 18 tuổi. Phải khớp với chính sách và Play Console.
+          Text(
+            'Ứng dụng dành cho người từ 18 tuổi trở lên.',
+            key: const Key('age-note'),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, color: context.muted),
           ),
         ],
       ),

@@ -5,6 +5,7 @@ import '../app.dart';
 import '../data/language.dart';
 import '../services/vision.dart';
 import '../state/app_state.dart';
+import '../widgets/cloud_consent.dart';
 import '../widgets/common.dart';
 import 'backup_screen.dart';
 import 'badges_screen.dart';
@@ -189,6 +190,25 @@ class ProfileScreen extends StatelessWidget {
                   onChanged: state.setDarkMode,
                 ),
                 const Divider(height: 1, indent: 56),
+                if (ServicesScope.of(context).cloud != null ||
+                    state.cloudConsent != null) ...[
+                  SwitchListTile(
+                    key: const Key('cloud-ai'),
+                    secondary: const Icon(Icons.auto_awesome_rounded),
+                    title: const Text('AI trực tuyến (Gemini)'),
+                    subtitle: Text(
+                      state.cloudConsent == true
+                          ? 'Đang bật: có mạng thì ảnh được gửi tới Google'
+                          : 'Đang tắt: chỉ nhận diện trên máy, không gửi ảnh',
+                    ),
+                    value: state.cloudConsent == true,
+                    // Bật lại thì hiện đủ thông tin rồi mới xin đồng ý.
+                    onChanged: (v) => v
+                        ? askCloudConsent(context)
+                        : state.setCloudConsent(false),
+                  ),
+                  const Divider(height: 1, indent: 56),
+                ],
                 ListTile(
                   key: const Key('open-offline-data'),
                   leading: const Icon(Icons.download_for_offline_rounded),

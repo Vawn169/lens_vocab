@@ -60,6 +60,12 @@ void main() {
       );
       expect(find.text('AI có thể sai'), findsOneWidget);
       await _scrollToReport(t);
+      await t.scrollUntilVisible(
+        find.byKey(const Key('age-note')),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.textContaining('từ 18 tuổi'), findsOneWidget);
     },
   );
 

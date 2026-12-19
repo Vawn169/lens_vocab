@@ -720,3 +720,15 @@ Khoảng 20 từ trong từ điển chưa có đường ra khi offline lúc bắ
 2. Tay cầm điện thoại: phải ra "Điện thoại", không ra "Bàn tay".
 3. Chụp đồ vật trong danh sách giới hạn ở trên (kéo, chìa khóa): chấp nhận "không nhận ra", ghi lại nếu app báo sai với % cao.
 4. Cá nhân → "Thông tin sản phẩm" → "Báo cáo nội dung sai": khi đã điền email, app email phải mở với nội dung có sẵn.
+
+## Màn xin đồng ý gửi ảnh tới Gemini, 17/12/2026
+
+Chưa thử trên máy thật hay máy ảo. Cần bản build có cấu hình Firebase và có mạng:
+1. Chụp ảnh lần đầu: hiện "Gửi ảnh tới AI của Google?" trước khi nhận diện. Chữ đọc đủ, 2 nút không bị che, kể cả khi để cỡ chữ lớn.
+2. "Đồng ý": kết quả có nhãn "AI trực tuyến"; lần chụp sau không hỏi lại.
+3. Cá nhân → tắt "AI trực tuyến (Gemini)": chụp và chạm vào ảnh đều ra kết quả trên máy, log không có dòng `[gemini] luot1`.
+4. Bật lại: phải hiện lại màn hỏi, đồng ý xong mới bật.
+5. Bấm nút Quay lại khi đang hỏi: ảnh đó nhận diện trên máy, lần chụp sau hỏi lại.
+6. Khôi phục bản sao lưu: lựa chọn trên máy này giữ nguyên. Xóa toàn bộ dữ liệu: lần chụp sau hỏi lại.
+
+Khi đăng CH Play: đặt nhóm tuổi người dùng là 18+.

@@ -46,6 +46,10 @@ abstract final class SettingKeys {
   static const liveScan = 'continuous_scan';
   static const dailyGoal = 'daily_goal';
 
+  /// Cho gửi ảnh tới Gemini: '1' = đồng ý, '0' = chỉ dùng trên máy, chưa có = chưa hỏi.
+  /// Không đưa vào bản sao lưu: đồng ý là của người dùng trên máy này.
+  static const cloudConsent = 'cloud_consent';
+
   /// JSON {"yyyy-MM-dd": nhãn}: từ của ngày đã chọn (hôm nay và các ngày đã hẹn nhắc).
   static const wordOfDay = 'word_of_day';
 
@@ -98,6 +102,7 @@ class AppState extends ChangeNotifier {
   TimeOfDay? _reminder;
   bool _liveScan = false;
   int _dailyGoal = defaultDailyGoal;
+  bool? _cloudConsent;
   Map<String, String> _wotd = {};
   Set<String> _badgesSeen = {};
   String? _challengeDone;
@@ -116,6 +121,9 @@ class AppState extends ChangeNotifier {
 
   /// CN 6: chế độ quét liên tục (rê camera là hiện nhãn).
   bool get liveScan => _liveScan;
+
+  /// Cho gửi ảnh tới AI trực tuyến (Gemini); null = chưa hỏi. Xem widgets/cloud_consent.dart.
+  bool? get cloudConsent => _cloudConsent;
 
   /// CN 29: số lượt ôn mỗi ngày muốn đạt.
   int get dailyGoal => _dailyGoal;
@@ -147,6 +155,11 @@ class AppState extends ChangeNotifier {
     _autoSpeak = s[SettingKeys.autoSpeak] != '0';
     _reminder = parseTime(s[SettingKeys.reminder]);
     _liveScan = s[SettingKeys.liveScan] == '1';
+    _cloudConsent = switch (s[SettingKeys.cloudConsent]) {
+      '1' => true,
+      '0' => false,
+      _ => null,
+    };
     final goal = int.tryParse(s[SettingKeys.dailyGoal] ?? '');
     _dailyGoal = dailyGoalOptions.contains(goal) ? goal! : defaultDailyGoal;
     _perfectQuizzes = int.tryParse(s[SettingKeys.perfectQuizzes] ?? '') ?? 0;
@@ -426,6 +439,12 @@ class AppState extends ChangeNotifier {
     _persist(() => repo.setSetting(SettingKeys.liveScan, v ? '1' : '0'));
   }
 
+  void setCloudConsent(bool v) {
+    _cloudConsent = v;
+    notifyListeners();
+    _persist(() => repo.setSetting(SettingKeys.cloudConsent, v ? '1' : '0'));
+  }
+
   void setDarkMode(bool v) {
     _darkMode = v;
     notifyListeners();
@@ -452,6 +471,7 @@ class AppState extends ChangeNotifier {
     _autoSpeak = true;
     _reminder = null;
     _liveScan = false;
+    _cloudConsent = null;
     _dailyGoal = defaultDailyGoal;
     _wotd = {};
     _badgesSeen = {};
@@ -839,7 +859,8 @@ class AppState extends ChangeNotifier {
     final now = _clock();
     final data = BackupData(
       createdAt: now,
-      settings: await repo.loadSettings(),
+      settings: {...await repo.loadSettings()}
+        ..remove(SettingKeys.cloudConsent),
       words: [for (final w in words) w.copy()..imagePath = keep(w.imagePath)],
       scans: [
         // Cũ nhất trước để khi khôi phục thứ tự id giữ như cũ.
@@ -864,6 +885,7 @@ class AppState extends ChangeNotifier {
   /// Thay toàn bộ dữ liệu bằng bản sao lưu [backup] (đã kiểm tra bằng [readBackupFile]).
   /// Ảnh được chép ra thư mục tạm trước; database được thay trong 1 giao dịch.
   /// Lỗi ở bất kỳ bước nào trước khi ghi xong database thì dữ liệu đang có còn nguyên.
+  /// Lựa chọn gửi ảnh tới Gemini giữ theo máy này, không lấy từ file.
   Future<void> restoreBackup(BackupContents backup) async {
     await flush();
     final data = backup.data;
@@ -890,7 +912,12 @@ class AppState extends ChangeNotifier {
         : null;
     try {
       await repo.replaceAll(
-        settings: data.settings,
+        settings: {
+          for (final e in data.settings.entries)
+            if (e.key != SettingKeys.cloudConsent) e.key: e.value,
+          if (_cloudConsent case final v?)
+            SettingKeys.cloudConsent: v ? '1' : '0',
+        },
         words: [
           for (final w in data.words) w.copy()..imagePath = path(w.imagePath),
         ],
