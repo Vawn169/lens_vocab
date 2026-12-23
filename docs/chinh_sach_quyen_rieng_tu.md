@@ -8,7 +8,7 @@
 > 3. Đặt nội dung lên một trang web công khai (GitHub Pages, Google Sites…) rồi dán link vào Play Console.
 > Phần trong khung trích dẫn này không đưa lên trang công khai.
 
-**Áp dụng cho:** ứng dụng Android LensVocab (`io.github.vawn169.lens_vocab`)
+**Áp dụng cho:** ứng dụng Android LensVocab (`com.lensvocab.app`)
 **Nhà phát triển:** Nguyễn Minh Văn (cá nhân)
 **Liên hệ:** vannguyen989308380@gmail.com
 **Ngày hiệu lực:** [NGÀY ĐĂNG]

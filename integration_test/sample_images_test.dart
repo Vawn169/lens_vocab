@@ -1,7 +1,7 @@
 // Chạy ML Kit thật trên ảnh mẫu, thử chạm từng vùng như người dùng (CN 38).
 //
 // Ảnh mẫu đặt ở thư mục riêng của bản test trên máy:
-//   adb push <ảnh> /data/local/tmp/ rồi: adb shell "cat /data/local/tmp/<ảnh> | run-as io.github.vawn169.lens_vocab.test sh -c 'cat > files/samples/<ảnh>'"
+//   adb push <ảnh> /data/local/tmp/ rồi: adb shell "cat /data/local/tmp/<ảnh> | run-as com.lensvocab.app.test sh -c 'cat > files/samples/<ảnh>'"
 // Chạy: flutter test integration_test/sample_images_test.dart -d <mã máy> --no-uninstall
 // Bản debug là app riêng (…lens_vocab.test), không đụng app thật. Mỗi dòng kết quả bắt đầu "[MAY]".
 import 'dart:io';

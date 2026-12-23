@@ -6,7 +6,7 @@
 // Không gửi ảnh đi đâu, không đụng dữ liệu app.
 //
 // Build: flutter build apk --debug --target-platform android-x64 -t tool/offline_benchmark.dart
-// Lấy kết quả: adb exec-out run-as io.github.vawn169.lens_vocab.test cat files/offline_benchmark.json
+// Lấy kết quả: adb exec-out run-as com.lensvocab.app.test cat files/offline_benchmark.json
 import 'dart:convert';
 import 'dart:io';
 
