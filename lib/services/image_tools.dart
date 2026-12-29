@@ -100,7 +100,10 @@ enum PhotoVerdict {
   tooBlurry,
 
   /// Nét nhưng không đủ tin cậy (hoặc không có nhãn nào).
-  noResult;
+  noResult,
+
+  /// Ảnh trơn (bức tường, mặt bàn…) bị đoán thành cảnh vật: không tin kết quả.
+  blank;
 
   bool get hasResult => this == ok || this == okBlurry;
 }

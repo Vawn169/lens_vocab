@@ -98,6 +98,15 @@ bool isPeopleOrScene(String label, Dictionary dict) {
   return w != null && nonObjectTopics.contains(w.topic);
 }
 
+/// Ảnh trơn, không có đồ vật rõ (bức tường, mặt bàn…) mà bị đoán thành cảnh vật ("Bầu trời")
+/// với độ chắc không cao. [sharpness] = null (không đo được) thì coi như không trơn.
+bool isBlankScene(Candidate? best, double? sharpness, Dictionary dict) =>
+    best != null &&
+    sharpness != null &&
+    sharpness < Tuning.flatPhoto &&
+    best.confidence <= Tuning.flatSceneConfidence &&
+    dict.find(best.label)?.topic == 'scenery';
+
 /// Nhãn ML Kit hay nhầm (đo trên điện thoại thật 15/12/2026, 16 ảnh mẫu): bàn phím laptop
 /// ra "Musical instrument" 86–95%, còn "Computer" đứng sau 57–75%. ML Kit không có nhãn
 /// "Laptop" nên khi có cả hai, "Computer" đủ tin cậy thì chọn "Computer". Từ 15/12/2026 có
@@ -235,6 +244,7 @@ class RecognitionOutcome {
   String? get message => switch (verdict) {
     PhotoVerdict.tooBlurry => tooBlurryMessage,
     PhotoVerdict.noResult => noResultMessage,
+    PhotoVerdict.blank => blankMessage,
     _ => null,
   };
 
@@ -242,6 +252,8 @@ class RecognitionOutcome {
   static const tooBlurryMessage =
       'Ảnh quá mờ, không nhận diện được. Hãy giữ máy yên rồi chụp lại';
   static const noResultMessage = 'Không tìm được kết quả';
+  static const blankMessage =
+      'Không thấy đồ vật rõ trong ảnh. Hãy đưa đồ vật vào giữa khung rồi chụp lại';
 }
 
 /// Ảnh → (chép vào thư mục app) → ML Kit + đo độ nét → kết luận (CN 36).
@@ -299,6 +311,10 @@ class Recognizer {
           () =>
               '[gemini] chon=${answer.candidate.label} moi=${answer.newWord != null}',
         );
+        if (isBlankScene(answer.candidate, sharpness, dict)) {
+          if (path != sourcePath) await store?.delete(path);
+          return const RecognitionOutcome(PhotoVerdict.blank);
+        }
         return _cloudOutcome(answer.candidate, path, sharpness, answer.newWord);
       }
       tuningLog(() => '[gemini] khong co ket qua -> nhan dien offline');
@@ -316,7 +332,10 @@ class Recognizer {
       rethrow;
     }
     final best = pickMain(sorted, dict);
-    final verdict = judgePhoto(best, sharpness);
+    final judged = judgePhoto(best, sharpness);
+    final verdict = judged.hasResult && isBlankScene(best, sharpness, dict)
+        ? PhotoVerdict.blank
+        : judged;
     tuningLog(
       () =>
           '[8b-anh] nhan=${best?.label} tin_cay=${best?.confidence.toStringAsFixed(2)} do_net=${sharpness?.toStringAsFixed(1)} ket_luan=${verdict.name} top=${sorted.map((c) => '${c.label}:${c.confidence.toStringAsFixed(2)}').join(',')}',

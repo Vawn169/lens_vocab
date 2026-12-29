@@ -54,6 +54,16 @@ abstract final class Tuning {
   /// Giá trị tạm, cần chỉnh khi thử trên máy thật.
   static const sharpPhoto = 80.0;
 
+  /// Ảnh có độ nét dưới ngưỡng này coi là "trơn" (bức tường, mặt bàn…, xem isBlankScene).
+  /// 275 ảnh có sẵn trong app (đo 29/12/2026): ảnh cảnh vật trơn nhất là 59–62 (cát, sa mạc).
+  /// Chưa đo ảnh tường thật trên điện thoại: giá trị tạm.
+  static const flatPhoto = 40.0;
+
+  /// Ảnh trơn mà ra cảnh vật thì phải chắc trên mức này mới tin. Người thử 28/12/2026 chụp
+  /// mặt phẳng nâu, app ra "Bầu trời" 60% và 62%. ML Kit gốc tối đa 0.7 ([baseWeight]) nên
+  /// offline sẽ bỏ kết quả này; Gemini chắc hơn 0.7 (trời xanh không mây) thì vẫn nhận.
+  static const flatSceneConfidence = 0.7;
+
   /// CN 35: khung hình quét liên tục có độ nét dưới ngưỡng này coi là mờ
   /// (khung hình nhỏ và nhiễu hơn ảnh chụp nên ngưỡng riêng).
   /// Giá trị tạm, cần chỉnh khi thử trên máy thật.
