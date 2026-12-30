@@ -85,6 +85,16 @@ void main() {
       }
       expect(w.example, isNotEmpty, reason: w.id);
       expect(w.exampleVi, isNotEmpty, reason: w.id);
+      for (final l in languages) {
+        final e = w.exampleIn(l.code);
+        expect(e?.text, isNotEmpty, reason: '${w.id} thiếu câu ví dụ ${l.code}');
+        if (l.code != 'en') {
+          expect(e!.text, isNot(w.example), reason: '${w.id}: câu ${l.code} trùng câu tiếng Anh');
+        }
+        if (const {'ja', 'ko', 'zh'}.contains(l.code)) {
+          expect(e!.reading, isNotEmpty, reason: '${w.id} thiếu phiên âm câu ${l.code}');
+        }
+      }
       for (final a in w.alternatives) {
         expect(
           dict.find(a),

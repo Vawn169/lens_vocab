@@ -122,7 +122,7 @@ class WordDetailScreen extends StatelessWidget {
           _LanguagesSection(word: word),
           if (word.example != null) ...[
             const SizedBox(height: 12),
-            ExampleCard(word),
+            ExampleCard(word, langs: state.langs),
           ],
           const SizedBox(height: 12),
           if (saved != null) ...[

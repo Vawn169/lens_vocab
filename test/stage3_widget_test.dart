@@ -79,6 +79,8 @@ void main() {
         200,
         scrollable: list,
       );
+      await t.ensureVisible(find.byKey(const Key('alt-book')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('alt-book')));
       await t.pumpAndSettle();
       expect(tts.spoken.last, ('本', 'ja'));

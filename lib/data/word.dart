@@ -10,6 +10,7 @@ class Word {
     this.topic = 'other',
     this.example,
     this.exampleVi,
+    this.examples = const {},
     this.alternatives = const [],
     this.translated = true,
     this.onlineOnly = false,
@@ -39,6 +40,10 @@ class Word {
       topic: j['topic'] as String? ?? 'other',
       example: ex?['en'] as String?,
       exampleVi: ex?['vi'] as String?,
+      examples: {
+        for (final e in (ex ?? const <String, dynamic>{}).entries)
+          if (e.value is Map) e.key: Term((e.value as Map)['t'] as String, (e.value as Map)['r'] as String?),
+      },
       alternatives: [for (final s in (j['similar'] as List? ?? const [])) s as String],
       onlineOnly: j['online'] == true,
       aiMade: j['ai'] == true,
@@ -55,7 +60,12 @@ class Word {
         e.key: {'t': e.value.text, 'r': ?e.value.reading},
     },
     if (example != null || exampleVi != null)
-      'example': {'en': ?example, 'vi': ?exampleVi},
+      'example': {
+        'en': ?example,
+        'vi': ?exampleVi,
+        for (final e in examples.entries)
+          e.key: {'t': e.value.text, 'r': ?e.value.reading},
+      },
     'similar': alternatives,
     if (onlineOnly) 'online': true,
     if (aiMade) 'ai': true,
@@ -74,6 +84,10 @@ class Word {
   final String? example;
   final String? exampleVi;
 
+  /// Câu ví dụ cùng nghĩa ở các tiếng khác tiếng Anh (khóa = mã ngôn ngữ), kèm phiên âm nếu có.
+  /// Do AI soạn, chưa kiểm chứng. Từ AI lưu trước bản 1.0.2 không có.
+  final Map<String, Term> examples;
+
   /// Nhãn gần giống, gợi ý khi máy đoán sai.
   final List<String> alternatives;
 
@@ -85,6 +99,13 @@ class Word {
 
   /// Từ do AI trực tuyến (Gemini) tạo khi gặp đồ vật chưa có trong từ điển; bản dịch chưa kiểm chứng.
   final bool aiMade;
+
+  /// Câu ví dụ trong [lang]; null nếu chưa có.
+  Term? exampleIn(String lang) {
+    final en = example;
+    if (lang == 'en') return en == null ? null : Term(en);
+    return examples[lang];
+  }
 
   /// Tên trong [lang], hoặc tên tiếng Anh nếu chưa có bản dịch.
   String nameIn(String lang) => terms[lang]?.text ?? terms['en']?.text ?? id;

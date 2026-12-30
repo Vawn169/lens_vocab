@@ -178,7 +178,8 @@ String newWordPrompt(String name) =>
     'its natural Vietnamese name (e.g. "Cái bật lửa"), one emoji, topic, IPA for English, '
     'Japanese with romaji, Korean with Revised Romanization, Simplified Chinese with pinyin '
     '(tone marks), French, German and Spanish with the definite article, and one short '
-    'simple English example sentence with its Vietnamese translation.';
+    'simple English example sentence with its Vietnamese translation, plus the same sentence '
+    'in natural Japanese, Korean, Simplified Chinese, French, German and Spanish.';
 
 /// Các trường của từ mới (đều bắt buộc).
 const _newWordFields = [
@@ -200,6 +201,9 @@ const _newWordFields = [
   'example_vi',
 ];
 
+/// Câu ví dụ ở các tiếng khác. Thiếu hoặc quá dài thì chỉ bỏ câu đó, vẫn nhận từ mới.
+const _exampleLangs = ['ja', 'ko', 'zh', 'fr', 'de', 'es'];
+
 /// Schema lượt 2: các trường của từ mới.
 Schema newWordSchema() => Schema.object(
   properties: {
@@ -207,8 +211,13 @@ Schema newWordSchema() => Schema.object(
       f: f == 'topic'
           ? Schema.enumString(enumValues: cloudTopics)
           : Schema.string(),
+    for (final l in _exampleLangs) 'example_$l': Schema.string(),
   },
-  propertyOrdering: _newWordFields,
+  optionalProperties: [for (final l in _exampleLangs) 'example_$l'],
+  propertyOrdering: [
+    ..._newWordFields,
+    for (final l in _exampleLangs) 'example_$l',
+  ],
 );
 
 /// Đọc câu trả lời lượt 2; null nếu sai định dạng hoặc thiếu trường.
@@ -236,6 +245,12 @@ Word? newWordFromJson(Map<dynamic, dynamic> j) {
   }
   final en = v['en']!.toLowerCase();
   if (en.length > 40 || en == cloudNone.toLowerCase()) return null;
+  final examples = <String, Term>{};
+  for (final l in _exampleLangs) {
+    final x = j['example_$l'];
+    final t = x is String ? x.trim() : '';
+    if (t.isNotEmpty && t.length <= 160) examples[l] = Term(t);
+  }
   final topic = v['topic']!;
   if (!cloudTopics.contains(topic)) return null;
   return Word(
@@ -255,6 +270,7 @@ Word? newWordFromJson(Map<dynamic, dynamic> j) {
     },
     example: v['example_en'],
     exampleVi: v['example_vi'],
+    examples: examples,
     onlineOnly: true,
     aiMade: true,
   );
@@ -352,7 +368,7 @@ class GeminiLabeler implements CloudLabelerService {
   late final GenerativeModel _model = _make(cloudSchema(), 120, image: true);
 
   /// Lượt 2: chỉ gửi chữ, soạn từ mới.
-  late final GenerativeModel _wordModel = _make(newWordSchema(), 800);
+  late final GenerativeModel _wordModel = _make(newWordSchema(), 1200);
 
   static GenerativeModel _make(
     Schema schema,

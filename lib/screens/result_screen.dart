@@ -724,7 +724,7 @@ class _ResultScreenState extends State<ResultScreen>
                     ),
                     if (word.example != null) ...[
                       const SizedBox(height: 14),
-                      ExampleCard(word),
+                      ExampleCard(word, langs: state.langs),
                     ],
                     const SizedBox(height: 14),
                     Text(

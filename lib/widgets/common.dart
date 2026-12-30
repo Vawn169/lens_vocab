@@ -177,14 +177,22 @@ class ScanFramePainter extends CustomPainter {
   bool shouldRepaint(covariant ScanFramePainter old) => old.color != color || old.stroke != stroke || old.arm != arm;
 }
 
-/// Câu ví dụ tiếng Anh kèm bản dịch tiếng Việt (CN 12).
+/// Câu ví dụ theo các ngôn ngữ đang học [langs], kèm bản dịch tiếng Việt (CN 12).
+/// Từ chưa có câu ở các tiếng đó (từ AI lưu từ trước) thì hiện câu tiếng Anh, ghi rõ là tiếng Anh.
 class ExampleCard extends StatelessWidget {
-  const ExampleCard(this.word, {super.key});
+  const ExampleCard(this.word, {super.key, required this.langs});
 
   final Word word;
+  final List<String> langs;
 
   @override
   Widget build(BuildContext context) {
+    final found = [
+      for (final l in langs)
+        if (word.exampleIn(l) case final t?) (l, t),
+    ];
+    final fallback = found.isEmpty;
+    final lines = fallback ? [('en', Term(word.example ?? ''))] : found;
     return Container(
       key: const Key('example-card'),
       padding: const EdgeInsets.all(14),
@@ -198,11 +206,23 @@ class ExampleCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  word.example ?? '',
-                  style: TextStyle(fontStyle: FontStyle.italic, fontWeight: FontWeight.w600, color: context.ink),
-                ),
-                if (word.exampleVi != null) ...[const SizedBox(height: 4), Text(word.exampleVi!, style: TextStyle(color: context.muted))],
+                if (fallback)
+                  Text('Ví dụ tiếng Anh', key: const Key('example-fallback'), style: TextStyle(fontSize: 12, color: context.muted)),
+                for (final (i, (lang, t)) in lines.indexed) ...[
+                  if (i > 0) const SizedBox(height: 10),
+                  if (lines.length > 1)
+                    Text(
+                      languageOf(lang).name,
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: context.muted),
+                    ),
+                  Text(
+                    t.text,
+                    key: Key('example-$lang'),
+                    style: TextStyle(fontStyle: FontStyle.italic, fontWeight: FontWeight.w600, color: context.ink),
+                  ),
+                  if (t.reading != null) Text(t.reading!, style: TextStyle(fontSize: 13, color: context.muted)),
+                ],
+                if (word.exampleVi != null) ...[SizedBox(height: lines.length > 1 ? 10 : 4), Text(word.exampleVi!, style: TextStyle(color: context.muted))],
               ],
             ),
           ),

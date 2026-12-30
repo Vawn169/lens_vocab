@@ -1,5 +1,5 @@
 {
- "_note": "Ban dich, phien am va cau vi du do AI soan, CHUA duoc kiem chung. Nhom can kiem tra lai. Dot 2 (Giai doan 8b) them 100 nhan (chu de Con nguoi, Canh vat, Hoat dong va do vat thuong gap), cung CHUA kiem chung. Dot 3 (15/12/2026, mo hinh EfficientNet-Lite4) them 35 tu cho do vat ML Kit goc khong co, cung CHUA kiem chung. Dot 4 (16/12/2026) them 40 do dung hang ngay; tu co \"online\": true chi nhan dien duoc khi co mang (Gemini). CHUA kiem chung.",
+ "_note": "Ban dich, phien am va cau vi du do AI soan, CHUA duoc kiem chung. Nhom can kiem tra lai. Dot 2 (Giai doan 8b) them 100 nhan (chu de Con nguoi, Canh vat, Hoat dong va do vat thuong gap), cung CHUA kiem chung. Dot 3 (15/12/2026, mo hinh EfficientNet-Lite4) them 35 tu cho do vat ML Kit goc khong co, cung CHUA kiem chung. Dot 4 (16/12/2026) them 40 do dung hang ngay; tu co \"online\": true chi nhan dien duoc khi co mang (Gemini). CHUA kiem chung. Dot 5 (30/12/2026): them cau vi du tieng Nhat, Han, Trung, Phap, Duc, Tay Ban Nha cho ca 275 tu, do AI soan, CHUA kiem chung.",
  "version": 2,
  "topics": {
   "kitchen": "Nhà bếp",
@@ -50,7 +50,28 @@
    },
    "example": {
     "en": "Please put the dirty dishes in the sink.",
-    "vi": "Hãy để bát đĩa bẩn vào bồn rửa."
+    "vi": "Hãy để bát đĩa bẩn vào bồn rửa.",
+    "ja": {
+     "t": "汚れた食器をシンクに置いてください。",
+     "r": "Yogoreta shokki o shinku ni oite kudasai."
+    },
+    "ko": {
+     "t": "더러운 그릇을 싱크대에 놓아 주세요.",
+     "r": "Deoreoun geureuseul singkeudaee noa juseyo."
+    },
+    "zh": {
+     "t": "请把脏盘子放进水池里。",
+     "r": "Qǐng bǎ zāng pánzi fàng jìn shuǐchí lǐ."
+    },
+    "fr": {
+     "t": "Mets la vaisselle sale dans l'évier, s'il te plaît."
+    },
+    "de": {
+     "t": "Stell bitte das schmutzige Geschirr in die Spüle."
+    },
+    "es": {
+     "t": "Pon los platos sucios en el fregadero, por favor."
+    }
    },
    "similar": [
     "Countertop",
@@ -90,7 +111,28 @@
    },
    "example": {
     "en": "I drink coffee from a cup every morning.",
-    "vi": "Mỗi sáng tôi uống cà phê bằng cốc."
+    "vi": "Mỗi sáng tôi uống cà phê bằng cốc.",
+    "ja": {
+     "t": "毎朝カップでコーヒーを飲みます。",
+     "r": "Maiasa kappu de kōhī o nomimasu."
+    },
+    "ko": {
+     "t": "저는 매일 아침 컵으로 커피를 마셔요.",
+     "r": "Jeoneun maeil achim keobeuro keopireul masyeoyo."
+    },
+    "zh": {
+     "t": "我每天早上用杯子喝咖啡。",
+     "r": "Wǒ měi tiān zǎoshang yòng bēizi hē kāfēi."
+    },
+    "fr": {
+     "t": "Je bois du café dans une tasse tous les matins."
+    },
+    "de": {
+     "t": "Ich trinke jeden Morgen Kaffee aus einer Tasse."
+    },
+    "es": {
+     "t": "Bebo café en una taza todas las mañanas."
+    }
    },
    "similar": [
     "Saucer",
@@ -131,7 +173,28 @@
    },
    "example": {
     "en": "Put the cup on the saucer.",
-    "vi": "Đặt cốc lên đĩa lót."
+    "vi": "Đặt cốc lên đĩa lót.",
+    "ja": {
+     "t": "カップをソーサーの上に置いてください。",
+     "r": "Kappu o sōsā no ue ni oite kudasai."
+    },
+    "ko": {
+     "t": "컵을 받침 접시 위에 놓으세요.",
+     "r": "Keobeul batchim jeopsi wie noeuseyo."
+    },
+    "zh": {
+     "t": "把杯子放在茶碟上。",
+     "r": "Bǎ bēizi fàng zài chádié shàng."
+    },
+    "fr": {
+     "t": "Pose la tasse sur la soucoupe."
+    },
+    "de": {
+     "t": "Stell die Tasse auf die Untertasse."
+    },
+    "es": {
+     "t": "Pon la taza sobre el platillo."
+    }
    },
    "similar": [
     "Cup",
@@ -171,7 +234,28 @@
    },
    "example": {
     "en": "The cutlery is in the top drawer.",
-    "vi": "Dao dĩa để ở ngăn kéo trên cùng."
+    "vi": "Dao dĩa để ở ngăn kéo trên cùng.",
+    "ja": {
+     "t": "カトラリーは一番上の引き出しにあります。",
+     "r": "Katorarī wa ichiban ue no hikidashi ni arimasu."
+    },
+    "ko": {
+     "t": "식사 도구는 맨 위 서랍에 있어요.",
+     "r": "Siksa doguneun maen wi seorabe isseoyo."
+    },
+    "zh": {
+     "t": "刀叉餐具在最上面的抽屉里。",
+     "r": "Dāochā cānjù zài zuì shàngmiàn de chōuti lǐ."
+    },
+    "fr": {
+     "t": "Les couverts sont dans le tiroir du haut."
+    },
+    "de": {
+     "t": "Das Besteck ist in der obersten Schublade."
+    },
+    "es": {
+     "t": "Los cubiertos están en el cajón de arriba."
+    }
    },
    "similar": [
     "Tableware",
@@ -211,7 +295,28 @@
    },
    "example": {
     "en": "We bought new tableware for the party.",
-    "vi": "Chúng tôi mua bộ bát đĩa mới cho bữa tiệc."
+    "vi": "Chúng tôi mua bộ bát đĩa mới cho bữa tiệc.",
+    "ja": {
+     "t": "パーティーのために新しい食器を買いました。",
+     "r": "Pātī no tame ni atarashii shokki o kaimashita."
+    },
+    "ko": {
+     "t": "우리는 파티를 위해 새 식기를 샀어요.",
+     "r": "Urineun patireul wihae sae sikgireul sasseoyo."
+    },
+    "zh": {
+     "t": "我们为聚会买了新碗碟。",
+     "r": "Wǒmen wèi jùhuì mǎi le xīn wǎndié."
+    },
+    "fr": {
+     "t": "Nous avons acheté de la vaisselle neuve pour la fête."
+    },
+    "de": {
+     "t": "Wir haben neues Geschirr für die Party gekauft."
+    },
+    "es": {
+     "t": "Compramos una vajilla nueva para la fiesta."
+    }
    },
    "similar": [
     "Porcelain",
@@ -252,7 +357,28 @@
    },
    "example": {
     "en": "Wash the cookware after cooking.",
-    "vi": "Rửa nồi chảo sau khi nấu ăn."
+    "vi": "Rửa nồi chảo sau khi nấu ăn.",
+    "ja": {
+     "t": "料理の後で調理器具を洗ってください。",
+     "r": "Ryōri no ato de chōri kigu o aratte kudasai."
+    },
+    "ko": {
+     "t": "요리한 후에 조리 도구를 씻으세요.",
+     "r": "Yorihan hue jori dogureul ssiseuseyo."
+    },
+    "zh": {
+     "t": "做完饭以后请洗炊具。",
+     "r": "Zuò wán fàn yǐhòu qǐng xǐ chuījù."
+    },
+    "fr": {
+     "t": "Lave les ustensiles de cuisine après avoir cuisiné."
+    },
+    "de": {
+     "t": "Spül das Kochgeschirr nach dem Kochen."
+    },
+    "es": {
+     "t": "Lava los utensilios de cocina después de cocinar."
+    }
    },
    "similar": [
     "Sink",
@@ -292,7 +418,28 @@
    },
    "example": {
     "en": "She cuts vegetables on the countertop.",
-    "vi": "Cô ấy thái rau trên mặt bếp."
+    "vi": "Cô ấy thái rau trên mặt bếp.",
+    "ja": {
+     "t": "彼女は調理台で野菜を切っています。",
+     "r": "Kanojo wa chōridai de yasai o kitte imasu."
+    },
+    "ko": {
+     "t": "그녀는 조리대에서 채소를 썰어요.",
+     "r": "Geunyeoneun joridaeeseo chaesoreul sseoreoyo."
+    },
+    "zh": {
+     "t": "她在台面上切蔬菜。",
+     "r": "Tā zài táimiàn shàng qiē shūcài."
+    },
+    "fr": {
+     "t": "Elle coupe des légumes sur le plan de travail."
+    },
+    "de": {
+     "t": "Sie schneidet Gemüse auf der Arbeitsplatte."
+    },
+    "es": {
+     "t": "Ella corta verduras en la encimera."
+    }
    },
    "similar": [
     "Sink",
@@ -332,7 +479,28 @@
    },
    "example": {
     "en": "The tablecloth is white.",
-    "vi": "Khăn trải bàn màu trắng."
+    "vi": "Khăn trải bàn màu trắng.",
+    "ja": {
+     "t": "テーブルクロスは白いです。",
+     "r": "Tēburukurosu wa shiroi desu."
+    },
+    "ko": {
+     "t": "식탁보는 하얀색이에요.",
+     "r": "Siktakboneun hayansaegieyo."
+    },
+    "zh": {
+     "t": "桌布是白色的。",
+     "r": "Zhuōbù shì báisè de."
+    },
+    "fr": {
+     "t": "La nappe est blanche."
+    },
+    "de": {
+     "t": "Die Tischdecke ist weiß."
+    },
+    "es": {
+     "t": "El mantel es blanco."
+    }
    },
    "similar": [
     "Placemat",
@@ -372,7 +540,28 @@
    },
    "example": {
     "en": "Put a placemat under each plate.",
-    "vi": "Đặt một tấm lót dưới mỗi cái đĩa."
+    "vi": "Đặt một tấm lót dưới mỗi cái đĩa.",
+    "ja": {
+     "t": "お皿の下にランチョンマットを敷いてください。",
+     "r": "Osara no shita ni ranchon matto o shiite kudasai."
+    },
+    "ko": {
+     "t": "접시마다 아래에 식탁 매트를 까세요.",
+     "r": "Jeopsimada araee siktak maeteureul kkaseyo."
+    },
+    "zh": {
+     "t": "在每个盘子下面放一张餐垫。",
+     "r": "Zài měi gè pánzi xiàmiàn fàng yì zhāng cāndiàn."
+    },
+    "fr": {
+     "t": "Mets un set de table sous chaque assiette."
+    },
+    "de": {
+     "t": "Leg ein Platzset unter jeden Teller."
+    },
+    "es": {
+     "t": "Pon un mantel individual debajo de cada plato."
+    }
    },
    "similar": [
     "Tablecloth",
@@ -412,7 +601,28 @@
    },
    "example": {
     "en": "This bowl is made of porcelain.",
-    "vi": "Cái bát này làm bằng sứ."
+    "vi": "Cái bát này làm bằng sứ.",
+    "ja": {
+     "t": "このお椀は磁器でできています。",
+     "r": "Kono owan wa jiki de dekite imasu."
+    },
+    "ko": {
+     "t": "이 그릇은 자기로 만들었어요.",
+     "r": "I geureuseun jagiro mandeureosseoyo."
+    },
+    "zh": {
+     "t": "这个碗是瓷器。",
+     "r": "Zhège wǎn shì cíqì."
+    },
+    "fr": {
+     "t": "Ce bol est en porcelaine."
+    },
+    "de": {
+     "t": "Diese Schüssel ist aus Porzellan."
+    },
+    "es": {
+     "t": "Este cuenco es de porcelana."
+    }
    },
    "similar": [
     "Tableware",
@@ -452,7 +662,28 @@
    },
    "example": {
     "en": "I eat bread for breakfast.",
-    "vi": "Tôi ăn bánh mì vào bữa sáng."
+    "vi": "Tôi ăn bánh mì vào bữa sáng.",
+    "ja": {
+     "t": "朝ご飯にパンを食べます。",
+     "r": "Asagohan ni pan o tabemasu."
+    },
+    "ko": {
+     "t": "저는 아침으로 빵을 먹어요.",
+     "r": "Jeoneun achimeuro ppangeul meogeoyo."
+    },
+    "zh": {
+     "t": "我早餐吃面包。",
+     "r": "Wǒ zǎocān chī miànbāo."
+    },
+    "fr": {
+     "t": "Je mange du pain au petit-déjeuner."
+    },
+    "de": {
+     "t": "Ich esse Brot zum Frühstück."
+    },
+    "es": {
+     "t": "Como pan en el desayuno."
+    }
    },
    "similar": [
     "Cake",
@@ -492,7 +723,28 @@
    },
    "example": {
     "en": "We made a cake for her birthday.",
-    "vi": "Chúng tôi làm bánh cho sinh nhật cô ấy."
+    "vi": "Chúng tôi làm bánh cho sinh nhật cô ấy.",
+    "ja": {
+     "t": "彼女の誕生日にケーキを作りました。",
+     "r": "Kanojo no tanjōbi ni kēki o tsukurimashita."
+    },
+    "ko": {
+     "t": "우리는 그녀의 생일에 케이크를 만들었어요.",
+     "r": "Urineun geunyeoui saengire keikeureul mandeureosseoyo."
+    },
+    "zh": {
+     "t": "我们为她的生日做了一个蛋糕。",
+     "r": "Wǒmen wèi tā de shēngrì zuò le yí gè dàngāo."
+    },
+    "fr": {
+     "t": "Nous avons fait un gâteau pour son anniversaire."
+    },
+    "de": {
+     "t": "Wir haben einen Kuchen zu ihrem Geburtstag gebacken."
+    },
+    "es": {
+     "t": "Hicimos un pastel para su cumpleaños."
+    }
    },
    "similar": [
     "Pie",
@@ -533,7 +785,28 @@
    },
    "example": {
     "en": "Can I have another cookie?",
-    "vi": "Cho tôi thêm một cái bánh quy được không?"
+    "vi": "Cho tôi thêm một cái bánh quy được không?",
+    "ja": {
+     "t": "クッキーをもう一枚もらえますか。",
+     "r": "Kukkī o mō ichimai moraemasu ka."
+    },
+    "ko": {
+     "t": "쿠키 하나 더 먹어도 돼요?",
+     "r": "Kuki hana deo meogeodo dwaeyo?"
+    },
+    "zh": {
+     "t": "我可以再吃一块饼干吗？",
+     "r": "Wǒ kěyǐ zài chī yí kuài bǐnggān ma?"
+    },
+    "fr": {
+     "t": "Je peux avoir un autre biscuit ?"
+    },
+    "de": {
+     "t": "Kann ich noch einen Keks haben?"
+    },
+    "es": {
+     "t": "¿Puedo comer otra galleta?"
+    }
    },
    "similar": [
     "Cake",
@@ -573,7 +846,28 @@
    },
    "example": {
     "en": "My grandmother bakes an apple pie.",
-    "vi": "Bà tôi nướng bánh nhân táo."
+    "vi": "Bà tôi nướng bánh nhân táo.",
+    "ja": {
+     "t": "祖母はりんごのパイを焼きます。",
+     "r": "Sobo wa ringo no pai o yakimasu."
+    },
+    "ko": {
+     "t": "할머니는 사과 파이를 구우세요.",
+     "r": "Halmeonineun sagwa paireul guuseyo."
+    },
+    "zh": {
+     "t": "我奶奶烤苹果馅饼。",
+     "r": "Wǒ nǎinai kǎo píngguǒ xiànbǐng."
+    },
+    "fr": {
+     "t": "Ma grand-mère fait une tarte aux pommes."
+    },
+    "de": {
+     "t": "Meine Großmutter backt eine Pastete mit Äpfeln."
+    },
+    "es": {
+     "t": "Mi abuela hace una tarta de manzana."
+    }
    },
    "similar": [
     "Cake",
@@ -613,7 +907,28 @@
    },
    "example": {
     "en": "Let's order a pizza tonight.",
-    "vi": "Tối nay mình gọi pizza nhé."
+    "vi": "Tối nay mình gọi pizza nhé.",
+    "ja": {
+     "t": "今夜はピザを頼みましょう。",
+     "r": "Kon'ya wa piza o tanomimashō."
+    },
+    "ko": {
+     "t": "오늘 밤에 피자를 시켜요.",
+     "r": "Oneul bame pijareul sikyeoyo."
+    },
+    "zh": {
+     "t": "今晚我们点比萨饼吧。",
+     "r": "Jīnwǎn wǒmen diǎn bǐsàbǐng ba."
+    },
+    "fr": {
+     "t": "Commandons une pizza ce soir."
+    },
+    "de": {
+     "t": "Lass uns heute Abend eine Pizza bestellen."
+    },
+    "es": {
+     "t": "Pidamos una pizza esta noche."
+    }
    },
    "similar": [
     "Cheeseburger",
@@ -653,7 +968,28 @@
    },
    "example": {
     "en": "Sushi is a famous Japanese dish.",
-    "vi": "Sushi là món ăn nổi tiếng của Nhật Bản."
+    "vi": "Sushi là món ăn nổi tiếng của Nhật Bản.",
+    "ja": {
+     "t": "寿司は有名な日本料理です。",
+     "r": "Sushi wa yūmei na nihon ryōri desu."
+    },
+    "ko": {
+     "t": "초밥은 유명한 일본 음식이에요.",
+     "r": "Chobabeun yumyeonghan ilbon eumsigieyo."
+    },
+    "zh": {
+     "t": "寿司是有名的日本菜。",
+     "r": "Shòusī shì yǒumíng de Rìběn cài."
+    },
+    "fr": {
+     "t": "Le sushi est un plat japonais célèbre."
+    },
+    "de": {
+     "t": "Sushi ist ein berühmtes japanisches Gericht."
+    },
+    "es": {
+     "t": "El sushi es un plato japonés famoso."
+    }
    },
    "similar": [
     "Pho"
@@ -692,7 +1028,28 @@
    },
    "example": {
     "en": "Pho is a famous Vietnamese dish.",
-    "vi": "Phở là món ăn nổi tiếng của Việt Nam."
+    "vi": "Phở là món ăn nổi tiếng của Việt Nam.",
+    "ja": {
+     "t": "フォーは有名なベトナム料理です。",
+     "r": "Fō wa yūmei na betonamu ryōri desu."
+    },
+    "ko": {
+     "t": "쌀국수는 유명한 베트남 음식이에요.",
+     "r": "Ssalguksuneun yumyeonghan beteunam eumsigieyo."
+    },
+    "zh": {
+     "t": "越南河粉是有名的越南菜。",
+     "r": "Yuènán héfěn shì yǒumíng de Yuènán cài."
+    },
+    "fr": {
+     "t": "Le phở est un plat vietnamien célèbre."
+    },
+    "de": {
+     "t": "Die Pho-Suppe ist ein berühmtes vietnamesisches Gericht."
+    },
+    "es": {
+     "t": "El pho es un plato vietnamita famoso."
+    }
    },
    "similar": [
     "Sushi"
@@ -731,7 +1088,28 @@
    },
    "example": {
     "en": "He ordered a cheeseburger and fries.",
-    "vi": "Anh ấy gọi một bánh kẹp phô mai và khoai tây chiên."
+    "vi": "Anh ấy gọi một bánh kẹp phô mai và khoai tây chiên.",
+    "ja": {
+     "t": "彼はチーズバーガーとポテトを注文しました。",
+     "r": "Kare wa chīzubāgā to poteto o chūmon shimashita."
+    },
+    "ko": {
+     "t": "그는 치즈버거와 감자튀김을 주문했어요.",
+     "r": "Geuneun chijeubeogeowa gamjatwigimeul jumunhaesseoyo."
+    },
+    "zh": {
+     "t": "他点了一个芝士汉堡和薯条。",
+     "r": "Tā diǎn le yí gè zhīshì hànbǎo hé shǔtiáo."
+    },
+    "fr": {
+     "t": "Il a commandé un cheeseburger et des frites."
+    },
+    "de": {
+     "t": "Er hat einen Cheeseburger und Pommes bestellt."
+    },
+    "es": {
+     "t": "Él pidió una hamburguesa con queso y patatas fritas."
+    }
    },
    "similar": [
     "Hot dog",
@@ -771,7 +1149,28 @@
    },
    "example": {
     "en": "We bought hot dogs at the stadium.",
-    "vi": "Chúng tôi mua bánh mì xúc xích ở sân vận động."
+    "vi": "Chúng tôi mua bánh mì xúc xích ở sân vận động.",
+    "ja": {
+     "t": "スタジアムでホットドッグを買いました。",
+     "r": "Sutajiamu de hottodoggu o kaimashita."
+    },
+    "ko": {
+     "t": "우리는 경기장에서 핫도그를 샀어요.",
+     "r": "Urineun gyeonggijangeseo hatdogeureul sasseoyo."
+    },
+    "zh": {
+     "t": "我们在体育场买了热狗。",
+     "r": "Wǒmen zài tǐyùchǎng mǎi le règǒu."
+    },
+    "fr": {
+     "t": "Nous avons acheté des hot-dogs au stade."
+    },
+    "de": {
+     "t": "Wir haben Hotdogs im Stadion gekauft."
+    },
+    "es": {
+     "t": "Compramos perritos calientes en el estadio."
+    }
    },
    "similar": [
     "Cheeseburger",
@@ -811,7 +1210,28 @@
    },
    "example": {
     "en": "Strawberry gelato is my favourite.",
-    "vi": "Kem Ý vị dâu là món tôi thích nhất."
+    "vi": "Kem Ý vị dâu là món tôi thích nhất.",
+    "ja": {
+     "t": "いちごのジェラートが一番好きです。",
+     "r": "Ichigo no jerāto ga ichiban suki desu."
+    },
+    "ko": {
+     "t": "저는 딸기 젤라토를 가장 좋아해요.",
+     "r": "Jeoneun ttalgi jellatoreul gajang joahaeyo."
+    },
+    "zh": {
+     "t": "我最喜欢草莓味的意式冰淇淋。",
+     "r": "Wǒ zuì xǐhuan cǎoméi wèi de yìshì bīngqílín."
+    },
+    "fr": {
+     "t": "Ma glace italienne préférée est à la fraise."
+    },
+    "de": {
+     "t": "Italienisches Eis mit Erdbeere mag ich am liebsten."
+    },
+    "es": {
+     "t": "Mi helado italiano favorito es el de fresa."
+    }
    },
    "similar": [
     "Cake"
@@ -850,7 +1270,28 @@
    },
    "example": {
     "en": "Eat more fruit every day.",
-    "vi": "Hãy ăn nhiều trái cây hơn mỗi ngày."
+    "vi": "Hãy ăn nhiều trái cây hơn mỗi ngày.",
+    "ja": {
+     "t": "毎日もっと果物を食べましょう。",
+     "r": "Mainichi motto kudamono o tabemashō."
+    },
+    "ko": {
+     "t": "매일 과일을 더 많이 드세요.",
+     "r": "Maeil gwaireul deo mani deuseyo."
+    },
+    "zh": {
+     "t": "每天多吃水果。",
+     "r": "Měi tiān duō chī shuǐguǒ."
+    },
+    "fr": {
+     "t": "Mange plus de fruits chaque jour."
+    },
+    "de": {
+     "t": "Iss jeden Tag mehr Obst."
+    },
+    "es": {
+     "t": "Come más fruta todos los días."
+    }
    },
    "similar": [
     "Vegetable",
@@ -890,7 +1331,28 @@
    },
    "example": {
     "en": "Vegetables are good for your health.",
-    "vi": "Rau củ tốt cho sức khỏe."
+    "vi": "Rau củ tốt cho sức khỏe.",
+    "ja": {
+     "t": "野菜は健康にいいです。",
+     "r": "Yasai wa kenkō ni ii desu."
+    },
+    "ko": {
+     "t": "채소는 건강에 좋아요.",
+     "r": "Chaesoneun geongange joayo."
+    },
+    "zh": {
+     "t": "蔬菜对健康有好处。",
+     "r": "Shūcài duì jiànkāng yǒu hǎochù."
+    },
+    "fr": {
+     "t": "Les légumes sont bons pour la santé."
+    },
+    "de": {
+     "t": "Gemüse ist gut für die Gesundheit."
+    },
+    "es": {
+     "t": "La verdura es buena para la salud."
+    }
    },
    "similar": [
     "Fruit"
@@ -929,7 +1391,28 @@
    },
    "example": {
     "en": "I drink orange juice.",
-    "vi": "Tôi uống nước cam ép."
+    "vi": "Tôi uống nước cam ép.",
+    "ja": {
+     "t": "私はオレンジジュースを飲みます。",
+     "r": "Watashi wa orenji jūsu o nomimasu."
+    },
+    "ko": {
+     "t": "저는 오렌지 주스를 마셔요.",
+     "r": "Jeoneun orenji juseureul masyeoyo."
+    },
+    "zh": {
+     "t": "我喝橙汁。",
+     "r": "Wǒ hē chéngzhī."
+    },
+    "fr": {
+     "t": "Je bois du jus d'orange."
+    },
+    "de": {
+     "t": "Ich trinke Saft aus Orangen."
+    },
+    "es": {
+     "t": "Bebo zumo de naranja."
+    }
    },
    "similar": [
     "Fruit",
@@ -969,7 +1452,28 @@
    },
    "example": {
     "en": "He drinks a can of cola.",
-    "vi": "Anh ấy uống một lon cola."
+    "vi": "Anh ấy uống một lon cola.",
+    "ja": {
+     "t": "彼は缶のコーラを飲みます。",
+     "r": "Kare wa kan no kōra o nomimasu."
+    },
+    "ko": {
+     "t": "그는 콜라 한 캔을 마셔요.",
+     "r": "Geuneun kolla han kaeneul masyeoyo."
+    },
+    "zh": {
+     "t": "他喝一罐可乐。",
+     "r": "Tā hē yí guàn kělè."
+    },
+    "fr": {
+     "t": "Il boit une canette de coca."
+    },
+    "de": {
+     "t": "Er trinkt eine Dose Cola."
+    },
+    "es": {
+     "t": "Él bebe una lata de cola."
+    }
    },
    "similar": [
     "Juice",
@@ -1009,7 +1513,28 @@
    },
    "example": {
     "en": "Vietnamese coffee is very strong.",
-    "vi": "Cà phê Việt Nam rất đậm."
+    "vi": "Cà phê Việt Nam rất đậm.",
+    "ja": {
+     "t": "ベトナムのコーヒーはとても濃いです。",
+     "r": "Betonamu no kōhī wa totemo koi desu."
+    },
+    "ko": {
+     "t": "베트남 커피는 아주 진해요.",
+     "r": "Beteunam keopineun aju jinhaeyo."
+    },
+    "zh": {
+     "t": "越南咖啡很浓。",
+     "r": "Yuènán kāfēi hěn nóng."
+    },
+    "fr": {
+     "t": "Le café vietnamien est très fort."
+    },
+    "de": {
+     "t": "Vietnamesischer Kaffee ist sehr stark."
+    },
+    "es": {
+     "t": "El café vietnamita es muy fuerte."
+    }
    },
    "similar": [
     "Cup",
@@ -1049,7 +1574,28 @@
    },
    "example": {
     "en": "Please sit on this chair.",
-    "vi": "Mời bạn ngồi ghế này."
+    "vi": "Mời bạn ngồi ghế này.",
+    "ja": {
+     "t": "この椅子に座ってください。",
+     "r": "Kono isu ni suwatte kudasai."
+    },
+    "ko": {
+     "t": "이 의자에 앉으세요.",
+     "r": "I uijae anjeuseyo."
+    },
+    "zh": {
+     "t": "请坐这把椅子。",
+     "r": "Qǐng zuò zhè bǎ yǐzi."
+    },
+    "fr": {
+     "t": "Assieds-toi sur cette chaise, s'il te plaît."
+    },
+    "de": {
+     "t": "Setz dich bitte auf diesen Stuhl."
+    },
+    "es": {
+     "t": "Siéntate en esta silla, por favor."
+    }
    },
    "similar": [
     "Couch",
@@ -1090,7 +1636,28 @@
    },
    "example": {
     "en": "The cat is sleeping on the couch.",
-    "vi": "Con mèo đang ngủ trên ghế sofa."
+    "vi": "Con mèo đang ngủ trên ghế sofa.",
+    "ja": {
+     "t": "猫がソファーで寝ています。",
+     "r": "Neko ga sofā de nete imasu."
+    },
+    "ko": {
+     "t": "고양이가 소파에서 자고 있어요.",
+     "r": "Goyangiga sopaeseo jago isseoyo."
+    },
+    "zh": {
+     "t": "猫在沙发上睡觉。",
+     "r": "Māo zài shāfā shàng shuìjiào."
+    },
+    "fr": {
+     "t": "Le chat dort sur le canapé."
+    },
+    "de": {
+     "t": "Die Katze schläft auf dem Sofa."
+    },
+    "es": {
+     "t": "El gato duerme en el sofá."
+    }
    },
    "similar": [
     "Loveseat",
@@ -1131,7 +1698,28 @@
    },
    "example": {
     "en": "There is a small loveseat by the window.",
-    "vi": "Có một ghế sofa đôi nhỏ cạnh cửa sổ."
+    "vi": "Có một ghế sofa đôi nhỏ cạnh cửa sổ.",
+    "ja": {
+     "t": "窓のそばに小さな二人掛けソファーがあります。",
+     "r": "Mado no soba ni chiisana nininkake sofā ga arimasu."
+    },
+    "ko": {
+     "t": "창문 옆에 작은 2인용 소파가 있어요.",
+     "r": "Changmun yeope jageun iinyong sopaga isseoyo."
+    },
+    "zh": {
+     "t": "窗边有一张小双人沙发。",
+     "r": "Chuāng biān yǒu yì zhāng xiǎo shuāngrén shāfā."
+    },
+    "fr": {
+     "t": "Il y a un petit canapé deux places près de la fenêtre."
+    },
+    "de": {
+     "t": "Am Fenster steht ein kleines Zweisitzersofa."
+    },
+    "es": {
+     "t": "Hay un pequeño sofá de dos plazas junto a la ventana."
+    }
    },
    "similar": [
     "Couch",
@@ -1171,7 +1759,28 @@
    },
    "example": {
     "en": "My laptop is on the desk.",
-    "vi": "Máy tính của tôi ở trên bàn."
+    "vi": "Máy tính của tôi ở trên bàn.",
+    "ja": {
+     "t": "私のパソコンは机の上にあります。",
+     "r": "Watashi no pasokon wa tsukue no ue ni arimasu."
+    },
+    "ko": {
+     "t": "제 노트북은 책상 위에 있어요.",
+     "r": "Je noteubugeun chaeksang wie isseoyo."
+    },
+    "zh": {
+     "t": "我的电脑在书桌上。",
+     "r": "Wǒ de diànnǎo zài shūzhuō shàng."
+    },
+    "fr": {
+     "t": "Mon ordinateur est sur le bureau."
+    },
+    "de": {
+     "t": "Mein Laptop steht auf dem Schreibtisch."
+    },
+    "es": {
+     "t": "Mi portátil está en el escritorio."
+    }
    },
    "similar": [
     "Chair",
@@ -1212,7 +1821,28 @@
    },
    "example": {
     "en": "We sat on a bench in the park.",
-    "vi": "Chúng tôi ngồi trên ghế dài trong công viên."
+    "vi": "Chúng tôi ngồi trên ghế dài trong công viên.",
+    "ja": {
+     "t": "私たちは公園のベンチに座りました。",
+     "r": "Watashitachi wa kōen no benchi ni suwarimashita."
+    },
+    "ko": {
+     "t": "우리는 공원 벤치에 앉았어요.",
+     "r": "Urineun gongwon benchie anjasseoyo."
+    },
+    "zh": {
+     "t": "我们坐在公园的长椅上。",
+     "r": "Wǒmen zuò zài gōngyuán de chángyǐ shàng."
+    },
+    "fr": {
+     "t": "Nous étions assis sur un banc dans le parc."
+    },
+    "de": {
+     "t": "Wir saßen auf einer Bank im Park."
+    },
+    "es": {
+     "t": "Nos sentamos en un banco del parque."
+    }
    },
    "similar": [
     "Chair",
@@ -1252,7 +1882,28 @@
    },
    "example": {
     "en": "My brother sleeps on the top bunk bed.",
-    "vi": "Em trai tôi ngủ tầng trên của giường tầng."
+    "vi": "Em trai tôi ngủ tầng trên của giường tầng.",
+    "ja": {
+     "t": "弟は二段ベッドの上の段で寝ます。",
+     "r": "Otōto wa nidan beddo no ue no dan de nemasu."
+    },
+    "ko": {
+     "t": "제 남동생은 2층 침대의 위층에서 자요.",
+     "r": "Je namdongsaengeun icheung chimdaeui wicheungeseo jayo."
+    },
+    "zh": {
+     "t": "我弟弟睡在双层床的上铺。",
+     "r": "Wǒ dìdi shuì zài shuāngcéng chuáng de shàngpù."
+    },
+    "fr": {
+     "t": "Mon frère dort en haut du lit superposé."
+    },
+    "de": {
+     "t": "Mein Bruder schläft oben im Etagenbett."
+    },
+    "es": {
+     "t": "Mi hermano duerme en la cama de arriba de la litera."
+    }
    },
    "similar": [
     "Pillow"
@@ -1291,7 +1942,28 @@
    },
    "example": {
     "en": "Put the cushion on the sofa.",
-    "vi": "Đặt gối tựa lên ghế sofa."
+    "vi": "Đặt gối tựa lên ghế sofa.",
+    "ja": {
+     "t": "クッションをソファーに置いてください。",
+     "r": "Kusshon o sofā ni oite kudasai."
+    },
+    "ko": {
+     "t": "쿠션을 소파 위에 놓으세요.",
+     "r": "Kusyeoneul sopa wie noeuseyo."
+    },
+    "zh": {
+     "t": "把靠垫放在沙发上。",
+     "r": "Bǎ kàodiàn fàng zài shāfā shàng."
+    },
+    "fr": {
+     "t": "Mets le coussin sur le canapé."
+    },
+    "de": {
+     "t": "Leg das Kissen auf das Sofa."
+    },
+    "es": {
+     "t": "Pon el cojín en el sofá."
+    }
    },
    "similar": [
     "Pillow",
@@ -1331,7 +2003,28 @@
    },
    "example": {
     "en": "I need a soft pillow.",
-    "vi": "Tôi cần một cái gối mềm."
+    "vi": "Tôi cần một cái gối mềm.",
+    "ja": {
+     "t": "柔らかい枕が必要です。",
+     "r": "Yawarakai makura ga hitsuyō desu."
+    },
+    "ko": {
+     "t": "저는 부드러운 베개가 필요해요.",
+     "r": "Jeoneun budeureoun begaega piryohaeyo."
+    },
+    "zh": {
+     "t": "我需要一个软枕头。",
+     "r": "Wǒ xūyào yí gè ruǎn zhěntou."
+    },
+    "fr": {
+     "t": "J'ai besoin d'un oreiller moelleux."
+    },
+    "de": {
+     "t": "Ich brauche ein weiches Kopfkissen."
+    },
+    "es": {
+     "t": "Necesito una almohada blanda."
+    }
    },
    "similar": [
     "Cushion",
@@ -1371,7 +2064,28 @@
    },
    "example": {
     "en": "Please close the curtains.",
-    "vi": "Làm ơn kéo rèm cửa lại."
+    "vi": "Làm ơn kéo rèm cửa lại.",
+    "ja": {
+     "t": "カーテンを閉めてください。",
+     "r": "Kāten o shimete kudasai."
+    },
+    "ko": {
+     "t": "커튼을 닫아 주세요.",
+     "r": "Keoteuneul dada juseyo."
+    },
+    "zh": {
+     "t": "请拉上窗帘。",
+     "r": "Qǐng lā shàng chuānglián."
+    },
+    "fr": {
+     "t": "Ferme les rideaux, s'il te plaît."
+    },
+    "de": {
+     "t": "Mach bitte den Vorhang zu."
+    },
+    "es": {
+     "t": "Cierra las cortinas, por favor."
+    }
    },
    "similar": [
     "Lampshade"
@@ -1410,7 +2124,28 @@
    },
    "example": {
     "en": "The plates are in the cabinet.",
-    "vi": "Đĩa để ở trong tủ."
+    "vi": "Đĩa để ở trong tủ.",
+    "ja": {
+     "t": "お皿は戸棚の中にあります。",
+     "r": "Osara wa todana no naka ni arimasu."
+    },
+    "ko": {
+     "t": "접시는 수납장 안에 있어요.",
+     "r": "Jeopsineun sunapjang ane isseoyo."
+    },
+    "zh": {
+     "t": "盘子在柜子里。",
+     "r": "Pánzi zài guìzi lǐ."
+    },
+    "fr": {
+     "t": "Les assiettes sont dans le placard."
+    },
+    "de": {
+     "t": "Die Teller sind im Schrank."
+    },
+    "es": {
+     "t": "Los platos están en el armario."
+    }
    },
    "similar": [
     "Drawer",
@@ -1450,7 +2185,28 @@
    },
    "example": {
     "en": "My keys are in the drawer.",
-    "vi": "Chìa khóa của tôi ở trong ngăn kéo."
+    "vi": "Chìa khóa của tôi ở trong ngăn kéo.",
+    "ja": {
+     "t": "私の鍵は引き出しの中にあります。",
+     "r": "Watashi no kagi wa hikidashi no naka ni arimasu."
+    },
+    "ko": {
+     "t": "제 열쇠는 서랍 안에 있어요.",
+     "r": "Je yeolsoeneun seorap ane isseoyo."
+    },
+    "zh": {
+     "t": "我的钥匙在抽屉里。",
+     "r": "Wǒ de yàoshi zài chōuti lǐ."
+    },
+    "fr": {
+     "t": "Mes clés sont dans le tiroir."
+    },
+    "de": {
+     "t": "Meine Schlüssel sind in der Schublade."
+    },
+    "es": {
+     "t": "Mis llaves están en el cajón."
+    }
    },
    "similar": [
     "Cabinetry",
@@ -1490,7 +2246,28 @@
    },
    "example": {
     "en": "The books are on the shelf.",
-    "vi": "Sách ở trên kệ."
+    "vi": "Sách ở trên kệ.",
+    "ja": {
+     "t": "本は棚の上にあります。",
+     "r": "Hon wa tana no ue ni arimasu."
+    },
+    "ko": {
+     "t": "책은 선반 위에 있어요.",
+     "r": "Chaegeun seonban wie isseoyo."
+    },
+    "zh": {
+     "t": "书在架子上。",
+     "r": "Shū zài jiàzi shàng."
+    },
+    "fr": {
+     "t": "Les livres sont sur l'étagère."
+    },
+    "de": {
+     "t": "Die Bücher stehen im Regal."
+    },
+    "es": {
+     "t": "Los libros están en la estantería."
+    }
    },
    "similar": [
     "Cabinetry",
@@ -1530,7 +2307,28 @@
    },
    "example": {
     "en": "The lampshade is made of paper.",
-    "vi": "Chụp đèn làm bằng giấy."
+    "vi": "Chụp đèn làm bằng giấy.",
+    "ja": {
+     "t": "このランプシェードは紙でできています。",
+     "r": "Kono ranpushēdo wa kami de dekite imasu."
+    },
+    "ko": {
+     "t": "이 전등갓은 종이로 만들었어요.",
+     "r": "I jeondeunggaseun jongiro mandeureosseoyo."
+    },
+    "zh": {
+     "t": "这个灯罩是纸做的。",
+     "r": "Zhège dēngzhào shì zhǐ zuò de."
+    },
+    "fr": {
+     "t": "L'abat-jour est en papier."
+    },
+    "de": {
+     "t": "Der Lampenschirm ist aus Papier."
+    },
+    "es": {
+     "t": "La pantalla de lámpara es de papel."
+    }
    },
    "similar": [
     "Curtain"
@@ -1569,7 +2367,28 @@
    },
    "example": {
     "en": "She put the flowerpot on the balcony.",
-    "vi": "Cô ấy đặt chậu hoa ngoài ban công."
+    "vi": "Cô ấy đặt chậu hoa ngoài ban công.",
+    "ja": {
+     "t": "彼女はベランダに植木鉢を置きました。",
+     "r": "Kanojo wa beranda ni uekibachi o okimashita."
+    },
+    "ko": {
+     "t": "그녀는 발코니에 화분을 놓았어요.",
+     "r": "Geunyeoneun balkonie hwabuneul noasseoyo."
+    },
+    "zh": {
+     "t": "她把花盆放在阳台上。",
+     "r": "Tā bǎ huāpén fàng zài yángtái shàng."
+    },
+    "fr": {
+     "t": "Elle a mis le pot de fleurs sur le balcon."
+    },
+    "de": {
+     "t": "Sie hat den Blumentopf auf den Balkon gestellt."
+    },
+    "es": {
+     "t": "Ella puso la maceta en el balcón."
+    }
    },
    "similar": [
     "Plant",
@@ -1609,7 +2428,28 @@
    },
    "example": {
     "en": "The clock on the wall is slow.",
-    "vi": "Đồng hồ trên tường chạy chậm."
+    "vi": "Đồng hồ trên tường chạy chậm.",
+    "ja": {
+     "t": "壁の時計は遅れています。",
+     "r": "Kabe no tokei wa okurete imasu."
+    },
+    "ko": {
+     "t": "벽에 걸린 시계가 느려요.",
+     "r": "Byeoge geollin sigyega neuryeoyo."
+    },
+    "zh": {
+     "t": "墙上的钟慢了。",
+     "r": "Qiáng shàng de zhōng màn le."
+    },
+    "fr": {
+     "t": "L'horloge au mur retarde."
+    },
+    "de": {
+     "t": "Die Uhr an der Wand geht nach."
+    },
+    "es": {
+     "t": "El reloj de la pared va atrasado."
+    }
    },
    "similar": [
     "Shelf"
@@ -1648,7 +2488,28 @@
    },
    "example": {
     "en": "The teacher writes on the whiteboard.",
-    "vi": "Cô giáo viết lên bảng trắng."
+    "vi": "Cô giáo viết lên bảng trắng.",
+    "ja": {
+     "t": "先生はホワイトボードに書きます。",
+     "r": "Sensei wa howaitobōdo ni kakimasu."
+    },
+    "ko": {
+     "t": "선생님이 화이트보드에 글을 써요.",
+     "r": "Seonsaengnimi hwaiteubodeue geureul sseoyo."
+    },
+    "zh": {
+     "t": "老师在白板上写字。",
+     "r": "Lǎoshī zài báibǎn shàng xiězì."
+    },
+    "fr": {
+     "t": "La professeure écrit au tableau blanc."
+    },
+    "de": {
+     "t": "Die Lehrerin schreibt an das Whiteboard."
+    },
+    "es": {
+     "t": "La profesora escribe en la pizarra blanca."
+    }
    },
    "similar": [
     "Blackboard"
@@ -1687,7 +2548,28 @@
    },
    "example": {
     "en": "Please clean the blackboard.",
-    "vi": "Làm ơn lau bảng đen."
+    "vi": "Làm ơn lau bảng đen.",
+    "ja": {
+     "t": "黒板をきれいにしてください。",
+     "r": "Kokuban o kirei ni shite kudasai."
+    },
+    "ko": {
+     "t": "칠판을 닦아 주세요.",
+     "r": "Chilpaneul dakka juseyo."
+    },
+    "zh": {
+     "t": "请擦黑板。",
+     "r": "Qǐng cā hēibǎn."
+    },
+    "fr": {
+     "t": "Nettoie le tableau noir, s'il te plaît."
+    },
+    "de": {
+     "t": "Wisch bitte die Tafel ab."
+    },
+    "es": {
+     "t": "Limpia la pizarra, por favor."
+    }
    },
    "similar": [
     "Whiteboard"
@@ -1726,7 +2608,28 @@
    },
    "example": {
     "en": "Write your name on the paper.",
-    "vi": "Viết tên bạn lên tờ giấy."
+    "vi": "Viết tên bạn lên tờ giấy.",
+    "ja": {
+     "t": "紙に名前を書いてください。",
+     "r": "Kami ni namae o kaite kudasai."
+    },
+    "ko": {
+     "t": "종이에 이름을 쓰세요.",
+     "r": "Jongie ireumeul sseuseyo."
+    },
+    "zh": {
+     "t": "把你的名字写在纸上。",
+     "r": "Bǎ nǐ de míngzi xiě zài zhǐ shàng."
+    },
+    "fr": {
+     "t": "Écris ton nom sur le papier."
+    },
+    "de": {
+     "t": "Schreib deinen Namen auf das Papier."
+    },
+    "es": {
+     "t": "Escribe tu nombre en el papel."
+    }
    },
    "similar": [
     "Newspaper",
@@ -1766,7 +2669,28 @@
    },
    "example": {
     "en": "My father reads the newspaper every morning.",
-    "vi": "Bố tôi đọc báo mỗi sáng."
+    "vi": "Bố tôi đọc báo mỗi sáng.",
+    "ja": {
+     "t": "父は毎朝新聞を読みます。",
+     "r": "Chichi wa maiasa shinbun o yomimasu."
+    },
+    "ko": {
+     "t": "아버지는 매일 아침 신문을 읽으세요.",
+     "r": "Abeojineun maeil achim sinmuneul ilgeuseyo."
+    },
+    "zh": {
+     "t": "我爸爸每天早上看报纸。",
+     "r": "Wǒ bàba měi tiān zǎoshang kàn bàozhǐ."
+    },
+    "fr": {
+     "t": "Mon père lit le journal tous les matins."
+    },
+    "de": {
+     "t": "Mein Vater liest jeden Morgen die Zeitung."
+    },
+    "es": {
+     "t": "Mi padre lee el periódico todas las mañanas."
+    }
    },
    "similar": [
     "Paper",
@@ -1806,7 +2730,28 @@
    },
    "example": {
     "en": "He likes reading comics.",
-    "vi": "Cậu ấy thích đọc truyện tranh."
+    "vi": "Cậu ấy thích đọc truyện tranh.",
+    "ja": {
+     "t": "彼は漫画を読むのが好きです。",
+     "r": "Kare wa manga o yomu no ga suki desu."
+    },
+    "ko": {
+     "t": "그는 만화 읽는 것을 좋아해요.",
+     "r": "Geuneun manhwa ingneun geoseul joahaeyo."
+    },
+    "zh": {
+     "t": "他喜欢看漫画。",
+     "r": "Tā xǐhuan kàn mànhuà."
+    },
+    "fr": {
+     "t": "Il aime lire de la bande dessinée."
+    },
+    "de": {
+     "t": "Er liest gern Comics."
+    },
+    "es": {
+     "t": "A él le gusta leer cómics."
+    }
    },
    "similar": [
     "Newspaper",
@@ -1846,7 +2791,28 @@
    },
    "example": {
     "en": "There is a movie poster on the wall.",
-    "vi": "Có một tấm áp phích phim trên tường."
+    "vi": "Có một tấm áp phích phim trên tường.",
+    "ja": {
+     "t": "壁に映画のポスターがあります。",
+     "r": "Kabe ni eiga no posutā ga arimasu."
+    },
+    "ko": {
+     "t": "벽에 영화 포스터가 있어요.",
+     "r": "Byeoge yeonghwa poseuteoga isseoyo."
+    },
+    "zh": {
+     "t": "墙上有一张电影海报。",
+     "r": "Qiáng shàng yǒu yì zhāng diànyǐng hǎibào."
+    },
+    "fr": {
+     "t": "Il y a une affiche de film sur le mur."
+    },
+    "de": {
+     "t": "An der Wand hängt ein Poster von einem Film."
+    },
+    "es": {
+     "t": "Hay un póster de una película en la pared."
+    }
    },
    "similar": [
     "Paper",
@@ -1886,7 +2852,28 @@
    },
    "example": {
     "en": "Students throw their mortarboards after graduation.",
-    "vi": "Sinh viên tung mũ tốt nghiệp sau buổi lễ."
+    "vi": "Sinh viên tung mũ tốt nghiệp sau buổi lễ.",
+    "ja": {
+     "t": "卒業式の後、学生たちは角帽を投げます。",
+     "r": "Sotsugyōshiki no ato, gakuseitachi wa kakubō o nagemasu."
+    },
+    "ko": {
+     "t": "학생들은 졸업식 후에 학사모를 던져요.",
+     "r": "Haksaengdeureun joreopsik hue haksamoreul deonjyeoyo."
+    },
+    "zh": {
+     "t": "毕业典礼后，学生们抛学位帽。",
+     "r": "Bìyè diǎnlǐ hòu, xuéshengmen pāo xuéwèi mào."
+    },
+    "fr": {
+     "t": "Les étudiants lancent leur toque universitaire après la cérémonie."
+    },
+    "de": {
+     "t": "Die Studenten werfen nach der Feier ihren Doktorhut in die Luft."
+    },
+    "es": {
+     "t": "Los estudiantes lanzan el birrete después de la graduación."
+    }
    },
    "similar": [
     "Hat",
@@ -1926,7 +2913,28 @@
    },
    "example": {
     "en": "I use the computer to do my homework.",
-    "vi": "Tôi dùng máy tính để làm bài tập."
+    "vi": "Tôi dùng máy tính để làm bài tập.",
+    "ja": {
+     "t": "コンピューターで宿題をします。",
+     "r": "Konpyūtā de shukudai o shimasu."
+    },
+    "ko": {
+     "t": "저는 컴퓨터로 숙제를 해요.",
+     "r": "Jeoneun keompyuteoro sukjereul haeyo."
+    },
+    "zh": {
+     "t": "我用电脑做作业。",
+     "r": "Wǒ yòng diànnǎo zuò zuòyè."
+    },
+    "fr": {
+     "t": "J'utilise l'ordinateur pour faire mes devoirs."
+    },
+    "de": {
+     "t": "Ich benutze den Computer für meine Hausaufgaben."
+    },
+    "es": {
+     "t": "Uso el ordenador para hacer los deberes."
+    }
    },
    "similar": [
     "Mobile phone",
@@ -1966,7 +2974,28 @@
    },
    "example": {
     "en": "My mobile phone is ringing.",
-    "vi": "Điện thoại của tôi đang đổ chuông."
+    "vi": "Điện thoại của tôi đang đổ chuông.",
+    "ja": {
+     "t": "私の携帯電話が鳴っています。",
+     "r": "Watashi no keitai denwa ga natte imasu."
+    },
+    "ko": {
+     "t": "제 휴대폰이 울리고 있어요.",
+     "r": "Je hyudaeponi ulligo isseoyo."
+    },
+    "zh": {
+     "t": "我的手机在响。",
+     "r": "Wǒ de shǒujī zài xiǎng."
+    },
+    "fr": {
+     "t": "Mon téléphone portable sonne."
+    },
+    "de": {
+     "t": "Mein Handy klingelt."
+    },
+    "es": {
+     "t": "Mi teléfono móvil está sonando."
+    }
    },
    "similar": [
     "Computer",
@@ -2006,7 +3035,28 @@
    },
    "example": {
     "en": "We watch television after dinner.",
-    "vi": "Chúng tôi xem ti vi sau bữa tối."
+    "vi": "Chúng tôi xem ti vi sau bữa tối.",
+    "ja": {
+     "t": "夕食の後でテレビを見ます。",
+     "r": "Yūshoku no ato de terebi o mimasu."
+    },
+    "ko": {
+     "t": "우리는 저녁을 먹은 후에 텔레비전을 봐요.",
+     "r": "Urineun jeonyeogeul meogeun hue tellebijeoneul bwayo."
+    },
+    "zh": {
+     "t": "我们晚饭后看电视。",
+     "r": "Wǒmen wǎnfàn hòu kàn diànshì."
+    },
+    "fr": {
+     "t": "Nous regardons la télévision après le dîner."
+    },
+    "de": {
+     "t": "Nach dem Abendessen sitzen wir vor dem Fernseher."
+    },
+    "es": {
+     "t": "Vemos la televisión después de cenar."
+    }
    },
    "similar": [
     "Computer",
@@ -2046,7 +3096,28 @@
    },
    "example": {
     "en": "The subwoofer plays deep bass sounds.",
-    "vi": "Loa siêu trầm phát ra tiếng bass sâu."
+    "vi": "Loa siêu trầm phát ra tiếng bass sâu.",
+    "ja": {
+     "t": "サブウーファーは低い音を出します。",
+     "r": "Sabuūfā wa hikui oto o dashimasu."
+    },
+    "ko": {
+     "t": "서브우퍼는 낮은 소리를 내요.",
+     "r": "Seobeuupeoneun najeun sorireul naeyo."
+    },
+    "zh": {
+     "t": "低音炮发出低沉的声音。",
+     "r": "Dīyīnpào fāchū dīchén de shēngyīn."
+    },
+    "fr": {
+     "t": "Le caisson de basses produit des sons graves."
+    },
+    "de": {
+     "t": "Der Subwoofer erzeugt tiefe Töne."
+    },
+    "es": {
+     "t": "El subwoofer produce sonidos graves."
+    }
    },
    "similar": [
     "Television"
@@ -2085,7 +3156,28 @@
    },
    "example": {
     "en": "Wear sunglasses on sunny days.",
-    "vi": "Hãy đeo kính râm vào những ngày nắng."
+    "vi": "Hãy đeo kính râm vào những ngày nắng.",
+    "ja": {
+     "t": "晴れの日はサングラスをかけましょう。",
+     "r": "Hare no hi wa sangurasu o kakemashō."
+    },
+    "ko": {
+     "t": "맑은 날에는 선글라스를 쓰세요.",
+     "r": "Malgeun nareneun seongeullaseureul sseuseyo."
+    },
+    "zh": {
+     "t": "晴天要戴太阳镜。",
+     "r": "Qíngtiān yào dài tàiyángjìng."
+    },
+    "fr": {
+     "t": "Porte des lunettes de soleil quand il fait beau."
+    },
+    "de": {
+     "t": "Trag an sonnigen Tagen eine Sonnenbrille."
+    },
+    "es": {
+     "t": "Lleva gafas de sol en los días soleados."
+    }
    },
    "similar": [
     "Glasses",
@@ -2125,7 +3217,28 @@
    },
    "example": {
     "en": "I can't read without my glasses.",
-    "vi": "Tôi không đọc được nếu không đeo kính."
+    "vi": "Tôi không đọc được nếu không đeo kính.",
+    "ja": {
+     "t": "眼鏡がないと読めません。",
+     "r": "Megane ga nai to yomemasen."
+    },
+    "ko": {
+     "t": "저는 안경이 없으면 글을 못 읽어요.",
+     "r": "Jeoneun angyeongi eopseumyeon geureul mot ilgeoyo."
+    },
+    "zh": {
+     "t": "没有眼镜我看不了书。",
+     "r": "Méiyǒu yǎnjìng wǒ kàn bu liǎo shū."
+    },
+    "fr": {
+     "t": "Je ne peux pas lire sans mes lunettes."
+    },
+    "de": {
+     "t": "Ohne meine Brille kann ich nicht lesen."
+    },
+    "es": {
+     "t": "No puedo leer sin mis gafas."
+    }
    },
    "similar": [
     "Sunglasses"
@@ -2164,7 +3277,28 @@
    },
    "example": {
     "en": "He wears a tie to work.",
-    "vi": "Anh ấy đeo cà vạt đi làm."
+    "vi": "Anh ấy đeo cà vạt đi làm.",
+    "ja": {
+     "t": "彼はネクタイをして仕事に行きます。",
+     "r": "Kare wa nekutai o shite shigoto ni ikimasu."
+    },
+    "ko": {
+     "t": "그는 넥타이를 매고 출근해요.",
+     "r": "Geuneun nektaireul maego chulgeunhaeyo."
+    },
+    "zh": {
+     "t": "他戴领带上班。",
+     "r": "Tā dài lǐngdài shàngbān."
+    },
+    "fr": {
+     "t": "Il porte une cravate au travail."
+    },
+    "de": {
+     "t": "Er trägt bei der Arbeit eine Krawatte."
+    },
+    "es": {
+     "t": "Él lleva corbata al trabajo."
+    }
    },
    "similar": [
     "Jacket"
@@ -2203,7 +3337,28 @@
    },
    "example": {
     "en": "She is wearing a big hat.",
-    "vi": "Cô ấy đội một cái mũ rộng vành."
+    "vi": "Cô ấy đội một cái mũ rộng vành.",
+    "ja": {
+     "t": "彼女は大きな帽子をかぶっています。",
+     "r": "Kanojo wa ōkina bōshi o kabutte imasu."
+    },
+    "ko": {
+     "t": "그녀는 큰 모자를 쓰고 있어요.",
+     "r": "Geunyeoneun keun mojareul sseugo isseoyo."
+    },
+    "zh": {
+     "t": "她戴着一顶大帽子。",
+     "r": "Tā dài zhe yì dǐng dà màozi."
+    },
+    "fr": {
+     "t": "Elle porte un grand chapeau."
+    },
+    "de": {
+     "t": "Sie trägt einen großen Hut."
+    },
+    "es": {
+     "t": "Ella lleva un sombrero grande."
+    }
    },
    "similar": [
     "Cap",
@@ -2243,7 +3398,28 @@
    },
    "example": {
     "en": "My cap protects me from the sun.",
-    "vi": "Mũ lưỡi trai che nắng cho tôi."
+    "vi": "Mũ lưỡi trai che nắng cho tôi.",
+    "ja": {
+     "t": "キャップが日差しを防いでくれます。",
+     "r": "Kyappu ga hizashi o fuseide kuremasu."
+    },
+    "ko": {
+     "t": "야구 모자가 햇빛을 막아 줘요.",
+     "r": "Yagu mojaga haetbicheul maga jwoyo."
+    },
+    "zh": {
+     "t": "我的鸭舌帽可以遮阳。",
+     "r": "Wǒ de yāshémào kěyǐ zhēyáng."
+    },
+    "fr": {
+     "t": "Ma casquette me protège du soleil."
+    },
+    "de": {
+     "t": "Meine Kappe schützt mich vor der Sonne."
+    },
+    "es": {
+     "t": "Mi gorra me protege del sol."
+    }
    },
    "similar": [
     "Hat",
@@ -2283,7 +3459,28 @@
    },
    "example": {
     "en": "It's cold, so wear a scarf.",
-    "vi": "Trời lạnh, hãy quàng khăn vào."
+    "vi": "Trời lạnh, hãy quàng khăn vào.",
+    "ja": {
+     "t": "寒いので、マフラーをしてください。",
+     "r": "Samui node, mafurā o shite kudasai."
+    },
+    "ko": {
+     "t": "추우니까 목도리를 하세요.",
+     "r": "Chuunikka mokdorireul haseyo."
+    },
+    "zh": {
+     "t": "天气冷，戴上围巾吧。",
+     "r": "Tiānqì lěng, dài shàng wéijīn ba."
+    },
+    "fr": {
+     "t": "Il fait froid, alors mets une écharpe."
+    },
+    "de": {
+     "t": "Es ist kalt, also trag einen Schal."
+    },
+    "es": {
+     "t": "Hace frío, así que ponte una bufanda."
+    }
    },
    "similar": [
     "Jacket"
@@ -2322,7 +3519,28 @@
    },
    "example": {
     "en": "Take your jacket, it's windy.",
-    "vi": "Mang áo khoác theo, trời đang gió."
+    "vi": "Mang áo khoác theo, trời đang gió.",
+    "ja": {
+     "t": "風が強いので、ジャケットを持って行ってください。",
+     "r": "Kaze ga tsuyoi node, jaketto o motte itte kudasai."
+    },
+    "ko": {
+     "t": "바람이 부니까 재킷을 가져가세요.",
+     "r": "Barami bunikka jaekiseul gajyeogaseyo."
+    },
+    "zh": {
+     "t": "带上夹克，外面有风。",
+     "r": "Dài shàng jiākè, wàimiàn yǒu fēng."
+    },
+    "fr": {
+     "t": "Prends ta veste, il y a du vent."
+    },
+    "de": {
+     "t": "Nimm deine Jacke mit, es ist windig."
+    },
+    "es": {
+     "t": "Lleva tu chaqueta, hace viento."
+    }
    },
    "similar": [
     "Scarf",
@@ -2362,7 +3580,28 @@
    },
    "example": {
     "en": "These jeans are too long.",
-    "vi": "Chiếc quần bò này dài quá."
+    "vi": "Chiếc quần bò này dài quá.",
+    "ja": {
+     "t": "このジーンズは長すぎます。",
+     "r": "Kono jīnzu wa nagasugimasu."
+    },
+    "ko": {
+     "t": "이 청바지는 너무 길어요.",
+     "r": "I cheongbajineun neomu gireoyo."
+    },
+    "zh": {
+     "t": "这条牛仔裤太长了。",
+     "r": "Zhè tiáo niúzǎikù tài cháng le."
+    },
+    "fr": {
+     "t": "Ce jean est trop long."
+    },
+    "de": {
+     "t": "Diese Jeans ist zu lang."
+    },
+    "es": {
+     "t": "Estos vaqueros son demasiado largos."
+    }
    },
    "similar": [
     "Shorts"
@@ -2401,7 +3640,28 @@
    },
    "example": {
     "en": "I wear shorts in summer.",
-    "vi": "Tôi mặc quần đùi vào mùa hè."
+    "vi": "Tôi mặc quần đùi vào mùa hè.",
+    "ja": {
+     "t": "夏は短パンをはきます。",
+     "r": "Natsu wa tanpan o hakimasu."
+    },
+    "ko": {
+     "t": "저는 여름에 반바지를 입어요.",
+     "r": "Jeoneun yeoreume banbajireul ibeoyo."
+    },
+    "zh": {
+     "t": "我夏天穿短裤。",
+     "r": "Wǒ xiàtiān chuān duǎnkù."
+    },
+    "fr": {
+     "t": "Je porte un short en été."
+    },
+    "de": {
+     "t": "Im Sommer trage ich eine kurze Hose."
+    },
+    "es": {
+     "t": "Llevo pantalones cortos en verano."
+    }
    },
    "similar": [
     "Jeans"
@@ -2440,7 +3700,28 @@
    },
    "example": {
     "en": "She bought a red dress.",
-    "vi": "Cô ấy mua một chiếc váy đỏ."
+    "vi": "Cô ấy mua một chiếc váy đỏ.",
+    "ja": {
+     "t": "彼女は赤いワンピースを買いました。",
+     "r": "Kanojo wa akai wanpīsu o kaimashita."
+    },
+    "ko": {
+     "t": "그녀는 빨간 원피스를 샀어요.",
+     "r": "Geunyeoneun ppalgan wonpiseureul sasseoyo."
+    },
+    "zh": {
+     "t": "她买了一条红色的连衣裙。",
+     "r": "Tā mǎi le yì tiáo hóngsè de liányīqún."
+    },
+    "fr": {
+     "t": "Elle a acheté une robe rouge."
+    },
+    "de": {
+     "t": "Sie hat ein rotes Kleid gekauft."
+    },
+    "es": {
+     "t": "Ella compró un vestido rojo."
+    }
    },
    "similar": [
     "Handbag"
@@ -2479,7 +3760,28 @@
    },
    "example": {
     "en": "Take off your shoes, please.",
-    "vi": "Làm ơn cởi giày ra."
+    "vi": "Làm ơn cởi giày ra.",
+    "ja": {
+     "t": "靴を脱いでください。",
+     "r": "Kutsu o nuide kudasai."
+    },
+    "ko": {
+     "t": "신발을 벗어 주세요.",
+     "r": "Sinbareul beoseo juseyo."
+    },
+    "zh": {
+     "t": "请脱鞋。",
+     "r": "Qǐng tuō xié."
+    },
+    "fr": {
+     "t": "Enlève tes chaussures, s'il te plaît."
+    },
+    "de": {
+     "t": "Zieh bitte deine Schuhe aus."
+    },
+    "es": {
+     "t": "Quítate los zapatos, por favor."
+    }
    },
    "similar": [
     "Sneakers"
@@ -2518,7 +3820,28 @@
    },
    "example": {
     "en": "I run in my new sneakers.",
-    "vi": "Tôi chạy bộ bằng đôi giày thể thao mới."
+    "vi": "Tôi chạy bộ bằng đôi giày thể thao mới.",
+    "ja": {
+     "t": "新しいスニーカーで走ります。",
+     "r": "Atarashii sunīkā de hashirimasu."
+    },
+    "ko": {
+     "t": "저는 새 운동화를 신고 달려요.",
+     "r": "Jeoneun sae undonghwareul singo dallyeoyo."
+    },
+    "zh": {
+     "t": "我穿着新运动鞋跑步。",
+     "r": "Wǒ chuān zhe xīn yùndòngxié pǎobù."
+    },
+    "fr": {
+     "t": "Je cours avec mes nouvelles baskets."
+    },
+    "de": {
+     "t": "Ich laufe in meinen neuen Turnschuhen."
+    },
+    "es": {
+     "t": "Corro con mis zapatillas nuevas."
+    }
    },
    "similar": [
     "Shoe"
@@ -2557,7 +3880,28 @@
    },
    "example": {
     "en": "Her phone is in her handbag.",
-    "vi": "Điện thoại của cô ấy ở trong túi xách."
+    "vi": "Điện thoại của cô ấy ở trong túi xách.",
+    "ja": {
+     "t": "彼女の電話はハンドバッグの中にあります。",
+     "r": "Kanojo no denwa wa handobaggu no naka ni arimasu."
+    },
+    "ko": {
+     "t": "그녀의 전화기는 핸드백 안에 있어요.",
+     "r": "Geunyeoui jeonhwagineun haendeubaek ane isseoyo."
+    },
+    "zh": {
+     "t": "她的手机在手提包里。",
+     "r": "Tā de shǒujī zài shǒutíbāo lǐ."
+    },
+    "fr": {
+     "t": "Son téléphone est dans son sac à main."
+    },
+    "de": {
+     "t": "Ihr Handy ist in ihrer Handtasche."
+    },
+    "es": {
+     "t": "Su teléfono está en su bolso."
+    }
    },
    "similar": [
     "Bag"
@@ -2596,7 +3940,28 @@
    },
    "example": {
     "en": "Put your books in your bag.",
-    "vi": "Cất sách vào túi của bạn."
+    "vi": "Cất sách vào túi của bạn.",
+    "ja": {
+     "t": "本をかばんに入れてください。",
+     "r": "Hon o kaban ni irete kudasai."
+    },
+    "ko": {
+     "t": "책을 가방에 넣으세요.",
+     "r": "Chaegeul gabange neoeuseyo."
+    },
+    "zh": {
+     "t": "把书放进你的包里。",
+     "r": "Bǎ shū fàng jìn nǐ de bāo lǐ."
+    },
+    "fr": {
+     "t": "Mets tes livres dans ton sac."
+    },
+    "de": {
+     "t": "Steck deine Bücher in deine Tasche."
+    },
+    "es": {
+     "t": "Mete los libros en tu bolsa."
+    }
    },
    "similar": [
     "Handbag"
@@ -2635,7 +4000,28 @@
    },
    "example": {
     "en": "This necklace was a gift from my mother.",
-    "vi": "Chiếc vòng cổ này là quà của mẹ tôi."
+    "vi": "Chiếc vòng cổ này là quà của mẹ tôi.",
+    "ja": {
+     "t": "このネックレスは母からの贈り物です。",
+     "r": "Kono nekkuresu wa haha kara no okurimono desu."
+    },
+    "ko": {
+     "t": "이 목걸이는 어머니의 선물이에요.",
+     "r": "I mokgeorineun eomeoniui seonmurieyo."
+    },
+    "zh": {
+     "t": "这条项链是妈妈送的礼物。",
+     "r": "Zhè tiáo xiàngliàn shì māma sòng de lǐwù."
+    },
+    "fr": {
+     "t": "Ce collier est un cadeau de ma mère."
+    },
+    "de": {
+     "t": "Diese Halskette ist ein Geschenk von meiner Mutter."
+    },
+    "es": {
+     "t": "Este collar es un regalo de mi madre."
+    }
    },
    "similar": [
     "Ring"
@@ -2674,7 +4060,28 @@
    },
    "example": {
     "en": "He gave her a ring.",
-    "vi": "Anh ấy tặng cô ấy một chiếc nhẫn."
+    "vi": "Anh ấy tặng cô ấy một chiếc nhẫn.",
+    "ja": {
+     "t": "彼は彼女に指輪をあげました。",
+     "r": "Kare wa kanojo ni yubiwa o agemashita."
+    },
+    "ko": {
+     "t": "그는 그녀에게 반지를 주었어요.",
+     "r": "Geuneun geunyeoege banjireul jueosseoyo."
+    },
+    "zh": {
+     "t": "他送给她一枚戒指。",
+     "r": "Tā sòng gěi tā yì méi jièzhi."
+    },
+    "fr": {
+     "t": "Il lui a offert une bague."
+    },
+    "de": {
+     "t": "Er hat ihr einen Ring geschenkt."
+    },
+    "es": {
+     "t": "Él le regaló un anillo."
+    }
    },
    "similar": [
     "Necklace"
@@ -2713,7 +4120,28 @@
    },
    "example": {
     "en": "Always wear a helmet on a motorbike.",
-    "vi": "Luôn đội mũ bảo hiểm khi đi xe máy."
+    "vi": "Luôn đội mũ bảo hiểm khi đi xe máy.",
+    "ja": {
+     "t": "バイクに乗る時は必ずヘルメットをかぶってください。",
+     "r": "Baiku ni noru toki wa kanarazu herumetto o kabutte kudasai."
+    },
+    "ko": {
+     "t": "오토바이를 탈 때는 항상 헬멧을 쓰세요.",
+     "r": "Otobaireul tal ttaeneun hangsang helmeseul sseuseyo."
+    },
+    "zh": {
+     "t": "骑摩托车一定要戴头盔。",
+     "r": "Qí mótuōchē yídìng yào dài tóukuī."
+    },
+    "fr": {
+     "t": "Porte toujours un casque à moto."
+    },
+    "de": {
+     "t": "Trag auf dem Motorrad immer einen Helm."
+    },
+    "es": {
+     "t": "Lleva siempre casco en la moto."
+    }
    },
    "similar": [
     "Hat",
@@ -2754,7 +4182,28 @@
    },
    "example": {
     "en": "Take an umbrella, it might rain.",
-    "vi": "Mang theo ô, trời có thể mưa."
+    "vi": "Mang theo ô, trời có thể mưa.",
+    "ja": {
+     "t": "雨が降るかもしれないので、傘を持って行ってください。",
+     "r": "Ame ga furu kamoshirenai node, kasa o motte itte kudasai."
+    },
+    "ko": {
+     "t": "비가 올지도 모르니까 우산을 가져가세요.",
+     "r": "Biga oljido moreunikka usaneul gajyeogaseyo."
+    },
+    "zh": {
+     "t": "带上雨伞，可能会下雨。",
+     "r": "Dài shàng yǔsǎn, kěnéng huì xiàyǔ."
+    },
+    "fr": {
+     "t": "Prends un parapluie, il va peut-être pleuvoir."
+    },
+    "de": {
+     "t": "Nimm einen Regenschirm mit, es könnte regnen."
+    },
+    "es": {
+     "t": "Lleva un paraguas, puede que llueva."
+    }
    },
    "similar": [
     "Hat"
@@ -2793,7 +4242,28 @@
    },
    "example": {
     "en": "A bird is singing in the tree.",
-    "vi": "Một con chim đang hót trên cây."
+    "vi": "Một con chim đang hót trên cây.",
+    "ja": {
+     "t": "木で鳥が鳴いています。",
+     "r": "Ki de tori ga naite imasu."
+    },
+    "ko": {
+     "t": "나무에서 새가 노래하고 있어요.",
+     "r": "Namueseo saega noraehago isseoyo."
+    },
+    "zh": {
+     "t": "一只鸟在树上唱歌。",
+     "r": "Yì zhī niǎo zài shù shàng chànggē."
+    },
+    "fr": {
+     "t": "Un oiseau chante dans l'arbre."
+    },
+    "de": {
+     "t": "Ein Vogel singt im Baum."
+    },
+    "es": {
+     "t": "Un pájaro canta en el árbol."
+    }
    },
    "similar": [
     "Duck",
@@ -2833,7 +4303,28 @@
    },
    "example": {
     "en": "My cat likes to sleep in the sun.",
-    "vi": "Con mèo của tôi thích ngủ dưới nắng."
+    "vi": "Con mèo của tôi thích ngủ dưới nắng.",
+    "ja": {
+     "t": "私の猫は日なたで寝るのが好きです。",
+     "r": "Watashi no neko wa hinata de neru no ga suki desu."
+    },
+    "ko": {
+     "t": "제 고양이는 햇볕에서 자는 것을 좋아해요.",
+     "r": "Je goyangineun haetbyeoteseo janeun geoseul joahaeyo."
+    },
+    "zh": {
+     "t": "我的猫喜欢在阳光下睡觉。",
+     "r": "Wǒ de māo xǐhuan zài yángguāng xià shuìjiào."
+    },
+    "fr": {
+     "t": "Mon chat aime dormir au soleil."
+    },
+    "de": {
+     "t": "Meine Katze schläft gern in der Sonne."
+    },
+    "es": {
+     "t": "A mi gato le gusta dormir al sol."
+    }
    },
    "similar": [
     "Dog"
@@ -2872,7 +4363,28 @@
    },
    "example": {
     "en": "I walk my dog every evening.",
-    "vi": "Tối nào tôi cũng dắt chó đi dạo."
+    "vi": "Tối nào tôi cũng dắt chó đi dạo.",
+    "ja": {
+     "t": "毎晩、犬の散歩をします。",
+     "r": "Maiban, inu no sanpo o shimasu."
+    },
+    "ko": {
+     "t": "저는 매일 저녁 개를 산책시켜요.",
+     "r": "Jeoneun maeil jeonyeok gaereul sanchaeksikyeoyo."
+    },
+    "zh": {
+     "t": "我每天晚上遛狗。",
+     "r": "Wǒ měi tiān wǎnshang liú gǒu."
+    },
+    "fr": {
+     "t": "Je promène mon chien tous les soirs."
+    },
+    "de": {
+     "t": "Ich gehe jeden Abend mit meinem Hund spazieren."
+    },
+    "es": {
+     "t": "Paseo a mi perro todas las noches."
+    }
    },
    "similar": [
     "Cat"
@@ -2911,7 +4423,28 @@
    },
    "example": {
     "en": "The horse runs very fast.",
-    "vi": "Con ngựa chạy rất nhanh."
+    "vi": "Con ngựa chạy rất nhanh.",
+    "ja": {
+     "t": "馬はとても速く走ります。",
+     "r": "Uma wa totemo hayaku hashirimasu."
+    },
+    "ko": {
+     "t": "말이 아주 빨리 달려요.",
+     "r": "Mari aju ppalli dallyeoyo."
+    },
+    "zh": {
+     "t": "马跑得很快。",
+     "r": "Mǎ pǎo de hěn kuài."
+    },
+    "fr": {
+     "t": "Le cheval court très vite."
+    },
+    "de": {
+     "t": "Das Pferd läuft sehr schnell."
+    },
+    "es": {
+     "t": "El caballo corre muy rápido."
+    }
    },
    "similar": [
     "Cattle"
@@ -2950,7 +4483,28 @@
    },
    "example": {
     "en": "The ducks are swimming in the pond.",
-    "vi": "Đàn vịt đang bơi trong ao."
+    "vi": "Đàn vịt đang bơi trong ao.",
+    "ja": {
+     "t": "アヒルが池で泳いでいます。",
+     "r": "Ahiru ga ike de oyoide imasu."
+    },
+    "ko": {
+     "t": "오리들이 연못에서 헤엄치고 있어요.",
+     "r": "Orideuri yeonmoseseo heeomchigo isseoyo."
+    },
+    "zh": {
+     "t": "鸭子在池塘里游泳。",
+     "r": "Yāzi zài chítáng lǐ yóuyǒng."
+    },
+    "fr": {
+     "t": "Les canards nagent dans l'étang."
+    },
+    "de": {
+     "t": "Die Enten schwimmen im Teich."
+    },
+    "es": {
+     "t": "Los patos nadan en el estanque."
+    }
    },
    "similar": [
     "Bird"
@@ -2989,7 +4543,28 @@
    },
    "example": {
     "en": "A butterfly landed on the flower.",
-    "vi": "Một con bướm đậu trên bông hoa."
+    "vi": "Một con bướm đậu trên bông hoa.",
+    "ja": {
+     "t": "蝶が花に止まりました。",
+     "r": "Chō ga hana ni tomarimashita."
+    },
+    "ko": {
+     "t": "나비가 꽃에 앉았어요.",
+     "r": "Nabiga kkoche anjasseoyo."
+    },
+    "zh": {
+     "t": "一只蝴蝶落在花上。",
+     "r": "Yì zhī húdié luò zài huā shàng."
+    },
+    "fr": {
+     "t": "Un papillon s'est posé sur la fleur."
+    },
+    "de": {
+     "t": "Ein Schmetterling ist auf der Blume gelandet."
+    },
+    "es": {
+     "t": "Una mariposa se posó en la flor."
+    }
    },
    "similar": [
     "Insect"
@@ -3028,7 +4603,28 @@
    },
    "example": {
     "en": "An ant is a small insect.",
-    "vi": "Kiến là một loài côn trùng nhỏ."
+    "vi": "Kiến là một loài côn trùng nhỏ.",
+    "ja": {
+     "t": "アリは小さな昆虫です。",
+     "r": "Ari wa chiisana konchū desu."
+    },
+    "ko": {
+     "t": "개미는 작은 곤충이에요.",
+     "r": "Gaemineun jageun gonchungieyo."
+    },
+    "zh": {
+     "t": "蚂蚁是一种小昆虫。",
+     "r": "Mǎyǐ shì yì zhǒng xiǎo kūnchóng."
+    },
+    "fr": {
+     "t": "La fourmi est un petit insecte."
+    },
+    "de": {
+     "t": "Die Ameise ist ein kleines Insekt."
+    },
+    "es": {
+     "t": "La hormiga es un insecto pequeño."
+    }
    },
    "similar": [
     "Butterfly"
@@ -3067,7 +4663,28 @@
    },
    "example": {
     "en": "The turtle moves slowly.",
-    "vi": "Con rùa di chuyển chậm chạp."
+    "vi": "Con rùa di chuyển chậm chạp.",
+    "ja": {
+     "t": "亀はゆっくり動きます。",
+     "r": "Kame wa yukkuri ugokimasu."
+    },
+    "ko": {
+     "t": "거북이는 천천히 움직여요.",
+     "r": "Geobugineun cheoncheonhi umjigyeoyo."
+    },
+    "zh": {
+     "t": "乌龟走得很慢。",
+     "r": "Wūguī zǒu de hěn màn."
+    },
+    "fr": {
+     "t": "La tortue avance lentement."
+    },
+    "de": {
+     "t": "Die Schildkröte bewegt sich langsam."
+    },
+    "es": {
+     "t": "La tortuga se mueve despacio."
+    }
    },
    "similar": [
     "Duck"
@@ -3106,7 +4723,28 @@
    },
    "example": {
     "en": "Penguins cannot fly.",
-    "vi": "Chim cánh cụt không biết bay."
+    "vi": "Chim cánh cụt không biết bay.",
+    "ja": {
+     "t": "ペンギンは飛べません。",
+     "r": "Pengin wa tobemasen."
+    },
+    "ko": {
+     "t": "펭귄은 날 수 없어요.",
+     "r": "Penggwineun nal su eopseoyo."
+    },
+    "zh": {
+     "t": "企鹅不会飞。",
+     "r": "Qǐ'é bú huì fēi."
+    },
+    "fr": {
+     "t": "Les manchots ne peuvent pas voler."
+    },
+    "de": {
+     "t": "Pinguine können nicht fliegen."
+    },
+    "es": {
+     "t": "Los pingüinos no pueden volar."
+    }
    },
    "similar": [
     "Bird"
@@ -3145,7 +4783,28 @@
    },
    "example": {
     "en": "The cow is eating grass.",
-    "vi": "Con bò đang ăn cỏ."
+    "vi": "Con bò đang ăn cỏ.",
+    "ja": {
+     "t": "牛が草を食べています。",
+     "r": "Ushi ga kusa o tabete imasu."
+    },
+    "ko": {
+     "t": "소가 풀을 먹고 있어요.",
+     "r": "Soga pureul meokgo isseoyo."
+    },
+    "zh": {
+     "t": "牛在吃草。",
+     "r": "Niú zài chī cǎo."
+    },
+    "fr": {
+     "t": "La vache mange de l'herbe."
+    },
+    "de": {
+     "t": "Die Kuh frisst Gras."
+    },
+    "es": {
+     "t": "La vaca come hierba."
+    }
    },
    "similar": [
     "Horse"
@@ -3184,7 +4843,28 @@
    },
    "example": {
     "en": "Water the plant twice a week.",
-    "vi": "Tưới cây hai lần một tuần."
+    "vi": "Tưới cây hai lần một tuần.",
+    "ja": {
+     "t": "植物に週二回水をやってください。",
+     "r": "Shokubutsu ni shū nikai mizu o yatte kudasai."
+    },
+    "ko": {
+     "t": "식물에 일주일에 두 번 물을 주세요.",
+     "r": "Singmure iljuire du beon mureul juseyo."
+    },
+    "zh": {
+     "t": "每周给植物浇两次水。",
+     "r": "Měi zhōu gěi zhíwù jiāo liǎng cì shuǐ."
+    },
+    "fr": {
+     "t": "Arrose la plante deux fois par semaine."
+    },
+    "de": {
+     "t": "Gieß die Pflanze zweimal pro Woche."
+    },
+    "es": {
+     "t": "Riega la planta dos veces por semana."
+    }
    },
    "similar": [
     "Flowerpot",
@@ -3225,7 +4905,28 @@
    },
    "example": {
     "en": "This flower smells sweet.",
-    "vi": "Bông hoa này có mùi thơm dịu."
+    "vi": "Bông hoa này có mùi thơm dịu.",
+    "ja": {
+     "t": "この花はいい香りがします。",
+     "r": "Kono hana wa ii kaori ga shimasu."
+    },
+    "ko": {
+     "t": "이 꽃은 향기가 좋아요.",
+     "r": "I kkocheun hyanggiga joayo."
+    },
+    "zh": {
+     "t": "这朵花很香。",
+     "r": "Zhè duǒ huā hěn xiāng."
+    },
+    "fr": {
+     "t": "Cette fleur sent bon."
+    },
+    "de": {
+     "t": "Diese Blume duftet süß."
+    },
+    "es": {
+     "t": "Esta flor huele bien."
+    }
    },
    "similar": [
     "Petal",
@@ -3265,7 +4966,28 @@
    },
    "example": {
     "en": "The rose has red petals.",
-    "vi": "Hoa hồng có cánh màu đỏ."
+    "vi": "Hoa hồng có cánh màu đỏ.",
+    "ja": {
+     "t": "バラの花びらは赤いです。",
+     "r": "Bara no hanabira wa akai desu."
+    },
+    "ko": {
+     "t": "장미의 꽃잎은 빨간색이에요.",
+     "r": "Jangmiui kkonnipeun ppalgansaegieyo."
+    },
+    "zh": {
+     "t": "玫瑰有红色的花瓣。",
+     "r": "Méigui yǒu hóngsè de huābàn."
+    },
+    "fr": {
+     "t": "La rose a des pétales rouges."
+    },
+    "de": {
+     "t": "Die Rose hat rote Blütenblätter."
+    },
+    "es": {
+     "t": "La rosa tiene pétalos rojos."
+    }
    },
    "similar": [
     "Flower"
@@ -3304,7 +5026,28 @@
    },
    "example": {
     "en": "The bird built a nest with twigs.",
-    "vi": "Con chim làm tổ bằng những cành cây nhỏ."
+    "vi": "Con chim làm tổ bằng những cành cây nhỏ.",
+    "ja": {
+     "t": "鳥が小枝で巣を作りました。",
+     "r": "Tori ga koeda de su o tsukurimashita."
+    },
+    "ko": {
+     "t": "새가 잔가지로 둥지를 지었어요.",
+     "r": "Saega jangajiro dungjireul jieosseoyo."
+    },
+    "zh": {
+     "t": "鸟用小树枝筑巢。",
+     "r": "Niǎo yòng xiǎo shùzhī zhù cháo."
+    },
+    "fr": {
+     "t": "L'oiseau a fait son nid avec des brindilles."
+    },
+    "de": {
+     "t": "Der Vogel hat ein Nest aus Zweigen gebaut."
+    },
+    "es": {
+     "t": "El pájaro hizo un nido con ramitas."
+    }
    },
    "similar": [
     "Plant"
@@ -3343,7 +5086,28 @@
    },
    "example": {
     "en": "He sat on a big rock.",
-    "vi": "Anh ấy ngồi trên một tảng đá lớn."
+    "vi": "Anh ấy ngồi trên một tảng đá lớn.",
+    "ja": {
+     "t": "彼は大きな岩に座りました。",
+     "r": "Kare wa ōkina iwa ni suwarimashita."
+    },
+    "ko": {
+     "t": "그는 큰 바위에 앉았어요.",
+     "r": "Geuneun keun bawie anjasseoyo."
+    },
+    "zh": {
+     "t": "他坐在一块大岩石上。",
+     "r": "Tā zuò zài yí kuài dà yánshí shàng."
+    },
+    "fr": {
+     "t": "Il s'est assis sur un grand rocher."
+    },
+    "de": {
+     "t": "Er setzte sich auf einen großen Felsen."
+    },
+    "es": {
+     "t": "Él se sentó en una roca grande."
+    }
    },
    "similar": [
     "Sand",
@@ -3383,7 +5147,28 @@
    },
    "example": {
     "en": "We collected shells on the beach.",
-    "vi": "Chúng tôi nhặt vỏ sò trên bãi biển."
+    "vi": "Chúng tôi nhặt vỏ sò trên bãi biển.",
+    "ja": {
+     "t": "浜辺で貝殻を集めました。",
+     "r": "Hamabe de kaigara o atsumemashita."
+    },
+    "ko": {
+     "t": "우리는 해변에서 조개껍데기를 모았어요.",
+     "r": "Urineun haebyeoneseo jogaekkeopdegireul moasseoyo."
+    },
+    "zh": {
+     "t": "我们在海滩上捡贝壳。",
+     "r": "Wǒmen zài hǎitān shàng jiǎn bèiké."
+    },
+    "fr": {
+     "t": "Nous avons ramassé des coquillages sur la plage."
+    },
+    "de": {
+     "t": "Wir haben am Strand Muscheln gesammelt."
+    },
+    "es": {
+     "t": "Recogimos conchas en la playa."
+    }
    },
    "similar": [
     "Sand",
@@ -3423,7 +5208,28 @@
    },
    "example": {
     "en": "The children are playing in the sand.",
-    "vi": "Bọn trẻ đang chơi cát."
+    "vi": "Bọn trẻ đang chơi cát.",
+    "ja": {
+     "t": "子供たちは砂で遊んでいます。",
+     "r": "Kodomotachi wa suna de asonde imasu."
+    },
+    "ko": {
+     "t": "아이들이 모래에서 놀고 있어요.",
+     "r": "Aideuri moraeeseo nolgo isseoyo."
+    },
+    "zh": {
+     "t": "孩子们在玩沙子。",
+     "r": "Háizimen zài wán shāzi."
+    },
+    "fr": {
+     "t": "Les enfants jouent dans le sable."
+    },
+    "de": {
+     "t": "Die Kinder spielen im Sand."
+    },
+    "es": {
+     "t": "Los niños juegan en la arena."
+    }
    },
    "similar": [
     "Shell",
@@ -3463,7 +5269,28 @@
    },
    "example": {
     "en": "I ride my bicycle to school.",
-    "vi": "Tôi đạp xe đến trường."
+    "vi": "Tôi đạp xe đến trường.",
+    "ja": {
+     "t": "自転車で学校に行きます。",
+     "r": "Jitensha de gakkō ni ikimasu."
+    },
+    "ko": {
+     "t": "저는 자전거를 타고 학교에 가요.",
+     "r": "Jeoneun jajeongeoreul tago hakgyoe gayo."
+    },
+    "zh": {
+     "t": "我骑自行车去学校。",
+     "r": "Wǒ qí zìxíngchē qù xuéxiào."
+    },
+    "fr": {
+     "t": "Je vais à l'école à vélo."
+    },
+    "de": {
+     "t": "Ich fahre mit dem Fahrrad zur Schule."
+    },
+    "es": {
+     "t": "Voy a la escuela en bicicleta."
+    }
    },
    "similar": [
     "Motorcycle",
@@ -3503,7 +5330,28 @@
    },
    "example": {
     "en": "Many people in Vietnam ride motorcycles.",
-    "vi": "Nhiều người ở Việt Nam đi xe máy."
+    "vi": "Nhiều người ở Việt Nam đi xe máy.",
+    "ja": {
+     "t": "ベトナムでは多くの人がバイクに乗ります。",
+     "r": "Betonamu de wa ōku no hito ga baiku ni norimasu."
+    },
+    "ko": {
+     "t": "베트남에서는 많은 사람이 오토바이를 타요.",
+     "r": "Beteunameseoneun maneun sarami otobaireul tayo."
+    },
+    "zh": {
+     "t": "在越南，很多人骑摩托车。",
+     "r": "Zài Yuènán, hěn duō rén qí mótuōchē."
+    },
+    "fr": {
+     "t": "Au Vietnam, beaucoup de gens roulent à moto."
+    },
+    "de": {
+     "t": "In Vietnam fahren viele Leute Motorrad."
+    },
+    "es": {
+     "t": "En Vietnam mucha gente va en moto."
+    }
    },
    "similar": [
     "Bicycle",
@@ -3543,7 +5391,28 @@
    },
    "example": {
     "en": "My father drives a car to work.",
-    "vi": "Bố tôi lái ô tô đi làm."
+    "vi": "Bố tôi lái ô tô đi làm.",
+    "ja": {
+     "t": "父は車で仕事に行きます。",
+     "r": "Chichi wa kuruma de shigoto ni ikimasu."
+    },
+    "ko": {
+     "t": "아버지는 자동차로 출근하세요.",
+     "r": "Abeojineun jadongcharo chulgeunhaseyo."
+    },
+    "zh": {
+     "t": "我爸爸开汽车上班。",
+     "r": "Wǒ bàba kāi qìchē shàngbān."
+    },
+    "fr": {
+     "t": "Mon père va au travail en voiture."
+    },
+    "de": {
+     "t": "Mein Vater fährt mit dem Auto zur Arbeit."
+    },
+    "es": {
+     "t": "Mi padre va al trabajo en coche."
+    }
    },
    "similar": [
     "Van",
@@ -3583,7 +5452,28 @@
    },
    "example": {
     "en": "I take the bus to school.",
-    "vi": "Tôi đi xe buýt đến trường."
+    "vi": "Tôi đi xe buýt đến trường.",
+    "ja": {
+     "t": "バスで学校に行きます。",
+     "r": "Basu de gakkō ni ikimasu."
+    },
+    "ko": {
+     "t": "저는 버스를 타고 학교에 가요.",
+     "r": "Jeoneun beoseureul tago hakgyoe gayo."
+    },
+    "zh": {
+     "t": "我坐公共汽车去学校。",
+     "r": "Wǒ zuò gōnggòng qìchē qù xuéxiào."
+    },
+    "fr": {
+     "t": "Je prends le bus pour aller à l'école."
+    },
+    "de": {
+     "t": "Ich fahre mit dem Bus zur Schule."
+    },
+    "es": {
+     "t": "Voy a la escuela en autobús."
+    }
    },
    "similar": [
     "Car",
@@ -3624,7 +5514,28 @@
    },
    "example": {
     "en": "The train leaves at eight o'clock.",
-    "vi": "Tàu chạy lúc tám giờ."
+    "vi": "Tàu chạy lúc tám giờ.",
+    "ja": {
+     "t": "電車は八時に出発します。",
+     "r": "Densha wa hachiji ni shuppatsu shimasu."
+    },
+    "ko": {
+     "t": "기차는 여덟 시에 출발해요.",
+     "r": "Gichaneun yeodeol sie chulbalhaeyo."
+    },
+    "zh": {
+     "t": "火车八点出发。",
+     "r": "Huǒchē bā diǎn chūfā."
+    },
+    "fr": {
+     "t": "Le train part à huit heures."
+    },
+    "de": {
+     "t": "Der Zug fährt um acht Uhr ab."
+    },
+    "es": {
+     "t": "El tren sale a las ocho."
+    }
    },
    "similar": [
     "Bus"
@@ -3663,7 +5574,28 @@
    },
    "example": {
     "en": "They moved the furniture in a van.",
-    "vi": "Họ chở đồ đạc bằng xe tải nhỏ."
+    "vi": "Họ chở đồ đạc bằng xe tải nhỏ.",
+    "ja": {
+     "t": "彼らはバンで家具を運びました。",
+     "r": "Karera wa ban de kagu o hakobimashita."
+    },
+    "ko": {
+     "t": "그들은 승합차로 가구를 옮겼어요.",
+     "r": "Geudeureun seunghapcharo gagureul omgyeosseoyo."
+    },
+    "zh": {
+     "t": "他们用面包车搬家具。",
+     "r": "Tāmen yòng miànbāochē bān jiājù."
+    },
+    "fr": {
+     "t": "Ils ont transporté les meubles en camionnette."
+    },
+    "de": {
+     "t": "Sie haben die Möbel mit einem Transporter gebracht."
+    },
+    "es": {
+     "t": "Llevaron los muebles en una furgoneta."
+    }
    },
    "similar": [
     "Car",
@@ -3703,7 +5635,28 @@
    },
    "example": {
     "en": "The airplane is flying above the clouds.",
-    "vi": "Máy bay đang bay trên những đám mây."
+    "vi": "Máy bay đang bay trên những đám mây.",
+    "ja": {
+     "t": "飛行機が雲の上を飛んでいます。",
+     "r": "Hikōki ga kumo no ue o tonde imasu."
+    },
+    "ko": {
+     "t": "비행기가 구름 위를 날고 있어요.",
+     "r": "Bihaenggiga gureum wireul nalgo isseoyo."
+    },
+    "zh": {
+     "t": "飞机在云层上面飞。",
+     "r": "Fēijī zài yúncéng shàngmiàn fēi."
+    },
+    "fr": {
+     "t": "L'avion vole au-dessus des nuages."
+    },
+    "de": {
+     "t": "Das Flugzeug fliegt über den Wolken."
+    },
+    "es": {
+     "t": "El avión vuela por encima de las nubes."
+    }
    },
    "similar": [
     "Boat"
@@ -3742,7 +5695,28 @@
    },
    "example": {
     "en": "We crossed the river by boat.",
-    "vi": "Chúng tôi qua sông bằng thuyền."
+    "vi": "Chúng tôi qua sông bằng thuyền.",
+    "ja": {
+     "t": "私たちは船で川を渡りました。",
+     "r": "Watashitachi wa fune de kawa o watarimashita."
+    },
+    "ko": {
+     "t": "우리는 배로 강을 건넜어요.",
+     "r": "Urineun baero gangeul geonneosseoyo."
+    },
+    "zh": {
+     "t": "我们坐船过河。",
+     "r": "Wǒmen zuò chuán guò hé."
+    },
+    "fr": {
+     "t": "Nous avons traversé la rivière en bateau."
+    },
+    "de": {
+     "t": "Wir haben den Fluss mit dem Boot überquert."
+    },
+    "es": {
+     "t": "Cruzamos el río en barco."
+    }
    },
    "similar": [
     "Airplane"
@@ -3781,7 +5755,28 @@
    },
    "example": {
     "en": "My bike has a flat tire.",
-    "vi": "Xe đạp của tôi bị xẹp lốp."
+    "vi": "Xe đạp của tôi bị xẹp lốp.",
+    "ja": {
+     "t": "自転車のタイヤがパンクしています。",
+     "r": "Jitensha no taiya ga panku shite imasu."
+    },
+    "ko": {
+     "t": "제 자전거 타이어에 바람이 빠졌어요.",
+     "r": "Je jajeongeo taieoe barami ppajyeosseoyo."
+    },
+    "zh": {
+     "t": "我的自行车轮胎没气了。",
+     "r": "Wǒ de zìxíngchē lúntāi méi qì le."
+    },
+    "fr": {
+     "t": "Mon vélo a un pneu à plat."
+    },
+    "de": {
+     "t": "Mein Fahrrad hat einen platten Reifen."
+    },
+    "es": {
+     "t": "Mi bicicleta tiene un neumático pinchado."
+    }
    },
    "similar": [
     "Bicycle",
@@ -3821,7 +5816,28 @@
    },
    "example": {
     "en": "He goes to the park on his skateboard.",
-    "vi": "Cậu ấy đi ván trượt ra công viên."
+    "vi": "Cậu ấy đi ván trượt ra công viên.",
+    "ja": {
+     "t": "彼はスケートボードで公園に行きます。",
+     "r": "Kare wa sukētobōdo de kōen ni ikimasu."
+    },
+    "ko": {
+     "t": "그는 스케이트보드를 타고 공원에 가요.",
+     "r": "Geuneun seukeiteubodeureul tago gongwone gayo."
+    },
+    "zh": {
+     "t": "他踩着滑板去公园。",
+     "r": "Tā cǎi zhe huábǎn qù gōngyuán."
+    },
+    "fr": {
+     "t": "Il va au parc en skateboard."
+    },
+    "de": {
+     "t": "Er fährt mit dem Skateboard in den Park."
+    },
+    "es": {
+     "t": "Él va al parque en monopatín."
+    }
    },
    "similar": [
     "Bicycle"
@@ -3860,7 +5876,28 @@
    },
    "example": {
     "en": "The child is playing with a toy.",
-    "vi": "Đứa bé đang chơi đồ chơi."
+    "vi": "Đứa bé đang chơi đồ chơi.",
+    "ja": {
+     "t": "子供がおもちゃで遊んでいます。",
+     "r": "Kodomo ga omocha de asonde imasu."
+    },
+    "ko": {
+     "t": "아이가 장난감을 가지고 놀고 있어요.",
+     "r": "Aiga jangnangameul gajigo nolgo isseoyo."
+    },
+    "zh": {
+     "t": "孩子在玩玩具。",
+     "r": "Háizi zài wán wánjù."
+    },
+    "fr": {
+     "t": "L'enfant joue avec un jouet."
+    },
+    "de": {
+     "t": "Das Kind spielt mit einem Spielzeug."
+    },
+    "es": {
+     "t": "El niño juega con un juguete."
+    }
    },
    "similar": [
     "Balloon"
@@ -3899,7 +5936,28 @@
    },
    "example": {
     "en": "The kids love red balloons.",
-    "vi": "Bọn trẻ thích bóng bay màu đỏ."
+    "vi": "Bọn trẻ thích bóng bay màu đỏ.",
+    "ja": {
+     "t": "子供たちは赤い風船が大好きです。",
+     "r": "Kodomotachi wa akai fūsen ga daisuki desu."
+    },
+    "ko": {
+     "t": "아이들은 빨간 풍선을 아주 좋아해요.",
+     "r": "Aideureun ppalgan pungseoneul aju joahaeyo."
+    },
+    "zh": {
+     "t": "孩子们喜欢红色的气球。",
+     "r": "Háizimen xǐhuan hóngsè de qìqiú."
+    },
+    "fr": {
+     "t": "Les enfants adorent les ballons rouges."
+    },
+    "de": {
+     "t": "Die Kinder lieben rote Luftballons."
+    },
+    "es": {
+     "t": "A los niños les encantan los globos rojos."
+    }
    },
    "similar": [
     "Toy"
@@ -3938,7 +5996,28 @@
    },
    "example": {
     "en": "She plays the piano every day.",
-    "vi": "Cô ấy chơi đàn piano mỗi ngày."
+    "vi": "Cô ấy chơi đàn piano mỗi ngày.",
+    "ja": {
+     "t": "彼女は毎日ピアノを弾きます。",
+     "r": "Kanojo wa mainichi piano o hikimasu."
+    },
+    "ko": {
+     "t": "그녀는 매일 피아노를 쳐요.",
+     "r": "Geunyeoneun maeil pianoreul chyeoyo."
+    },
+    "zh": {
+     "t": "她每天弹钢琴。",
+     "r": "Tā měi tiān tán gāngqín."
+    },
+    "fr": {
+     "t": "Elle joue du piano tous les jours."
+    },
+    "de": {
+     "t": "Sie spielt jeden Tag Klavier."
+    },
+    "es": {
+     "t": "Ella toca el piano todos los días."
+    }
    },
    "similar": [
     "Toy"
@@ -3977,7 +6056,28 @@
    },
    "example": {
     "en": "I keep my money in a wallet.",
-    "vi": "Tôi để tiền trong ví."
+    "vi": "Tôi để tiền trong ví.",
+    "ja": {
+     "t": "お金を財布に入れています。",
+     "r": "Okane o saifu ni irete imasu."
+    },
+    "ko": {
+     "t": "저는 돈을 지갑에 넣어 둬요.",
+     "r": "Jeoneun doneul jigabe neoeo dwoyo."
+    },
+    "zh": {
+     "t": "我把钱放在钱包里。",
+     "r": "Wǒ bǎ qián fàng zài qiánbāo lǐ."
+    },
+    "fr": {
+     "t": "Je garde mon argent dans un portefeuille."
+    },
+    "de": {
+     "t": "Ich habe mein Geld in einer Geldbörse."
+    },
+    "es": {
+     "t": "Guardo mi dinero en una cartera."
+    }
    },
    "similar": [
     "Paper"
@@ -4016,7 +6116,28 @@
    },
    "example": {
     "en": "There is a person at the door.",
-    "vi": "Có một người ở cửa."
+    "vi": "Có một người ở cửa.",
+    "ja": {
+     "t": "ドアのところに人がいます。",
+     "r": "Doa no tokoro ni hito ga imasu."
+    },
+    "ko": {
+     "t": "문 앞에 사람이 있어요.",
+     "r": "Mun ape sarami isseoyo."
+    },
+    "zh": {
+     "t": "门口有一个人。",
+     "r": "Ménkǒu yǒu yí gè rén."
+    },
+    "fr": {
+     "t": "Il y a une personne à la porte."
+    },
+    "de": {
+     "t": "Eine Person steht an der Tür."
+    },
+    "es": {
+     "t": "Hay una persona en la puerta."
+    }
    }
   },
   "Crowd": {
@@ -4052,7 +6173,28 @@
    },
    "example": {
     "en": "A big crowd watched the game.",
-    "vi": "Một đám đông lớn xem trận đấu."
+    "vi": "Một đám đông lớn xem trận đấu.",
+    "ja": {
+     "t": "大勢の群衆が試合を見ました。",
+     "r": "Ōzei no gunshū ga shiai o mimashita."
+    },
+    "ko": {
+     "t": "많은 군중이 경기를 봤어요.",
+     "r": "Maneun gunjungi gyeonggireul bwasseoyo."
+    },
+    "zh": {
+     "t": "大批人群观看了比赛。",
+     "r": "Dàpī rénqún guānkàn le bǐsài."
+    },
+    "fr": {
+     "t": "Une grande foule a regardé le match."
+    },
+    "de": {
+     "t": "Eine große Menschenmenge sah das Spiel."
+    },
+    "es": {
+     "t": "Una gran multitud vio el partido."
+    }
    }
   },
   "Baby": {
@@ -4088,7 +6230,28 @@
    },
    "example": {
     "en": "The baby is sleeping.",
-    "vi": "Em bé đang ngủ."
+    "vi": "Em bé đang ngủ.",
+    "ja": {
+     "t": "赤ちゃんが寝ています。",
+     "r": "Akachan ga nete imasu."
+    },
+    "ko": {
+     "t": "아기가 자고 있어요.",
+     "r": "Agiga jago isseoyo."
+    },
+    "zh": {
+     "t": "婴儿在睡觉。",
+     "r": "Yīng'ér zài shuìjiào."
+    },
+    "fr": {
+     "t": "Le bébé dort."
+    },
+    "de": {
+     "t": "Das Baby schläft."
+    },
+    "es": {
+     "t": "El bebé está durmiendo."
+    }
    }
   },
   "Smile": {
@@ -4124,7 +6287,28 @@
    },
    "example": {
     "en": "She has a beautiful smile.",
-    "vi": "Cô ấy có nụ cười rất đẹp."
+    "vi": "Cô ấy có nụ cười rất đẹp.",
+    "ja": {
+     "t": "彼女の笑顔はとてもすてきです。",
+     "r": "Kanojo no egao wa totemo suteki desu."
+    },
+    "ko": {
+     "t": "그녀는 미소가 아름다워요.",
+     "r": "Geunyeoneun misoga areumdawoyo."
+    },
+    "zh": {
+     "t": "她的微笑很美。",
+     "r": "Tā de wēixiào hěn měi."
+    },
+    "fr": {
+     "t": "Elle a un beau sourire."
+    },
+    "de": {
+     "t": "Sie hat ein schönes Lächeln."
+    },
+    "es": {
+     "t": "Ella tiene una sonrisa bonita."
+    }
    }
   },
   "Selfie": {
@@ -4160,7 +6344,28 @@
    },
    "example": {
     "en": "Let's take a selfie together.",
-    "vi": "Mình cùng chụp ảnh selfie nhé."
+    "vi": "Mình cùng chụp ảnh selfie nhé.",
+    "ja": {
+     "t": "一緒に自撮りをしましょう。",
+     "r": "Issho ni jidori o shimashō."
+    },
+    "ko": {
+     "t": "같이 셀카를 찍어요.",
+     "r": "Gachi selkareul jjigeoyo."
+    },
+    "zh": {
+     "t": "我们一起自拍吧。",
+     "r": "Wǒmen yìqǐ zìpāi ba."
+    },
+    "fr": {
+     "t": "Faisons un selfie ensemble."
+    },
+    "de": {
+     "t": "Lass uns zusammen ein Selfie machen."
+    },
+    "es": {
+     "t": "Hagámonos un selfie juntos."
+    }
    }
   },
   "Team": {
@@ -4196,7 +6401,28 @@
    },
    "example": {
     "en": "Our team won the match.",
-    "vi": "Đội của chúng tôi thắng trận."
+    "vi": "Đội của chúng tôi thắng trận.",
+    "ja": {
+     "t": "私たちのチームが試合に勝ちました。",
+     "r": "Watashitachi no chīmu ga shiai ni kachimashita."
+    },
+    "ko": {
+     "t": "우리 팀이 경기에서 이겼어요.",
+     "r": "Uri timi gyeonggieseo igyeosseoyo."
+    },
+    "zh": {
+     "t": "我们的团队赢了比赛。",
+     "r": "Wǒmen de tuánduì yíng le bǐsài."
+    },
+    "fr": {
+     "t": "Notre équipe a gagné le match."
+    },
+    "de": {
+     "t": "Unser Team hat das Spiel gewonnen."
+    },
+    "es": {
+     "t": "Nuestro equipo ganó el partido."
+    }
    }
   },
   "Hand": {
@@ -4232,7 +6458,28 @@
    },
    "example": {
     "en": "Wash your hands before eating.",
-    "vi": "Rửa tay trước khi ăn."
+    "vi": "Rửa tay trước khi ăn.",
+    "ja": {
+     "t": "食べる前に手を洗ってください。",
+     "r": "Taberu mae ni te o aratte kudasai."
+    },
+    "ko": {
+     "t": "먹기 전에 손을 씻으세요.",
+     "r": "Meokgi jeone soneul ssiseuseyo."
+    },
+    "zh": {
+     "t": "吃饭前要洗手。",
+     "r": "Chīfàn qián yào xǐ shǒu."
+    },
+    "fr": {
+     "t": "Lave-toi les mains avant de manger."
+    },
+    "de": {
+     "t": "Wasch dir vor dem Essen die Hände."
+    },
+    "es": {
+     "t": "Lávate las manos antes de comer."
+    }
    }
   },
   "Hair": {
@@ -4268,7 +6515,28 @@
    },
    "example": {
     "en": "Her hair is very long.",
-    "vi": "Tóc cô ấy rất dài."
+    "vi": "Tóc cô ấy rất dài.",
+    "ja": {
+     "t": "彼女の髪はとても長いです。",
+     "r": "Kanojo no kami wa totemo nagai desu."
+    },
+    "ko": {
+     "t": "그녀의 머리카락은 아주 길어요.",
+     "r": "Geunyeoui meorikarageun aju gireoyo."
+    },
+    "zh": {
+     "t": "她的头发很长。",
+     "r": "Tā de tóufa hěn cháng."
+    },
+    "fr": {
+     "t": "Ses cheveux sont très longs."
+    },
+    "de": {
+     "t": "Ihre Haare sind sehr lang."
+    },
+    "es": {
+     "t": "Su pelo es muy largo."
+    }
    }
   },
   "Beard": {
@@ -4304,7 +6572,28 @@
    },
    "example": {
     "en": "My grandfather has a white beard.",
-    "vi": "Ông tôi có bộ râu trắng."
+    "vi": "Ông tôi có bộ râu trắng.",
+    "ja": {
+     "t": "祖父には白いあごひげがあります。",
+     "r": "Sofu ni wa shiroi agohige ga arimasu."
+    },
+    "ko": {
+     "t": "할아버지는 하얀 턱수염이 있으세요.",
+     "r": "Harabeojineun hayan teoksuyeomi isseuseyo."
+    },
+    "zh": {
+     "t": "我爷爷留着白胡子。",
+     "r": "Wǒ yéye liú zhe bái húzi."
+    },
+    "fr": {
+     "t": "Mon grand-père a une barbe blanche."
+    },
+    "de": {
+     "t": "Mein Großvater hat einen weißen Bart."
+    },
+    "es": {
+     "t": "Mi abuelo tiene la barba blanca."
+    }
    }
   },
   "Moustache": {
@@ -4340,7 +6629,28 @@
    },
    "example": {
     "en": "He shaved off his moustache.",
-    "vi": "Anh ấy đã cạo ria mép."
+    "vi": "Anh ấy đã cạo ria mép.",
+    "ja": {
+     "t": "彼は口ひげを剃りました。",
+     "r": "Kare wa kuchihige o sorimashita."
+    },
+    "ko": {
+     "t": "그는 콧수염을 깎았어요.",
+     "r": "Geuneun kossuyeomeul kkakkasseoyo."
+    },
+    "zh": {
+     "t": "他把小胡子刮掉了。",
+     "r": "Tā bǎ xiǎo húzi guā diào le."
+    },
+    "fr": {
+     "t": "Il s'est rasé la moustache."
+    },
+    "de": {
+     "t": "Er hat seinen Schnurrbart abrasiert."
+    },
+    "es": {
+     "t": "Él se afeitó el bigote."
+    }
    }
   },
   "Foot": {
@@ -4376,7 +6686,28 @@
    },
    "example": {
     "en": "My left foot hurts.",
-    "vi": "Bàn chân trái của tôi bị đau."
+    "vi": "Bàn chân trái của tôi bị đau.",
+    "ja": {
+     "t": "左の足が痛いです。",
+     "r": "Hidari no ashi ga itai desu."
+    },
+    "ko": {
+     "t": "왼쪽 발이 아파요.",
+     "r": "Oenjjok bari apayo."
+    },
+    "zh": {
+     "t": "我的左脚很疼。",
+     "r": "Wǒ de zuǒ jiǎo hěn téng."
+    },
+    "fr": {
+     "t": "J'ai mal au pied gauche."
+    },
+    "de": {
+     "t": "Mein linker Fuß tut weh."
+    },
+    "es": {
+     "t": "Me duele el pie izquierdo."
+    }
    }
   },
   "Ear": {
@@ -4412,7 +6743,28 @@
    },
    "example": {
     "en": "Rabbits have long ears.",
-    "vi": "Thỏ có đôi tai dài."
+    "vi": "Thỏ có đôi tai dài.",
+    "ja": {
+     "t": "うさぎの耳は長いです。",
+     "r": "Usagi no mimi wa nagai desu."
+    },
+    "ko": {
+     "t": "토끼는 귀가 길어요.",
+     "r": "Tokkineun gwiga gireoyo."
+    },
+    "zh": {
+     "t": "兔子有长长的耳朵。",
+     "r": "Tùzi yǒu chángcháng de ěrduo."
+    },
+    "fr": {
+     "t": "Les lapins ont de longues oreilles."
+    },
+    "de": {
+     "t": "Kaninchen haben lange Ohren."
+    },
+    "es": {
+     "t": "Los conejos tienen orejas largas."
+    }
    }
   },
   "Mouth": {
@@ -4448,7 +6800,28 @@
    },
    "example": {
     "en": "Open your mouth, please.",
-    "vi": "Hãy há miệng ra."
+    "vi": "Hãy há miệng ra.",
+    "ja": {
+     "t": "口を開けてください。",
+     "r": "Kuchi o akete kudasai."
+    },
+    "ko": {
+     "t": "입을 벌려 주세요.",
+     "r": "Ibeul beollyeo juseyo."
+    },
+    "zh": {
+     "t": "请张开嘴。",
+     "r": "Qǐng zhāngkāi zuǐ."
+    },
+    "fr": {
+     "t": "Ouvre la bouche, s'il te plaît."
+    },
+    "de": {
+     "t": "Mach bitte den Mund auf."
+    },
+    "es": {
+     "t": "Abre la boca, por favor."
+    }
    }
   },
   "Eyelash": {
@@ -4484,7 +6857,28 @@
    },
    "example": {
     "en": "She has long eyelashes.",
-    "vi": "Cô ấy có hàng lông mi dài."
+    "vi": "Cô ấy có hàng lông mi dài.",
+    "ja": {
+     "t": "彼女のまつげは長いです。",
+     "r": "Kanojo no matsuge wa nagai desu."
+    },
+    "ko": {
+     "t": "그녀는 속눈썹이 길어요.",
+     "r": "Geunyeoneun songnunsseobi gireoyo."
+    },
+    "zh": {
+     "t": "她的睫毛很长。",
+     "r": "Tā de jiémáo hěn cháng."
+    },
+    "fr": {
+     "t": "Elle a de longs cils."
+    },
+    "de": {
+     "t": "Sie hat lange Wimpern."
+    },
+    "es": {
+     "t": "Ella tiene las pestañas largas."
+    }
    }
   },
   "Bride": {
@@ -4520,7 +6914,28 @@
    },
    "example": {
     "en": "The bride wore a white dress.",
-    "vi": "Cô dâu mặc váy trắng."
+    "vi": "Cô dâu mặc váy trắng.",
+    "ja": {
+     "t": "花嫁は白いドレスを着ていました。",
+     "r": "Hanayome wa shiroi doresu o kite imashita."
+    },
+    "ko": {
+     "t": "신부는 하얀 드레스를 입었어요.",
+     "r": "Sinbuneun hayan deureseureul ibeosseoyo."
+    },
+    "zh": {
+     "t": "新娘穿着白色的婚纱。",
+     "r": "Xīnniáng chuān zhe báisè de hūnshā."
+    },
+    "fr": {
+     "t": "La mariée portait une robe blanche."
+    },
+    "de": {
+     "t": "Die Braut trug ein weißes Kleid."
+    },
+    "es": {
+     "t": "La novia llevaba un vestido blanco."
+    }
    }
   },
   "Groom": {
@@ -4556,7 +6971,28 @@
    },
    "example": {
     "en": "The groom looked very happy.",
-    "vi": "Chú rể trông rất hạnh phúc."
+    "vi": "Chú rể trông rất hạnh phúc.",
+    "ja": {
+     "t": "花婿はとても幸せそうでした。",
+     "r": "Hanamuko wa totemo shiawasesō deshita."
+    },
+    "ko": {
+     "t": "신랑은 아주 행복해 보였어요.",
+     "r": "Sillangeun aju haengbokae boyeosseoyo."
+    },
+    "zh": {
+     "t": "新郎看起来很幸福。",
+     "r": "Xīnláng kàn qǐlái hěn xìngfú."
+    },
+    "fr": {
+     "t": "Le marié avait l'air très heureux."
+    },
+    "de": {
+     "t": "Der Bräutigam sah sehr glücklich aus."
+    },
+    "es": {
+     "t": "El novio parecía muy feliz."
+    }
    }
   },
   "Grandparent": {
@@ -4592,7 +7028,28 @@
    },
    "example": {
     "en": "I visit my grandparents every weekend.",
-    "vi": "Cuối tuần nào tôi cũng về thăm ông bà."
+    "vi": "Cuối tuần nào tôi cũng về thăm ông bà.",
+    "ja": {
+     "t": "毎週末、祖父母を訪ねます。",
+     "r": "Maishūmatsu, sofubo o tazunemasu."
+    },
+    "ko": {
+     "t": "저는 주말마다 조부모님을 찾아봬요.",
+     "r": "Jeoneun jumalmada jobumonimeul chajabwaeyo."
+    },
+    "zh": {
+     "t": "我每个周末都去看祖父母。",
+     "r": "Wǒ měi gè zhōumò dōu qù kàn zǔfùmǔ."
+    },
+    "fr": {
+     "t": "Je rends visite à mes grands-parents tous les week-ends."
+    },
+    "de": {
+     "t": "Ich besuche meine Großeltern jedes Wochenende."
+    },
+    "es": {
+     "t": "Visito a mis abuelos todos los fines de semana."
+    }
    }
   },
   "Musician": {
@@ -4628,7 +7085,28 @@
    },
    "example": {
     "en": "The musician plays the guitar.",
-    "vi": "Nhạc công chơi đàn ghi-ta."
+    "vi": "Nhạc công chơi đàn ghi-ta.",
+    "ja": {
+     "t": "音楽家がギターを弾いています。",
+     "r": "Ongakuka ga gitā o hiite imasu."
+    },
+    "ko": {
+     "t": "음악가가 기타를 치고 있어요.",
+     "r": "Eumakgaga gitareul chigo isseoyo."
+    },
+    "zh": {
+     "t": "音乐家在弹吉他。",
+     "r": "Yīnyuèjiā zài tán jítā."
+    },
+    "fr": {
+     "t": "Le musicien joue de la guitare."
+    },
+    "de": {
+     "t": "Der Musiker spielt Gitarre."
+    },
+    "es": {
+     "t": "El músico toca la guitarra."
+    }
    }
   },
   "Singer": {
@@ -4664,7 +7142,28 @@
    },
    "example": {
     "en": "She wants to be a singer.",
-    "vi": "Cô ấy muốn trở thành ca sĩ."
+    "vi": "Cô ấy muốn trở thành ca sĩ.",
+    "ja": {
+     "t": "彼女は歌手になりたいです。",
+     "r": "Kanojo wa kashu ni naritai desu."
+    },
+    "ko": {
+     "t": "그녀는 가수가 되고 싶어 해요.",
+     "r": "Geunyeoneun gasuga doego sipeo haeyo."
+    },
+    "zh": {
+     "t": "她想当歌手。",
+     "r": "Tā xiǎng dāng gēshǒu."
+    },
+    "fr": {
+     "t": "Elle veut devenir chanteuse."
+    },
+    "de": {
+     "t": "Sie möchte Sängerin werden."
+    },
+    "es": {
+     "t": "Ella quiere ser cantante."
+    }
    }
   },
   "Laugh": {
@@ -4700,7 +7199,28 @@
    },
    "example": {
     "en": "His laugh is very loud.",
-    "vi": "Tiếng cười của anh ấy rất to."
+    "vi": "Tiếng cười của anh ấy rất to.",
+    "ja": {
+     "t": "彼の笑い声はとても大きいです。",
+     "r": "Kare no waraigoe wa totemo ōkii desu."
+    },
+    "ko": {
+     "t": "그의 웃음소리는 아주 커요.",
+     "r": "Geuui useumsorineun aju keoyo."
+    },
+    "zh": {
+     "t": "他的笑声很大。",
+     "r": "Tā de xiàoshēng hěn dà."
+    },
+    "fr": {
+     "t": "Son rire est très fort."
+    },
+    "de": {
+     "t": "Sein Lachen ist sehr laut."
+    },
+    "es": {
+     "t": "Su risa es muy fuerte."
+    }
    }
   },
   "Sky": {
@@ -4736,7 +7256,28 @@
    },
    "example": {
     "en": "The sky is blue today.",
-    "vi": "Hôm nay bầu trời xanh."
+    "vi": "Hôm nay bầu trời xanh.",
+    "ja": {
+     "t": "今日は空が青いです。",
+     "r": "Kyō wa sora ga aoi desu."
+    },
+    "ko": {
+     "t": "오늘은 하늘이 파래요.",
+     "r": "Oneureun haneuri paraeyo."
+    },
+    "zh": {
+     "t": "今天的天空很蓝。",
+     "r": "Jīntiān de tiānkōng hěn lán."
+    },
+    "fr": {
+     "t": "Le ciel est bleu aujourd'hui."
+    },
+    "de": {
+     "t": "Der Himmel ist heute blau."
+    },
+    "es": {
+     "t": "El cielo está azul hoy."
+    }
    }
   },
   "Sunset": {
@@ -4772,7 +7313,28 @@
    },
    "example": {
     "en": "We watched the sunset on the beach.",
-    "vi": "Chúng tôi ngắm hoàng hôn trên bãi biển."
+    "vi": "Chúng tôi ngắm hoàng hôn trên bãi biển.",
+    "ja": {
+     "t": "浜辺で夕日を見ました。",
+     "r": "Hamabe de yūhi o mimashita."
+    },
+    "ko": {
+     "t": "우리는 해변에서 일몰을 봤어요.",
+     "r": "Urineun haebyeoneseo ilmoreul bwasseoyo."
+    },
+    "zh": {
+     "t": "我们在海滩上看日落。",
+     "r": "Wǒmen zài hǎitān shàng kàn rìluò."
+    },
+    "fr": {
+     "t": "Nous avons regardé le coucher de soleil sur la plage."
+    },
+    "de": {
+     "t": "Wir haben am Strand den Sonnenuntergang gesehen."
+    },
+    "es": {
+     "t": "Vimos la puesta de sol en la playa."
+    }
    }
   },
   "Beach": {
@@ -4808,7 +7370,28 @@
    },
    "example": {
     "en": "Let's go to the beach this summer.",
-    "vi": "Hè này mình đi biển nhé."
+    "vi": "Hè này mình đi biển nhé.",
+    "ja": {
+     "t": "この夏、浜辺に行きましょう。",
+     "r": "Kono natsu, hamabe ni ikimashō."
+    },
+    "ko": {
+     "t": "이번 여름에 해변에 가요.",
+     "r": "Ibeon yeoreume haebyeone gayo."
+    },
+    "zh": {
+     "t": "今年夏天我们去海滩吧。",
+     "r": "Jīnnián xiàtiān wǒmen qù hǎitān ba."
+    },
+    "fr": {
+     "t": "Allons à la plage cet été."
+    },
+    "de": {
+     "t": "Lass uns diesen Sommer an den Strand fahren."
+    },
+    "es": {
+     "t": "Vamos a la playa este verano."
+    }
    }
   },
   "Lake": {
@@ -4844,7 +7427,28 @@
    },
    "example": {
     "en": "There are ducks on the lake.",
-    "vi": "Có mấy con vịt trên hồ."
+    "vi": "Có mấy con vịt trên hồ.",
+    "ja": {
+     "t": "湖にアヒルがいます。",
+     "r": "Mizuumi ni ahiru ga imasu."
+    },
+    "ko": {
+     "t": "호수에 오리들이 있어요.",
+     "r": "Hosue orideuri isseoyo."
+    },
+    "zh": {
+     "t": "湖上有几只鸭子。",
+     "r": "Hú shàng yǒu jǐ zhī yāzi."
+    },
+    "fr": {
+     "t": "Il y a des canards sur le lac."
+    },
+    "de": {
+     "t": "Auf dem See sind Enten."
+    },
+    "es": {
+     "t": "Hay patos en el lago."
+    }
    }
   },
   "River": {
@@ -4880,7 +7484,28 @@
    },
    "example": {
     "en": "The river flows to the sea.",
-    "vi": "Dòng sông chảy ra biển."
+    "vi": "Dòng sông chảy ra biển.",
+    "ja": {
+     "t": "川は海に流れます。",
+     "r": "Kawa wa umi ni nagaremasu."
+    },
+    "ko": {
+     "t": "강은 바다로 흘러가요.",
+     "r": "Gangeun badaro heulleogayo."
+    },
+    "zh": {
+     "t": "这条河流向大海。",
+     "r": "Zhè tiáo hé liú xiàng dàhǎi."
+    },
+    "fr": {
+     "t": "La rivière coule vers la mer."
+    },
+    "de": {
+     "t": "Der Fluss fließt ins Meer."
+    },
+    "es": {
+     "t": "El río corre hacia el mar."
+    }
    }
   },
   "Mountain": {
@@ -4916,7 +7541,28 @@
    },
    "example": {
     "en": "We climbed the mountain.",
-    "vi": "Chúng tôi đã leo núi."
+    "vi": "Chúng tôi đã leo núi.",
+    "ja": {
+     "t": "私たちは山に登りました。",
+     "r": "Watashitachi wa yama ni noborimashita."
+    },
+    "ko": {
+     "t": "우리는 산에 올라갔어요.",
+     "r": "Urineun sane ollagasseoyo."
+    },
+    "zh": {
+     "t": "我们爬了山。",
+     "r": "Wǒmen pá le shān."
+    },
+    "fr": {
+     "t": "Nous avons escaladé la montagne."
+    },
+    "de": {
+     "t": "Wir sind auf den Berg gestiegen."
+    },
+    "es": {
+     "t": "Subimos la montaña."
+    }
    }
   },
   "Forest": {
@@ -4952,7 +7598,28 @@
    },
    "example": {
     "en": "Many animals live in the forest.",
-    "vi": "Nhiều loài vật sống trong rừng."
+    "vi": "Nhiều loài vật sống trong rừng.",
+    "ja": {
+     "t": "森には多くの動物が住んでいます。",
+     "r": "Mori ni wa ōku no dōbutsu ga sunde imasu."
+    },
+    "ko": {
+     "t": "숲에는 많은 동물이 살아요.",
+     "r": "Supeneun maneun dongmuri sarayo."
+    },
+    "zh": {
+     "t": "很多动物生活在森林里。",
+     "r": "Hěn duō dòngwù shēnghuó zài sēnlín lǐ."
+    },
+    "fr": {
+     "t": "Beaucoup d'animaux vivent dans la forêt."
+    },
+    "de": {
+     "t": "Viele Tiere leben im Wald."
+    },
+    "es": {
+     "t": "Muchos animales viven en el bosque."
+    }
    }
   },
   "Road": {
@@ -4988,7 +7655,28 @@
    },
    "example": {
     "en": "Be careful when you cross the road.",
-    "vi": "Cẩn thận khi sang đường."
+    "vi": "Cẩn thận khi sang đường.",
+    "ja": {
+     "t": "道路を渡る時は気をつけてください。",
+     "r": "Dōro o wataru toki wa ki o tsukete kudasai."
+    },
+    "ko": {
+     "t": "도로를 건널 때 조심하세요.",
+     "r": "Dororeul geonneol ttae josimhaseyo."
+    },
+    "zh": {
+     "t": "过道路时要小心。",
+     "r": "Guò dàolù shí yào xiǎoxīn."
+    },
+    "fr": {
+     "t": "Fais attention quand tu traverses la route."
+    },
+    "de": {
+     "t": "Sei vorsichtig, wenn du über die Straße gehst."
+    },
+    "es": {
+     "t": "Ten cuidado al cruzar la carretera."
+    }
    }
   },
   "Bridge": {
@@ -5024,7 +7712,28 @@
    },
    "example": {
     "en": "The bridge crosses the river.",
-    "vi": "Cây cầu bắc qua sông."
+    "vi": "Cây cầu bắc qua sông.",
+    "ja": {
+     "t": "橋が川にかかっています。",
+     "r": "Hashi ga kawa ni kakatte imasu."
+    },
+    "ko": {
+     "t": "다리가 강을 가로질러 있어요.",
+     "r": "Dariga gangeul garojilleo isseoyo."
+    },
+    "zh": {
+     "t": "这座桥横跨河流。",
+     "r": "Zhè zuò qiáo héngkuà héliú."
+    },
+    "fr": {
+     "t": "Le pont traverse la rivière."
+    },
+    "de": {
+     "t": "Die Brücke führt über den Fluss."
+    },
+    "es": {
+     "t": "El puente cruza el río."
+    }
    }
   },
   "Building": {
@@ -5060,7 +7769,28 @@
    },
    "example": {
     "en": "My office is in that building.",
-    "vi": "Văn phòng của tôi ở tòa nhà đó."
+    "vi": "Văn phòng của tôi ở tòa nhà đó.",
+    "ja": {
+     "t": "私の事務所はあの建物にあります。",
+     "r": "Watashi no jimusho wa ano tatemono ni arimasu."
+    },
+    "ko": {
+     "t": "제 사무실은 저 건물에 있어요.",
+     "r": "Je samusireun jeo geonmure isseoyo."
+    },
+    "zh": {
+     "t": "我的办公室在那座大楼里。",
+     "r": "Wǒ de bàngōngshì zài nà zuò dàlóu lǐ."
+    },
+    "fr": {
+     "t": "Mon bureau est dans ce bâtiment."
+    },
+    "de": {
+     "t": "Mein Büro ist in diesem Gebäude."
+    },
+    "es": {
+     "t": "Mi oficina está en ese edificio."
+    }
    }
   },
   "Stadium": {
@@ -5096,7 +7826,28 @@
    },
    "example": {
     "en": "The stadium was full of fans.",
-    "vi": "Sân vận động chật kín cổ động viên."
+    "vi": "Sân vận động chật kín cổ động viên.",
+    "ja": {
+     "t": "スタジアムはファンでいっぱいでした。",
+     "r": "Sutajiamu wa fan de ippai deshita."
+    },
+    "ko": {
+     "t": "경기장은 팬들로 가득했어요.",
+     "r": "Gyeonggijangeun paendeullo gadeukaesseoyo."
+    },
+    "zh": {
+     "t": "体育场里坐满了球迷。",
+     "r": "Tǐyùchǎng lǐ zuò mǎn le qiúmí."
+    },
+    "fr": {
+     "t": "Le stade était plein de supporters."
+    },
+    "de": {
+     "t": "Das Stadion war voller Fans."
+    },
+    "es": {
+     "t": "El estadio estaba lleno de aficionados."
+    }
    }
   },
   "Waterfall": {
@@ -5132,7 +7883,28 @@
    },
    "example": {
     "en": "The waterfall is very high.",
-    "vi": "Thác nước rất cao."
+    "vi": "Thác nước rất cao.",
+    "ja": {
+     "t": "その滝はとても高いです。",
+     "r": "Sono taki wa totemo takai desu."
+    },
+    "ko": {
+     "t": "그 폭포는 아주 높아요.",
+     "r": "Geu pokponeun aju nopayo."
+    },
+    "zh": {
+     "t": "这个瀑布很高。",
+     "r": "Zhège pùbù hěn gāo."
+    },
+    "fr": {
+     "t": "La cascade est très haute."
+    },
+    "de": {
+     "t": "Der Wasserfall ist sehr hoch."
+    },
+    "es": {
+     "t": "La cascada es muy alta."
+    }
    }
   },
   "Rainbow": {
@@ -5168,7 +7940,28 @@
    },
    "example": {
     "en": "A rainbow appeared after the rain.",
-    "vi": "Cầu vồng xuất hiện sau cơn mưa."
+    "vi": "Cầu vồng xuất hiện sau cơn mưa.",
+    "ja": {
+     "t": "雨の後に虹が出ました。",
+     "r": "Ame no ato ni niji ga demashita."
+    },
+    "ko": {
+     "t": "비가 온 후에 무지개가 나타났어요.",
+     "r": "Biga on hue mujigaega natanasseoyo."
+    },
+    "zh": {
+     "t": "雨后出现了彩虹。",
+     "r": "Yǔ hòu chūxiàn le cǎihóng."
+    },
+    "fr": {
+     "t": "Un arc-en-ciel est apparu après la pluie."
+    },
+    "de": {
+     "t": "Nach dem Regen erschien ein Regenbogen."
+    },
+    "es": {
+     "t": "Apareció un arcoíris después de la lluvia."
+    }
    }
   },
   "Moon": {
@@ -5204,7 +7997,28 @@
    },
    "example": {
     "en": "The moon is bright tonight.",
-    "vi": "Đêm nay trăng sáng."
+    "vi": "Đêm nay trăng sáng.",
+    "ja": {
+     "t": "今夜は月が明るいです。",
+     "r": "Kon'ya wa tsuki ga akarui desu."
+    },
+    "ko": {
+     "t": "오늘 밤은 달이 밝아요.",
+     "r": "Oneul bameun dari balgayo."
+    },
+    "zh": {
+     "t": "今晚的月亮很亮。",
+     "r": "Jīnwǎn de yuèliang hěn liàng."
+    },
+    "fr": {
+     "t": "La lune est brillante ce soir."
+    },
+    "de": {
+     "t": "Der Mond scheint heute Nacht hell."
+    },
+    "es": {
+     "t": "La luna brilla mucho esta noche."
+    }
    }
   },
   "Desert": {
@@ -5240,7 +8054,28 @@
    },
    "example": {
     "en": "It rarely rains in the desert.",
-    "vi": "Ở sa mạc hiếm khi có mưa."
+    "vi": "Ở sa mạc hiếm khi có mưa.",
+    "ja": {
+     "t": "砂漠ではめったに雨が降りません。",
+     "r": "Sabaku de wa metta ni ame ga furimasen."
+    },
+    "ko": {
+     "t": "사막에는 비가 거의 오지 않아요.",
+     "r": "Samageneun biga geoui oji anayo."
+    },
+    "zh": {
+     "t": "沙漠里很少下雨。",
+     "r": "Shāmò lǐ hěn shǎo xiàyǔ."
+    },
+    "fr": {
+     "t": "Il pleut rarement dans le désert."
+    },
+    "de": {
+     "t": "In der Wüste regnet es selten."
+    },
+    "es": {
+     "t": "Rara vez llueve en el desierto."
+    }
    }
   },
   "Field": {
@@ -5276,7 +8111,28 @@
    },
    "example": {
     "en": "Cows are eating grass in the field.",
-    "vi": "Bò đang ăn cỏ trên cánh đồng."
+    "vi": "Bò đang ăn cỏ trên cánh đồng.",
+    "ja": {
+     "t": "牛が野原で草を食べています。",
+     "r": "Ushi ga nohara de kusa o tabete imasu."
+    },
+    "ko": {
+     "t": "소들이 들판에서 풀을 먹고 있어요.",
+     "r": "Sodeuri deulpaneseo pureul meokgo isseoyo."
+    },
+    "zh": {
+     "t": "牛在田野里吃草。",
+     "r": "Niú zài tiányě lǐ chī cǎo."
+    },
+    "fr": {
+     "t": "Les vaches mangent de l'herbe dans le champ."
+    },
+    "de": {
+     "t": "Die Kühe fressen Gras auf dem Feld."
+    },
+    "es": {
+     "t": "Las vacas comen hierba en el campo."
+    }
    }
   },
   "Garden": {
@@ -5312,7 +8168,28 @@
    },
    "example": {
     "en": "My mother grows flowers in the garden.",
-    "vi": "Mẹ tôi trồng hoa trong vườn."
+    "vi": "Mẹ tôi trồng hoa trong vườn.",
+    "ja": {
+     "t": "母は庭で花を育てています。",
+     "r": "Haha wa niwa de hana o sodatete imasu."
+    },
+    "ko": {
+     "t": "어머니는 정원에서 꽃을 키우세요.",
+     "r": "Eomeonineun jeongwoneseo kkocheul kiuseyo."
+    },
+    "zh": {
+     "t": "我妈妈在花园里种花。",
+     "r": "Wǒ māma zài huāyuán lǐ zhòng huā."
+    },
+    "fr": {
+     "t": "Ma mère cultive des fleurs dans le jardin."
+    },
+    "de": {
+     "t": "Meine Mutter pflanzt Blumen im Garten."
+    },
+    "es": {
+     "t": "Mi madre cultiva flores en el jardín."
+    }
    }
   },
   "Park": {
@@ -5348,7 +8225,28 @@
    },
    "example": {
     "en": "Children are playing in the park.",
-    "vi": "Trẻ em đang chơi trong công viên."
+    "vi": "Trẻ em đang chơi trong công viên.",
+    "ja": {
+     "t": "子供たちが公園で遊んでいます。",
+     "r": "Kodomotachi ga kōen de asonde imasu."
+    },
+    "ko": {
+     "t": "아이들이 공원에서 놀고 있어요.",
+     "r": "Aideuri gongwoneseo nolgo isseoyo."
+    },
+    "zh": {
+     "t": "孩子们在公园里玩。",
+     "r": "Háizimen zài gōngyuán lǐ wán."
+    },
+    "fr": {
+     "t": "Des enfants jouent dans le parc."
+    },
+    "de": {
+     "t": "Kinder spielen im Park."
+    },
+    "es": {
+     "t": "Los niños juegan en el parque."
+    }
    }
   },
   "Skyscraper": {
@@ -5384,7 +8282,28 @@
    },
    "example": {
     "en": "The city has many skyscrapers.",
-    "vi": "Thành phố có nhiều nhà chọc trời."
+    "vi": "Thành phố có nhiều nhà chọc trời.",
+    "ja": {
+     "t": "その街には超高層ビルがたくさんあります。",
+     "r": "Sono machi ni wa chōkōsō biru ga takusan arimasu."
+    },
+    "ko": {
+     "t": "그 도시에는 고층 빌딩이 많아요.",
+     "r": "Geu dosieneun gocheung bildingi manayo."
+    },
+    "zh": {
+     "t": "这座城市有很多摩天大楼。",
+     "r": "Zhè zuò chéngshì yǒu hěn duō mótiān dàlóu."
+    },
+    "fr": {
+     "t": "La ville a beaucoup de gratte-ciel."
+    },
+    "de": {
+     "t": "Die Stadt hat viele Wolkenkratzer."
+    },
+    "es": {
+     "t": "La ciudad tiene muchos rascacielos."
+    }
    }
   },
   "Tower": {
@@ -5420,7 +8339,28 @@
    },
    "example": {
     "en": "You can see the whole city from the tower.",
-    "vi": "Từ trên tháp có thể nhìn thấy cả thành phố."
+    "vi": "Từ trên tháp có thể nhìn thấy cả thành phố.",
+    "ja": {
+     "t": "塔から街全体が見えます。",
+     "r": "Tō kara machi zentai ga miemasu."
+    },
+    "ko": {
+     "t": "탑에서 도시 전체를 볼 수 있어요.",
+     "r": "Tabeseo dosi jeonchereul bol su isseoyo."
+    },
+    "zh": {
+     "t": "从塔上可以看到整个城市。",
+     "r": "Cóng tǎ shàng kěyǐ kàndào zhěnggè chéngshì."
+    },
+    "fr": {
+     "t": "On peut voir toute la ville depuis la tour."
+    },
+    "de": {
+     "t": "Vom Turm aus kann man die ganze Stadt sehen."
+    },
+    "es": {
+     "t": "Desde la torre se ve toda la ciudad."
+    }
    }
   },
   "Castle": {
@@ -5456,7 +8396,28 @@
    },
    "example": {
     "en": "The king lived in a castle.",
-    "vi": "Nhà vua sống trong một lâu đài."
+    "vi": "Nhà vua sống trong một lâu đài.",
+    "ja": {
+     "t": "王様は城に住んでいました。",
+     "r": "Ōsama wa shiro ni sunde imashita."
+    },
+    "ko": {
+     "t": "왕은 성에 살았어요.",
+     "r": "Wangeun seonge sarasseoyo."
+    },
+    "zh": {
+     "t": "国王住在城堡里。",
+     "r": "Guówáng zhù zài chéngbǎo lǐ."
+    },
+    "fr": {
+     "t": "Le roi vivait dans un château."
+    },
+    "de": {
+     "t": "Der König lebte in einer Burg."
+    },
+    "es": {
+     "t": "El rey vivía en un castillo."
+    }
    }
   },
   "Church": {
@@ -5492,7 +8453,28 @@
    },
    "example": {
     "en": "The church is next to the school.",
-    "vi": "Nhà thờ ở cạnh trường học."
+    "vi": "Nhà thờ ở cạnh trường học.",
+    "ja": {
+     "t": "教会は学校の隣にあります。",
+     "r": "Kyōkai wa gakkō no tonari ni arimasu."
+    },
+    "ko": {
+     "t": "교회는 학교 옆에 있어요.",
+     "r": "Gyohoeneun hakgyo yeope isseoyo."
+    },
+    "zh": {
+     "t": "教堂在学校旁边。",
+     "r": "Jiàotáng zài xuéxiào pángbiān."
+    },
+    "fr": {
+     "t": "L'église est à côté de l'école."
+    },
+    "de": {
+     "t": "Die Kirche ist neben der Schule."
+    },
+    "es": {
+     "t": "La iglesia está al lado de la escuela."
+    }
    }
   },
   "Temple": {
@@ -5528,7 +8510,28 @@
    },
    "example": {
     "en": "We visited an old temple.",
-    "vi": "Chúng tôi đi thăm một ngôi chùa cổ."
+    "vi": "Chúng tôi đi thăm một ngôi chùa cổ.",
+    "ja": {
+     "t": "私たちは古いお寺を訪れました。",
+     "r": "Watashitachi wa furui otera o otozuremashita."
+    },
+    "ko": {
+     "t": "우리는 오래된 절을 방문했어요.",
+     "r": "Urineun oraedoen jeoreul bangmunhaesseoyo."
+    },
+    "zh": {
+     "t": "我们参观了一座古老的寺庙。",
+     "r": "Wǒmen cānguān le yí zuò gǔlǎo de sìmiào."
+    },
+    "fr": {
+     "t": "Nous avons visité un vieux temple."
+    },
+    "de": {
+     "t": "Wir haben einen alten Tempel besucht."
+    },
+    "es": {
+     "t": "Visitamos un templo antiguo."
+    }
    }
   },
   "Lighthouse": {
@@ -5564,7 +8567,28 @@
    },
    "example": {
     "en": "The lighthouse guides ships at night.",
-    "vi": "Ngọn hải đăng dẫn đường cho tàu ban đêm."
+    "vi": "Ngọn hải đăng dẫn đường cho tàu ban đêm.",
+    "ja": {
+     "t": "灯台は夜に船を導きます。",
+     "r": "Tōdai wa yoru ni fune o michibikimasu."
+    },
+    "ko": {
+     "t": "등대는 밤에 배를 안내해요.",
+     "r": "Deungdaeneun bame baereul annaehaeyo."
+    },
+    "zh": {
+     "t": "灯塔在夜里为船只指路。",
+     "r": "Dēngtǎ zài yèlǐ wèi chuánzhī zhǐlù."
+    },
+    "fr": {
+     "t": "Le phare guide les bateaux la nuit."
+    },
+    "de": {
+     "t": "Der Leuchtturm weist Schiffen nachts den Weg."
+    },
+    "es": {
+     "t": "El faro guía a los barcos por la noche."
+    }
    }
   },
   "Playground": {
@@ -5600,7 +8624,28 @@
    },
    "example": {
     "en": "The kids are at the playground.",
-    "vi": "Bọn trẻ đang ở sân chơi."
+    "vi": "Bọn trẻ đang ở sân chơi.",
+    "ja": {
+     "t": "子供たちは遊び場にいます。",
+     "r": "Kodomotachi wa asobiba ni imasu."
+    },
+    "ko": {
+     "t": "아이들이 놀이터에 있어요.",
+     "r": "Aideuri noriteoe isseoyo."
+    },
+    "zh": {
+     "t": "孩子们在游乐场。",
+     "r": "Háizimen zài yóulèchǎng."
+    },
+    "fr": {
+     "t": "Les enfants sont à l'aire de jeux."
+    },
+    "de": {
+     "t": "Die Kinder sind auf dem Spielplatz."
+    },
+    "es": {
+     "t": "Los niños están en el parque infantil."
+    }
    }
   },
   "Farm": {
@@ -5636,7 +8681,28 @@
    },
    "example": {
     "en": "My uncle has a farm with many chickens.",
-    "vi": "Chú tôi có một nông trại nuôi nhiều gà."
+    "vi": "Chú tôi có một nông trại nuôi nhiều gà.",
+    "ja": {
+     "t": "おじは鶏がたくさんいる農場を持っています。",
+     "r": "Oji wa niwatori ga takusan iru nōjō o motte imasu."
+    },
+    "ko": {
+     "t": "삼촌은 닭이 많은 농장을 가지고 있어요.",
+     "r": "Samchoneun dalgi maneun nongjangeul gajigo isseoyo."
+    },
+    "zh": {
+     "t": "我叔叔有一个养了很多鸡的农场。",
+     "r": "Wǒ shūshu yǒu yí gè yǎng le hěn duō jī de nóngchǎng."
+    },
+    "fr": {
+     "t": "Mon oncle a une ferme avec beaucoup de poules."
+    },
+    "de": {
+     "t": "Mein Onkel hat einen Bauernhof mit vielen Hühnern."
+    },
+    "es": {
+     "t": "Mi tío tiene una granja con muchas gallinas."
+    }
    }
   },
   "Cave": {
@@ -5672,7 +8738,28 @@
    },
    "example": {
     "en": "Bats live in the cave.",
-    "vi": "Dơi sống trong hang động."
+    "vi": "Dơi sống trong hang động.",
+    "ja": {
+     "t": "コウモリは洞窟に住んでいます。",
+     "r": "Kōmori wa dōkutsu ni sunde imasu."
+    },
+    "ko": {
+     "t": "박쥐는 동굴에 살아요.",
+     "r": "Bakjwineun donggure sarayo."
+    },
+    "zh": {
+     "t": "蝙蝠住在山洞里。",
+     "r": "Biānfú zhù zài shāndòng lǐ."
+    },
+    "fr": {
+     "t": "Des chauves-souris vivent dans la grotte."
+    },
+    "de": {
+     "t": "In der Höhle leben Fledermäuse."
+    },
+    "es": {
+     "t": "Los murciélagos viven en la cueva."
+    }
    }
   },
   "Cliff": {
@@ -5708,7 +8795,28 @@
    },
    "example": {
     "en": "Don't stand too close to the cliff.",
-    "vi": "Đừng đứng quá gần vách đá."
+    "vi": "Đừng đứng quá gần vách đá.",
+    "ja": {
+     "t": "崖に近づきすぎないでください。",
+     "r": "Gake ni chikazukisuginaide kudasai."
+    },
+    "ko": {
+     "t": "절벽에 너무 가까이 서지 마세요.",
+     "r": "Jeolbyeoge neomu gakkai seoji maseyo."
+    },
+    "zh": {
+     "t": "不要站得离悬崖太近。",
+     "r": "Bú yào zhàn de lí xuányá tài jìn."
+    },
+    "fr": {
+     "t": "Ne reste pas trop près de la falaise."
+    },
+    "de": {
+     "t": "Steh nicht zu nah an der Klippe."
+    },
+    "es": {
+     "t": "No te pongas demasiado cerca del acantilado."
+    }
    }
   },
   "Fog": {
@@ -5744,7 +8852,28 @@
    },
    "example": {
     "en": "Drive slowly in the fog.",
-    "vi": "Lái xe chậm khi có sương mù."
+    "vi": "Lái xe chậm khi có sương mù.",
+    "ja": {
+     "t": "霧の中ではゆっくり運転してください。",
+     "r": "Kiri no naka de wa yukkuri unten shite kudasai."
+    },
+    "ko": {
+     "t": "안개가 끼면 천천히 운전하세요.",
+     "r": "Angaega kkimyeon cheoncheonhi unjeonhaseyo."
+    },
+    "zh": {
+     "t": "有雾时要慢慢开车。",
+     "r": "Yǒu wù shí yào mànmàn kāichē."
+    },
+    "fr": {
+     "t": "Conduis lentement dans le brouillard."
+    },
+    "de": {
+     "t": "Fahr langsam im Nebel."
+    },
+    "es": {
+     "t": "Conduce despacio con la niebla."
+    }
    }
   },
   "Storm": {
@@ -5780,7 +8909,28 @@
    },
    "example": {
     "en": "The storm broke many trees.",
-    "vi": "Cơn bão làm gãy nhiều cây."
+    "vi": "Cơn bão làm gãy nhiều cây.",
+    "ja": {
+     "t": "嵐で多くの木が折れました。",
+     "r": "Arashi de ōku no ki ga oremashita."
+    },
+    "ko": {
+     "t": "폭풍으로 많은 나무가 부러졌어요.",
+     "r": "Pokpungeuro maneun namuga bureojyeosseoyo."
+    },
+    "zh": {
+     "t": "暴风雨折断了很多树。",
+     "r": "Bàofēngyǔ zhéduàn le hěn duō shù."
+    },
+    "fr": {
+     "t": "La tempête a cassé beaucoup d'arbres."
+    },
+    "de": {
+     "t": "Der Sturm hat viele Bäume abgebrochen."
+    },
+    "es": {
+     "t": "La tormenta rompió muchos árboles."
+    }
    }
   },
   "Star": {
@@ -5816,7 +8966,28 @@
    },
    "example": {
     "en": "I can see many stars tonight.",
-    "vi": "Đêm nay tôi thấy nhiều ngôi sao."
+    "vi": "Đêm nay tôi thấy nhiều ngôi sao.",
+    "ja": {
+     "t": "今夜は星がたくさん見えます。",
+     "r": "Kon'ya wa hoshi ga takusan miemasu."
+    },
+    "ko": {
+     "t": "오늘 밤에는 별이 많이 보여요.",
+     "r": "Oneul bameneun byeori mani boyeoyo."
+    },
+    "zh": {
+     "t": "今晚我能看到很多星星。",
+     "r": "Jīnwǎn wǒ néng kàndào hěn duō xīngxing."
+    },
+    "fr": {
+     "t": "Je vois beaucoup d'étoiles ce soir."
+    },
+    "de": {
+     "t": "Ich kann heute Nacht viele Sterne sehen."
+    },
+    "es": {
+     "t": "Esta noche veo muchas estrellas."
+    }
    }
   },
   "Running": {
@@ -5852,7 +9023,28 @@
    },
    "example": {
     "en": "Running every morning keeps me healthy.",
-    "vi": "Chạy bộ mỗi sáng giúp tôi khỏe mạnh."
+    "vi": "Chạy bộ mỗi sáng giúp tôi khỏe mạnh.",
+    "ja": {
+     "t": "毎朝のランニングで健康を保っています。",
+     "r": "Maiasa no ranningu de kenkō o tamotte imasu."
+    },
+    "ko": {
+     "t": "매일 아침 달리기를 해서 건강해요.",
+     "r": "Maeil achim dalligireul haeseo geonganghaeyo."
+    },
+    "zh": {
+     "t": "每天早上跑步让我保持健康。",
+     "r": "Měi tiān zǎoshang pǎobù ràng wǒ bǎochí jiànkāng."
+    },
+    "fr": {
+     "t": "La course à pied chaque matin me garde en forme."
+    },
+    "de": {
+     "t": "Das Laufen jeden Morgen hält mich gesund."
+    },
+    "es": {
+     "t": "La carrera de cada mañana me mantiene sano."
+    }
    }
   },
   "Dance": {
@@ -5888,7 +9080,28 @@
    },
    "example": {
     "en": "She loves to dance.",
-    "vi": "Cô ấy rất thích nhảy múa."
+    "vi": "Cô ấy rất thích nhảy múa.",
+    "ja": {
+     "t": "彼女はダンスが大好きです。",
+     "r": "Kanojo wa dansu ga daisuki desu."
+    },
+    "ko": {
+     "t": "그녀는 춤을 아주 좋아해요.",
+     "r": "Geunyeoneun chumeul aju joahaeyo."
+    },
+    "zh": {
+     "t": "她很喜欢跳舞。",
+     "r": "Tā hěn xǐhuan tiàowǔ."
+    },
+    "fr": {
+     "t": "Elle adore la danse."
+    },
+    "de": {
+     "t": "Sie liebt den Tanz."
+    },
+    "es": {
+     "t": "A ella le encanta el baile."
+    }
    }
   },
   "Concert": {
@@ -5924,7 +9137,28 @@
    },
    "example": {
     "en": "We went to a concert last night.",
-    "vi": "Tối qua chúng tôi đi xem hòa nhạc."
+    "vi": "Tối qua chúng tôi đi xem hòa nhạc.",
+    "ja": {
+     "t": "昨夜、コンサートに行きました。",
+     "r": "Sakuya, konsāto ni ikimashita."
+    },
+    "ko": {
+     "t": "우리는 어젯밤에 콘서트에 갔어요.",
+     "r": "Urineun eojetbame konseoteue gasseoyo."
+    },
+    "zh": {
+     "t": "昨晚我们去听了音乐会。",
+     "r": "Zuówǎn wǒmen qù tīng le yīnyuèhuì."
+    },
+    "fr": {
+     "t": "Nous sommes allés à un concert hier soir."
+    },
+    "de": {
+     "t": "Wir waren gestern Abend in einem Konzert."
+    },
+    "es": {
+     "t": "Anoche fuimos a un concierto."
+    }
    }
   },
   "Party": {
@@ -5960,7 +9194,28 @@
    },
    "example": {
     "en": "Thank you for coming to my party.",
-    "vi": "Cảm ơn bạn đã đến bữa tiệc của mình."
+    "vi": "Cảm ơn bạn đã đến bữa tiệc của mình.",
+    "ja": {
+     "t": "私のパーティーに来てくれてありがとう。",
+     "r": "Watashi no pātī ni kite kurete arigatō."
+    },
+    "ko": {
+     "t": "제 파티에 와 줘서 고마워요.",
+     "r": "Je patie wa jwoseo gomawoyo."
+    },
+    "zh": {
+     "t": "谢谢你来参加我的聚会。",
+     "r": "Xièxie nǐ lái cānjiā wǒ de jùhuì."
+    },
+    "fr": {
+     "t": "Merci d'être venu à ma fête."
+    },
+    "de": {
+     "t": "Danke, dass du zu meiner Party gekommen bist."
+    },
+    "es": {
+     "t": "Gracias por venir a mi fiesta."
+    }
    }
   },
   "Swimming": {
@@ -5996,7 +9251,28 @@
    },
    "example": {
     "en": "Swimming is good exercise.",
-    "vi": "Bơi lội là môn thể dục tốt."
+    "vi": "Bơi lội là môn thể dục tốt.",
+    "ja": {
+     "t": "水泳はいい運動です。",
+     "r": "Suiei wa ii undō desu."
+    },
+    "ko": {
+     "t": "수영은 좋은 운동이에요.",
+     "r": "Suyeongeun joeun undongieyo."
+    },
+    "zh": {
+     "t": "游泳是很好的运动。",
+     "r": "Yóuyǒng shì hěn hǎo de yùndòng."
+    },
+    "fr": {
+     "t": "La natation est un bon exercice."
+    },
+    "de": {
+     "t": "Schwimmen ist eine gute Übung."
+    },
+    "es": {
+     "t": "La natación es un buen ejercicio."
+    }
    }
   },
   "Cycling": {
@@ -6032,7 +9308,28 @@
    },
    "example": {
     "en": "We go cycling on Sundays.",
-    "vi": "Chủ nhật chúng tôi đi đạp xe."
+    "vi": "Chủ nhật chúng tôi đi đạp xe.",
+    "ja": {
+     "t": "日曜日にサイクリングに行きます。",
+     "r": "Nichiyōbi ni saikuringu ni ikimasu."
+    },
+    "ko": {
+     "t": "우리는 일요일마다 자전거 타기를 해요.",
+     "r": "Urineun iryoilmada jajeongeo tagireul haeyo."
+    },
+    "zh": {
+     "t": "我们星期天去骑自行车。",
+     "r": "Wǒmen xīngqītiān qù qí zìxíngchē."
+    },
+    "fr": {
+     "t": "Nous faisons du cyclisme le dimanche."
+    },
+    "de": {
+     "t": "Sonntags gehen wir Radfahren."
+    },
+    "es": {
+     "t": "Practicamos ciclismo los domingos."
+    }
    }
   },
   "Fishing": {
@@ -6068,7 +9365,28 @@
    },
    "example": {
     "en": "My father likes fishing at the lake.",
-    "vi": "Bố tôi thích câu cá ở hồ."
+    "vi": "Bố tôi thích câu cá ở hồ.",
+    "ja": {
+     "t": "父は湖での釣りが好きです。",
+     "r": "Chichi wa mizuumi de no tsuri ga suki desu."
+    },
+    "ko": {
+     "t": "아버지는 호수에서 낚시하는 것을 좋아하세요.",
+     "r": "Abeojineun hosueseo naksihaneun geoseul joahaseyo."
+    },
+    "zh": {
+     "t": "我爸爸喜欢在湖边钓鱼。",
+     "r": "Wǒ bàba xǐhuan zài hú biān diàoyú."
+    },
+    "fr": {
+     "t": "Mon père aime la pêche au lac."
+    },
+    "de": {
+     "t": "Mein Vater mag das Angeln am See."
+    },
+    "es": {
+     "t": "A mi padre le gusta la pesca en el lago."
+    }
    }
   },
   "Camping": {
@@ -6104,7 +9422,28 @@
    },
    "example": {
     "en": "We went camping in the forest.",
-    "vi": "Chúng tôi đi cắm trại trong rừng."
+    "vi": "Chúng tôi đi cắm trại trong rừng.",
+    "ja": {
+     "t": "私たちは森でキャンプをしました。",
+     "r": "Watashitachi wa mori de kyanpu o shimashita."
+    },
+    "ko": {
+     "t": "우리는 숲으로 캠핑을 갔어요.",
+     "r": "Urineun supeuro kaempingeul gasseoyo."
+    },
+    "zh": {
+     "t": "我们去森林里露营了。",
+     "r": "Wǒmen qù sēnlín lǐ lùyíng le."
+    },
+    "fr": {
+     "t": "Nous avons fait du camping dans la forêt."
+    },
+    "de": {
+     "t": "Wir waren zum Camping im Wald."
+    },
+    "es": {
+     "t": "Hicimos una acampada en el bosque."
+    }
    }
   },
   "Picnic": {
@@ -6140,7 +9479,28 @@
    },
    "example": {
     "en": "Let's have a picnic in the park.",
-    "vi": "Mình đi dã ngoại ở công viên nhé."
+    "vi": "Mình đi dã ngoại ở công viên nhé.",
+    "ja": {
+     "t": "公園でピクニックをしましょう。",
+     "r": "Kōen de pikunikku o shimashō."
+    },
+    "ko": {
+     "t": "공원으로 소풍을 가요.",
+     "r": "Gongwoneuro sopungeul gayo."
+    },
+    "zh": {
+     "t": "我们去公园野餐吧。",
+     "r": "Wǒmen qù gōngyuán yěcān ba."
+    },
+    "fr": {
+     "t": "Faisons un pique-nique dans le parc."
+    },
+    "de": {
+     "t": "Lass uns ein Picknick im Park machen."
+    },
+    "es": {
+     "t": "Hagamos un pícnic en el parque."
+    }
    }
   },
   "Soccer": {
@@ -6176,7 +9536,28 @@
    },
    "example": {
     "en": "The boys play soccer after school.",
-    "vi": "Các bạn nam chơi bóng đá sau giờ học."
+    "vi": "Các bạn nam chơi bóng đá sau giờ học.",
+    "ja": {
+     "t": "男の子たちは放課後にサッカーをします。",
+     "r": "Otokonokotachi wa hōkago ni sakkā o shimasu."
+    },
+    "ko": {
+     "t": "남자아이들은 방과 후에 축구를 해요.",
+     "r": "Namjaaideureun banggwa hue chukgureul haeyo."
+    },
+    "zh": {
+     "t": "男孩们放学后踢足球。",
+     "r": "Nánháimen fàngxué hòu tī zúqiú."
+    },
+    "fr": {
+     "t": "Les garçons jouent au football après l'école."
+    },
+    "de": {
+     "t": "Die Jungen spielen nach der Schule Fußball."
+    },
+    "es": {
+     "t": "Los chicos juegan al fútbol después de clase."
+    }
    }
   },
   "Skiing": {
@@ -6212,7 +9593,28 @@
    },
    "example": {
     "en": "Skiing is popular in winter.",
-    "vi": "Trượt tuyết rất phổ biến vào mùa đông."
+    "vi": "Trượt tuyết rất phổ biến vào mùa đông.",
+    "ja": {
+     "t": "冬はスキーが人気です。",
+     "r": "Fuyu wa sukī ga ninki desu."
+    },
+    "ko": {
+     "t": "스키는 겨울에 인기가 많아요.",
+     "r": "Seukineun gyeoure ingiga manayo."
+    },
+    "zh": {
+     "t": "冬天滑雪很受欢迎。",
+     "r": "Dōngtiān huáxuě hěn shòu huānyíng."
+    },
+    "fr": {
+     "t": "Le ski est populaire en hiver."
+    },
+    "de": {
+     "t": "Skifahren ist im Winter beliebt."
+    },
+    "es": {
+     "t": "El esquí es popular en invierno."
+    }
    }
   },
   "Surfing": {
@@ -6248,7 +9650,28 @@
    },
    "example": {
     "en": "He goes surfing every summer.",
-    "vi": "Mùa hè nào anh ấy cũng đi lướt sóng."
+    "vi": "Mùa hè nào anh ấy cũng đi lướt sóng.",
+    "ja": {
+     "t": "彼は毎年夏にサーフィンに行きます。",
+     "r": "Kare wa maitoshi natsu ni sāfin ni ikimasu."
+    },
+    "ko": {
+     "t": "그는 매년 여름에 서핑을 하러 가요.",
+     "r": "Geuneun maenyeon yeoreume seopingeul hareo gayo."
+    },
+    "zh": {
+     "t": "他每年夏天都去冲浪。",
+     "r": "Tā měi nián xiàtiān dōu qù chōnglàng."
+    },
+    "fr": {
+     "t": "Il fait du surf chaque été."
+    },
+    "de": {
+     "t": "Er geht jeden Sommer surfen."
+    },
+    "es": {
+     "t": "Él practica surf todos los veranos."
+    }
    }
   },
   "Eating": {
@@ -6284,7 +9707,28 @@
    },
    "example": {
     "en": "Eating vegetables is good for you.",
-    "vi": "Ăn rau tốt cho sức khỏe."
+    "vi": "Ăn rau tốt cho sức khỏe.",
+    "ja": {
+     "t": "野菜を食べることは体にいいです。",
+     "r": "Yasai o taberu koto wa karada ni ii desu."
+    },
+    "ko": {
+     "t": "채소를 먹는 것은 건강에 좋아요.",
+     "r": "Chaesoreul meongneun geoseun geongange joayo."
+    },
+    "zh": {
+     "t": "吃饭时多吃蔬菜对身体好。",
+     "r": "Chīfàn shí duō chī shūcài duì shēntǐ hǎo."
+    },
+    "fr": {
+     "t": "Manger des légumes est bon pour la santé."
+    },
+    "de": {
+     "t": "Das Essen von Gemüse ist gesund."
+    },
+    "es": {
+     "t": "Comer verduras es bueno para la salud."
+    }
    }
   },
   "Sleep": {
@@ -6320,7 +9764,28 @@
    },
    "example": {
     "en": "Children need a lot of sleep.",
-    "vi": "Trẻ em cần ngủ nhiều."
+    "vi": "Trẻ em cần ngủ nhiều.",
+    "ja": {
+     "t": "子供にはたくさんの睡眠が必要です。",
+     "r": "Kodomo ni wa takusan no suimin ga hitsuyō desu."
+    },
+    "ko": {
+     "t": "아이들은 잠을 많이 자야 해요.",
+     "r": "Aideureun jameul mani jaya haeyo."
+    },
+    "zh": {
+     "t": "孩子们需要多睡觉。",
+     "r": "Háizimen xūyào duō shuìjiào."
+    },
+    "fr": {
+     "t": "Les enfants ont besoin de beaucoup de sommeil."
+    },
+    "de": {
+     "t": "Kinder brauchen viel Schlaf."
+    },
+    "es": {
+     "t": "Los niños necesitan muchas horas de sueño."
+    }
    }
   },
   "Graduation": {
@@ -6356,7 +9821,28 @@
    },
    "example": {
     "en": "My family came to my graduation.",
-    "vi": "Gia đình tôi đến dự lễ tốt nghiệp của tôi."
+    "vi": "Gia đình tôi đến dự lễ tốt nghiệp của tôi.",
+    "ja": {
+     "t": "家族が私の卒業式に来ました。",
+     "r": "Kazoku ga watashi no sotsugyōshiki ni kimashita."
+    },
+    "ko": {
+     "t": "가족이 제 졸업식에 왔어요.",
+     "r": "Gajogi je joreopsige wasseoyo."
+    },
+    "zh": {
+     "t": "我的家人来参加了我的毕业典礼。",
+     "r": "Wǒ de jiārén lái cānjiā le wǒ de bìyè diǎnlǐ."
+    },
+    "fr": {
+     "t": "Ma famille est venue à ma remise des diplômes."
+    },
+    "de": {
+     "t": "Meine Familie kam zu meiner Abschlussfeier."
+    },
+    "es": {
+     "t": "Mi familia vino a mi graduación."
+    }
    }
   },
   "Marathon": {
@@ -6392,7 +9878,28 @@
    },
    "example": {
     "en": "He finished the marathon in four hours.",
-    "vi": "Anh ấy chạy xong marathon trong bốn giờ."
+    "vi": "Anh ấy chạy xong marathon trong bốn giờ.",
+    "ja": {
+     "t": "彼は四時間でマラソンを完走しました。",
+     "r": "Kare wa yojikan de marason o kansō shimashita."
+    },
+    "ko": {
+     "t": "그는 네 시간 만에 마라톤을 완주했어요.",
+     "r": "Geuneun ne sigan mane maratoneul wanjuhaesseoyo."
+    },
+    "zh": {
+     "t": "他用四个小时跑完了马拉松。",
+     "r": "Tā yòng sì gè xiǎoshí pǎo wán le mǎlāsōng."
+    },
+    "fr": {
+     "t": "Il a fini le marathon en quatre heures."
+    },
+    "de": {
+     "t": "Er hat den Marathon in vier Stunden geschafft."
+    },
+    "es": {
+     "t": "Él terminó el maratón en cuatro horas."
+    }
    }
   },
   "Stairs": {
@@ -6428,7 +9935,28 @@
    },
    "example": {
     "en": "Take the stairs to the second floor.",
-    "vi": "Đi cầu thang lên tầng hai."
+    "vi": "Đi cầu thang lên tầng hai.",
+    "ja": {
+     "t": "階段で二階に上がってください。",
+     "r": "Kaidan de nikai ni agatte kudasai."
+    },
+    "ko": {
+     "t": "계단으로 이 층에 올라가세요.",
+     "r": "Gyedaneuro i cheunge ollagaseyo."
+    },
+    "zh": {
+     "t": "走楼梯到二楼。",
+     "r": "Zǒu lóutī dào èr lóu."
+    },
+    "fr": {
+     "t": "Prends l'escalier jusqu'au premier étage."
+    },
+    "de": {
+     "t": "Nimm die Treppe in den ersten Stock."
+    },
+    "es": {
+     "t": "Sube por la escalera al primer piso."
+    }
    }
   },
   "Wall": {
@@ -6464,7 +9992,28 @@
    },
    "example": {
     "en": "There is a clock on the wall.",
-    "vi": "Có một chiếc đồng hồ trên tường."
+    "vi": "Có một chiếc đồng hồ trên tường.",
+    "ja": {
+     "t": "壁に時計があります。",
+     "r": "Kabe ni tokei ga arimasu."
+    },
+    "ko": {
+     "t": "벽에 시계가 있어요.",
+     "r": "Byeoge sigyega isseoyo."
+    },
+    "zh": {
+     "t": "墙上有一个钟。",
+     "r": "Qiáng shàng yǒu yí gè zhōng."
+    },
+    "fr": {
+     "t": "Il y a une horloge au mur."
+    },
+    "de": {
+     "t": "An der Wand hängt eine Uhr."
+    },
+    "es": {
+     "t": "Hay un reloj en la pared."
+    }
    }
   },
   "Roof": {
@@ -6500,7 +10049,28 @@
    },
    "example": {
     "en": "A cat is sleeping on the roof.",
-    "vi": "Một con mèo đang ngủ trên mái nhà."
+    "vi": "Một con mèo đang ngủ trên mái nhà.",
+    "ja": {
+     "t": "猫が屋根の上で寝ています。",
+     "r": "Neko ga yane no ue de nete imasu."
+    },
+    "ko": {
+     "t": "고양이가 지붕 위에서 자고 있어요.",
+     "r": "Goyangiga jibung wieseo jago isseoyo."
+    },
+    "zh": {
+     "t": "一只猫在屋顶上睡觉。",
+     "r": "Yì zhī māo zài wūdǐng shàng shuìjiào."
+    },
+    "fr": {
+     "t": "Un chat dort sur le toit."
+    },
+    "de": {
+     "t": "Eine Katze schläft auf dem Dach."
+    },
+    "es": {
+     "t": "Un gato duerme en el tejado."
+    }
    }
   },
   "Bracelet": {
@@ -6536,7 +10106,28 @@
    },
    "example": {
     "en": "She wears a silver bracelet.",
-    "vi": "Cô ấy đeo một chiếc vòng tay bạc."
+    "vi": "Cô ấy đeo một chiếc vòng tay bạc.",
+    "ja": {
+     "t": "彼女は銀のブレスレットをしています。",
+     "r": "Kanojo wa gin no buresuretto o shite imasu."
+    },
+    "ko": {
+     "t": "그녀는 은팔찌를 하고 있어요.",
+     "r": "Geunyeoneun eunpaljjireul hago isseoyo."
+    },
+    "zh": {
+     "t": "她戴着一只银手镯。",
+     "r": "Tā dài zhe yì zhī yín shǒuzhuó."
+    },
+    "fr": {
+     "t": "Elle porte un bracelet en argent."
+    },
+    "de": {
+     "t": "Sie trägt ein silbernes Armband."
+    },
+    "es": {
+     "t": "Ella lleva una pulsera de plata."
+    }
    }
   },
   "Beanie": {
@@ -6572,7 +10163,28 @@
    },
    "example": {
     "en": "Wear a beanie when it is cold.",
-    "vi": "Đội mũ len khi trời lạnh."
+    "vi": "Đội mũ len khi trời lạnh.",
+    "ja": {
+     "t": "寒い時はニット帽をかぶってください。",
+     "r": "Samui toki wa nittobō o kabutte kudasai."
+    },
+    "ko": {
+     "t": "추울 때는 비니를 쓰세요.",
+     "r": "Chuul ttaeneun binireul sseuseyo."
+    },
+    "zh": {
+     "t": "天冷时戴上毛线帽。",
+     "r": "Tiān lěng shí dài shàng máoxiàn mào."
+    },
+    "fr": {
+     "t": "Porte un bonnet quand il fait froid."
+    },
+    "de": {
+     "t": "Trag eine Mütze, wenn es kalt ist."
+    },
+    "es": {
+     "t": "Ponte un gorro cuando haga frío."
+    }
    }
   },
   "Goggles": {
@@ -6608,7 +10220,28 @@
    },
    "example": {
     "en": "Put on your goggles before swimming.",
-    "vi": "Đeo kính bơi vào trước khi bơi."
+    "vi": "Đeo kính bơi vào trước khi bơi.",
+    "ja": {
+     "t": "泳ぐ前にゴーグルをつけてください。",
+     "r": "Oyogu mae ni gōguru o tsukete kudasai."
+    },
+    "ko": {
+     "t": "수영하기 전에 고글을 쓰세요.",
+     "r": "Suyeonghagi jeone gogeureul sseuseyo."
+    },
+    "zh": {
+     "t": "游泳前戴上护目镜。",
+     "r": "Yóuyǒng qián dài shàng hùmùjìng."
+    },
+    "fr": {
+     "t": "Mets tes lunettes de protection avant de nager."
+    },
+    "de": {
+     "t": "Setz die Schutzbrille auf, bevor du schwimmst."
+    },
+    "es": {
+     "t": "Ponte las gafas protectoras antes de nadar."
+    }
    }
   },
   "Swimwear": {
@@ -6644,7 +10277,28 @@
    },
    "example": {
     "en": "Don't forget your swimwear.",
-    "vi": "Đừng quên mang đồ bơi."
+    "vi": "Đừng quên mang đồ bơi.",
+    "ja": {
+     "t": "水着を忘れないでください。",
+     "r": "Mizugi o wasurenaide kudasai."
+    },
+    "ko": {
+     "t": "수영복을 잊지 마세요.",
+     "r": "Suyeongbogeul itji maseyo."
+    },
+    "zh": {
+     "t": "别忘了带泳衣。",
+     "r": "Bié wàng le dài yǒngyī."
+    },
+    "fr": {
+     "t": "N'oublie pas ton maillot de bain."
+    },
+    "de": {
+     "t": "Vergiss deine Badebekleidung nicht."
+    },
+    "es": {
+     "t": "No olvides tu traje de baño."
+    }
    }
   },
   "Jewellery": {
@@ -6680,7 +10334,28 @@
    },
    "example": {
     "en": "She keeps her jewellery in a small box.",
-    "vi": "Cô ấy cất đồ trang sức trong một chiếc hộp nhỏ."
+    "vi": "Cô ấy cất đồ trang sức trong một chiếc hộp nhỏ.",
+    "ja": {
+     "t": "彼女はジュエリーを小さな箱に入れています。",
+     "r": "Kanojo wa juerī o chiisana hako ni irete imasu."
+    },
+    "ko": {
+     "t": "그녀는 장신구를 작은 상자에 보관해요.",
+     "r": "Geunyeoneun jangsingureul jageun sangjae bogwanhaeyo."
+    },
+    "zh": {
+     "t": "她把首饰放在一个小盒子里。",
+     "r": "Tā bǎ shǒushi fàng zài yí gè xiǎo hézi lǐ."
+    },
+    "fr": {
+     "t": "Elle range ses bijoux dans une petite boîte."
+    },
+    "de": {
+     "t": "Sie bewahrt ihren Schmuck in einer kleinen Schachtel auf."
+    },
+    "es": {
+     "t": "Ella guarda sus joyas en una caja pequeña."
+    }
    }
   },
   "Stuffed toy": {
@@ -6716,7 +10391,28 @@
    },
    "example": {
     "en": "The child sleeps with a stuffed toy.",
-    "vi": "Em bé ngủ cùng một con thú nhồi bông."
+    "vi": "Em bé ngủ cùng một con thú nhồi bông.",
+    "ja": {
+     "t": "その子はぬいぐるみと一緒に寝ます。",
+     "r": "Sono ko wa nuigurumi to issho ni nemasu."
+    },
+    "ko": {
+     "t": "아이는 봉제 인형과 함께 자요.",
+     "r": "Aineun bongje inhyeonggwa hamkke jayo."
+    },
+    "zh": {
+     "t": "孩子抱着毛绒玩具睡觉。",
+     "r": "Háizi bào zhe máoróng wánjù shuìjiào."
+    },
+    "fr": {
+     "t": "L'enfant dort avec une peluche."
+    },
+    "de": {
+     "t": "Das Kind schläft mit einem Kuscheltier."
+    },
+    "es": {
+     "t": "El niño duerme con un peluche."
+    }
    }
   },
   "Lego": {
@@ -6752,7 +10448,28 @@
    },
    "example": {
     "en": "We built a house with Lego.",
-    "vi": "Chúng tôi xếp một ngôi nhà bằng Lego."
+    "vi": "Chúng tôi xếp một ngôi nhà bằng Lego.",
+    "ja": {
+     "t": "私たちはレゴで家を作りました。",
+     "r": "Watashitachi wa rego de ie o tsukurimashita."
+    },
+    "ko": {
+     "t": "우리는 레고로 집을 만들었어요.",
+     "r": "Urineun regoro jibeul mandeureosseoyo."
+    },
+    "zh": {
+     "t": "我们用乐高搭了一座房子。",
+     "r": "Wǒmen yòng Lègāo dā le yí zuò fángzi."
+    },
+    "fr": {
+     "t": "Nous avons construit une maison en Lego."
+    },
+    "de": {
+     "t": "Wir haben ein Haus aus Lego gebaut."
+    },
+    "es": {
+     "t": "Construimos una casa con Lego."
+    }
    }
   },
   "Musical instrument": {
@@ -6788,7 +10505,28 @@
    },
    "example": {
     "en": "Can you play a musical instrument?",
-    "vi": "Bạn có chơi được nhạc cụ nào không?"
+    "vi": "Bạn có chơi được nhạc cụ nào không?",
+    "ja": {
+     "t": "何か楽器を弾けますか。",
+     "r": "Nanika gakki o hikemasu ka."
+    },
+    "ko": {
+     "t": "악기를 연주할 수 있어요?",
+     "r": "Akgireul yeonjuhal su isseoyo?"
+    },
+    "zh": {
+     "t": "你会演奏乐器吗？",
+     "r": "Nǐ huì yǎnzòu yuèqì ma?"
+    },
+    "fr": {
+     "t": "Sais-tu jouer d'un instrument de musique ?"
+    },
+    "de": {
+     "t": "Kannst du ein Musikinstrument spielen?"
+    },
+    "es": {
+     "t": "¿Sabes tocar un instrumento musical?"
+    }
    }
   },
   "Passport": {
@@ -6824,7 +10562,28 @@
    },
    "example": {
     "en": "Show your passport at the airport.",
-    "vi": "Xuất trình hộ chiếu ở sân bay."
+    "vi": "Xuất trình hộ chiếu ở sân bay.",
+    "ja": {
+     "t": "空港でパスポートを見せてください。",
+     "r": "Kūkō de pasupōto o misete kudasai."
+    },
+    "ko": {
+     "t": "공항에서 여권을 보여 주세요.",
+     "r": "Gonghangeseo yeogwoneul boyeo juseyo."
+    },
+    "zh": {
+     "t": "在机场请出示护照。",
+     "r": "Zài jīchǎng qǐng chūshì hùzhào."
+    },
+    "fr": {
+     "t": "Montre ton passeport à l'aéroport."
+    },
+    "de": {
+     "t": "Zeig deinen Reisepass am Flughafen."
+    },
+    "es": {
+     "t": "Muestra tu pasaporte en el aeropuerto."
+    }
    }
   },
   "Menu": {
@@ -6860,7 +10619,28 @@
    },
    "example": {
     "en": "Can I see the menu, please?",
-    "vi": "Cho tôi xem thực đơn được không?"
+    "vi": "Cho tôi xem thực đơn được không?",
+    "ja": {
+     "t": "メニューを見せていただけますか。",
+     "r": "Menyū o misete itadakemasu ka."
+    },
+    "ko": {
+     "t": "메뉴 좀 볼 수 있을까요?",
+     "r": "Menyu jom bol su isseulkkayo?"
+    },
+    "zh": {
+     "t": "我可以看一下菜单吗？",
+     "r": "Wǒ kěyǐ kàn yíxià càidān ma?"
+    },
+    "fr": {
+     "t": "Je peux voir le menu, s'il vous plaît ?"
+    },
+    "de": {
+     "t": "Kann ich bitte die Speisekarte sehen?"
+    },
+    "es": {
+     "t": "¿Puedo ver el menú, por favor?"
+    }
    }
   },
   "Receipt": {
@@ -6896,7 +10676,28 @@
    },
    "example": {
     "en": "Keep the receipt in case you need it.",
-    "vi": "Hãy giữ hóa đơn phòng khi cần."
+    "vi": "Hãy giữ hóa đơn phòng khi cần.",
+    "ja": {
+     "t": "必要な時のためにレシートを取っておいてください。",
+     "r": "Hitsuyō na toki no tame ni reshīto o totte oite kudasai."
+    },
+    "ko": {
+     "t": "필요할 때를 위해 영수증을 보관하세요.",
+     "r": "Piryohal ttaereul wihae yeongsujeungeul bogwanhaseyo."
+    },
+    "zh": {
+     "t": "请保留收据，以备需要。",
+     "r": "Qǐng bǎoliú shōujù, yǐ bèi xūyào."
+    },
+    "fr": {
+     "t": "Garde le reçu au cas où tu en aurais besoin."
+    },
+    "de": {
+     "t": "Behalte die Quittung, falls du sie brauchst."
+    },
+    "es": {
+     "t": "Guarda el recibo por si lo necesitas."
+    }
    }
   },
   "Flag": {
@@ -6932,7 +10733,28 @@
    },
    "example": {
     "en": "The flag is red and yellow.",
-    "vi": "Lá cờ có màu đỏ và vàng."
+    "vi": "Lá cờ có màu đỏ và vàng.",
+    "ja": {
+     "t": "その旗は赤と黄色です。",
+     "r": "Sono hata wa aka to kiiro desu."
+    },
+    "ko": {
+     "t": "그 깃발은 빨간색과 노란색이에요.",
+     "r": "Geu gitbareun ppalgansaekgwa noransaegieyo."
+    },
+    "zh": {
+     "t": "这面旗子是红色和黄色的。",
+     "r": "Zhè miàn qízi shì hóngsè hé huángsè de."
+    },
+    "fr": {
+     "t": "Le drapeau est rouge et jaune."
+    },
+    "de": {
+     "t": "Die Flagge ist rot und gelb."
+    },
+    "es": {
+     "t": "La bandera es roja y amarilla."
+    }
    }
   },
   "Wheel": {
@@ -6968,7 +10790,28 @@
    },
    "example": {
     "en": "The bike has two wheels.",
-    "vi": "Xe đạp có hai bánh."
+    "vi": "Xe đạp có hai bánh.",
+    "ja": {
+     "t": "自転車には車輪が二つあります。",
+     "r": "Jitensha ni wa sharin ga futatsu arimasu."
+    },
+    "ko": {
+     "t": "자전거는 바퀴가 두 개예요.",
+     "r": "Jajeongeoneun bakwiga du gaeyeyo."
+    },
+    "zh": {
+     "t": "自行车有两个轮子。",
+     "r": "Zìxíngchē yǒu liǎng gè lúnzi."
+    },
+    "fr": {
+     "t": "Le vélo a deux roues."
+    },
+    "de": {
+     "t": "Das Fahrrad hat zwei Räder."
+    },
+    "es": {
+     "t": "La bicicleta tiene dos ruedas."
+    }
    }
   },
   "Helicopter": {
@@ -7004,7 +10847,28 @@
    },
    "example": {
     "en": "A helicopter is flying over the city.",
-    "vi": "Một chiếc trực thăng đang bay trên thành phố."
+    "vi": "Một chiếc trực thăng đang bay trên thành phố.",
+    "ja": {
+     "t": "ヘリコプターが街の上を飛んでいます。",
+     "r": "Herikoputā ga machi no ue o tonde imasu."
+    },
+    "ko": {
+     "t": "헬리콥터가 도시 위를 날고 있어요.",
+     "r": "Hellikopteoga dosi wireul nalgo isseoyo."
+    },
+    "zh": {
+     "t": "一架直升机在城市上空飞。",
+     "r": "Yí jià zhíshēngjī zài chéngshì shàngkōng fēi."
+    },
+    "fr": {
+     "t": "Un hélicoptère vole au-dessus de la ville."
+    },
+    "de": {
+     "t": "Ein Hubschrauber fliegt über die Stadt."
+    },
+    "es": {
+     "t": "Un helicóptero vuela sobre la ciudad."
+    }
    }
   },
   "Sailboat": {
@@ -7040,7 +10904,28 @@
    },
    "example": {
     "en": "A sailboat is moving on the sea.",
-    "vi": "Một chiếc thuyền buồm đang lướt trên biển."
+    "vi": "Một chiếc thuyền buồm đang lướt trên biển.",
+    "ja": {
+     "t": "ヨットが海の上を進んでいます。",
+     "r": "Yotto ga umi no ue o susunde imasu."
+    },
+    "ko": {
+     "t": "돛단배가 바다 위를 지나가고 있어요.",
+     "r": "Dotdanbaega bada wireul jinagago isseoyo."
+    },
+    "zh": {
+     "t": "一艘帆船在海上航行。",
+     "r": "Yì sōu fānchuán zài hǎi shàng hángxíng."
+    },
+    "fr": {
+     "t": "Un voilier avance sur la mer."
+    },
+    "de": {
+     "t": "Ein Segelboot fährt auf dem Meer."
+    },
+    "es": {
+     "t": "Un velero avanza por el mar."
+    }
    }
   },
   "Canoe": {
@@ -7076,7 +10961,28 @@
    },
    "example": {
     "en": "We paddled the canoe across the lake.",
-    "vi": "Chúng tôi chèo xuồng qua hồ."
+    "vi": "Chúng tôi chèo xuồng qua hồ.",
+    "ja": {
+     "t": "私たちはカヌーで湖を渡りました。",
+     "r": "Watashitachi wa kanū de mizuumi o watarimashita."
+    },
+    "ko": {
+     "t": "우리는 카누를 타고 호수를 건넜어요.",
+     "r": "Urineun kanureul tago hosureul geonneosseoyo."
+    },
+    "zh": {
+     "t": "我们划独木舟过湖。",
+     "r": "Wǒmen huá dúmùzhōu guò hú."
+    },
+    "fr": {
+     "t": "Nous avons traversé le lac en canoë."
+    },
+    "de": {
+     "t": "Wir sind mit dem Kanu über den See gepaddelt."
+    },
+    "es": {
+     "t": "Cruzamos el lago en canoa."
+    }
    }
   },
   "Tractor": {
@@ -7112,7 +11018,28 @@
    },
    "example": {
     "en": "The farmer drives a tractor.",
-    "vi": "Người nông dân lái máy kéo."
+    "vi": "Người nông dân lái máy kéo.",
+    "ja": {
+     "t": "農家の人がトラクターを運転しています。",
+     "r": "Nōka no hito ga torakutā o unten shite imasu."
+    },
+    "ko": {
+     "t": "농부가 트랙터를 운전해요.",
+     "r": "Nongbuga teuraekteoreul unjeonhaeyo."
+    },
+    "zh": {
+     "t": "农民开着拖拉机。",
+     "r": "Nóngmín kāi zhe tuōlājī."
+    },
+    "fr": {
+     "t": "L'agriculteur conduit un tracteur."
+    },
+    "de": {
+     "t": "Der Bauer fährt einen Traktor."
+    },
+    "es": {
+     "t": "El granjero conduce un tractor."
+    }
    }
   },
   "Rocket": {
@@ -7148,7 +11075,28 @@
    },
    "example": {
     "en": "The rocket flew into space.",
-    "vi": "Tên lửa bay vào vũ trụ."
+    "vi": "Tên lửa bay vào vũ trụ.",
+    "ja": {
+     "t": "ロケットが宇宙へ飛びました。",
+     "r": "Roketto ga uchū e tobimashita."
+    },
+    "ko": {
+     "t": "로켓이 우주로 날아갔어요.",
+     "r": "Rokesi ujuro naragasseoyo."
+    },
+    "zh": {
+     "t": "火箭飞向太空。",
+     "r": "Huǒjiàn fēi xiàng tàikōng."
+    },
+    "fr": {
+     "t": "La fusée s'est envolée dans l'espace."
+    },
+    "de": {
+     "t": "Die Rakete flog ins Weltall."
+    },
+    "es": {
+     "t": "El cohete voló al espacio."
+    }
    }
   },
   "Cappuccino": {
@@ -7184,7 +11132,28 @@
    },
    "example": {
     "en": "I'd like a cappuccino, please.",
-    "vi": "Cho tôi một ly cappuccino."
+    "vi": "Cho tôi một ly cappuccino.",
+    "ja": {
+     "t": "カプチーノをお願いします。",
+     "r": "Kapuchīno o onegai shimasu."
+    },
+    "ko": {
+     "t": "카푸치노 한 잔 주세요.",
+     "r": "Kapuchino han jan juseyo."
+    },
+    "zh": {
+     "t": "请给我一杯卡布奇诺。",
+     "r": "Qǐng gěi wǒ yì bēi kǎbùqínuò."
+    },
+    "fr": {
+     "t": "Je voudrais un cappuccino, s'il vous plaît."
+    },
+    "de": {
+     "t": "Ich hätte gern einen Cappuccino, bitte."
+    },
+    "es": {
+     "t": "Quiero un capuchino, por favor."
+    }
    }
   },
   "Wine": {
@@ -7220,7 +11189,28 @@
    },
    "example": {
     "en": "They drank red wine at dinner.",
-    "vi": "Họ uống rượu vang đỏ trong bữa tối."
+    "vi": "Họ uống rượu vang đỏ trong bữa tối.",
+    "ja": {
+     "t": "彼らは夕食に赤ワインを飲みました。",
+     "r": "Karera wa yūshoku ni aka wain o nomimashita."
+    },
+    "ko": {
+     "t": "그들은 저녁 식사 때 레드 와인을 마셨어요.",
+     "r": "Geudeureun jeonyeok siksa ttae redeu waineul masyeosseoyo."
+    },
+    "zh": {
+     "t": "他们晚餐时喝了红葡萄酒。",
+     "r": "Tāmen wǎncān shí hē le hóng pútaojiǔ."
+    },
+    "fr": {
+     "t": "Ils ont bu du vin rouge au dîner."
+    },
+    "de": {
+     "t": "Sie haben zum Abendessen roten Wein getrunken."
+    },
+    "es": {
+     "t": "Bebieron vino tinto en la cena."
+    }
    }
   },
   "Bento": {
@@ -7256,7 +11246,28 @@
    },
    "example": {
     "en": "My mother made a bento for my lunch.",
-    "vi": "Mẹ làm cơm hộp cho bữa trưa của tôi."
+    "vi": "Mẹ làm cơm hộp cho bữa trưa của tôi.",
+    "ja": {
+     "t": "母が昼ご飯に弁当を作ってくれました。",
+     "r": "Haha ga hirugohan ni bentō o tsukutte kuremashita."
+    },
+    "ko": {
+     "t": "어머니가 점심 도시락을 만들어 주셨어요.",
+     "r": "Eomeoniga jeomsim dosirageul mandeureo jusyeosseoyo."
+    },
+    "zh": {
+     "t": "妈妈给我做了便当当午饭。",
+     "r": "Māma gěi wǒ zuò le biàndāng dāng wǔfàn."
+    },
+    "fr": {
+     "t": "Ma mère a préparé un bento pour mon déjeuner."
+    },
+    "de": {
+     "t": "Meine Mutter hat mir eine Bento-Box zum Mittagessen gemacht."
+    },
+    "es": {
+     "t": "Mi madre preparó un bento para mi almuerzo."
+    }
    }
   },
   "Meal": {
@@ -7292,7 +11303,28 @@
    },
    "example": {
     "en": "Breakfast is the most important meal.",
-    "vi": "Bữa sáng là bữa ăn quan trọng nhất."
+    "vi": "Bữa sáng là bữa ăn quan trọng nhất.",
+    "ja": {
+     "t": "朝ご飯は一番大切な食事です。",
+     "r": "Asagohan wa ichiban taisetsu na shokuji desu."
+    },
+    "ko": {
+     "t": "아침은 가장 중요한 식사예요.",
+     "r": "Achimeun gajang jungyohan siksayeyo."
+    },
+    "zh": {
+     "t": "早餐是最重要的一餐。",
+     "r": "Zǎocān shì zuì zhòngyào de yì cān."
+    },
+    "fr": {
+     "t": "Le petit-déjeuner est le repas le plus important."
+    },
+    "de": {
+     "t": "Das Frühstück ist die wichtigste Mahlzeit."
+    },
+    "es": {
+     "t": "El desayuno es la comida más importante."
+    }
    }
   },
   "Bear": {
@@ -7328,7 +11360,28 @@
    },
    "example": {
     "en": "The bear is catching fish.",
-    "vi": "Con gấu đang bắt cá."
+    "vi": "Con gấu đang bắt cá.",
+    "ja": {
+     "t": "熊が魚を捕っています。",
+     "r": "Kuma ga sakana o totte imasu."
+    },
+    "ko": {
+     "t": "곰이 물고기를 잡고 있어요.",
+     "r": "Gomi mulgogireul japgo isseoyo."
+    },
+    "zh": {
+     "t": "熊在抓鱼。",
+     "r": "Xióng zài zhuā yú."
+    },
+    "fr": {
+     "t": "L'ours attrape des poissons."
+    },
+    "de": {
+     "t": "Der Bär fängt Fische."
+    },
+    "es": {
+     "t": "El oso está pescando."
+    }
    }
   },
   "Crocodile": {
@@ -7364,7 +11417,28 @@
    },
    "example": {
     "en": "The crocodile lives in the river.",
-    "vi": "Con cá sấu sống ở dưới sông."
+    "vi": "Con cá sấu sống ở dưới sông.",
+    "ja": {
+     "t": "ワニは川に住んでいます。",
+     "r": "Wani wa kawa ni sunde imasu."
+    },
+    "ko": {
+     "t": "악어는 강에 살아요.",
+     "r": "Ageoneun gange sarayo."
+    },
+    "zh": {
+     "t": "鳄鱼生活在河里。",
+     "r": "Èyú shēnghuó zài hé lǐ."
+    },
+    "fr": {
+     "t": "Le crocodile vit dans la rivière."
+    },
+    "de": {
+     "t": "Das Krokodil lebt im Fluss."
+    },
+    "es": {
+     "t": "El cocodrilo vive en el río."
+    }
    }
   },
   "Seal": {
@@ -7400,7 +11474,28 @@
    },
    "example": {
     "en": "A seal is resting on the rock.",
-    "vi": "Một con hải cẩu đang nằm nghỉ trên tảng đá."
+    "vi": "Một con hải cẩu đang nằm nghỉ trên tảng đá.",
+    "ja": {
+     "t": "アザラシが岩の上で休んでいます。",
+     "r": "Azarashi ga iwa no ue de yasunde imasu."
+    },
+    "ko": {
+     "t": "물개가 바위 위에서 쉬고 있어요.",
+     "r": "Mulgaega bawi wieseo swigo isseoyo."
+    },
+    "zh": {
+     "t": "一只海豹在岩石上休息。",
+     "r": "Yì zhī hǎibào zài yánshí shàng xiūxi."
+    },
+    "fr": {
+     "t": "Un phoque se repose sur le rocher."
+    },
+    "de": {
+     "t": "Eine Robbe ruht sich auf dem Felsen aus."
+    },
+    "es": {
+     "t": "Una foca descansa en la roca."
+    }
    }
   },
   "Pet": {
@@ -7436,7 +11531,28 @@
    },
    "example": {
     "en": "Do you have a pet at home?",
-    "vi": "Nhà bạn có nuôi thú cưng không?"
+    "vi": "Nhà bạn có nuôi thú cưng không?",
+    "ja": {
+     "t": "家でペットを飼っていますか。",
+     "r": "Ie de petto o katte imasu ka."
+    },
+    "ko": {
+     "t": "집에 반려동물이 있어요?",
+     "r": "Jibe ballyeodongmuri isseoyo?"
+    },
+    "zh": {
+     "t": "你家有宠物吗？",
+     "r": "Nǐ jiā yǒu chǒngwù ma?"
+    },
+    "fr": {
+     "t": "As-tu un animal de compagnie à la maison ?"
+    },
+    "de": {
+     "t": "Hast du ein Haustier zu Hause?"
+    },
+    "es": {
+     "t": "¿Tienes una mascota en casa?"
+    }
    }
   },
   "Swing": {
@@ -7472,7 +11588,28 @@
    },
    "example": {
     "en": "The little girl is on the swing.",
-    "vi": "Cô bé đang ngồi xích đu."
+    "vi": "Cô bé đang ngồi xích đu.",
+    "ja": {
+     "t": "女の子がブランコに乗っています。",
+     "r": "Onnanoko ga buranko ni notte imasu."
+    },
+    "ko": {
+     "t": "여자아이가 그네를 타고 있어요.",
+     "r": "Yeojaaiga geunereul tago isseoyo."
+    },
+    "zh": {
+     "t": "小女孩在荡秋千。",
+     "r": "Xiǎo nǚhái zài dàng qiūqiān."
+    },
+    "fr": {
+     "t": "La petite fille est sur la balançoire."
+    },
+    "de": {
+     "t": "Das kleine Mädchen sitzt auf der Schaukel."
+    },
+    "es": {
+     "t": "La niña está en el columpio."
+    }
    }
   },
   "Fire": {
@@ -7508,7 +11645,28 @@
    },
    "example": {
     "en": "Don't play with fire.",
-    "vi": "Đừng nghịch lửa."
+    "vi": "Đừng nghịch lửa.",
+    "ja": {
+     "t": "火で遊ばないでください。",
+     "r": "Hi de asobanaide kudasai."
+    },
+    "ko": {
+     "t": "불을 가지고 장난치지 마세요.",
+     "r": "Bureul gajigo jangnanchiji maseyo."
+    },
+    "zh": {
+     "t": "不要玩火。",
+     "r": "Bú yào wán huǒ."
+    },
+    "fr": {
+     "t": "Ne joue pas avec le feu."
+    },
+    "de": {
+     "t": "Spiel nicht mit dem Feuer."
+    },
+    "es": {
+     "t": "No juegues con el fuego."
+    }
    }
   },
   "Bathroom": {
@@ -7544,7 +11702,28 @@
    },
    "example": {
     "en": "The bathroom is upstairs.",
-    "vi": "Phòng tắm ở trên lầu."
+    "vi": "Phòng tắm ở trên lầu.",
+    "ja": {
+     "t": "浴室は上の階にあります。",
+     "r": "Yokushitsu wa ue no kai ni arimasu."
+    },
+    "ko": {
+     "t": "욕실은 위층에 있어요.",
+     "r": "Yoksireun wicheunge isseoyo."
+    },
+    "zh": {
+     "t": "浴室在楼上。",
+     "r": "Yùshì zài lóushàng."
+    },
+    "fr": {
+     "t": "La salle de bain est à l'étage."
+    },
+    "de": {
+     "t": "Das Badezimmer ist oben."
+    },
+    "es": {
+     "t": "El baño está arriba."
+    }
    }
   },
   "Bedroom": {
@@ -7580,7 +11759,28 @@
    },
    "example": {
     "en": "My bedroom is small but cozy.",
-    "vi": "Phòng ngủ của tôi nhỏ nhưng ấm cúng."
+    "vi": "Phòng ngủ của tôi nhỏ nhưng ấm cúng.",
+    "ja": {
+     "t": "私の寝室は小さいですが、居心地がいいです。",
+     "r": "Watashi no shinshitsu wa chiisai desu ga, igokochi ga ii desu."
+    },
+    "ko": {
+     "t": "제 침실은 작지만 아늑해요.",
+     "r": "Je chimsireun jakjiman aneukaeyo."
+    },
+    "zh": {
+     "t": "我的卧室很小，但是很舒服。",
+     "r": "Wǒ de wòshì hěn xiǎo, dànshì hěn shūfu."
+    },
+    "fr": {
+     "t": "Ma chambre est petite mais confortable."
+    },
+    "de": {
+     "t": "Mein Schlafzimmer ist klein, aber gemütlich."
+    },
+    "es": {
+     "t": "Mi dormitorio es pequeño pero acogedor."
+    }
    }
   },
   "Pen": {
@@ -7616,7 +11816,28 @@
    },
    "example": {
     "en": "I write my name with a pen.",
-    "vi": "Tôi viết tên mình bằng bút."
+    "vi": "Tôi viết tên mình bằng bút.",
+    "ja": {
+     "t": "ペンで名前を書きます。",
+     "r": "Pen de namae o kakimasu."
+    },
+    "ko": {
+     "t": "저는 펜으로 이름을 써요.",
+     "r": "Jeoneun peneuro ireumeul sseoyo."
+    },
+    "zh": {
+     "t": "我用笔写名字。",
+     "r": "Wǒ yòng bǐ xiě míngzi."
+    },
+    "fr": {
+     "t": "J'écris mon nom avec un stylo."
+    },
+    "de": {
+     "t": "Ich schreibe meinen Namen mit einem Stift."
+    },
+    "es": {
+     "t": "Escribo mi nombre con un bolígrafo."
+    }
    },
    "similar": [
     "Pencil case",
@@ -7656,7 +11877,28 @@
    },
    "example": {
     "en": "My pencil case is full of pens.",
-    "vi": "Hộp bút của tôi đầy bút."
+    "vi": "Hộp bút của tôi đầy bút.",
+    "ja": {
+     "t": "私の筆箱はペンでいっぱいです。",
+     "r": "Watashi no fudebako wa pen de ippai desu."
+    },
+    "ko": {
+     "t": "제 필통은 펜으로 가득해요.",
+     "r": "Je piltongeun peneuro gadeukaeyo."
+    },
+    "zh": {
+     "t": "我的笔袋里装满了笔。",
+     "r": "Wǒ de bǐdài lǐ zhuāng mǎn le bǐ."
+    },
+    "fr": {
+     "t": "Ma trousse est pleine de stylos."
+    },
+    "de": {
+     "t": "Mein Federmäppchen ist voller Stifte."
+    },
+    "es": {
+     "t": "Mi estuche está lleno de bolígrafos."
+    }
    },
    "similar": [
     "Pen",
@@ -7696,7 +11938,28 @@
    },
    "example": {
     "en": "I need a pencil sharpener.",
-    "vi": "Tôi cần một cái gọt bút chì."
+    "vi": "Tôi cần một cái gọt bút chì.",
+    "ja": {
+     "t": "鉛筆削りが必要です。",
+     "r": "Enpitsukezuri ga hitsuyō desu."
+    },
+    "ko": {
+     "t": "연필깎이가 필요해요.",
+     "r": "Yeonpilkkakkiga piryohaeyo."
+    },
+    "zh": {
+     "t": "我需要一个卷笔刀。",
+     "r": "Wǒ xūyào yí gè juǎnbǐdāo."
+    },
+    "fr": {
+     "t": "J'ai besoin d'un taille-crayon."
+    },
+    "de": {
+     "t": "Ich brauche einen Anspitzer."
+    },
+    "es": {
+     "t": "Necesito un sacapuntas."
+    }
    },
    "similar": [
     "Pencil case",
@@ -7736,7 +11999,28 @@
    },
    "example": {
     "en": "Can I borrow your eraser?",
-    "vi": "Mình mượn cục tẩy của bạn được không?"
+    "vi": "Mình mượn cục tẩy của bạn được không?",
+    "ja": {
+     "t": "消しゴムを借りてもいいですか。",
+     "r": "Keshigomu o karite mo ii desu ka."
+    },
+    "ko": {
+     "t": "지우개를 빌려도 돼요?",
+     "r": "Jiugaereul billyeodo dwaeyo?"
+    },
+    "zh": {
+     "t": "我可以借你的橡皮吗？",
+     "r": "Wǒ kěyǐ jiè nǐ de xiàngpí ma?"
+    },
+    "fr": {
+     "t": "Je peux emprunter ta gomme ?"
+    },
+    "de": {
+     "t": "Kann ich deinen Radiergummi leihen?"
+    },
+    "es": {
+     "t": "¿Me prestas tu goma de borrar?"
+    }
    },
    "similar": [
     "Pencil case",
@@ -7776,7 +12060,28 @@
    },
    "example": {
     "en": "Draw a straight line with a ruler.",
-    "vi": "Hãy kẻ đường thẳng bằng thước."
+    "vi": "Hãy kẻ đường thẳng bằng thước.",
+    "ja": {
+     "t": "定規でまっすぐな線を引いてください。",
+     "r": "Jōgi de massugu na sen o hiite kudasai."
+    },
+    "ko": {
+     "t": "자로 직선을 그으세요.",
+     "r": "Jaro jikseoneul geueuseyo."
+    },
+    "zh": {
+     "t": "用尺子画一条直线。",
+     "r": "Yòng chǐzi huà yì tiáo zhíxiàn."
+    },
+    "fr": {
+     "t": "Trace une ligne droite avec une règle."
+    },
+    "de": {
+     "t": "Zieh eine gerade Linie mit einem Lineal."
+    },
+    "es": {
+     "t": "Traza una línea recta con una regla."
+    }
    },
    "similar": [
     "Pencil case",
@@ -7816,7 +12121,28 @@
    },
    "example": {
     "en": "I am reading a good book.",
-    "vi": "Tôi đang đọc một quyển sách hay."
+    "vi": "Tôi đang đọc một quyển sách hay.",
+    "ja": {
+     "t": "私はいい本を読んでいます。",
+     "r": "Watashi wa ii hon o yonde imasu."
+    },
+    "ko": {
+     "t": "저는 좋은 책을 읽고 있어요.",
+     "r": "Jeoneun joeun chaegeul ikgo isseoyo."
+    },
+    "zh": {
+     "t": "我在看一本好书。",
+     "r": "Wǒ zài kàn yì běn hǎo shū."
+    },
+    "fr": {
+     "t": "Je lis un bon livre."
+    },
+    "de": {
+     "t": "Ich lese ein gutes Buch."
+    },
+    "es": {
+     "t": "Estoy leyendo un buen libro."
+    }
    },
    "similar": [
     "Comics",
@@ -7856,7 +12182,28 @@
    },
    "example": {
     "en": "Put the letter in the envelope.",
-    "vi": "Hãy cho lá thư vào phong bì."
+    "vi": "Hãy cho lá thư vào phong bì.",
+    "ja": {
+     "t": "手紙を封筒に入れてください。",
+     "r": "Tegami o fūtō ni irete kudasai."
+    },
+    "ko": {
+     "t": "편지를 봉투에 넣으세요.",
+     "r": "Pyeonjireul bongtue neoeuseyo."
+    },
+    "zh": {
+     "t": "把信放进信封里。",
+     "r": "Bǎ xìn fàng jìn xìnfēng lǐ."
+    },
+    "fr": {
+     "t": "Mets la lettre dans l'enveloppe."
+    },
+    "de": {
+     "t": "Steck den Brief in den Briefumschlag."
+    },
+    "es": {
+     "t": "Mete la carta en el sobre."
+    }
    },
    "similar": [
     "Paper",
@@ -7896,7 +12243,28 @@
    },
    "example": {
     "en": "I carry my books in a backpack.",
-    "vi": "Tôi đựng sách trong ba lô."
+    "vi": "Tôi đựng sách trong ba lô.",
+    "ja": {
+     "t": "リュックサックに本を入れて運びます。",
+     "r": "Ryukkusakku ni hon o irete hakobimasu."
+    },
+    "ko": {
+     "t": "저는 배낭에 책을 넣고 다녀요.",
+     "r": "Jeoneun baenange chaegeul neoko danyeoyo."
+    },
+    "zh": {
+     "t": "我把书放在背包里。",
+     "r": "Wǒ bǎ shū fàng zài bēibāo lǐ."
+    },
+    "fr": {
+     "t": "Je porte mes livres dans un sac à dos."
+    },
+    "de": {
+     "t": "Ich trage meine Bücher in einem Rucksack."
+    },
+    "es": {
+     "t": "Llevo mis libros en una mochila."
+    }
    },
    "similar": [
     "Bag",
@@ -7936,7 +12304,28 @@
    },
    "example": {
     "en": "My money is in my wallet.",
-    "vi": "Tiền của tôi ở trong ví."
+    "vi": "Tiền của tôi ở trong ví.",
+    "ja": {
+     "t": "お金は財布の中にあります。",
+     "r": "Okane wa saifu no naka ni arimasu."
+    },
+    "ko": {
+     "t": "제 돈은 지갑 안에 있어요.",
+     "r": "Je doneun jigap ane isseoyo."
+    },
+    "zh": {
+     "t": "我的钱在钱包里。",
+     "r": "Wǒ de qián zài qiánbāo lǐ."
+    },
+    "fr": {
+     "t": "Mon argent est dans mon portefeuille."
+    },
+    "de": {
+     "t": "Mein Geld ist in meiner Geldbörse."
+    },
+    "es": {
+     "t": "Mi dinero está en mi cartera."
+    }
    },
    "similar": [
     "Money",
@@ -7976,7 +12365,28 @@
    },
    "example": {
     "en": "I do my homework on a laptop.",
-    "vi": "Tôi làm bài tập trên máy tính xách tay."
+    "vi": "Tôi làm bài tập trên máy tính xách tay.",
+    "ja": {
+     "t": "ノートパソコンで宿題をします。",
+     "r": "Nōto pasokon de shukudai o shimasu."
+    },
+    "ko": {
+     "t": "저는 노트북으로 숙제를 해요.",
+     "r": "Jeoneun noteubugeuro sukjereul haeyo."
+    },
+    "zh": {
+     "t": "我用笔记本电脑做作业。",
+     "r": "Wǒ yòng bǐjìběn diànnǎo zuò zuòyè."
+    },
+    "fr": {
+     "t": "Je fais mes devoirs sur un ordinateur portable."
+    },
+    "de": {
+     "t": "Ich mache meine Hausaufgaben am Laptop."
+    },
+    "es": {
+     "t": "Hago los deberes en un portátil."
+    }
    },
    "similar": [
     "Computer",
@@ -8016,7 +12426,28 @@
    },
    "example": {
     "en": "I type fast on this keyboard.",
-    "vi": "Tôi gõ nhanh trên bàn phím này."
+    "vi": "Tôi gõ nhanh trên bàn phím này.",
+    "ja": {
+     "t": "このキーボードでは速く打てます。",
+     "r": "Kono kībōdo de wa hayaku utemasu."
+    },
+    "ko": {
+     "t": "저는 이 키보드로 빨리 쳐요.",
+     "r": "Jeoneun i kibodeuro ppalli chyeoyo."
+    },
+    "zh": {
+     "t": "我用这个键盘打字很快。",
+     "r": "Wǒ yòng zhège jiànpán dǎzì hěn kuài."
+    },
+    "fr": {
+     "t": "Je tape vite sur ce clavier."
+    },
+    "de": {
+     "t": "Ich tippe schnell auf dieser Tastatur."
+    },
+    "es": {
+     "t": "Escribo rápido con este teclado."
+    }
    },
    "similar": [
     "Computer mouse",
@@ -8056,7 +12487,28 @@
    },
    "example": {
     "en": "Click the button with the mouse.",
-    "vi": "Hãy bấm nút bằng chuột."
+    "vi": "Hãy bấm nút bằng chuột.",
+    "ja": {
+     "t": "マウスでボタンをクリックしてください。",
+     "r": "Mausu de botan o kurikku shite kudasai."
+    },
+    "ko": {
+     "t": "마우스로 버튼을 클릭하세요.",
+     "r": "Mauseuro beoteuneul keullikaseyo."
+    },
+    "zh": {
+     "t": "用鼠标点击按钮。",
+     "r": "Yòng shǔbiāo diǎnjī ànniǔ."
+    },
+    "fr": {
+     "t": "Clique sur le bouton avec la souris."
+    },
+    "de": {
+     "t": "Klick mit der Maus auf den Knopf."
+    },
+    "es": {
+     "t": "Haz clic en el botón con el ratón."
+    }
    },
    "similar": [
     "Keyboard",
@@ -8096,7 +12548,28 @@
    },
    "example": {
     "en": "The monitor is too bright.",
-    "vi": "Màn hình máy tính sáng quá."
+    "vi": "Màn hình máy tính sáng quá.",
+    "ja": {
+     "t": "モニターが明るすぎます。",
+     "r": "Monitā ga akarusugimasu."
+    },
+    "ko": {
+     "t": "모니터가 너무 밝아요.",
+     "r": "Moniteoga neomu balgayo."
+    },
+    "zh": {
+     "t": "显示器太亮了。",
+     "r": "Xiǎnshìqì tài liàng le."
+    },
+    "fr": {
+     "t": "L'écran est trop lumineux."
+    },
+    "de": {
+     "t": "Der Bildschirm ist zu hell."
+    },
+    "es": {
+     "t": "El monitor brilla demasiado."
+    }
    },
    "similar": [
     "Computer",
@@ -8136,7 +12609,28 @@
    },
    "example": {
     "en": "Where is the TV remote control?",
-    "vi": "Cái điều khiển ti vi đâu rồi?"
+    "vi": "Cái điều khiển ti vi đâu rồi?",
+    "ja": {
+     "t": "テレビのリモコンはどこですか。",
+     "r": "Terebi no rimokon wa doko desu ka."
+    },
+    "ko": {
+     "t": "텔레비전 리모컨은 어디에 있어요?",
+     "r": "Tellebijeon rimokeoneun eodie isseoyo?"
+    },
+    "zh": {
+     "t": "电视遥控器在哪里？",
+     "r": "Diànshì yáokòngqì zài nǎlǐ?"
+    },
+    "fr": {
+     "t": "Où est la télécommande de la télé ?"
+    },
+    "de": {
+     "t": "Wo ist die Fernbedienung für den Fernseher?"
+    },
+    "es": {
+     "t": "¿Dónde está el mando a distancia de la tele?"
+    }
    },
    "similar": [
     "Television"
@@ -8175,7 +12669,28 @@
    },
    "example": {
     "en": "My watch says it is nine o'clock.",
-    "vi": "Đồng hồ của tôi chỉ chín giờ."
+    "vi": "Đồng hồ của tôi chỉ chín giờ.",
+    "ja": {
+     "t": "私の腕時計では九時です。",
+     "r": "Watashi no udedokei de wa kuji desu."
+    },
+    "ko": {
+     "t": "제 손목시계는 아홉 시예요.",
+     "r": "Je sonmoksigyeneun ahop siyeyo."
+    },
+    "zh": {
+     "t": "我的手表显示九点。",
+     "r": "Wǒ de shǒubiǎo xiǎnshì jiǔ diǎn."
+    },
+    "fr": {
+     "t": "Ma montre indique neuf heures."
+    },
+    "de": {
+     "t": "Meine Armbanduhr zeigt neun Uhr."
+    },
+    "es": {
+     "t": "Mi reloj de pulsera marca las nueve."
+    }
    },
    "similar": [
     "Clock",
@@ -8215,7 +12730,28 @@
    },
    "example": {
     "en": "Turn on the fan, it is hot.",
-    "vi": "Bật quạt lên đi, nóng quá."
+    "vi": "Bật quạt lên đi, nóng quá.",
+    "ja": {
+     "t": "暑いので、扇風機をつけてください。",
+     "r": "Atsui node, senpūki o tsukete kudasai."
+    },
+    "ko": {
+     "t": "더우니까 선풍기를 켜세요.",
+     "r": "Deounikka seonpunggireul kyeoseyo."
+    },
+    "zh": {
+     "t": "打开电风扇吧，太热了。",
+     "r": "Dǎkāi diànfēngshàn ba, tài rè le."
+    },
+    "fr": {
+     "t": "Allume le ventilateur, il fait chaud."
+    },
+    "de": {
+     "t": "Mach den Ventilator an, es ist heiß."
+    },
+    "es": {
+     "t": "Enciende el ventilador, hace calor."
+    }
    },
    "similar": [
     "Lampshade"
@@ -8254,7 +12790,28 @@
    },
    "example": {
     "en": "I study under the desk lamp.",
-    "vi": "Tôi học dưới ánh đèn bàn."
+    "vi": "Tôi học dưới ánh đèn bàn.",
+    "ja": {
+     "t": "電気スタンドの明かりで勉強します。",
+     "r": "Denki sutando no akari de benkyō shimasu."
+    },
+    "ko": {
+     "t": "저는 스탠드 불빛 아래에서 공부해요.",
+     "r": "Jeoneun seutaendeu bulbit araeeseo gongbuhaeyo."
+    },
+    "zh": {
+     "t": "我在台灯下学习。",
+     "r": "Wǒ zài táidēng xià xuéxí."
+    },
+    "fr": {
+     "t": "J'étudie sous la lampe de bureau."
+    },
+    "de": {
+     "t": "Ich lerne unter der Schreibtischlampe."
+    },
+    "es": {
+     "t": "Estudio bajo la lámpara de escritorio."
+    }
    },
    "similar": [
     "Lampshade",
@@ -8294,7 +12851,28 @@
    },
    "example": {
     "en": "The music comes from the loudspeaker.",
-    "vi": "Tiếng nhạc phát ra từ loa."
+    "vi": "Tiếng nhạc phát ra từ loa.",
+    "ja": {
+     "t": "スピーカーから音楽が聞こえます。",
+     "r": "Supīkā kara ongaku ga kikoemasu."
+    },
+    "ko": {
+     "t": "스피커에서 음악이 나와요.",
+     "r": "Seupikeoeseo eumagi nawayo."
+    },
+    "zh": {
+     "t": "音乐从音箱里传出来。",
+     "r": "Yīnyuè cóng yīnxiāng lǐ chuán chūlái."
+    },
+    "fr": {
+     "t": "La musique vient du haut-parleur."
+    },
+    "de": {
+     "t": "Die Musik kommt aus dem Lautsprecher."
+    },
+    "es": {
+     "t": "La música sale del altavoz."
+    }
    },
    "similar": [
     "Subwoofer",
@@ -8334,7 +12912,28 @@
    },
    "example": {
     "en": "Put the milk in the refrigerator.",
-    "vi": "Hãy cất sữa vào tủ lạnh."
+    "vi": "Hãy cất sữa vào tủ lạnh.",
+    "ja": {
+     "t": "牛乳を冷蔵庫に入れてください。",
+     "r": "Gyūnyū o reizōko ni irete kudasai."
+    },
+    "ko": {
+     "t": "우유를 냉장고에 넣으세요.",
+     "r": "Uyureul naengjanggoe neoeuseyo."
+    },
+    "zh": {
+     "t": "把牛奶放进冰箱里。",
+     "r": "Bǎ niúnǎi fàng jìn bīngxiāng lǐ."
+    },
+    "fr": {
+     "t": "Mets le lait dans le réfrigérateur."
+    },
+    "de": {
+     "t": "Stell die Milch in den Kühlschrank."
+    },
+    "es": {
+     "t": "Pon la leche en el frigorífico."
+    }
    },
    "similar": [
     "Microwave",
@@ -8374,7 +12973,28 @@
    },
    "example": {
     "en": "Heat the rice in the microwave.",
-    "vi": "Hâm cơm bằng lò vi sóng."
+    "vi": "Hâm cơm bằng lò vi sóng.",
+    "ja": {
+     "t": "電子レンジでご飯を温めてください。",
+     "r": "Denshi renji de gohan o atatamete kudasai."
+    },
+    "ko": {
+     "t": "밥을 전자레인지에 데우세요.",
+     "r": "Babeul jeonjareinjie deuseyo."
+    },
+    "zh": {
+     "t": "用微波炉热米饭。",
+     "r": "Yòng wēibōlú rè mǐfàn."
+    },
+    "fr": {
+     "t": "Fais chauffer le riz au micro-ondes."
+    },
+    "de": {
+     "t": "Wärm den Reis in der Mikrowelle auf."
+    },
+    "es": {
+     "t": "Calienta el arroz en el microondas."
+    }
    },
    "similar": [
     "Refrigerator",
@@ -8414,7 +13034,28 @@
    },
    "example": {
     "en": "The toaster makes crispy bread.",
-    "vi": "Máy nướng làm bánh mì giòn."
+    "vi": "Máy nướng làm bánh mì giòn.",
+    "ja": {
+     "t": "トースターでパンがカリカリに焼けます。",
+     "r": "Tōsutā de pan ga karikari ni yakemasu."
+    },
+    "ko": {
+     "t": "토스터로 빵을 바삭하게 구워요.",
+     "r": "Toseuteoro ppangeul basakage guwoyo."
+    },
+    "zh": {
+     "t": "烤面包机把面包烤得很脆。",
+     "r": "Kǎomiànbāojī bǎ miànbāo kǎo de hěn cuì."
+    },
+    "fr": {
+     "t": "Le grille-pain fait du pain croustillant."
+    },
+    "de": {
+     "t": "Der Toaster macht das Brot knusprig."
+    },
+    "es": {
+     "t": "La tostadora deja el pan crujiente."
+    }
    },
    "similar": [
     "Bread",
@@ -8454,7 +13095,28 @@
    },
    "example": {
     "en": "I bring a bottle of water to school.",
-    "vi": "Tôi mang một chai nước đến trường."
+    "vi": "Tôi mang một chai nước đến trường.",
+    "ja": {
+     "t": "学校に水のボトルを一本持って行きます。",
+     "r": "Gakkō ni mizu no botoru o ippon motte ikimasu."
+    },
+    "ko": {
+     "t": "저는 학교에 물 한 병을 가져가요.",
+     "r": "Jeoneun hakgyoe mul han byeongeul gajyeogayo."
+    },
+    "zh": {
+     "t": "我带一个装水的瓶子去学校。",
+     "r": "Wǒ dài yí gè zhuāng shuǐ de píngzi qù xuéxiào."
+    },
+    "fr": {
+     "t": "J'apporte une bouteille d'eau à l'école."
+    },
+    "de": {
+     "t": "Ich nehme eine Flasche Wasser mit in die Schule."
+    },
+    "es": {
+     "t": "Llevo una botella de agua a la escuela."
+    }
    },
    "similar": [
     "Cup",
@@ -8494,7 +13156,28 @@
    },
    "example": {
     "en": "Grandma makes tea in a teapot.",
-    "vi": "Bà pha trà trong ấm."
+    "vi": "Bà pha trà trong ấm.",
+    "ja": {
+     "t": "祖母はティーポットでお茶をいれます。",
+     "r": "Sobo wa tīpotto de ocha o iremasu."
+    },
+    "ko": {
+     "t": "할머니는 찻주전자에 차를 끓이세요.",
+     "r": "Halmeonineun chatjujeonjae chareul kkeuriseyo."
+    },
+    "zh": {
+     "t": "奶奶用茶壶泡茶。",
+     "r": "Nǎinai yòng cháhú pào chá."
+    },
+    "fr": {
+     "t": "Grand-mère prépare le thé dans une théière."
+    },
+    "de": {
+     "t": "Oma macht Tee in einer Teekanne."
+    },
+    "es": {
+     "t": "La abuela prepara té en una tetera."
+    }
    },
    "similar": [
     "Cup",
@@ -8534,7 +13217,28 @@
    },
    "example": {
     "en": "Put the cake on a plate.",
-    "vi": "Hãy đặt bánh lên đĩa."
+    "vi": "Hãy đặt bánh lên đĩa.",
+    "ja": {
+     "t": "ケーキを皿に載せてください。",
+     "r": "Kēki o sara ni nosete kudasai."
+    },
+    "ko": {
+     "t": "케이크를 접시에 놓으세요.",
+     "r": "Keikeureul jeopsie noeuseyo."
+    },
+    "zh": {
+     "t": "把蛋糕放在盘子上。",
+     "r": "Bǎ dàngāo fàng zài pánzi shàng."
+    },
+    "fr": {
+     "t": "Mets le gâteau sur une assiette."
+    },
+    "de": {
+     "t": "Leg den Kuchen auf einen Teller."
+    },
+    "es": {
+     "t": "Pon el pastel en un plato."
+    }
    },
    "similar": [
     "Bowl",
@@ -8574,7 +13278,28 @@
    },
    "example": {
     "en": "I eat noodles from a bowl.",
-    "vi": "Tôi ăn mì bằng bát."
+    "vi": "Tôi ăn mì bằng bát.",
+    "ja": {
+     "t": "お椀で麺を食べます。",
+     "r": "Owan de men o tabemasu."
+    },
+    "ko": {
+     "t": "저는 그릇에 국수를 담아 먹어요.",
+     "r": "Jeoneun geureuse guksureul dama meogeoyo."
+    },
+    "zh": {
+     "t": "我用碗吃面条。",
+     "r": "Wǒ yòng wǎn chī miàntiáo."
+    },
+    "fr": {
+     "t": "Je mange des nouilles dans un bol."
+    },
+    "de": {
+     "t": "Ich esse Nudeln aus einer Schüssel."
+    },
+    "es": {
+     "t": "Como fideos en un cuenco."
+    }
    },
    "similar": [
     "Plate",
@@ -8614,7 +13339,28 @@
    },
    "example": {
     "en": "Eat the soup with a spoon.",
-    "vi": "Hãy ăn canh bằng thìa."
+    "vi": "Hãy ăn canh bằng thìa.",
+    "ja": {
+     "t": "スプーンでスープを飲んでください。",
+     "r": "Supūn de sūpu o nonde kudasai."
+    },
+    "ko": {
+     "t": "숟가락으로 국을 드세요.",
+     "r": "Sutgarageuro gugeul deuseyo."
+    },
+    "zh": {
+     "t": "用勺子喝汤。",
+     "r": "Yòng sháozi hē tāng."
+    },
+    "fr": {
+     "t": "Mange la soupe avec une cuillère."
+    },
+    "de": {
+     "t": "Iss die Suppe mit einem Löffel."
+    },
+    "es": {
+     "t": "Come la sopa con una cuchara."
+    }
    },
    "similar": [
     "Cutlery",
@@ -8654,7 +13400,28 @@
    },
    "example": {
     "en": "Monkeys love bananas.",
-    "vi": "Khỉ rất thích chuối."
+    "vi": "Khỉ rất thích chuối.",
+    "ja": {
+     "t": "猿はバナナが大好きです。",
+     "r": "Saru wa banana ga daisuki desu."
+    },
+    "ko": {
+     "t": "원숭이는 바나나를 아주 좋아해요.",
+     "r": "Wonsungineun bananareul aju joahaeyo."
+    },
+    "zh": {
+     "t": "猴子很喜欢香蕉。",
+     "r": "Hóuzi hěn xǐhuan xiāngjiāo."
+    },
+    "fr": {
+     "t": "Les singes adorent les bananes."
+    },
+    "de": {
+     "t": "Affen lieben Bananen."
+    },
+    "es": {
+     "t": "A los monos les encantan los plátanos."
+    }
    },
    "similar": [
     "Fruit",
@@ -8694,7 +13461,28 @@
    },
    "example": {
     "en": "I drink orange juice every day.",
-    "vi": "Ngày nào tôi cũng uống nước cam."
+    "vi": "Ngày nào tôi cũng uống nước cam.",
+    "ja": {
+     "t": "毎日オレンジジュースを飲みます。",
+     "r": "Mainichi orenji jūsu o nomimasu."
+    },
+    "ko": {
+     "t": "저는 매일 오렌지 주스를 마셔요.",
+     "r": "Jeoneun maeil orenji juseureul masyeoyo."
+    },
+    "zh": {
+     "t": "我每天喝橙汁。",
+     "r": "Wǒ měi tiān hē chéngzhī."
+    },
+    "fr": {
+     "t": "Je bois du jus d'orange tous les jours."
+    },
+    "de": {
+     "t": "Ich trinke jeden Tag Saft aus Orangen."
+    },
+    "es": {
+     "t": "Bebo zumo de naranja todos los días."
+    }
    },
    "similar": [
     "Fruit",
@@ -8734,7 +13522,28 @@
    },
    "example": {
     "en": "This lemon is very sour.",
-    "vi": "Quả chanh này rất chua."
+    "vi": "Quả chanh này rất chua.",
+    "ja": {
+     "t": "このレモンはとても酸っぱいです。",
+     "r": "Kono remon wa totemo suppai desu."
+    },
+    "ko": {
+     "t": "이 레몬은 아주 시어요.",
+     "r": "I remoneun aju sieoyo."
+    },
+    "zh": {
+     "t": "这个柠檬很酸。",
+     "r": "Zhège níngméng hěn suān."
+    },
+    "fr": {
+     "t": "Ce citron est très acide."
+    },
+    "de": {
+     "t": "Diese Zitrone ist sehr sauer."
+    },
+    "es": {
+     "t": "Este limón es muy ácido."
+    }
    },
    "similar": [
     "Fruit",
@@ -8774,7 +13583,28 @@
    },
    "example": {
     "en": "The pineapple is sweet and juicy.",
-    "vi": "Quả dứa ngọt và mọng nước."
+    "vi": "Quả dứa ngọt và mọng nước.",
+    "ja": {
+     "t": "パイナップルは甘くてみずみずしいです。",
+     "r": "Painappuru wa amakute mizumizushii desu."
+    },
+    "ko": {
+     "t": "파인애플은 달고 즙이 많아요.",
+     "r": "Painaepeureun dalgo jeubi manayo."
+    },
+    "zh": {
+     "t": "菠萝又甜又多汁。",
+     "r": "Bōluó yòu tián yòu duō zhī."
+    },
+    "fr": {
+     "t": "L'ananas est sucré et juteux."
+    },
+    "de": {
+     "t": "Die Ananas ist süß und saftig."
+    },
+    "es": {
+     "t": "La piña es dulce y jugosa."
+    }
    },
    "similar": [
     "Fruit",
@@ -8814,7 +13644,28 @@
    },
    "example": {
     "en": "I like strawberry cake.",
-    "vi": "Tôi thích bánh dâu tây."
+    "vi": "Tôi thích bánh dâu tây.",
+    "ja": {
+     "t": "私はいちごのケーキが好きです。",
+     "r": "Watashi wa ichigo no kēki ga suki desu."
+    },
+    "ko": {
+     "t": "저는 딸기 케이크를 좋아해요.",
+     "r": "Jeoneun ttalgi keikeureul joahaeyo."
+    },
+    "zh": {
+     "t": "我喜欢草莓蛋糕。",
+     "r": "Wǒ xǐhuan cǎoméi dàngāo."
+    },
+    "fr": {
+     "t": "J'aime le gâteau à la fraise."
+    },
+    "de": {
+     "t": "Ich mag Kuchen mit Erdbeeren."
+    },
+    "es": {
+     "t": "Me gusta el pastel de fresa."
+    }
    },
    "similar": [
     "Fruit",
@@ -8854,7 +13705,28 @@
    },
    "example": {
     "en": "An apple a day keeps the doctor away.",
-    "vi": "Mỗi ngày một quả táo, không cần gặp bác sĩ."
+    "vi": "Mỗi ngày một quả táo, không cần gặp bác sĩ.",
+    "ja": {
+     "t": "一日一個のりんごで医者いらず。",
+     "r": "Ichinichi ikko no ringo de isha irazu."
+    },
+    "ko": {
+     "t": "하루에 사과 한 개면 의사가 필요 없어요.",
+     "r": "Harue sagwa han gaemyeon uisaga piryo eopseoyo."
+    },
+    "zh": {
+     "t": "一天一苹果，医生远离我。",
+     "r": "Yì tiān yì píngguǒ, yīshēng yuǎnlí wǒ."
+    },
+    "fr": {
+     "t": "Une pomme par jour éloigne le médecin."
+    },
+    "de": {
+     "t": "Ein Apfel am Tag hält den Arzt fern."
+    },
+    "es": {
+     "t": "Una manzana al día mantiene lejos al médico."
+    }
    },
    "similar": [
     "Fruit",
@@ -8894,7 +13766,28 @@
    },
    "example": {
     "en": "Broccoli is a healthy vegetable.",
-    "vi": "Bông cải xanh là rau tốt cho sức khỏe."
+    "vi": "Bông cải xanh là rau tốt cho sức khỏe.",
+    "ja": {
+     "t": "ブロッコリーは体にいい野菜です。",
+     "r": "Burokkorī wa karada ni ii yasai desu."
+    },
+    "ko": {
+     "t": "브로콜리는 건강에 좋은 채소예요.",
+     "r": "Beurokollineun geongange joeun chaesoyeyo."
+    },
+    "zh": {
+     "t": "西兰花是健康的蔬菜。",
+     "r": "Xīlánhuā shì jiànkāng de shūcài."
+    },
+    "fr": {
+     "t": "Le brocoli est un légume sain."
+    },
+    "de": {
+     "t": "Brokkoli ist ein gesundes Gemüse."
+    },
+    "es": {
+     "t": "El brócoli es una verdura saludable."
+    }
    },
    "similar": [
     "Vegetable"
@@ -8933,7 +13826,28 @@
    },
    "example": {
     "en": "I sleep under a warm blanket.",
-    "vi": "Tôi ngủ dưới tấm chăn ấm."
+    "vi": "Tôi ngủ dưới tấm chăn ấm.",
+    "ja": {
+     "t": "暖かい毛布をかけて寝ます。",
+     "r": "Atatakai mōfu o kakete nemasu."
+    },
+    "ko": {
+     "t": "저는 따뜻한 담요를 덮고 자요.",
+     "r": "Jeoneun ttatteutan damyoreul deopgo jayo."
+    },
+    "zh": {
+     "t": "我盖着暖和的毯子睡觉。",
+     "r": "Wǒ gài zhe nuǎnhuo de tǎnzi shuìjiào."
+    },
+    "fr": {
+     "t": "Je dors sous une couverture chaude."
+    },
+    "de": {
+     "t": "Ich schlafe unter einer warmen Decke."
+    },
+    "es": {
+     "t": "Duermo bajo una manta caliente."
+    }
    },
    "similar": [
     "Pillow",
@@ -8973,7 +13887,28 @@
    },
    "example": {
     "en": "I wear sandals in summer.",
-    "vi": "Mùa hè tôi đi dép xăng-đan."
+    "vi": "Mùa hè tôi đi dép xăng-đan.",
+    "ja": {
+     "t": "夏はサンダルを履きます。",
+     "r": "Natsu wa sandaru o hakimasu."
+    },
+    "ko": {
+     "t": "저는 여름에 샌들을 신어요.",
+     "r": "Jeoneun yeoreume saendeureul sineoyo."
+    },
+    "zh": {
+     "t": "我夏天穿凉鞋。",
+     "r": "Wǒ xiàtiān chuān liángxié."
+    },
+    "fr": {
+     "t": "Je porte des sandales en été."
+    },
+    "de": {
+     "t": "Im Sommer trage ich Sandalen."
+    },
+    "es": {
+     "t": "Llevo sandalias en verano."
+    }
    },
    "similar": [
     "Shoe",
@@ -9013,7 +13948,28 @@
    },
    "example": {
     "en": "Put a bandage on the cut.",
-    "vi": "Dán băng cá nhân lên vết đứt."
+    "vi": "Dán băng cá nhân lên vết đứt.",
+    "ja": {
+     "t": "傷に絆創膏を貼ってください。",
+     "r": "Kizu ni bansōkō o hatte kudasai."
+    },
+    "ko": {
+     "t": "상처에 반창고를 붙이세요.",
+     "r": "Sangcheoe banchanggoreul buchiseyo."
+    },
+    "zh": {
+     "t": "在伤口上贴创可贴。",
+     "r": "Zài shāngkǒu shàng tiē chuàngkětiē."
+    },
+    "fr": {
+     "t": "Mets un pansement sur la coupure."
+    },
+    "de": {
+     "t": "Kleb ein Pflaster auf die Schnittwunde."
+    },
+    "es": {
+     "t": "Pon una tirita en el corte."
+    }
    },
    "similar": [
     "Hand"
@@ -9052,7 +14008,28 @@
    },
    "example": {
     "en": "The remote needs a new battery.",
-    "vi": "Điều khiển cần pin mới."
+    "vi": "Điều khiển cần pin mới.",
+    "ja": {
+     "t": "リモコンに新しい電池が必要です。",
+     "r": "Rimokon ni atarashii denchi ga hitsuyō desu."
+    },
+    "ko": {
+     "t": "리모컨에 새 건전지가 필요해요.",
+     "r": "Rimokeone sae geonjeonjiga piryohaeyo."
+    },
+    "zh": {
+     "t": "遥控器需要新电池。",
+     "r": "Yáokòngqì xūyào xīn diànchí."
+    },
+    "fr": {
+     "t": "La télécommande a besoin d'une nouvelle pile."
+    },
+    "de": {
+     "t": "Die Fernbedienung braucht eine neue Batterie."
+    },
+    "es": {
+     "t": "El mando necesita una pila nueva."
+    }
    },
    "similar": [
     "Charger",
@@ -9093,7 +14070,28 @@
    },
    "example": {
     "en": "We watch birds with binoculars.",
-    "vi": "Chúng tôi ngắm chim bằng ống nhòm."
+    "vi": "Chúng tôi ngắm chim bằng ống nhòm.",
+    "ja": {
+     "t": "私たちは双眼鏡で鳥を見ます。",
+     "r": "Watashitachi wa sōgankyō de tori o mimasu."
+    },
+    "ko": {
+     "t": "우리는 쌍안경으로 새를 봐요.",
+     "r": "Urineun ssangangyeongeuro saereul bwayo."
+    },
+    "zh": {
+     "t": "我们用双筒望远镜看鸟。",
+     "r": "Wǒmen yòng shuāngtǒng wàngyuǎnjìng kàn niǎo."
+    },
+    "fr": {
+     "t": "Nous observons les oiseaux avec des jumelles."
+    },
+    "de": {
+     "t": "Wir beobachten Vögel mit einem Fernglas."
+    },
+    "es": {
+     "t": "Observamos pájaros con prismáticos."
+    }
    },
    "similar": [
     "Glasses"
@@ -9132,7 +14130,28 @@
    },
    "example": {
     "en": "Please sweep the floor with the broom.",
-    "vi": "Hãy quét nhà bằng cái chổi."
+    "vi": "Hãy quét nhà bằng cái chổi.",
+    "ja": {
+     "t": "ほうきで床を掃いてください。",
+     "r": "Hōki de yuka o haite kudasai."
+    },
+    "ko": {
+     "t": "빗자루로 바닥을 쓸어 주세요.",
+     "r": "Bitjaruro badageul sseureo juseyo."
+    },
+    "zh": {
+     "t": "请用扫帚扫地。",
+     "r": "Qǐng yòng sàozhou sǎodì."
+    },
+    "fr": {
+     "t": "Balaie le sol avec le balai, s'il te plaît."
+    },
+    "de": {
+     "t": "Feg bitte den Boden mit dem Besen."
+    },
+    "es": {
+     "t": "Barre el suelo con la escoba, por favor."
+    }
    },
    "similar": [
     "Bucket"
@@ -9171,7 +14190,28 @@
    },
    "example": {
     "en": "Fill the bucket with water.",
-    "vi": "Đổ đầy nước vào xô."
+    "vi": "Đổ đầy nước vào xô.",
+    "ja": {
+     "t": "バケツに水をいっぱい入れてください。",
+     "r": "Baketsu ni mizu o ippai irete kudasai."
+    },
+    "ko": {
+     "t": "양동이에 물을 가득 채우세요.",
+     "r": "Yangdongie mureul gadeuk chaeuseyo."
+    },
+    "zh": {
+     "t": "把水桶装满水。",
+     "r": "Bǎ shuǐtǒng zhuāng mǎn shuǐ."
+    },
+    "fr": {
+     "t": "Remplis le seau d'eau."
+    },
+    "de": {
+     "t": "Füll den Eimer mit Wasser."
+    },
+    "es": {
+     "t": "Llena el cubo de agua."
+    }
    },
    "similar": [
     "Broom"
@@ -9210,7 +14250,28 @@
    },
    "example": {
     "en": "Check your answer with a calculator.",
-    "vi": "Kiểm tra đáp án bằng máy tính bỏ túi."
+    "vi": "Kiểm tra đáp án bằng máy tính bỏ túi.",
+    "ja": {
+     "t": "電卓で答えを確認してください。",
+     "r": "Dentaku de kotae o kakunin shite kudasai."
+    },
+    "ko": {
+     "t": "계산기로 답을 확인하세요.",
+     "r": "Gyesangiro dabeul hwaginhaseyo."
+    },
+    "zh": {
+     "t": "用计算器检查你的答案。",
+     "r": "Yòng jìsuànqì jiǎnchá nǐ de dá'àn."
+    },
+    "fr": {
+     "t": "Vérifie ta réponse avec une calculatrice."
+    },
+    "de": {
+     "t": "Überprüfe deine Antwort mit einem Taschenrechner."
+    },
+    "es": {
+     "t": "Comprueba tu respuesta con una calculadora."
+    }
    },
    "similar": [
     "Computer",
@@ -9251,7 +14312,28 @@
    },
    "example": {
     "en": "She lit a candle on the cake.",
-    "vi": "Cô ấy thắp một cây nến trên bánh."
+    "vi": "Cô ấy thắp một cây nến trên bánh.",
+    "ja": {
+     "t": "彼女はケーキのろうそくに火をつけました。",
+     "r": "Kanojo wa kēki no rōsoku ni hi o tsukemashita."
+    },
+    "ko": {
+     "t": "그녀는 케이크 위의 양초에 불을 붙였어요.",
+     "r": "Geunyeoneun keikeu wiui yangchoe bureul butyeosseoyo."
+    },
+    "zh": {
+     "t": "她点燃了蛋糕上的蜡烛。",
+     "r": "Tā diǎnrán le dàngāo shàng de làzhú."
+    },
+    "fr": {
+     "t": "Elle a allumé une bougie sur le gâteau."
+    },
+    "de": {
+     "t": "Sie hat eine Kerze auf dem Kuchen angezündet."
+    },
+    "es": {
+     "t": "Ella encendió una vela en el pastel."
+    }
    },
    "similar": [
     "Lighter",
@@ -9292,7 +14374,28 @@
    },
    "example": {
     "en": "Can I borrow your phone charger?",
-    "vi": "Cho tôi mượn cục sạc điện thoại được không?"
+    "vi": "Cho tôi mượn cục sạc điện thoại được không?",
+    "ja": {
+     "t": "携帯の充電器を借りてもいいですか。",
+     "r": "Keitai no jūdenki o karite mo ii desu ka."
+    },
+    "ko": {
+     "t": "휴대폰 충전기를 빌려도 돼요?",
+     "r": "Hyudaepon chungjeongireul billyeodo dwaeyo?"
+    },
+    "zh": {
+     "t": "我可以借你的手机充电器吗？",
+     "r": "Wǒ kěyǐ jiè nǐ de shǒujī chōngdiànqì ma?"
+    },
+    "fr": {
+     "t": "Je peux emprunter ton chargeur de téléphone ?"
+    },
+    "de": {
+     "t": "Kann ich dein Ladegerät für das Handy leihen?"
+    },
+    "es": {
+     "t": "¿Me prestas tu cargador del móvil?"
+    }
    },
    "similar": [
     "Battery",
@@ -9333,7 +14436,28 @@
    },
    "example": {
     "en": "We eat noodles with chopsticks.",
-    "vi": "Chúng tôi ăn mì bằng đũa."
+    "vi": "Chúng tôi ăn mì bằng đũa.",
+    "ja": {
+     "t": "私たちは箸で麺を食べます。",
+     "r": "Watashitachi wa hashi de men o tabemasu."
+    },
+    "ko": {
+     "t": "우리는 젓가락으로 국수를 먹어요.",
+     "r": "Urineun jeotgarageuro guksureul meogeoyo."
+    },
+    "zh": {
+     "t": "我们用筷子吃面条。",
+     "r": "Wǒmen yòng kuàizi chī miàntiáo."
+    },
+    "fr": {
+     "t": "Nous mangeons des nouilles avec des baguettes."
+    },
+    "de": {
+     "t": "Wir essen Nudeln mit Essstäbchen."
+    },
+    "es": {
+     "t": "Comemos fideos con palillos."
+    }
    },
    "similar": [
     "Spoon",
@@ -9374,7 +14498,28 @@
    },
    "example": {
     "en": "She combs her hair with a comb.",
-    "vi": "Cô ấy chải tóc bằng lược."
+    "vi": "Cô ấy chải tóc bằng lược.",
+    "ja": {
+     "t": "彼女はくしで髪をとかします。",
+     "r": "Kanojo wa kushi de kami o tokashimasu."
+    },
+    "ko": {
+     "t": "그녀는 빗으로 머리를 빗어요.",
+     "r": "Geunyeoneun biseuro meorireul biseoyo."
+    },
+    "zh": {
+     "t": "她用梳子梳头发。",
+     "r": "Tā yòng shūzi shū tóufa."
+    },
+    "fr": {
+     "t": "Elle se coiffe avec un peigne."
+    },
+    "de": {
+     "t": "Sie kämmt sich die Haare mit einem Kamm."
+    },
+    "es": {
+     "t": "Ella se peina con un peine."
+    }
    },
    "similar": [
     "Hair",
@@ -9415,7 +14560,28 @@
    },
    "example": {
     "en": "Wear a face mask when you are sick.",
-    "vi": "Hãy đeo khẩu trang khi bị ốm."
+    "vi": "Hãy đeo khẩu trang khi bị ốm.",
+    "ja": {
+     "t": "病気の時はマスクをしてください。",
+     "r": "Byōki no toki wa masuku o shite kudasai."
+    },
+    "ko": {
+     "t": "아플 때는 마스크를 쓰세요.",
+     "r": "Apeul ttaeneun maseukeureul sseuseyo."
+    },
+    "zh": {
+     "t": "生病时要戴口罩。",
+     "r": "Shēngbìng shí yào dài kǒuzhào."
+    },
+    "fr": {
+     "t": "Porte un masque quand tu es malade."
+    },
+    "de": {
+     "t": "Trag eine Maske, wenn du krank bist."
+    },
+    "es": {
+     "t": "Ponte una mascarilla cuando estés enfermo."
+    }
    },
    "similar": [
     "Scarf"
@@ -9455,7 +14621,28 @@
    },
    "example": {
     "en": "Fry the egg in a frying pan.",
-    "vi": "Chiên trứng trong chảo."
+    "vi": "Chiên trứng trong chảo.",
+    "ja": {
+     "t": "フライパンで卵を焼いてください。",
+     "r": "Furaipan de tamago o yaite kudasai."
+    },
+    "ko": {
+     "t": "프라이팬에 계란을 부치세요.",
+     "r": "Peuraipaene gyeraneul buchiseyo."
+    },
+    "zh": {
+     "t": "用平底锅煎鸡蛋。",
+     "r": "Yòng píngdǐguō jiān jīdàn."
+    },
+    "fr": {
+     "t": "Fais cuire l'œuf dans une poêle."
+    },
+    "de": {
+     "t": "Brate das Ei in einer Bratpfanne."
+    },
+    "es": {
+     "t": "Fríe el huevo en una sartén."
+    }
    },
    "similar": [
     "Cookware and bakeware",
@@ -9495,7 +14682,28 @@
    },
    "example": {
     "en": "Pour water into the glass.",
-    "vi": "Rót nước vào ly."
+    "vi": "Rót nước vào ly.",
+    "ja": {
+     "t": "コップに水を注いでください。",
+     "r": "Koppu ni mizu o sosoide kudasai."
+    },
+    "ko": {
+     "t": "유리잔에 물을 따르세요.",
+     "r": "Yurijane mureul ttareuseyo."
+    },
+    "zh": {
+     "t": "把水倒进玻璃杯里。",
+     "r": "Bǎ shuǐ dào jìn bōlibēi lǐ."
+    },
+    "fr": {
+     "t": "Verse de l'eau dans le verre."
+    },
+    "de": {
+     "t": "Gieß Wasser in das Glas."
+    },
+    "es": {
+     "t": "Echa agua en el vaso."
+    }
    },
    "similar": [
     "Cup",
@@ -9536,7 +14744,28 @@
    },
    "example": {
     "en": "Dry your hair with a hair dryer.",
-    "vi": "Sấy tóc bằng máy sấy."
+    "vi": "Sấy tóc bằng máy sấy.",
+    "ja": {
+     "t": "ドライヤーで髪を乾かしてください。",
+     "r": "Doraiyā de kami o kawakashite kudasai."
+    },
+    "ko": {
+     "t": "드라이기로 머리를 말리세요.",
+     "r": "Deuraigiro meorireul malliseyo."
+    },
+    "zh": {
+     "t": "用吹风机吹干头发。",
+     "r": "Yòng chuīfēngjī chuī gān tóufa."
+    },
+    "fr": {
+     "t": "Sèche tes cheveux avec un sèche-cheveux."
+    },
+    "de": {
+     "t": "Trockne deine Haare mit einem Föhn."
+    },
+    "es": {
+     "t": "Sécate el pelo con un secador de pelo."
+    }
    },
    "similar": [
     "Comb",
@@ -9577,7 +14806,28 @@
    },
    "example": {
     "en": "He hits the nail with a hammer.",
-    "vi": "Anh ấy đóng đinh bằng búa."
+    "vi": "Anh ấy đóng đinh bằng búa.",
+    "ja": {
+     "t": "彼はハンマーで釘を打ちます。",
+     "r": "Kare wa hanmā de kugi o uchimasu."
+    },
+    "ko": {
+     "t": "그는 망치로 못을 박아요.",
+     "r": "Geuneun mangchiro moseul bagayo."
+    },
+    "zh": {
+     "t": "他用锤子钉钉子。",
+     "r": "Tā yòng chuízi dìng dīngzi."
+    },
+    "fr": {
+     "t": "Il enfonce le clou avec un marteau."
+    },
+    "de": {
+     "t": "Er schlägt den Nagel mit einem Hammer ein."
+    },
+    "es": {
+     "t": "Él golpea el clavo con un martillo."
+    }
    },
    "similar": [
     "Screwdriver"
@@ -9616,7 +14866,28 @@
    },
    "example": {
     "en": "Hang your shirt on a hanger.",
-    "vi": "Treo áo lên móc."
+    "vi": "Treo áo lên móc.",
+    "ja": {
+     "t": "シャツをハンガーに掛けてください。",
+     "r": "Shatsu o hangā ni kakete kudasai."
+    },
+    "ko": {
+     "t": "셔츠를 옷걸이에 거세요.",
+     "r": "Syeocheureul otgeorie geoseyo."
+    },
+    "zh": {
+     "t": "把衬衫挂在衣架上。",
+     "r": "Bǎ chènshān guà zài yījià shàng."
+    },
+    "fr": {
+     "t": "Suspends ta chemise sur un cintre."
+    },
+    "de": {
+     "t": "Häng dein Hemd auf einen Kleiderbügel."
+    },
+    "es": {
+     "t": "Cuelga tu camisa en una percha."
+    }
    },
    "similar": [
     "Jacket"
@@ -9656,7 +14927,28 @@
    },
    "example": {
     "en": "I listen to music with headphones.",
-    "vi": "Tôi nghe nhạc bằng tai nghe."
+    "vi": "Tôi nghe nhạc bằng tai nghe.",
+    "ja": {
+     "t": "ヘッドホンで音楽を聴きます。",
+     "r": "Heddohon de ongaku o kikimasu."
+    },
+    "ko": {
+     "t": "저는 헤드폰으로 음악을 들어요.",
+     "r": "Jeoneun hedeuponeuro eumageul deureoyo."
+    },
+    "zh": {
+     "t": "我用耳机听音乐。",
+     "r": "Wǒ yòng ěrjī tīng yīnyuè."
+    },
+    "fr": {
+     "t": "J'écoute de la musique avec un casque."
+    },
+    "de": {
+     "t": "Ich höre Musik über Kopfhörer."
+    },
+    "es": {
+     "t": "Escucho música con auriculares."
+    }
    },
    "similar": [
     "Loudspeaker",
@@ -9697,7 +14989,28 @@
    },
    "example": {
     "en": "I use an iron to smooth my shirt.",
-    "vi": "Tôi dùng bàn là để là phẳng áo sơ mi."
+    "vi": "Tôi dùng bàn là để là phẳng áo sơ mi.",
+    "ja": {
+     "t": "アイロンでシャツのしわを伸ばします。",
+     "r": "Airon de shatsu no shiwa o nobashimasu."
+    },
+    "ko": {
+     "t": "저는 다리미로 셔츠를 다려요.",
+     "r": "Jeoneun darimiro syeocheureul daryeoyo."
+    },
+    "zh": {
+     "t": "我用熨斗熨衬衫。",
+     "r": "Wǒ yòng yùndǒu yùn chènshān."
+    },
+    "fr": {
+     "t": "J'utilise un fer à repasser pour ma chemise."
+    },
+    "de": {
+     "t": "Ich benutze ein Bügeleisen für mein Hemd."
+    },
+    "es": {
+     "t": "Uso una plancha para alisar mi camisa."
+    }
    },
    "similar": [
     "Hair dryer"
@@ -9736,7 +15049,28 @@
    },
    "example": {
     "en": "I lost my house key.",
-    "vi": "Tôi làm mất chìa khóa nhà."
+    "vi": "Tôi làm mất chìa khóa nhà.",
+    "ja": {
+     "t": "家の鍵をなくしました。",
+     "r": "Ie no kagi o nakushimashita."
+    },
+    "ko": {
+     "t": "집 열쇠를 잃어버렸어요.",
+     "r": "Jip yeolsoereul ireobeoryeosseoyo."
+    },
+    "zh": {
+     "t": "我把家里的钥匙弄丢了。",
+     "r": "Wǒ bǎ jiālǐ de yàoshi nòng diū le."
+    },
+    "fr": {
+     "t": "J'ai perdu la clé de ma maison."
+    },
+    "de": {
+     "t": "Ich habe meinen Schlüssel für das Haus verloren."
+    },
+    "es": {
+     "t": "Perdí la llave de mi casa."
+    }
    },
    "similar": [
     "Padlock"
@@ -9776,7 +15110,28 @@
    },
    "example": {
     "en": "Cut the bread with a knife.",
-    "vi": "Cắt bánh mì bằng dao."
+    "vi": "Cắt bánh mì bằng dao.",
+    "ja": {
+     "t": "包丁でパンを切ってください。",
+     "r": "Hōchō de pan o kitte kudasai."
+    },
+    "ko": {
+     "t": "칼로 빵을 자르세요.",
+     "r": "Kallo ppangeul jareuseyo."
+    },
+    "zh": {
+     "t": "用刀切面包。",
+     "r": "Yòng dāo qiē miànbāo."
+    },
+    "fr": {
+     "t": "Coupe le pain avec un couteau."
+    },
+    "de": {
+     "t": "Schneide das Brot mit einem Messer."
+    },
+    "es": {
+     "t": "Corta el pan con un cuchillo."
+    }
    },
    "similar": [
     "Cutlery",
@@ -9817,7 +15172,28 @@
    },
    "example": {
     "en": "The light bulb is broken.",
-    "vi": "Bóng đèn bị hỏng rồi."
+    "vi": "Bóng đèn bị hỏng rồi.",
+    "ja": {
+     "t": "電球が切れています。",
+     "r": "Denkyū ga kirete imasu."
+    },
+    "ko": {
+     "t": "전구가 고장 났어요.",
+     "r": "Jeonguga gojang nasseoyo."
+    },
+    "zh": {
+     "t": "灯泡坏了。",
+     "r": "Dēngpào huài le."
+    },
+    "fr": {
+     "t": "L'ampoule est cassée."
+    },
+    "de": {
+     "t": "Die Glühbirne ist kaputt."
+    },
+    "es": {
+     "t": "La bombilla está rota."
+    }
    },
    "similar": [
     "Desk lamp",
@@ -9858,7 +15234,28 @@
    },
    "example": {
     "en": "Keep the lighter away from children.",
-    "vi": "Hãy để bật lửa xa tầm tay trẻ em."
+    "vi": "Hãy để bật lửa xa tầm tay trẻ em.",
+    "ja": {
+     "t": "ライターは子供の手の届かない所に置いてください。",
+     "r": "Raitā wa kodomo no te no todokanai tokoro ni oite kudasai."
+    },
+    "ko": {
+     "t": "라이터를 아이들 손이 닿지 않는 곳에 두세요.",
+     "r": "Raiteoreul aideul soni dachi anneun gose duseyo."
+    },
+    "zh": {
+     "t": "不要让孩子碰到打火机。",
+     "r": "Bú yào ràng háizi pèng dào dǎhuǒjī."
+    },
+    "fr": {
+     "t": "Garde le briquet hors de portée des enfants."
+    },
+    "de": {
+     "t": "Halte das Feuerzeug von Kindern fern."
+    },
+    "es": {
+     "t": "Mantén el encendedor lejos de los niños."
+    }
    },
    "similar": [
     "Candle",
@@ -9898,7 +15295,28 @@
    },
    "example": {
     "en": "She puts on red lipstick.",
-    "vi": "Cô ấy tô son đỏ."
+    "vi": "Cô ấy tô son đỏ.",
+    "ja": {
+     "t": "彼女は赤い口紅を塗ります。",
+     "r": "Kanojo wa akai kuchibeni o nurimasu."
+    },
+    "ko": {
+     "t": "그녀는 빨간 립스틱을 발라요.",
+     "r": "Geunyeoneun ppalgan ripseutigeul ballayo."
+    },
+    "zh": {
+     "t": "她涂上红色的口红。",
+     "r": "Tā tú shàng hóngsè de kǒuhóng."
+    },
+    "fr": {
+     "t": "Elle met du rouge à lèvres."
+    },
+    "de": {
+     "t": "Sie trägt roten Lippenstift auf."
+    },
+    "es": {
+     "t": "Ella se pone pintalabios rojo."
+    }
    },
    "similar": [
     "Perfume",
@@ -9938,7 +15356,28 @@
    },
    "example": {
     "en": "The singer holds a microphone.",
-    "vi": "Ca sĩ cầm micro."
+    "vi": "Ca sĩ cầm micro.",
+    "ja": {
+     "t": "歌手がマイクを持っています。",
+     "r": "Kashu ga maiku o motte imasu."
+    },
+    "ko": {
+     "t": "가수가 마이크를 들고 있어요.",
+     "r": "Gasuga maikeureul deulgo isseoyo."
+    },
+    "zh": {
+     "t": "歌手拿着麦克风。",
+     "r": "Gēshǒu ná zhe màikèfēng."
+    },
+    "fr": {
+     "t": "Le chanteur tient un microphone."
+    },
+    "de": {
+     "t": "Der Sänger hält ein Mikrofon."
+    },
+    "es": {
+     "t": "El cantante sostiene un micrófono."
+    }
    },
    "similar": [
     "Loudspeaker",
@@ -9978,7 +15417,28 @@
    },
    "example": {
     "en": "She looks in the mirror.",
-    "vi": "Cô ấy soi gương."
+    "vi": "Cô ấy soi gương.",
+    "ja": {
+     "t": "彼女は鏡を見ています。",
+     "r": "Kanojo wa kagami o mite imasu."
+    },
+    "ko": {
+     "t": "그녀는 거울을 봐요.",
+     "r": "Geunyeoneun geoureul bwayo."
+    },
+    "zh": {
+     "t": "她在照镜子。",
+     "r": "Tā zài zhào jìngzi."
+    },
+    "fr": {
+     "t": "Elle se regarde dans le miroir."
+    },
+    "de": {
+     "t": "Sie schaut in den Spiegel."
+    },
+    "es": {
+     "t": "Ella se mira en el espejo."
+    }
    },
    "similar": [
     "Comb"
@@ -10018,7 +15478,28 @@
    },
    "example": {
     "en": "Write the new words in your notebook.",
-    "vi": "Hãy viết từ mới vào vở."
+    "vi": "Hãy viết từ mới vào vở.",
+    "ja": {
+     "t": "新しい単語をノートに書いてください。",
+     "r": "Atarashii tango o nōto ni kaite kudasai."
+    },
+    "ko": {
+     "t": "새 단어를 공책에 쓰세요.",
+     "r": "Sae daneoreul gongchaege sseuseyo."
+    },
+    "zh": {
+     "t": "把新单词写在笔记本上。",
+     "r": "Bǎ xīn dāncí xiě zài bǐjìběn shàng."
+    },
+    "fr": {
+     "t": "Écris les nouveaux mots dans ton cahier."
+    },
+    "de": {
+     "t": "Schreib die neuen Wörter in dein Heft."
+    },
+    "es": {
+     "t": "Escribe las palabras nuevas en tu cuaderno."
+    }
    },
    "similar": [
     "Book",
@@ -10060,7 +15541,28 @@
    },
    "example": {
     "en": "I lock my bike with a padlock.",
-    "vi": "Tôi khóa xe đạp bằng ổ khóa."
+    "vi": "Tôi khóa xe đạp bằng ổ khóa.",
+    "ja": {
+     "t": "自転車に南京錠をかけます。",
+     "r": "Jitensha ni nankinjō o kakemasu."
+    },
+    "ko": {
+     "t": "저는 자물쇠로 자전거를 잠가요.",
+     "r": "Jeoneun jamulsoero jajeongeoreul jamgayo."
+    },
+    "zh": {
+     "t": "我用挂锁锁自行车。",
+     "r": "Wǒ yòng guàsuǒ suǒ zìxíngchē."
+    },
+    "fr": {
+     "t": "J'attache mon vélo avec un cadenas."
+    },
+    "de": {
+     "t": "Ich schließe mein Fahrrad mit einem Vorhängeschloss ab."
+    },
+    "es": {
+     "t": "Cierro mi bicicleta con un candado."
+    }
    },
    "similar": [
     "Key"
@@ -10099,7 +15601,28 @@
    },
    "example": {
     "en": "Draw a line with a pencil.",
-    "vi": "Vẽ một đường bằng bút chì."
+    "vi": "Vẽ một đường bằng bút chì.",
+    "ja": {
+     "t": "鉛筆で線を引いてください。",
+     "r": "Enpitsu de sen o hiite kudasai."
+    },
+    "ko": {
+     "t": "연필로 선을 그으세요.",
+     "r": "Yeonpillo seoneul geueuseyo."
+    },
+    "zh": {
+     "t": "用铅笔画一条线。",
+     "r": "Yòng qiānbǐ huà yì tiáo xiàn."
+    },
+    "fr": {
+     "t": "Trace une ligne avec un crayon."
+    },
+    "de": {
+     "t": "Zeichne eine Linie mit einem Bleistift."
+    },
+    "es": {
+     "t": "Dibuja una línea con un lápiz."
+    }
    },
    "similar": [
     "Pen",
@@ -10141,7 +15664,28 @@
    },
    "example": {
     "en": "This perfume smells like roses.",
-    "vi": "Nước hoa này có mùi hoa hồng."
+    "vi": "Nước hoa này có mùi hoa hồng.",
+    "ja": {
+     "t": "この香水はバラの香りがします。",
+     "r": "Kono kōsui wa bara no kaori ga shimasu."
+    },
+    "ko": {
+     "t": "이 향수는 장미 향이 나요.",
+     "r": "I hyangsuneun jangmi hyangi nayo."
+    },
+    "zh": {
+     "t": "这款香水有玫瑰的香味。",
+     "r": "Zhè kuǎn xiāngshuǐ yǒu méigui de xiāngwèi."
+    },
+    "fr": {
+     "t": "Ce parfum sent la rose."
+    },
+    "de": {
+     "t": "Dieses Parfüm riecht nach Rosen."
+    },
+    "es": {
+     "t": "Este perfume huele a rosas."
+    }
    },
    "similar": [
     "Lipstick",
@@ -10181,7 +15725,28 @@
    },
    "example": {
     "en": "The printer is out of paper.",
-    "vi": "Máy in hết giấy rồi."
+    "vi": "Máy in hết giấy rồi.",
+    "ja": {
+     "t": "プリンターの紙がなくなりました。",
+     "r": "Purintā no kami ga nakunarimashita."
+    },
+    "ko": {
+     "t": "프린터에 종이가 떨어졌어요.",
+     "r": "Peurinteoe jongiga tteoreojyeosseoyo."
+    },
+    "zh": {
+     "t": "打印机没纸了。",
+     "r": "Dǎyìnjī méi zhǐ le."
+    },
+    "fr": {
+     "t": "L'imprimante n'a plus de papier."
+    },
+    "de": {
+     "t": "Der Drucker hat kein Papier mehr."
+    },
+    "es": {
+     "t": "La impresora no tiene papel."
+    }
    },
    "similar": [
     "Computer",
@@ -10221,7 +15786,28 @@
    },
    "example": {
     "en": "My grandfather listens to the radio.",
-    "vi": "Ông tôi nghe đài."
+    "vi": "Ông tôi nghe đài.",
+    "ja": {
+     "t": "祖父はラジオを聴きます。",
+     "r": "Sofu wa rajio o kikimasu."
+    },
+    "ko": {
+     "t": "할아버지는 라디오를 들으세요.",
+     "r": "Harabeojineun radioreul deureuseyo."
+    },
+    "zh": {
+     "t": "我爷爷听收音机。",
+     "r": "Wǒ yéye tīng shōuyīnjī."
+    },
+    "fr": {
+     "t": "Mon grand-père écoute la radio."
+    },
+    "de": {
+     "t": "Mein Großvater hört Radio."
+    },
+    "es": {
+     "t": "Mi abuelo escucha la radio."
+    }
    },
    "similar": [
     "Loudspeaker"
@@ -10260,7 +15846,28 @@
    },
    "example": {
     "en": "Cut the paper with scissors.",
-    "vi": "Cắt giấy bằng kéo."
+    "vi": "Cắt giấy bằng kéo.",
+    "ja": {
+     "t": "はさみで紙を切ってください。",
+     "r": "Hasami de kami o kitte kudasai."
+    },
+    "ko": {
+     "t": "가위로 종이를 자르세요.",
+     "r": "Gawiro jongireul jareuseyo."
+    },
+    "zh": {
+     "t": "用剪刀剪纸。",
+     "r": "Yòng jiǎndāo jiǎn zhǐ."
+    },
+    "fr": {
+     "t": "Coupe le papier avec des ciseaux."
+    },
+    "de": {
+     "t": "Schneide das Papier mit einer Schere."
+    },
+    "es": {
+     "t": "Corta el papel con unas tijeras."
+    }
    },
    "similar": [
     "Knife",
@@ -10301,7 +15908,28 @@
    },
    "example": {
     "en": "Tighten the screw with a screwdriver.",
-    "vi": "Vặn chặt con vít bằng tua vít."
+    "vi": "Vặn chặt con vít bằng tua vít.",
+    "ja": {
+     "t": "ドライバーでねじを締めてください。",
+     "r": "Doraibā de neji o shimete kudasai."
+    },
+    "ko": {
+     "t": "드라이버로 나사를 조이세요.",
+     "r": "Deuraibeoro nasareul joiseyo."
+    },
+    "zh": {
+     "t": "用螺丝刀拧紧螺丝。",
+     "r": "Yòng luósīdāo nǐng jǐn luósī."
+    },
+    "fr": {
+     "t": "Serre la vis avec un tournevis."
+    },
+    "de": {
+     "t": "Zieh die Schraube mit einem Schraubenzieher fest."
+    },
+    "es": {
+     "t": "Aprieta el tornillo con un destornillador."
+    }
    },
    "similar": [
     "Hammer"
@@ -10340,7 +15968,28 @@
    },
    "example": {
     "en": "Wash your hands with soap.",
-    "vi": "Rửa tay bằng xà phòng."
+    "vi": "Rửa tay bằng xà phòng.",
+    "ja": {
+     "t": "石けんで手を洗ってください。",
+     "r": "Sekken de te o aratte kudasai."
+    },
+    "ko": {
+     "t": "비누로 손을 씻으세요.",
+     "r": "Binuro soneul ssiseuseyo."
+    },
+    "zh": {
+     "t": "用肥皂洗手。",
+     "r": "Yòng féizào xǐ shǒu."
+    },
+    "fr": {
+     "t": "Lave-toi les mains avec du savon."
+    },
+    "de": {
+     "t": "Wasch dir die Hände mit Seife."
+    },
+    "es": {
+     "t": "Lávate las manos con jabón."
+    }
    },
    "similar": [
     "Towel",
@@ -10381,7 +16030,28 @@
    },
    "example": {
     "en": "I can't find my other sock.",
-    "vi": "Tôi không tìm thấy chiếc tất còn lại."
+    "vi": "Tôi không tìm thấy chiếc tất còn lại.",
+    "ja": {
+     "t": "もう片方の靴下が見つかりません。",
+     "r": "Mō katahō no kutsushita ga mitsukarimasen."
+    },
+    "ko": {
+     "t": "양말 한 짝을 못 찾겠어요.",
+     "r": "Yangmal han jjageul mot chatgesseoyo."
+    },
+    "zh": {
+     "t": "我找不到另一只袜子。",
+     "r": "Wǒ zhǎo bu dào lìng yì zhī wàzi."
+    },
+    "fr": {
+     "t": "Je ne trouve pas mon autre chaussette."
+    },
+    "de": {
+     "t": "Ich finde meine andere Socke nicht."
+    },
+    "es": {
+     "t": "No encuentro mi otro calcetín."
+    }
    },
    "similar": [
     "Shoe",
@@ -10421,7 +16091,28 @@
    },
    "example": {
     "en": "Use the stapler to join the pages.",
-    "vi": "Dùng dập ghim để kẹp các trang lại."
+    "vi": "Dùng dập ghim để kẹp các trang lại.",
+    "ja": {
+     "t": "ホッチキスでページをとじてください。",
+     "r": "Hotchikisu de pēji o tojite kudasai."
+    },
+    "ko": {
+     "t": "스테이플러로 종이를 묶으세요.",
+     "r": "Seuteipeulleoro jongireul mukkeuseyo."
+    },
+    "zh": {
+     "t": "用订书机把纸订在一起。",
+     "r": "Yòng dìngshūjī bǎ zhǐ dìng zài yìqǐ."
+    },
+    "fr": {
+     "t": "Utilise l'agrafeuse pour attacher les pages."
+    },
+    "de": {
+     "t": "Benutze den Hefter, um die Seiten zu verbinden."
+    },
+    "es": {
+     "t": "Usa la grapadora para unir las páginas."
+    }
    },
    "similar": [
     "Paper"
@@ -10461,7 +16152,28 @@
    },
    "example": {
     "en": "We need to buy more toilet paper.",
-    "vi": "Chúng ta cần mua thêm giấy vệ sinh."
+    "vi": "Chúng ta cần mua thêm giấy vệ sinh.",
+    "ja": {
+     "t": "もっとトイレットペーパーを買わなければなりません。",
+     "r": "Motto toiretto pēpā o kawanakereba narimasen."
+    },
+    "ko": {
+     "t": "우리는 휴지를 더 사야 해요.",
+     "r": "Urineun hyujireul deo saya haeyo."
+    },
+    "zh": {
+     "t": "我们需要多买一些卫生纸。",
+     "r": "Wǒmen xūyào duō mǎi yìxiē wèishēngzhǐ."
+    },
+    "fr": {
+     "t": "Nous devons acheter plus de papier toilette."
+    },
+    "de": {
+     "t": "Wir müssen mehr Toilettenpapier kaufen."
+    },
+    "es": {
+     "t": "Tenemos que comprar más papel higiénico."
+    }
    },
    "similar": [
     "Towel",
@@ -10501,7 +16213,28 @@
    },
    "example": {
     "en": "I brush my teeth with a toothbrush.",
-    "vi": "Tôi đánh răng bằng bàn chải."
+    "vi": "Tôi đánh răng bằng bàn chải.",
+    "ja": {
+     "t": "歯ブラシで歯を磨きます。",
+     "r": "Haburashi de ha o migakimasu."
+    },
+    "ko": {
+     "t": "저는 칫솔로 이를 닦아요.",
+     "r": "Jeoneun chitsollo ireul dakkayo."
+    },
+    "zh": {
+     "t": "我用牙刷刷牙。",
+     "r": "Wǒ yòng yáshuā shuā yá."
+    },
+    "fr": {
+     "t": "Je me brosse les dents avec une brosse à dents."
+    },
+    "de": {
+     "t": "Ich putze meine Zähne mit einer Zahnbürste."
+    },
+    "es": {
+     "t": "Me cepillo los dientes con un cepillo de dientes."
+    }
    },
    "similar": [
     "Toothpaste"
@@ -10541,7 +16274,28 @@
    },
    "example": {
     "en": "Put a little toothpaste on the brush.",
-    "vi": "Cho một chút kem đánh răng lên bàn chải."
+    "vi": "Cho một chút kem đánh răng lên bàn chải.",
+    "ja": {
+     "t": "歯ブラシに歯磨き粉を少しつけてください。",
+     "r": "Haburashi ni hamigakiko o sukoshi tsukete kudasai."
+    },
+    "ko": {
+     "t": "칫솔에 치약을 조금 짜세요.",
+     "r": "Chitsore chiyageul jogeum jjaseyo."
+    },
+    "zh": {
+     "t": "在牙刷上挤一点牙膏。",
+     "r": "Zài yáshuā shàng jǐ yìdiǎn yágāo."
+    },
+    "fr": {
+     "t": "Mets un peu de dentifrice sur la brosse."
+    },
+    "de": {
+     "t": "Gib etwas Zahnpasta auf die Bürste."
+    },
+    "es": {
+     "t": "Pon un poco de pasta de dientes en el cepillo."
+    }
    },
    "similar": [
     "Toothbrush"
@@ -10581,7 +16335,28 @@
    },
    "example": {
     "en": "Dry your hands with a towel.",
-    "vi": "Lau khô tay bằng khăn."
+    "vi": "Lau khô tay bằng khăn.",
+    "ja": {
+     "t": "タオルで手を拭いてください。",
+     "r": "Taoru de te o fuite kudasai."
+    },
+    "ko": {
+     "t": "수건으로 손을 닦으세요.",
+     "r": "Sugeoneuro soneul dakkeuseyo."
+    },
+    "zh": {
+     "t": "用毛巾擦干手。",
+     "r": "Yòng máojīn cā gān shǒu."
+    },
+    "fr": {
+     "t": "Sèche-toi les mains avec une serviette."
+    },
+    "de": {
+     "t": "Trockne dir die Hände mit einem Handtuch ab."
+    },
+    "es": {
+     "t": "Sécate las manos con una toalla."
+    }
    },
    "similar": [
     "Soap",

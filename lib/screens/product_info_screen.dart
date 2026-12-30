@@ -5,7 +5,7 @@ import '../app.dart';
 import '../services/vision.dart';
 import '../widgets/common.dart';
 
-const appVersion = '1.0.1';
+const appVersion = '1.0.2';
 
 /// Email công khai nhận báo cáo (người dùng nhìn thấy được).
 /// Để trống thì nút báo cáo chỉ chép nội dung.
