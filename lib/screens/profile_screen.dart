@@ -4,12 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../data/language.dart';
 import '../services/vision.dart';
+import '../services/auth.dart';
 import '../state/app_state.dart';
+import '../state/session.dart';
 import '../widgets/cloud_consent.dart';
 import '../widgets/common.dart';
 import 'backup_screen.dart';
 import 'badges_screen.dart';
 import 'language_screen.dart';
+import 'login_screen.dart';
 import 'offline_data_screen.dart';
 import 'photo_credits_screen.dart';
 import 'privacy_screen.dart';
@@ -25,6 +28,8 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
     final learned = state.saved.where((s) => s.learned).length;
+    final session = SessionScope.maybeOf(context);
+    final account = session?.account;
     return Scaffold(
       appBar: AppBar(title: const Text('Cá nhân')),
       body: ListView(
@@ -42,13 +47,22 @@ class ProfileScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Người học',
+                          account?.label ?? 'Người học',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                             color: context.ink,
                           ),
                         ),
+                        if (account?.email case final e? when e != account!.label)
+                          Text(
+                            e,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: context.muted),
+                          ),
                         Text(
                           'Dữ liệu lưu trên điện thoại này',
                           style: TextStyle(color: context.muted),
@@ -308,7 +322,60 @@ class ProfileScreen extends StatelessWidget {
               onTap: () => _confirmClearAll(context, state),
             ),
           ),
+          if (session != null && account != null) ...[
+            const SizedBox(height: 16),
+            const _Section('Tài khoản'),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    key: const Key('sign-out'),
+                    leading: const Icon(Icons.logout_rounded),
+                    title: const Text('Đăng xuất'),
+                    subtitle: const Text(
+                      'Từ của tài khoản vẫn còn trên máy, đăng nhập lại là thấy',
+                    ),
+                    onTap: () => _signOut(context, session),
+                  ),
+                  const Divider(height: 1, indent: 56),
+                  ListTile(
+                    key: const Key('delete-account'),
+                    leading: Icon(
+                      Icons.person_remove_rounded,
+                      color: Colors.red.shade700,
+                    ),
+                    title: Text(
+                      'Xóa tài khoản',
+                      style: TextStyle(
+                        color: Colors.red.shade700,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    subtitle: const Text('Xóa hẳn tài khoản và dữ liệu của nó'),
+                    onTap: () => confirmDeleteAccount(context, session),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+Future<void> _signOut(BuildContext context, Session session) async {
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    await session.leave();
+  } on Object catch (e) {
+    debugPrint('Không đăng xuất được: $e');
+    if (!messenger.mounted) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          e is AuthFailure ? e.message : 'Chưa đăng xuất được, thử lại nhé',
+        ),
       ),
     );
   }

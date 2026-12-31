@@ -16,7 +16,8 @@ class PrivacyScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         children: const [
           _Lead(
-            'LensVocab không có tài khoản và không có máy chủ riêng. Nhận diện đồ vật và đọc chữ '
+            'LensVocab cần đăng nhập để dùng và không có máy chủ riêng. '
+            'Chỉ thông tin tài khoản được lưu ở Google Firebase; sổ từ và ảnh vẫn nằm trên máy. Nhận diện đồ vật và đọc chữ '
             'chạy ngay trên điện thoại. Riêng khi có mạng và bạn đã đồng ý, ảnh chụp hoặc chọn để nhận diện '
             'được gửi tới AI Gemini của Google để nhận diện chính xác hơn (xem mục "Khi nào app cần mạng").',
           ),
@@ -52,11 +53,11 @@ class PrivacyScreen extends StatelessWidget {
               ),
               (
                 'Truy cập mạng (INTERNET, ACCESS_NETWORK_STATE)',
-                'Dùng để gửi ảnh nhận diện tới AI Gemini khi có mạng và bạn đã đồng ý, và tải gói dịch khi bạn bấm tải. Chi tiết ở mục "Khi nào app cần mạng".',
+                'Dùng để đăng nhập, gửi ảnh nhận diện tới AI Gemini khi có mạng và bạn đã đồng ý, và tải gói dịch khi bạn bấm tải. Chi tiết ở mục "Khi nào app cần mạng".',
               ),
               (
                 'Giữ máy thức (WAKE_LOCK) và nhận tin Google (c2dm RECEIVE)',
-                'Do thư viện firebase-iid đi kèm ML Kit nhận diện đồ vật thêm vào. App không gửi tin nhắn đẩy. App chỉ dùng Firebase để gọi AI Gemini (mục "Khi nào app cần mạng").',
+                'Do thư viện firebase-iid đi kèm ML Kit nhận diện đồ vật thêm vào. App không gửi tin nhắn đẩy. App chỉ dùng Firebase để đăng nhập và gọi AI Gemini (mục "Khi nào app cần mạng").',
               ),
               (
                 'Ghi / đọc bộ nhớ ngoài',
@@ -70,7 +71,11 @@ class PrivacyScreen extends StatelessWidget {
             items: [
               (
                 'Sổ từ, lịch sử quét, kết quả ôn tập, cài đặt',
-                'File cơ sở dữ liệu lens_vocab.db trong bộ nhớ riêng của app. Gồm cả ghi chú, từ yêu thích, huy hiệu và mục tiêu hằng ngày.',
+                'File cơ sở dữ liệu lens_vocab.db trong bộ nhớ riêng của app. Gồm cả ghi chú, từ yêu thích, huy hiệu và mục tiêu hằng ngày. Mỗi tài khoản có một file và một thư mục ảnh riêng trên máy này.',
+              ),
+              (
+                'Tài khoản',
+                'Email, mã tài khoản, thời điểm đăng nhập, và tên, ảnh đại diện nếu dùng Google, lưu ở Firebase Authentication của Google để nhận ra bạn. Mật khẩu do Firebase giữ ở dạng đã mã hóa, nhà phát triển không xem được. Sổ từ và ảnh không được gửi lên theo tài khoản.',
               ),
               (
                 'Ảnh bạn chụp',
@@ -102,6 +107,10 @@ class PrivacyScreen extends StatelessWidget {
             icon: Icons.wifi_rounded,
             title: 'Khi nào app cần mạng',
             items: [
+              (
+                'Đăng nhập',
+                'Chỉ khi bạn đăng nhập, tạo tài khoản, đặt lại mật khẩu hoặc xóa tài khoản. Đã đăng nhập rồi thì mở app không cần mạng.',
+              ),
               (
                 'Nhận diện bằng AI trực tuyến (Gemini)',
                 'App hỏi bạn trước khi gửi ảnh lần đầu. Nếu bạn đồng ý, khi có mạng, mỗi ảnh bạn chụp hoặc chọn để nhận diện, và vùng ảnh quanh chỗ bạn chạm trên màn kết quả, được gửi qua Firebase tới AI Gemini của Google; khi đó app chỉ dùng Gemini, không nhận diện trên máy. Gemini trả về tên; đồ vật chưa có trong từ điển thì Gemini tạo thêm từ mới (tên và bản dịch, lưu trong máy cùng sổ từ, ghi rõ "do AI tạo, chưa kiểm chứng"). Kết quả có nhãn "AI trực tuyến". Mất mạng thì app nhận diện trên máy, không gửi ảnh đi. Mạng chậm (quá 12 giây) hoặc hết lượt thì app cũng chuyển sang nhận diện trên máy, nhưng ảnh có thể đã được gửi. Quét liên tục luôn chạy trên máy. Ở gói miễn phí, Google có thể dùng dữ liệu gửi lên để cải thiện sản phẩm của họ, và người của Google có thể đọc dữ liệu gửi lên. Không nên chụp mặt người hoặc giấy tờ cá nhân. Bạn có thể tắt bất cứ lúc nào ở Cá nhân → "AI trực tuyến (Gemini)"; khi tắt, app chỉ nhận diện trên máy.',
@@ -138,7 +147,11 @@ class PrivacyScreen extends StatelessWidget {
               ),
               (
                 'Toàn bộ',
-                'Cá nhân → "Xóa toàn bộ dữ liệu": xóa sổ từ, ảnh, lịch sử, kết quả ôn tập và cài đặt.',
+                'Cá nhân → "Xóa toàn bộ dữ liệu": xóa sổ từ, ảnh, lịch sử, kết quả ôn tập và cài đặt của sổ đang mở. Sổ của tài khoản khác trên máy và bản thân tài khoản vẫn còn.',
+              ),
+              (
+                'Tài khoản',
+                'Đăng nhập rồi vào Cá nhân → "Xóa tài khoản": xóa hẳn tài khoản ở Firebase cùng sổ từ và ảnh của tài khoản đó trên máy.',
               ),
               ('Gói dịch', 'Cá nhân → Dữ liệu ngoại tuyến → xóa từng gói.'),
               ('Gỡ app', 'Android xóa hết dữ liệu của app khi bạn gỡ cài đặt.'),

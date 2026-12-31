@@ -1,19 +1,12 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
 /// Lưu ảnh người dùng chụp vào thư mục riêng của app (không gửi đi đâu).
 class PhotoStore {
   PhotoStore(this.dir);
 
   final Directory dir;
-
-  static Future<PhotoStore> open() async => PhotoStore(
-    Directory(
-      p.join((await getApplicationDocumentsDirectory()).path, 'photos'),
-    ),
-  );
 
   bool owns(String path) => p.isWithin(dir.path, path);
 

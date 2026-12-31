@@ -18,7 +18,7 @@
 ## Tiếng Việt
 
 ### 1. Tóm tắt
-- LensVocab **không có tài khoản người dùng và không có máy chủ riêng**. Nhà phát triển không nhận, không lưu và không xem dữ liệu của bạn.
+- LensVocab **cần đăng nhập để dùng** và không có máy chủ riêng. Thông tin tài khoản (email, mã tài khoản) được lưu ở Firebase Authentication của Google.
 - Dữ liệu học (sổ từ, lịch sử, ảnh, kết quả ôn tập) **chỉ lưu trên điện thoại của bạn**.
 - Khi có mạng và **bạn đã đồng ý**, **ảnh bạn chụp hoặc chọn để nhận diện được gửi tới AI Gemini của Google** (qua Firebase) để nhận diện chính xác hơn. Khi mất mạng hoặc bạn không đồng ý, ảnh được nhận diện ngay trên máy và không được gửi đi.
 - App **không có quảng cáo**, không bán dữ liệu, không dùng dữ liệu để theo dõi bạn.
@@ -57,18 +57,23 @@ Chọn ảnh có sẵn dùng **trình chọn ảnh của Android**, nên app ch�
 **b) Firebase App Check**
 - Để chặn việc dùng trái phép, app dùng Firebase App Check (Play Integrity). Dịch vụ này gửi thông tin xác thực thiết bị và ứng dụng tới Google. Thông tin đó không chứa ảnh hay dữ liệu học của bạn.
 
-**c) Tải về**
+**c) Tài khoản (bắt buộc)**
+- Bạn đăng nhập bằng Google hoặc email và mật khẩu. Firebase Authentication của Google lưu email, mã tài khoản, thời điểm tạo và đăng nhập; nếu dùng Google thì thêm tên và ảnh đại diện. Dữ liệu này chỉ dùng để nhận ra bạn và gửi thư đặt lại mật khẩu.
+- Nhà phát triển xem được email trong trang quản lý Firebase, nhưng **không xem được mật khẩu**.
+- Sổ từ, ảnh và kết quả học **không** được gửi lên theo tài khoản, chỉ nằm trên điện thoại.
+
+**d) Tải về**
 - Gói dịch ngôn ngữ (Google ML Kit) chỉ tải khi bạn bấm tải. Dịch xong thì chạy trên máy.
 - Mô hình tìm đồ vật có thể được tải qua Google Play services. Ảnh vẫn được xử lý trên máy.
 
-**d) Nhận giọng nói**
+**đ) Nhận giọng nói**
 - Mặc định app nhận giọng nói **trên máy**. Chỉ khi máy thiếu gói và bạn đồng ý dùng chế độ trực tuyến thì giọng nói mới được gửi tới dịch vụ nhận giọng nói của Google.
 
 **e) Thông tin chẩn đoán**
 - Thư viện Google ML Kit và Google Play services tự gửi số liệu kỹ thuật về Google: đời máy, phiên bản Android và app, mã lần cài đặt (không nhằm nhận ra bạn), tốc độ xử lý, số lần dùng, lỗi. Dữ liệu được mã hóa khi truyền. Ảnh và kết quả nhận diện của ML Kit không nằm trong đó ([tài liệu của Google](https://developers.google.com/ml-kit/android-data-disclosure)).
 
 ### 5. Chia sẻ và bán dữ liệu
-Nhà phát triển **không thu thập, không bán và không chia sẻ** dữ liệu cá nhân của bạn với bên thứ ba. Ngoại lệ duy nhất là các dịch vụ của Google ở mục 4, chỉ hoạt động khi bạn dùng tính năng tương ứng.
+Ngoài thông tin tài khoản ở mục 4, nhà phát triển **không thu thập** dữ liệu cá nhân của bạn. Nhà phát triển **không bán và không chia sẻ** dữ liệu với bên thứ ba. Ngoại lệ duy nhất là các dịch vụ của Google ở mục 4, chỉ hoạt động khi bạn dùng tính năng tương ứng.
 
 ### 6. Độ tuổi
 LensVocab dành cho người dùng **từ 18 tuổi trở lên** và không hướng tới trẻ em hay người dưới 18 tuổi.
@@ -78,7 +83,8 @@ LensVocab dành cho người dùng **từ 18 tuổi trở lên** và không hư�
 - **Cá nhân → "Xóa toàn bộ dữ liệu"** xóa sổ từ, ảnh, lịch sử, kết quả ôn tập và cài đặt.
 - Gỡ cài đặt app thì Android xóa toàn bộ dữ liệu của app.
 - Thu hồi quyền: Cài đặt Android → Ứng dụng → LensVocab → Quyền.
-- Nhà phát triển không giữ dữ liệu của bạn nên không có dữ liệu nào để xóa phía nhà phát triển. Dữ liệu đã gửi tới Google do Google quản lý theo chính sách của họ.
+- **Xóa tài khoản:** đăng nhập, vào **Cá nhân → "Xóa tài khoản"**. App xóa tài khoản ở Firebase cùng sổ từ và ảnh của tài khoản đó trên máy. Đã gỡ app thì gửi yêu cầu từ chính email đã đăng ký tới địa chỉ ở mục 9.
+- Dữ liệu đã gửi tới Google do Google quản lý theo chính sách của họ.
 
 ### 8. Thay đổi chính sách
 Khi chính sách thay đổi, bản mới sẽ được đăng tại trang này kèm ngày hiệu lực mới.
@@ -91,7 +97,7 @@ Mọi câu hỏi về quyền riêng tư, xin gửi về: vannguyen989308380@gma
 ## English
 
 ### 1. Summary
-- LensVocab has **no user accounts and no server of its own**. The developer does not receive, store or view your data.
+- LensVocab **requires you to sign in** and has no server of its own. Your account details (email, account ID) are stored in Google's Firebase Authentication.
 - Your learning data (word book, history, photos, review results) is **stored only on your phone**.
 - When you are online and **have agreed to it**, **photos you take or pick for recognition are sent to Google's Gemini AI** (via Firebase) for more accurate recognition. When you are offline or have not agreed, recognition runs on the device and no photo is sent.
 - No ads, no sale of data, no tracking.
@@ -122,14 +128,16 @@ Mọi câu hỏi về quyền riêng tư, xin gửi về: vannguyen989308380@gma
 
 **b) Firebase App Check:** device and app attestation data is sent to Google (Play Integrity) to prevent abuse. It contains no photos or learning data.
 
-**c) Downloads:** translation packs (Google ML Kit) are downloaded only when you tap download; the object detection model may be downloaded via Google Play services. Processing stays on the device.
+**c) Account (required):** you sign in with Google or with an email and password. Google's Firebase Authentication stores your email, account ID, creation and sign-in times, plus your name and profile picture if you use Google. This is used only to identify you and to send password reset emails. The developer can see your email in the Firebase console but **cannot see your password**. Your word book, photos and results are **not** uploaded with the account.
 
-**d) Speech recognition:** on-device by default. Audio is sent to Google's speech service only if the device lacks the offline pack and you allow online recognition.
+**d) Downloads:** translation packs (Google ML Kit) are downloaded only when you tap download; the object detection model may be downloaded via Google Play services. Processing stays on the device.
 
-**e) Diagnostics:** Google ML Kit and Google Play services send technical data to Google: device model, Android and app versions, a per-installation identifier (not intended to identify you), performance, usage events and errors. It is encrypted in transit. Photos and ML Kit results are not included ([Google's documentation](https://developers.google.com/ml-kit/android-data-disclosure)).
+**e) Speech recognition:** on-device by default. Audio is sent to Google's speech service only if the device lacks the offline pack and you allow online recognition.
+
+**f) Diagnostics:** Google ML Kit and Google Play services send technical data to Google: device model, Android and app versions, a per-installation identifier (not intended to identify you), performance, usage events and errors. It is encrypted in transit. Photos and ML Kit results are not included ([Google's documentation](https://developers.google.com/ml-kit/android-data-disclosure)).
 
 ### 5. Sharing and sale
-The developer does **not collect, sell or share** your personal data with third parties. The only exception is the Google services in section 4, used only when you use the related feature.
+Apart from the account details in section 4, the developer does **not collect** your personal data, and does **not sell or share** it with third parties. The only exception is the Google services in section 4, used only when you use the related feature.
 
 ### 6. Age
 LensVocab is intended for users **aged 18 and over** and is not directed at children or anyone under 18.
@@ -139,7 +147,8 @@ LensVocab is intended for users **aged 18 and over** and is not directed at chil
 - **Profile → "Delete all data"** removes the word book, photos, history, review results and settings.
 - Uninstalling the app removes all of its data.
 - Revoke permissions in Android Settings → Apps → LensVocab → Permissions.
-- The developer holds none of your data. Data sent to Google is handled under Google's policies.
+- **Delete your account:** sign in, then Profile → "Xóa tài khoản" (Delete account). This removes the Firebase account and that account's word book and photos on the device. If you have uninstalled the app, send a request from your registered email to the address in section 9.
+- Data sent to Google is handled under Google's policies.
 
 ### 8. Changes
 Updates will be posted on this page with a new effective date.

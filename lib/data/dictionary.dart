@@ -9,6 +9,7 @@ import 'word.dart';
 class Dictionary {
   Dictionary(Map<String, Word> words, {Map<String, String>? topics})
       : _words = {...words},
+        _builtIn = {...words.keys},
         _lower = {for (final k in words.keys) k.toLowerCase(): k},
         topics = topics ?? const {};
 
@@ -27,6 +28,7 @@ class Dictionary {
 
   final Map<String, Word> _words;
   final Map<String, String> _lower;
+  final Set<String> _builtIn;
 
   /// Mã chủ đề → tên tiếng Việt.
   final Map<String, String> topics;
@@ -48,6 +50,12 @@ class Dictionary {
     _words[w.id] = w;
     _lower[k] = w.id;
     return true;
+  }
+
+  /// Bỏ các từ đã [add] sau khi nạp (đổi tài khoản: từ Gemini tạo là của từng người).
+  void resetAdded() {
+    _words.removeWhere((k, _) => !_builtIn.contains(k));
+    _lower.removeWhere((_, k) => !_builtIn.contains(k));
   }
 
   /// Luôn trả về một [Word]: nhãn lạ thì chỉ có tên tiếng Anh ([Word.translated] = false).

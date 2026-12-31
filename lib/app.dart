@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_shell.dart';
+import 'screens/login_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/vision.dart';
 import 'state/app_state.dart';
+import 'state/session.dart';
 import 'widgets/achievements.dart';
 import 'widgets/motion.dart';
 
@@ -115,6 +117,27 @@ ThemeData buildTheme(Brightness b) {
   );
 }
 
+/// App kèm tài khoản: đổi tài khoản thì dựng lại [LensVocabApp] từ màn đầu với sổ mới.
+class SessionApp extends StatelessWidget {
+  const SessionApp({super.key, required this.session, required this.services});
+
+  final Session session;
+  final Services services;
+
+  @override
+  Widget build(BuildContext context) => SessionScope(
+    session: session,
+    child: ListenableBuilder(
+      listenable: session,
+      builder: (context, _) => LensVocabApp(
+        key: ValueKey('session-${session.epoch}'),
+        state: session.state,
+        services: services,
+      ),
+    ),
+  );
+}
+
 class LensVocabApp extends StatefulWidget {
   const LensVocabApp({super.key, required this.state, required this.services});
 
@@ -133,6 +156,10 @@ class _LensVocabAppState extends State<LensVocabApp> {
 
   @override
   Widget build(BuildContext context) {
+    // Văn yêu cầu 31/12/2026: phải đăng nhập mới dùng được app. Bản build không có cấu hình
+    // Firebase (auth = null) thì không có gì để đăng nhập nên vào thẳng.
+    final session = SessionScope.maybeOf(context);
+    final locked = session?.auth != null && session?.account == null;
     return ServicesScope(
       services: widget.services,
       child: AppScope(
@@ -145,7 +172,9 @@ class _LensVocabAppState extends State<LensVocabApp> {
             theme: buildTheme(Brightness.light),
             darkTheme: buildTheme(Brightness.dark),
             themeMode: _state.darkMode ? ThemeMode.dark : ThemeMode.light,
-            home: _state.onboarded
+            home: locked
+                ? LoginScreen(session: session!)
+                : _state.onboarded
                 ? const HomeShell()
                 : const OnboardingScreen(),
             builder: (context, child) => AchievementWatcher(
